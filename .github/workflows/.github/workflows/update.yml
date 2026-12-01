@@ -1,0 +1,93 @@
+name: Hanwoo Auto Update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3,9,21 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect livestock news
+        run: |
+          mkdir -p public
+          python - <<'PY'
+          import urllib.request
+          import urllib.parse
+          import xml.etree.ElementTree as ET
+          import json
+          import re
+          from pathlib import Path
+          from datetime import datetime, timezone, timedelta
+
+          topics = {
+              "한우시황": "한우 가격 수급",
+              "유통현황": "한우 쇠고기 유통",
+              "사양관리": "한우 사양관리",
+              "등급판정": "축산물 등급판정",
+              "정책·방역": "한우 축산 정책 방역",
+              "해외정보": "global beef cattle market"
+          }
+
+          items = []
+          errors = []
+
+          for category, query in topics.items():
+              try:
+                  url = (
+                      "https://news.google.com/rss/search?q="
+                      + urllib.parse.quote(query)
+                      + "&hl=ko&gl=KR&ceid=KR:ko"
+                  )
+                  with urllib.request.urlopen(url, timeout=30) as r:
+                      root = ET.fromstring(r.read())
+                  for item in root.findall("./channel/item")[:10]:
+                      items.append({
+                          "category": category,
+                          "title": item.findtext("title", ""),
+                          "url": item.findtext("link", ""),
+                          "published": item.findtext("pubDate", ""),
+                          "source": item.findtext("source", ""),
+                          "summary": ""
+                      })
+              except Exception:
+                  errors.append(category)
+
+          if not items:
+              raise RuntimeError("News collection failed")
+
+          data = {
+              "items": items,
+              "updated": datetime.now(
+                  timezone(timedelta(hours=9))
+              ).strftime("%Y-%m-%d %H:%M KST"),
+              "errors": errors
+          }
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+          html, count = re.subn(
+              r"window\.HANWOO_DATA\s*=.*?;</script>",
+              lambda m: "window.HANWOO_DATA=" + payload + ";</script>",
+              html,
+              count=1,
+              flags=re.S
+          )
+          if not count:
+              raise RuntimeError("Data section not found")
+          Path("public/index.html").write_text(html, encoding="utf-8")
+          PY
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - uses: actions/deploy-pages@v4
