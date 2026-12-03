@@ -20,7 +20,7 @@ jobs:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: |
           python - <<'PY'
-          import os, urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, re
+          import os, urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET, json, re, time, socket, ssl
           from pathlib import Path
           from datetime import datetime, timezone, timedelta
           now=datetime.now(timezone(timedelta(hours=9)))
@@ -28,11 +28,31 @@ jobs:
           params={'startYmd':start.strftime('%Y%m%d'),'endYmd':end.strftime('%Y%m%d')}
           key=urllib.parse.unquote(os.environ.get('DATA_GO_KR_API_KEY','').strip())
           base='https://data.ekape.or.kr/openapi-data/service/user/grade/'
+          class SecureRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  if urllib.parse.urlsplit(newurl).scheme != 'https':
+                      raise ValueError('Insecure redirect blocked')
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+          opener=urllib.request.build_opener(SecureRedirect())
           def fetch(path, args, keyname):
               if not key: raise ValueError('missing key')
               url=base+path+'?'+urllib.parse.urlencode({**params,**args,keyname:key})
-              with urllib.request.urlopen(url,timeout=35) as r: root=ET.fromstring(r.read())
-              if root.findtext('.//resultCode') not in ('00','0'): raise ValueError('API response error')
+              for attempt in range(2):
+                  try:
+                      with opener.open(url,timeout=35) as r: root=ET.fromstring(r.read())
+                      break
+                  except urllib.error.HTTPError as e:
+                      print(f'HTTP status: {e.code}')
+                      if attempt or e.code < 500: raise
+                  except (urllib.error.URLError, TimeoutError) as e:
+                      reason=getattr(e,'reason',e)
+                      print(f'Connection failure: {type(reason).__name__}; errno={getattr(reason,"errno",None)}')
+                      if attempt: raise
+                  time.sleep(3)
+              code=root.findtext('.//resultCode') or root.findtext('.//returnReasonCode') or 'missing'
+              if code not in ('00','0'):
+                  print('API result code: '+(code if re.fullmatch(r'[0-9]{1,8}',code) else 'unknown'))
+                  raise ValueError('API response error')
               return [{c.tag:c.text for c in item} for item in root.findall('.//item')]
           def val(r,k):
               v=r.get(k); return v.strip() if v and v.strip() else '—'
@@ -42,6 +62,8 @@ jobs:
                   rows=fetch(path,args,keyname)
                   if rows and not any(fields[0] in r for r in rows): raise ValueError('unexpected fields')
                   market[name]={'rows':[[val(r,k) for k in fields] for r in rows]}
+                  print(f'{name}: {len(rows)} rows collected')
+                  if not rows: market[name]['error']='조회 결과 0건'
               except Exception as e:
                   market[name]={'rows':[],'error':'수집 실패: GitHub Actions에서 인증 및 API 연결 확인 필요'}
                   print(name+' failed: '+type(e).__name__)
@@ -54,6 +76,7 @@ jobs:
                   for item in root.findall('./channel/item')[:10]:
                       items.append({'category':category,'title':item.findtext('title',''),'url':item.findtext('link',''),'published':item.findtext('pubDate',''),'source':item.findtext('source',''),'summary':''})
               except Exception: errors.append(category)
+          print(f'News: {len(items)} items; failed categories: {len(errors)}')
           data={'items':items,'errors':errors,'updated':market['updated'],'market':market}
           html=Path('index.html').read_text(encoding='utf-8')
           payload=json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
