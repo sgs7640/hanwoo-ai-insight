@@ -27,7 +27,7 @@ jobs:
           end=now.date()-timedelta(days=1); start=end-timedelta(days=6)
           params={'startYmd':start.strftime('%Y%m%d'),'endYmd':end.strftime('%Y%m%d')}
           key=urllib.parse.unquote(os.environ.get('DATA_GO_KR_API_KEY','').strip())
-          base='https://data.ekape.or.kr/openapi-data/service/user/grade/'
+          base='http://data.ekape.or.kr/openapi-data/service/user/grade/'
           def fetch(path, args, keyname):
               if not key: raise ValueError('missing key')
               url=base+path+'?'+urllib.parse.urlencode({**params,**args,keyname:key})
