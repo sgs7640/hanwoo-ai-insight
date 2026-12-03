@@ -27,7 +27,7 @@ jobs:
           end=now.date()-timedelta(days=1); start=end-timedelta(days=6)
           params={'startYmd':start.strftime('%Y%m%d'),'endYmd':end.strftime('%Y%m%d')}
           key=urllib.parse.unquote(os.environ.get('DATA_GO_KR_API_KEY','').strip())
-          base='https://data.ekape.or.kr/openapi-data/service/user/grade/'
+          base='http://data.ekape.or.kr/openapi-data/service/user/grade/'
           class SecureRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, req, fp, code, msg, headers, newurl):
                   if urllib.parse.urlsplit(newurl).scheme != 'https':
