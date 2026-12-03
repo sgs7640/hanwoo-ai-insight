@@ -1,93 +1,68 @@
 name: Hanwoo Auto Update
-
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 3,9,21 * * *'
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
+concurrency:
+  group: hanwoo-pages
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Collect livestock news
+      - name: Collect livestock news and prices
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: |
-          mkdir -p public
           python - <<'PY'
-          import urllib.request
-          import urllib.parse
-          import xml.etree.ElementTree as ET
-          import json
-          import re
+          import os, urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, re
           from pathlib import Path
           from datetime import datetime, timezone, timedelta
-
-          topics = {
-              "한우시황": "한우 가격 수급",
-              "유통현황": "한우 쇠고기 유통",
-              "사양관리": "한우 사양관리",
-              "등급판정": "축산물 등급판정",
-              "정책·방역": "한우 축산 정책 방역",
-              "해외정보": "global beef cattle market"
-          }
-
-          items = []
-          errors = []
-
-          for category, query in topics.items():
+          now=datetime.now(timezone(timedelta(hours=9)))
+          end=now.date()-timedelta(days=1); start=end-timedelta(days=6)
+          params={'startYmd':start.strftime('%Y%m%d'),'endYmd':end.strftime('%Y%m%d')}
+          key=urllib.parse.unquote(os.environ.get('DATA_GO_KR_API_KEY','').strip())
+          base='https://data.ekape.or.kr/openapi-data/service/user/grade/'
+          def fetch(path, args, keyname):
+              if not key: raise ValueError('missing key')
+              url=base+path+'?'+urllib.parse.urlencode({**params,**args,keyname:key})
+              with urllib.request.urlopen(url,timeout=35) as r: root=ET.fromstring(r.read())
+              if root.findtext('.//resultCode') not in ('00','0'): raise ValueError('API response error')
+              return [{c.tag:c.text for c in item} for item in root.findall('.//item')]
+          def val(r,k):
+              v=r.get(k); return v.strip() if v and v.strip() else '—'
+          market={'period':f'{start} ~ {end}','updated':now.strftime('%Y-%m-%d %H:%M KST')}
+          for name,path,args,keyname,fields in [('carcass','auct/cattleGrade',{'breedCd':'024001','sexCd':'025003','qgradeYn':'Y','defectIncludeYn':'N'},'ServiceKey',['gradeNm','CTotAmt','CTotCnt']),('parts','auct/beefGrade',{'sexCd':'3'},'serviceKey',['cutmeatName','hanAvg0','hanAvg1','hanAvg2','hanAvg3','hanAvg4','hanBoxCnt'])]:
               try:
-                  url = (
-                      "https://news.google.com/rss/search?q="
-                      + urllib.parse.quote(query)
-                      + "&hl=ko&gl=KR&ceid=KR:ko"
-                  )
-                  with urllib.request.urlopen(url, timeout=30) as r:
-                      root = ET.fromstring(r.read())
-                  for item in root.findall("./channel/item")[:10]:
-                      items.append({
-                          "category": category,
-                          "title": item.findtext("title", ""),
-                          "url": item.findtext("link", ""),
-                          "published": item.findtext("pubDate", ""),
-                          "source": item.findtext("source", ""),
-                          "summary": ""
-                      })
-              except Exception:
-                  errors.append(category)
-
-          if not items:
-              raise RuntimeError("News collection failed")
-
-          data = {
-              "items": items,
-              "updated": datetime.now(
-                  timezone(timedelta(hours=9))
-              ).strftime("%Y-%m-%d %H:%M KST"),
-              "errors": errors
-          }
-
-          html = Path("index.html").read_text(encoding="utf-8")
-          payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-          html, count = re.subn(
-              r"window\.HANWOO_DATA\s*=.*?;</script>",
-              lambda m: "window.HANWOO_DATA=" + payload + ";</script>",
-              html,
-              count=1,
-              flags=re.S
-          )
-          if not count:
-              raise RuntimeError("Data section not found")
-          Path("public/index.html").write_text(html, encoding="utf-8")
+                  rows=fetch(path,args,keyname)
+                  if rows and not any(fields[0] in r for r in rows): raise ValueError('unexpected fields')
+                  market[name]={'rows':[[val(r,k) for k in fields] for r in rows]}
+              except Exception as e:
+                  market[name]={'rows':[],'error':'수집 실패: GitHub Actions에서 인증 및 API 연결 확인 필요'}
+                  print(name+' failed: '+type(e).__name__)
+          topics={'한우시황':'한우 가격 수급','유통현황':'한우 쇠고기 유통','사양관리':'한우 사양관리','등급판정':'축산물 등급판정','정책·방역':'한우 축산 정책 방역','해외정보':'global beef cattle market'}
+          items=[]; errors=[]
+          for category,query in topics.items():
+              try:
+                  url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':query,'hl':'ko','gl':'KR','ceid':'KR:ko'})
+                  with urllib.request.urlopen(url,timeout=30) as r: root=ET.fromstring(r.read())
+                  for item in root.findall('./channel/item')[:10]:
+                      items.append({'category':category,'title':item.findtext('title',''),'url':item.findtext('link',''),'published':item.findtext('pubDate',''),'source':item.findtext('source',''),'summary':''})
+              except Exception: errors.append(category)
+          data={'items':items,'errors':errors,'updated':market['updated'],'market':market}
+          html=Path('index.html').read_text(encoding='utf-8')
+          payload=json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
+          html,count=re.subn(r'window\.HANWOO_DATA\s*=.*?;</script>',lambda m:'window.HANWOO_DATA='+payload+';</script>',html,count=1,flags=re.S)
+          if not count: raise RuntimeError('Data section not found')
+          Path('public').mkdir(exist_ok=True)
+          Path('public/index.html').write_text(html,encoding='utf-8')
           PY
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
-
       - uses: actions/deploy-pages@v4
