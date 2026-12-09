@@ -1,12 +1,8 @@
+
 name: API Connection Test
 
 on:
   workflow_dispatch:
-    inputs:
-      allow_http_key:
-        description: 'Allow unencrypted HTTP API key'
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -17,14 +13,15 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Test Hanwoo API
+      - name: Test Hanwoo HTTP API
         env:
           API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
-          ALLOW_HTTP: ${{ inputs.allow_http_key }}
+
         run: |
           python3 - <<'PY'
           import os
           import sys
+          import re
           import subprocess
           import urllib.parse
           import xml.etree.ElementTree as ET
@@ -37,84 +34,153 @@ jobs:
               sys.exit(1)
 
           print("API KEY: EXISTS")
+          print("MODE: HTTP ONLY")
+          print("WARNING: UNENCRYPTED HTTP")
 
-          base = "data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle"
+          base = (
+              "http://data.ekape.or.kr"
+              "/openapi-data/service/user/grade/auct/cattle"
+          )
 
-          today = datetime.now(timezone(timedelta(hours=9)))
+          today = datetime.now(
+              timezone(timedelta(hours=9))
+          )
+
+          start = (today - timedelta(days=7)).strftime("%Y%m%d")
+          end = (today - timedelta(days=1)).strftime("%Y%m%d")
+
           params = {
               "ServiceKey": urllib.parse.unquote(key),
-              "startYmd": (today - timedelta(days=7)).strftime("%Y%m%d"),
-              "endYmd": (today - timedelta(days=1)).strftime("%Y%m%d"),
+              "startYmd": start,
+              "endYmd": end,
               "breedCd": "024001",
               "sexCd": "025001",
               "qgradeYn": "N",
               "defectIncludeYn": "Y"
           }
 
-          def request(scheme, params):
-              url = scheme + "://" + base
-              if params:
-                  url += "?" + urllib.parse.urlencode(params)
+          print("START DATE:", start)
+          print("END DATE:", end)
 
-              result = subprocess.run(
-                  ["curl", "-4", "--http1.1", "-sS",
-                   "--connect-timeout", "10",
-                   "--max-time", "30",
-                   "--fail", url],
-                  capture_output=True
-              )
+          url = base + "?" + urllib.parse.urlencode(params)
 
-              if result.returncode != 0:
-                  print("CURL ERROR CODE:", result.returncode)
-                  return None
+          print("STEP 1: HTTP API REQUEST")
 
-              try:
-                  return ET.fromstring(result.stdout)
-              except ET.ParseError:
-                  print("XML PARSE FAILED")
-                  return None
+          result = subprocess.run(
+              [
+                  "curl",
+                  "-4",
+                  "--http1.1",
+                  "-sS",
+                  "--connect-timeout", "10",
+                  "--max-time", "30",
+                  "--retry", "2",
+                  "--retry-delay", "3",
+                  "--fail",
+                  "--proto", "=http",
+                  url
+              ],
+              capture_output=True
+          )
 
-          print("STEP 1: HTTP CONNECTION")
-          root = request("http", {})
-
-          if root is None:
+          if result.returncode != 0:
+              print("CURL ERROR CODE:", result.returncode)
               sys.exit(1)
 
-          print("HTTP CONNECTION: SUCCESS")
+          print("HTTP REQUEST: SUCCESS")
+          print("STEP 2: XML PARSING")
 
-          print("STEP 2: HTTPS CONNECTION")
-          secure = request("https", {})
+          try:
+              root = ET.fromstring(result.stdout)
+          except ET.ParseError:
+              print("XML PARSE: FAILED")
+              sys.exit(1)
 
-          if secure is not None:
-              scheme = "https"
-          elif os.environ.get("ALLOW_HTTP", "").lower() == "true":
-              print("WARNING: UNENCRYPTED HTTP")
-              scheme = "http"
+          code = root.findtext(".//resultCode", "").strip()
+
+          if code == "00":
+              print("RESULT CODE: 00")
+          elif code == "99":
+              print("RESULT CODE: 99")
           else:
-              print("AUTHENTICATION BLOCKED FOR SECURITY")
-              sys.exit(1)
-
-          print("STEP 3: API AUTHENTICATION")
-          root = request(scheme, params)
-
-          if root is None:
-              sys.exit(1)
-
-          code = root.findtext(".//resultCode", "")
-          print("RESULT CODE:", code if code in ("00", "99") else "OTHER")
+              print("RESULT CODE: OTHER")
 
           if code != "00":
-              print("API AUTHENTICATION: FAILED")
+              print("API RESPONSE: FAILED")
               sys.exit(1)
 
-          print("API RESPONSE: SUCCESS")
+          print("API AUTHENTICATION: SUCCESS")
 
           items = root.findall(".//item")
+
           print("DATA COUNT:", len(items))
 
           if not items:
               print("DATA COLLECTION: EMPTY")
               sys.exit(1)
 
+          print("STEP 3: FIELD ANALYSIS")
+
+          def safe_field(tag):
+              name = tag.split("}")[-1]
+              return (
+                  re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,79}", name)
+                  and not re.search(
+                      r"key|token|secret|password|auth",
+                      name,
+                      re.I
+                  )
+                  and key not in name
+                  and urllib.parse.unquote(key) not in name
+              )
+
+          fields = sorted({
+              field.tag.split("}")[-1]
+              for item in items
+              for field in item.iter()
+              if field is not item and safe_field(field.tag)
+          })
+
+          for field in fields:
+              print("FIELD:", field)
+
+          print("STEP 4: PRICE CANDIDATES")
+
+          price_fields = set()
+
+          for i, item in enumerate(items[:10], 1):
+              print("RECORD:", i)
+
+              for field in item.iter():
+                  if field is item or not safe_field(field.tag):
+                      continue
+
+                  name = field.tag.split("}")[-1]
+                  value = (field.text or "").strip()
+
+                  if not re.search(
+                      r"price|prc|amt|cost|amount",
+                      name,
+                      re.I
+                  ):
+                      continue
+
+                  if not re.fullmatch(
+                      r"-?[0-9]{1,12}(\.[0-9]{1,4})?",
+                      value.replace(",", "")
+                  ):
+                      continue
+
+                  if key in value or urllib.parse.unquote(key) in value:
+                      continue
+
+                  price_fields.add(name)
+                  print("PRICE CANDIDATE:", name, "=", value)
+
+          if not price_fields:
+              print("PRICE FIELD: MANUAL REVIEW REQUIRED")
+
           print("DATA COLLECTION: SUCCESS")
+          print("TEST COMPLETE")
+
           PY
