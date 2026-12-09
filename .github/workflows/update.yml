@@ -57,7 +57,7 @@ jobs:
           def val(r,k):
               v=r.get(k); return v.strip() if v and v.strip() else '—'
           market={'period':f'{start} ~ {end}','updated':now.strftime('%Y-%m-%d %H:%M KST')}
-          for name,path,args,keyname,fields in [('carcass','auct/cattleGrade',{'breedCd':'024001','sexCd':'025003','qgradeYn':'Y','defectIncludeYn':'N'},'ServiceKey',['gradeNm','CTotAmt','CTotCnt']),('parts','auct/beefGrade',{'sexCd':'3'},'serviceKey',['cutmeatName','hanAvg0','hanAvg1','hanAvg2','hanAvg3','hanAvg4','hanBoxCnt'])]:
+          for name,path,args,keyname,fields in [('carcass','auct/cattle',{'breedCd':'024001','sexCd':'025003','qgradeYn':'Y','defectIncludeYn':'N'},'serviceKey',['gradeNm','CTotAmt','CTotCnt']),('parts','auct/beefGrade',{'sexCd':'3'},'serviceKey',['cutmeatName','hanAvg0','hanAvg1','hanAvg2','hanAvg3','hanAvg4','hanBoxCnt'])]:
               try:
                   rows=fetch(path,args,keyname)
                   if rows and not any(fields[0] in r for r in rows): raise ValueError('unexpected fields')
