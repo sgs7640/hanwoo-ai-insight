@@ -1,0 +1,26 @@
+name: API Connection Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: DNS Test
+        run: |
+          nslookup data.ekape.or.kr || true
+
+      - name: Port Connection Test
+        run: |
+          nc -vz -w 10 data.ekape.or.kr 80 || true
+          nc -vz -w 10 data.ekape.or.kr 443 || true
+
+      - name: HTTP API Test
+        run: |
+          curl -v --connect-timeout 10 --max-time 20 "http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle" || true
+
+      - name: HTTPS API Test
+        run: |
+          curl -v --connect-timeout 10 --max-time 20 "https://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle" || true
