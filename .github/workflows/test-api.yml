@@ -1,3 +1,4 @@
+
 name: API Connection Test
 
 on:
@@ -9,21 +10,59 @@ jobs:
     timeout-minutes: 3
 
     steps:
-      - name: Check API Key
+      - name: Test Hanwoo API
         env:
           API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: |
-          if [ -n "$API_KEY" ]; then
-            echo "API KEY: EXISTS"
-          else
-            echo "API KEY: MISSING"
-            exit 1
-          fi
+          python3 - <<'PY'
+          import os
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
 
-      - name: HTTP Connection Test
-        run: |
-          curl -sS --connect-timeout 10 --max-time 20 "http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle" || true
+          key = os.environ.get("API_KEY", "")
+          if not key:
+              raise SystemExit("API KEY: MISSING")
 
-      - name: HTTPS Connection Test
-        run: |
-          curl -sS --connect-timeout 10 --max-time 20 "https://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle"
+          print("API KEY: EXISTS")
+
+          url = "http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle"
+
+          params = {
+              "ServiceKey": urllib.parse.unquote(key),
+              "startYmd": "20261201",
+              "endYmd": "20261208",
+              "breedCd": "024001",
+              "sexCd": "025003",
+              "qgradeYn": "Y",
+              "defectIncludeYn": "N"
+          }
+
+          try:
+              with urllib.request.urlopen(
+                  url + "?" + urllib.parse.urlencode(params),
+                  timeout=30
+              ) as response:
+                  print("HTTP STATUS:", response.status)
+                  root = ET.fromstring(response.read())
+
+              code = root.findtext(".//resultCode")
+              msg = root.findtext(".//resultMsg")
+              items = root.findall(".//item")
+
+              print("RESULT CODE:", code)
+              print("RESULT MESSAGE:", msg)
+              print("DATA COUNT:", len(items))
+
+              if code not in ("00", "0000"):
+                  raise SystemExit("API TEST FAILED")
+
+              if not items:
+                  raise SystemExit("NO DATA")
+
+              print("API TEST SUCCESS")
+
+          except Exception as e:
+              print("ERROR TYPE:", type(e).__name__)
+              raise SystemExit(1)
+          PY
