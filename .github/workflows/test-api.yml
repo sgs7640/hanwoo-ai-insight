@@ -1,8 +1,12 @@
-
 name: API Connection Test
 
 on:
   workflow_dispatch:
+    inputs:
+      allow_http_key:
+        description: 'Allow unencrypted HTTP API key'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,38 +17,104 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Check API Key
+      - name: Test Hanwoo API
         env:
           API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          ALLOW_HTTP: ${{ inputs.allow_http_key }}
         run: |
-          if [ -n "$API_KEY" ]; then
-            echo "API KEY: EXISTS"
-          else
-            echo "API KEY: MISSING"
-            exit 1
-          fi
-
-      - name: HTTP Connection Test
-        run: |
-          echo "STEP 1: HTTP CONNECTION"
-
-          curl -4 --http1.1 -sS \
-            --connect-timeout 10 \
-            --max-time 25 \
-            --retry 2 \
-            --retry-delay 3 \
-            --fail \
-            -o response.xml \
-            -w "HTTP STATUS: %{http_code}\n" \
-            "http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle"
-
-          echo "STEP 2: XML RESPONSE"
-
           python3 - <<'PY'
+          import os
+          import sys
+          import subprocess
+          import urllib.parse
           import xml.etree.ElementTree as ET
+          from datetime import datetime, timedelta, timezone
 
-          root = ET.parse("response.xml").getroot()
-          print("RESULT CODE:", root.findtext(".//resultCode"))
-          print("RESULT MESSAGE:", root.findtext(".//resultMsg"))
+          key = os.environ.get("API_KEY", "").strip()
+
+          if not key:
+              print("API KEY: MISSING")
+              sys.exit(1)
+
+          print("API KEY: EXISTS")
+
+          base = "data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle"
+
+          today = datetime.now(timezone(timedelta(hours=9)))
+          params = {
+              "ServiceKey": urllib.parse.unquote(key),
+              "startYmd": (today - timedelta(days=7)).strftime("%Y%m%d"),
+              "endYmd": (today - timedelta(days=1)).strftime("%Y%m%d"),
+              "breedCd": "024001",
+              "sexCd": "025001",
+              "qgradeYn": "N",
+              "defectIncludeYn": "Y"
+          }
+
+          def request(scheme, params):
+              url = scheme + "://" + base
+              if params:
+                  url += "?" + urllib.parse.urlencode(params)
+
+              result = subprocess.run(
+                  ["curl", "-4", "--http1.1", "-sS",
+                   "--connect-timeout", "10",
+                   "--max-time", "30",
+                   "--fail", url],
+                  capture_output=True
+              )
+
+              if result.returncode != 0:
+                  print("CURL ERROR CODE:", result.returncode)
+                  return None
+
+              try:
+                  return ET.fromstring(result.stdout)
+              except ET.ParseError:
+                  print("XML PARSE FAILED")
+                  return None
+
+          print("STEP 1: HTTP CONNECTION")
+          root = request("http", {})
+
+          if root is None:
+              sys.exit(1)
+
           print("HTTP CONNECTION: SUCCESS")
+
+          print("STEP 2: HTTPS CONNECTION")
+          secure = request("https", {})
+
+          if secure is not None:
+              scheme = "https"
+          elif os.environ.get("ALLOW_HTTP", "").lower() == "true":
+              print("WARNING: UNENCRYPTED HTTP")
+              scheme = "http"
+          else:
+              print("AUTHENTICATION BLOCKED FOR SECURITY")
+              sys.exit(1)
+
+          print("STEP 3: API AUTHENTICATION")
+          root = request(scheme, params)
+
+          if root is None:
+              sys.exit(1)
+
+          code = root.findtext(".//resultCode", "")
+          print("RESULT CODE:", code if code in ("00", "99") else "OTHER")
+
+          if code != "00":
+              print("API AUTHENTICATION: FAILED")
+              sys.exit(1)
+
+          print("API RESPONSE: SUCCESS")
+
+          items = root.findall(".//item")
+          print("DATA COUNT:", len(items))
+
+          if not items:
+              print("DATA COLLECTION: EMPTY")
+              sys.exit(1)
+
+          print("DATA COLLECTION: SUCCESS")
           PY
