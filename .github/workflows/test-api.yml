@@ -3,6 +3,14 @@ name: API Connection Test
 
 on:
   workflow_dispatch:
+    inputs:
+      allow_http_key:
+        description: 'Allow API key over unencrypted HTTP'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -12,57 +20,91 @@ jobs:
     steps:
       - name: Test Hanwoo API
         env:
-          API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          API_KEY: ${{ secrets.EKAPE_API_KEY }}
+          ALLOW_HTTP: ${{ inputs.allow_http_key }}
         run: |
           python3 - <<'PY'
           import os
-          import urllib.parse
+          import sys
           import urllib.request
+          import urllib.parse
           import xml.etree.ElementTree as ET
 
-          key = os.environ.get("API_KEY", "")
-          if not key:
-              raise SystemExit("API KEY: MISSING")
+          BASE = "http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle"
 
-          print("API KEY: EXISTS")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
 
-          url = "http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle"
+          opener = urllib.request.build_opener(NoRedirect())
 
-          params = {
-              "ServiceKey": urllib.parse.unquote(key),
-              "startYmd": "20261201",
-              "endYmd": "20261208",
-              "breedCd": "024001",
-              "sexCd": "025003",
-              "qgradeYn": "Y",
-              "defectIncludeYn": "N"
-          }
+          def request(params):
+              url = BASE + "?" + urllib.parse.urlencode(params)
+              with opener.open(url, timeout=30) as response:
+                  print("HTTP STATUS:", response.status)
+                  raw = response.read(2000001)
+
+              if len(raw) > 2000000 or b"<!DOCTYPE" in raw.upper():
+                  raise ValueError("Invalid XML")
+
+              return ET.fromstring(raw)
 
           try:
-              with urllib.request.urlopen(
-                  url + "?" + urllib.parse.urlencode(params),
-                  timeout=30
-              ) as response:
-                  print("HTTP STATUS:", response.status)
-                  root = ET.fromstring(response.read())
+              print("STEP 1: HTTP CONNECTION")
+              root = request({})
+              print("HTTP CONNECTION: OK")
 
-              code = root.findtext(".//resultCode")
-              msg = root.findtext(".//resultMsg")
+              key = os.environ.get("API_KEY", "").strip()
+
+              if not key:
+                  print("API KEY: MISSING")
+                  sys.exit(1)
+
+              print("API KEY: EXISTS")
+
+              if os.environ.get("ALLOW_HTTP") != "true":
+                  print("AUTH TEST: SKIPPED")
+                  print("HTTP key transmission not authorized")
+                  sys.exit(0)
+
+              print("STEP 2: API AUTHENTICATION")
+
+              params = {
+                  "ServiceKey": urllib.parse.unquote(key),
+                  "startYmd": "20261208",
+                  "endYmd": "20261208",
+                  "breedCd": "024001",
+                  "sexCd": "025003",
+                  "qgradeYn": "Y",
+                  "defectIncludeYn": "N"
+              }
+
+              root = request(params)
+              code = root.findtext(".//resultCode", "")
+
+              if code == "99":
+                  params["serviceKey"] = params.pop("ServiceKey")
+                  root = request(params)
+                  code = root.findtext(".//resultCode", "")
+
+              print("RESULT CODE:", code if code in ("00", "99") else "OTHER")
+
+              if code != "00":
+                  print("API AUTHENTICATION: FAILED")
+                  sys.exit(1)
+
+              print("API AUTHENTICATION: SUCCESS")
+
               items = root.findall(".//item")
-
-              print("RESULT CODE:", code)
-              print("RESULT MESSAGE:", msg)
               print("DATA COUNT:", len(items))
 
-              if code not in ("00", "0000"):
-                  raise SystemExit("API TEST FAILED")
-
               if not items:
-                  raise SystemExit("NO DATA")
+                  print("DATA COLLECTION: EMPTY")
+                  sys.exit(1)
 
-              print("API TEST SUCCESS")
+              print("DATA COLLECTION: SUCCESS")
 
           except Exception as e:
               print("ERROR TYPE:", type(e).__name__)
-              raise SystemExit(1)
+              sys.exit(1)
           PY
