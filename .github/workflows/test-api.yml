@@ -6,21 +6,24 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
 
     steps:
-      - name: DNS Test
+      - name: Check API Key
+        env:
+          API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: |
-          nslookup data.ekape.or.kr || true
+          if [ -n "$API_KEY" ]; then
+            echo "API KEY: EXISTS"
+          else
+            echo "API KEY: MISSING"
+            exit 1
+          fi
 
-      - name: Port Connection Test
+      - name: HTTP Connection Test
         run: |
-          nc -vz -w 10 data.ekape.or.kr 80 || true
-          nc -vz -w 10 data.ekape.or.kr 443 || true
+          curl -sS --connect-timeout 10 --max-time 20 "http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle" || true
 
-      - name: HTTP API Test
+      - name: HTTPS Connection Test
         run: |
-          curl -v --connect-timeout 10 --max-time 20 "http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle" || true
-
-      - name: HTTPS API Test
-        run: |
-          curl -v --connect-timeout 10 --max-time 20 "https://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle" || true
+          curl -sS --connect-timeout 10 --max-time 20 "https://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle"
