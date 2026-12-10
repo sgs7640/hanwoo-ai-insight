@@ -1,3 +1,4 @@
+# Version 1.3
 name: Hanwoo Price Collection
 on:
   workflow_dispatch:
@@ -64,6 +65,19 @@ jobs:
               d=a
               while d<=b:
                   e=min(b,date(d.year,12,31)); yield 'yearly',d,e; d=e+timedelta(days=1)
+          class Retryable(Exception): pass
+          def number(v):
+              v=str(v or '').strip().replace(',','')
+              return float(v) if re.fullmatch(r'[0-9]+(?:\.[0-9]+)?',v) else None
+          def classify(rows):
+              if not rows: return 'empty_unconfirmed'
+              counts=[number(r.get('CTotCnt')) for r in rows]
+              prices=[number(r.get('CTotAmt')) for r in rows]
+              if all(c == 0 for c in counts): return 'no_trade'
+              if any(c is None for c in counts): return 'missing_price'
+              if any(c>0 and (p is None or p<=0) for c,p in zip(counts,prices)): return 'missing_price'
+              if any(c>0 and p is not None and p>0 for c,p in zip(counts,prices)): return 'ok'
+              return 'missing_price'
           def fetch(a,b):
               params={'ServiceKey':key,'startYmd':fmt(a),'endYmd':fmt(b),'breedCd':'024001','sexCd':'025001','qgradeYn':'N','defectIncludeYn':'Y'}
               url='http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle?'+urlencode(params)
@@ -71,11 +85,12 @@ jobs:
                   p=subprocess.run(['curl','-4','--http1.1','-s','--fail','--connect-timeout','10','--max-time','30',url],capture_output=True)
                   if p.returncode==0: break
                   time.sleep(3*(attempt+1))
-              else: fail('NETWORK FAILURE: '+str(p.returncode))
+              else: raise Retryable('NETWORK FAILURE: '+str(p.returncode))
               try: root=ET.fromstring(p.stdout)
-              except ET.ParseError: fail('XML PARSE FAILURE')
+              except ET.ParseError: raise Retryable('XML PARSE FAILURE')
               if root.findtext('.//resultCode')!='00':
                   code=root.findtext('.//resultCode','')
+                  if code in ('01','02','04','05','22'): raise Retryable('API TEMPORARY ERROR: '+code)
                   fail('API RESULT: '+(code if re.fullmatch(r'[0-9]{1,4}',code) else 'UNKNOWN'))
               rows=[]
               for item in root.findall('.//item'):
@@ -83,18 +98,23 @@ jobs:
                   if any(key in v for v in r.values()): fail('SECRET IN RESPONSE')
                   rows.append(r)
               if rows and not any(r.get('gradeCd') or r.get('gradeNm') for r in rows): fail('NO GRADE IDENTIFIERS')
-              if rows and not any(re.fullmatch(r'[0-9]+(?:\.[0-9]+)?',r.get('CTotAmt','').replace(',','')) for r in rows): fail('NO NUMERIC TOTAL PRICE')
               for r in rows:
                   for field,d in [('startYmd',a),('endYmd',b)]:
                       if r.get(field) and r[field].replace('-','') != fmt(d): fail('RESPONSE DATE MISMATCH')
               return rows
+          def fetch_checked(a,b):
+              for attempt in range(3):
+                  try: return fetch(a,b)
+                  except Retryable:
+                      if attempt==2: raise
+                      time.sleep(2*(attempt+1))
           if mode=='probe':
               failures=0
               for days in (1,7,30,365,366):
                   a=end-timedelta(days=days-1)
                   try:
-                      rows=fetch(a,end)
-                  except SystemExit:
+                      rows=fetch_checked(a,end)
+                  except (SystemExit, Retryable):
                       print('PROBE FAILED',days,'DAYS; cause not necessarily period limit')
                       failures+=1
                       continue
@@ -102,7 +122,7 @@ jobs:
                   print('FIELDS:', ', '.join(sorted(set().union(*(r.keys() for r in rows)))))
                   for r in rows:
                       print('GRADE:',json.dumps({k:r.get(k) for k in ('gradeCd','gradeNm','gradeType','judgeBreedNm','judgeSexNm','CTotAmt','CTotCnt','startYmd','endYmd')},ensure_ascii=False))
-                  print('PERIOD RESULT:',days,'NONEMPTY' if rows else 'EMPTY; INCONCLUSIVE')
+                  print('PERIOD RESULT:',days,classify(rows))
                   time.sleep(1)
               print('PROBE COMPLETE; no files written; failures:',failures)
               sys.exit(1 if failures else 0)
@@ -114,19 +134,43 @@ jobs:
                   tasks += [('monthly',d.replace(day=1),min(end,date(d.year,d.month,calendar.monthrange(d.year,d.month)[1]))),('yearly',date(d.year,1,1),min(end,date(d.year,12,31)))]
           else: tasks=list(periods(start,end))
           done=set(state['done']); selected=[]
+          pending=state.get('pending',{})
+          # New periods first, then unresolved periods; no starvation by a bad date.
+          candidates=[]
           for kind,a,b in dict.fromkeys(tasks):
               ident=f'{kind}/{fmt(a)}_{fmt(b)}'
-              if mode=='backfill' and ident in done: continue
-              selected.append((kind,a,b,ident))
-              if len(selected)>=30: break
+              if mode=='backfill' and ident in done and ident not in pending: continue
+              candidates.append((kind,a,b,ident))
+          if mode=='backfill':
+              candidates.sort(key=lambda t: (t[3] in pending, pending.get(t[3],{}).get('attempts',0)))
+          selected=candidates[:30]
+          fatal=False
           for kind,a,b,ident in selected:
-              rows=fetch(a,b)
               path=folder/(ident+'.json'); path.parent.mkdir(parents=True,exist_ok=True)
-              if not rows and path.exists() and json.loads(path.read_text())['rows']: fail('EMPTY RESPONSE WOULD REPLACE DATA')
-              path.write_text(json.dumps({'start':str(a),'end':str(b),'rows':rows},ensure_ascii=False,indent=2))
-              done.add(ident)
-              print(ident,'ROWS',len(rows))
+              try:
+                  rows=fetch_checked(a,b)
+                  status=classify(rows)
+                  # Keep previous good data if a refresh returns incomplete data.
+                  old=json.loads(path.read_text()) if path.exists() else None
+                  if old and classify(old['rows'])=='ok' and status!='ok':
+                      raise Retryable('INCOMPLETE RESPONSE; PREVIOUS DATA KEPT')
+                  path.write_text(json.dumps({'start':str(a),'end':str(b),'status':status,'rows':rows},ensure_ascii=False,indent=2))
+                  print(ident,'ROWS',len(rows),'STATUS',status)
+                  if status in ('ok','no_trade'):
+                      done.add(ident); pending.pop(ident,None)
+                  else:
+                      done.discard(ident)
+                      pending[ident]={'reason':status,'attempts':pending.get(ident,{}).get('attempts',0)+1}
+              except SystemExit:
+                  fatal=True
+                  print('FATAL API OR SCHEMA ERROR; STOPPING BATCH')
+                  break
+              except Retryable as exc:
+                  pending[ident]={'reason':str(exc),'attempts':pending.get(ident,{}).get('attempts',0)+1}
+                  print(ident,'RETRY PENDING',str(exc))
               time.sleep(0.5)
+          state['pending']=pending
+          print('PENDING RETRY',len(pending))
           folder.mkdir(parents=True,exist_ok=True)
           state['done']=sorted(done)
           statefile.write_text(json.dumps(state,indent=2))
@@ -138,8 +182,10 @@ jobs:
                       for r in obj['rows']:
                           for k,v in sorted(r.items()):
                               if k.endswith('Amt') and k[:-3]+'Cnt' in r:
-                                  w.writerow([obj['start'],obj['end'],r.get('gradeCd',''),r.get('gradeNm',''),r.get('judgeSexCd',''),r.get('judgeSexNm',''),k[:-3],v,r[k[:-3]+'Cnt'],r.get('gradeType',''),r.get('judgeBreedCd',''),r.get('judgeBreedNm','')])
-          print('BATCH COMPLETE',len(selected),'BACKFILL REMAINING',sum(f'{k}/{fmt(a)}_{fmt(b)}' not in done for k,a,b in periods(date.fromisoformat(state['start']),date.fromisoformat(state['end']))))
+                                  w.writerow([obj['start'],obj['end'],r.get('gradeCd',''),r.get('gradeNm',''),r.get('judgeSexCd',''),r.get('judgeSexNm',''),k[:-3],v if number(v) is not None and number(v)>0 and (number(r[k[:-3]+'Cnt']) or 0)>0 else '',r[k[:-3]+'Cnt'] if number(r[k[:-3]+'Cnt']) is not None else '',r.get('gradeType',''),r.get('judgeBreedCd',''),r.get('judgeBreedNm','')])
+          print('BATCH COMPLETE',len(selected),'BACKFILL REMAINING',sum(f'{k}/{fmt(a)}_{fmt(b)}' not in done or f'{k}/{fmt(a)}_{fmt(b)}' in pending for k,a,b in periods(date.fromisoformat(state['start']),date.fromisoformat(state['end']))))
+          if fatal:
+              Path(os.environ['RUNNER_TEMP'],'hanwoo-fatal').touch()
           PY
       - name: Save price data only
         if: inputs.mode != 'probe'
@@ -151,3 +197,7 @@ jobs:
           git commit -m 'Update Hanwoo price data'
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Report fatal collection error
+        if: inputs.mode != 'probe'
+        run: |
+          if test -f "$RUNNER_TEMP/hanwoo-fatal"; then exit 1; fi
