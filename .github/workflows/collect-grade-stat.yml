@@ -1,4 +1,4 @@
-# Version 1.0 - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
+# Version 1.1 (Hanwoo V4.7.1) - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
 name: Hanwoo Grade Stat Collection
 on:
   schedule:
@@ -62,14 +62,16 @@ jobs:
             try:
              c.request('GET','/openapi-data/service/user/grade/'+path+'?'+urllib.parse.urlencode(dict(params,serviceKey=key)),headers={'Accept':'application/xml','Connection':'close'})
              r=c.getresponse()
-             if r.status in (408,429,500,502,503,504): raise OSError()
+             if r.status==429: raise Stop()
+             if r.status in (408,500,502,503,504): raise OSError()
              if r.status!=200: raise Bad('HTTP '+str(r.status))
              raw=r.read(2000001)
              if len(raw)>2000000 or re.search(br'<!\s*(DOCTYPE|ENTITY)',raw,re.I): raise Bad('Unsafe XML')
              x=ET.fromstring(raw); local=lambda t:t.rsplit('}',1)[-1]
              code=next((n.text for n in x.iter() if local(n.tag)=='resultCode'),'')
-             if code not in ('00','0000'): raise Bad('API result not successful')
+             if code not in ('00','0000'): raise Bad('API result not successful: '+(code if re.fullmatch(r'\d{1,4}',code or '') else 'unknown'))
              if not any(local(n.tag)=='body' for n in x.iter()): raise Bad('Missing body')
+             if not any(local(n.tag)=='items' for n in x.iter()): raise Bad('Missing items container')
              return [{local(n.tag):(n.text or '').strip() for n in item} for item in x.iter() if local(item.tag)=='item']
             except (OSError,http.client.HTTPException,ET.ParseError):
              if attempt==3: raise Bad('Retry exhausted')
@@ -83,18 +85,23 @@ jobs:
            out=[]; seen=set(); missing=False
            for r in rows:
             g=r.get('gradeNm','').strip(); b=r.get('bmsNo','') if kind=='bms' else ''
-            if kind=='bms' and (g!='1++' or b not in ('7','8','9')): continue
-            if kind=='grade' and not re.fullmatch(r'(?:1\+\+|1\+|1|2|3)[ABC]?|등외',g): continue
+            if kind=='bms' and (not re.fullmatch(r'1\+\+[ABC]?',g) or b not in ('7','8','9')): missing=True; continue
+            if kind=='grade' and not re.fullmatch(r'(?:1\+\+|1\+|1|2|3)[ABC]?|등외',g):
+              if g in ('합계','전체','계','평균'): continue
+              missing=True; continue
             if r.get('judgeSexCd')!=sex or r.get('judgeBreedCd')!='024001': raise Bad('Response scope mismatch')
             if any(re.sub(r'[^0-9]','',r.get(k,''))!=d.replace('-','') for k in ('startYmd','endYmd')): raise Bad('Response date mismatch')
+            if kind=='bms' and market=='ALL' and r.get('abattCode'): raise Bad('Unexpected market in national response')
             if kind=='bms' and market!='ALL' and r.get('abattCode')!=market: raise Bad('Market mismatch')
             n,w,a=[num(r.get(k,'')) for k in ('auctCnt','sumWeight','sumAuctAmt')]
             if n is None or n!=n.to_integral_value(): missing=True; continue
-            if n==0: continue
+            if n==0:
+             if (w is not None and w>0) or (a is not None and a>0): missing=True
+             continue
             if w is None or w<=0 or a is None or a<=0: missing=True; continue
             if (g,b) in seen: raise Bad('Duplicate grade')
             seen.add((g,b)); out.append(dict(date=d,market=market,sex=sex,kind=kind,grade=g,bms=b,count=str(n),kg=str(w),won=str(a)))
-           return out,missing or not out
+           return out,missing
           # Keep known historical markets even if removed from current list.
           known='0101 0320 0302 1301 0323 0513 0613 0616 1005 0202 0201 1201 0905 0714 0809 1401 1101 1015 0717'.split()
           for m in known: state['markets'].setdefault(m,'')
@@ -114,12 +121,14 @@ jobs:
               for m in markets:
                for k in ('grade','bms'): yield '|'.join((d,s,m,k))
            def due(t):
-            x=tasks.get(t,{}); return not x or (x.get('status')!='ok' and x.get('next','')<=day)
+            x=tasks.get(t,{}); return not x or ((x.get('retry') or x.get('status') not in ('ok','no_trade')) and x.get('next','')<=day)
            recent=list(ids(days[-3:])); historical=list(ids(days)); fresh=[t for t in recent if tasks.get(t,{}).get('checked')!=day]
-           # Reserve half the batch for historical coverage; recent refresh rotates by oldest check.
-           fresh.sort(key=lambda t:tasks.get(t,{}).get('checked',''))
+           # Reserve most of the batch for historical coverage; recent refresh rotates by oldest check.
+           fresh.sort(key=lambda t:(tasks.get(t,{}).get('checked',''),t.split('|')[2]!='ALL',-date.fromisoformat(t.split('|')[0]).toordinal()))
            pending=[t for t in historical if due(t)]; pending.sort(key=lambda t:(bool(tasks.get(t)),t))
-           queue=list(dict.fromkeys((fresh[:max(1,batch//2)] if mode=='auto' else fresh if mode=='refresh' else [])+(pending if mode!='refresh' else [])))
+           retry=[t for t in pending if tasks.get(t)]
+           pending=retry[:max(1,batch//4)]+pending
+           queue=list(dict.fromkeys((fresh[:max(1,batch//4)] if mode=='auto' else fresh if mode=='refresh' else [])+(pending if mode!='refresh' else [])))
            for t in queue:
             d,s,m,k=t.split('|'); old=tasks.get(t,{})
             p=dict(startYmd=d.replace('-',''),endYmd=d.replace('-',''),breedCd='024001',sexCd=s,defectIncludeYn='Y')
@@ -128,12 +137,16 @@ jobs:
              rows=request('auct/cattlePriceDetail' if k=='grade' else 'auct/cattleDetailPriceDetail',p)
              out,missing=normalize(rows,d,s,m,k)
              # Never overwrite a previous complete snapshot with a partial/empty response.
+             if not missing and not out and old.get('rows'): missing=True
+             if missing and old.get('status')=='ok':
+              old.update(checked=day,next=str(today+timedelta(days=1)),retry=True)
+              tasks[t]=old; print(t,'retained validated snapshot; retry'); continue
              if not missing or not old.get('rows'): old['rows']=out
-             old.update(status='pending' if missing else 'ok',checked=day,next=str(today+timedelta(days=7 if missing else 1)))
+             old.update(status='pending' if missing else ('ok' if out else 'no_trade'),checked=day,next=str(today+timedelta(days=1)),retry=False)
              tasks[t]=old
              print(t,old['status'],len(out))
             except Bad as e:
-             old.update(status='pending',checked=day,next=str(today+timedelta(days=1))); tasks[t]=old
+             old.update(status=old.get('status') if old.get('status')=='ok' else 'pending',retry=True,checked=day,next=str(today+timedelta(days=1))); tasks[t]=old
              print(t,str(e)); fatal=True; break
           except Stop: print('Batch or daily budget reached')
           except Bad as e: print(str(e)); fatal=True
@@ -141,10 +154,12 @@ jobs:
           # Preserve separate quality/combined grades; never add ALL to market totals.
           rows=[dict(r,status=x['status']) for x in tasks.values() for r in x.get('rows',[])]
           fields=['date','market','sex','kind','grade','bms','count','kg','won','status']
+          def family(r): return 'combined' if re.search(r'[ABC]$',r['grade']) else 'quality'
+          for r in rows: r['grade_family']=family(r)
           def write(name,fields,rows):
            with (root/name).open('w',newline='',encoding='utf-8-sig') as f:
             w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
-          write('daily.csv',fields+['avg_weight','avg_price'],[dict(r,avg_weight=str(round(Decimal(r['kg'])/Decimal(r['count']),2)),avg_price=str(round(Decimal(r['won'])/Decimal(r['kg']),2))) for r in sorted(rows,key=lambda r:tuple(r[k] for k in fields[:6]))])
+          write('daily.csv',fields+['avg_weight','avg_price','grade_family'],[dict(r,avg_weight=str(round(Decimal(r['kg'])/Decimal(r['count']),2)),avg_price=str(round(Decimal(r['won'])/Decimal(r['kg']),2))) for r in sorted(rows,key=lambda r:tuple(r[k] for k in fields[:6]))])
           for name,length in [('monthly.csv',7),('yearly.csv',4)]:
            groups=defaultdict(lambda:[Decimal(0),Decimal(0),Decimal(0),0])
            for r in rows:
@@ -155,12 +170,12 @@ jobs:
             a[3]+=1
            result=[]
            for g,(n,w,a,nd) in sorted(groups.items()):
-            result.append(dict(zip(['period']+fields[1:6],g),count=str(n),kg=str(w),won=str(a),avg_weight=str(round(w/n,2)),avg_price=str(round(a/w,2)),observed_days=nd))
-           write(name,['period']+fields[1:9]+['avg_weight','avg_price','observed_days'],result)
+            result.append(dict(zip(['period']+fields[1:6],g),count=str(n),kg=str(w),won=str(a),avg_weight=str(round(w/n,2)),avg_price=str(round(a/w,2)),observed_days=nd,grade_family='combined' if re.search(r'[ABC]$',g[4]) else 'quality'))
+           write(name,['period']+fields[1:9]+['avg_weight','avg_price','observed_days','grade_family'],result)
           write('markets.csv',['market','name'],[dict(market=m,name=n) for m,n in sorted(state['markets'].items())])
-          write('bms.csv',fields,[r for r in rows if r['kind']=='bms'])
-          total=((end-start).days+1)*4*(len(state['markets'])+1)*2; ok=sum(x['status']=='ok' for x in tasks.values()); pending=sum(x['status']=='pending' for x in tasks.values())
-          summary=f'Validated {ok}/{total}; attempted {len(tasks)}; pending {pending}; calls {calls}; daily {usage["calls"]}/{limit}. Auction only; aggregates partial until coverage verified.'
+          write('bms.csv',fields+['grade_family'],[r for r in rows if r['kind']=='bms'])
+          total=((end-start).days+1)*4*(len(state['markets'])+1)*2; ok=sum(x['status'] in ('ok','no_trade') for x in tasks.values()); pending=sum(x['status']=='pending' for x in tasks.values())
+          summary=f'Validated {ok}/{total} ({100*ok/max(1,total):.2f}%); no_trade {sum(x["status"]=="no_trade" for x in tasks.values())}; attempted {len(tasks)}; pending {pending}; calls {calls}; daily {usage["calls"]}/{limit}. Auction only; aggregates partial until coverage verified.'
           print(summary)
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(summary+'\n')
           if fatal: Path(os.environ['RUNNER_TEMP'],'grade-fatal').touch()
