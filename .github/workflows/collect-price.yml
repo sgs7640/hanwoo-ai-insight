@@ -18,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -73,29 +74,38 @@ jobs:
               else: fail('NETWORK FAILURE: '+str(p.returncode))
               try: root=ET.fromstring(p.stdout)
               except ET.ParseError: fail('XML PARSE FAILURE')
-              if root.findtext('.//resultCode')!='00': fail('API RESULT NOT 00; check guide and quota')
+              if root.findtext('.//resultCode')!='00':
+                  code=root.findtext('.//resultCode','')
+                  fail('API RESULT: '+(code if re.fullmatch(r'[0-9]{1,4}',code) else 'UNKNOWN'))
               rows=[]
               for item in root.findall('.//item'):
                   r={c.tag:c.text or '' for c in item if re.fullmatch(r'(?:[A-Za-z][A-Za-z0-9_]*)(?:Amt|Cnt)|gradeCd|gradeNm|gradeType|judgeBreedCd|judgeBreedNm|judgeSexCd|judgeSexNm|qgradeYn|defectIncludeYn|startYmd|endYmd',c.tag)}
-                  required = {'gradeCd','gradeNm','CTotAmt','CTotCnt'}
-                  missing = required - r.keys()
-                  if missing:
-                      print('SCHEMA MISSING:', ', '.join(sorted(missing)))
-                      if mode != 'probe': fail('SCHEMA MISMATCH; run probe first')
-                  if mode == 'probe':
-                      names = sorted({c.tag for c in item if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,79}', c.tag) and key not in c.tag})
-                      print('ACTUAL FIELDS:', ', '.join(names))
                   if any(key in v for v in r.values()): fail('SECRET IN RESPONSE')
                   rows.append(r)
-              if mode != 'probe' and rows and not any(r.get('CTotAmt','').replace(',','').isdigit() for r in rows): fail('NO NUMERIC PRICE')
+              if rows and not any(r.get('gradeCd') or r.get('gradeNm') for r in rows): fail('NO GRADE IDENTIFIERS')
+              if rows and not any(re.fullmatch(r'[0-9]+(?:\.[0-9]+)?',r.get('CTotAmt','').replace(',','')) for r in rows): fail('NO NUMERIC TOTAL PRICE')
+              for r in rows:
+                  for field,d in [('startYmd',a),('endYmd',b)]:
+                      if r.get(field) and r[field].replace('-','') != fmt(d): fail('RESPONSE DATE MISMATCH')
               return rows
           if mode=='probe':
-              for a,b in [(end-timedelta(days=2),end-timedelta(days=2)),(end-timedelta(days=6),end),(end.replace(day=1),end)]:
-                  rows=fetch(a,b)
-                  print('PROBE',fmt(a),fmt(b),'ROWS',len(rows))
-                  for r in rows[:3]: print('NUMERIC SAMPLE:', {k:v for k,v in r.items() if k in ('CTotAmt','CTotCnt') and re.fullmatch(r'[0-9,.]+',v) and key not in v})
-              print('PROBE DIAGNOSTICS COMPLETE; no files written; schema may still require mapping')
-              sys.exit(0)
+              failures=0
+              for days in (1,7,30,365,366):
+                  a=end-timedelta(days=days-1)
+                  try:
+                      rows=fetch(a,end)
+                  except SystemExit:
+                      print('PROBE FAILED',days,'DAYS; cause not necessarily period limit')
+                      failures+=1
+                      continue
+                  print('PROBE',days,'DAYS',fmt(a),fmt(end),'ROWS',len(rows))
+                  print('FIELDS:', ', '.join(sorted(set().union(*(r.keys() for r in rows)))))
+                  for r in rows:
+                      print('GRADE:',json.dumps({k:r.get(k) for k in ('gradeCd','gradeNm','gradeType','judgeBreedNm','judgeSexNm','CTotAmt','CTotCnt','startYmd','endYmd')},ensure_ascii=False))
+                  print('PERIOD RESULT:',days,'NONEMPTY' if rows else 'EMPTY; INCONCLUSIVE')
+                  time.sleep(1)
+              print('PROBE COMPLETE; no files written; failures:',failures)
+              sys.exit(1 if failures else 0)
           if mode=='refresh':
               # Refresh recent days and their complete month/year-to-date windows.
               recent=end-timedelta(days=6)
@@ -122,13 +132,13 @@ jobs:
           statefile.write_text(json.dumps(state,indent=2))
           for kind in ('daily','monthly','yearly'):
               with (folder/(kind+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
-                  w=csv.writer(f); w.writerow(['start','end','grade_code','grade_name','sex_code','sex_name','market_code','price','count'])
+                  w=csv.writer(f); w.writerow(['start','end','grade_code','grade_name','sex_code','sex_name','market_code','price','count','grade_type','breed_code','breed_name'])
                   for p in sorted((folder/kind).glob('*.json')):
                       obj=json.loads(p.read_text())
                       for r in obj['rows']:
                           for k,v in sorted(r.items()):
                               if k.endswith('Amt') and k[:-3]+'Cnt' in r:
-                                  w.writerow([obj['start'],obj['end'],r['gradeCd'],r['gradeNm'],r.get('judgeSexCd',''),r.get('judgeSexNm',''),k[:-3],v,r[k[:-3]+'Cnt']])
+                                  w.writerow([obj['start'],obj['end'],r.get('gradeCd',''),r.get('gradeNm',''),r.get('judgeSexCd',''),r.get('judgeSexNm',''),k[:-3],v,r[k[:-3]+'Cnt'],r.get('gradeType',''),r.get('judgeBreedCd',''),r.get('judgeBreedNm','')])
           print('BATCH COMPLETE',len(selected),'BACKFILL REMAINING',sum(f'{k}/{fmt(a)}_{fmt(b)}' not in done for k,a,b in periods(date.fromisoformat(state['start']),date.fromisoformat(state['end']))))
           PY
       - name: Save price data only
@@ -139,4 +149,5 @@ jobs:
           git add -- data/prices/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Update Hanwoo price data'
+          git pull --rebase origin main
           git push origin HEAD:main
