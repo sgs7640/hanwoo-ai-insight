@@ -1,9 +1,10 @@
+# Version 1.1
 name: Hanwoo Grade API Test
 on:
   workflow_dispatch:
     inputs:
       issue_no:
-        description: 'Certificate number (guide sample by default)'
+        description: 'Public guide sample only; do not enter private certificate numbers'
         default: '0505-180'
         required: true
       issue_date:
@@ -19,7 +20,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     steps:
       - name: Probe grade API (no data saved)
         env:
@@ -28,49 +29,103 @@ jobs:
           ISSUE_DATE: ${{ inputs.issue_date }}
           ALLOW_HTTP: ${{ inputs.allow_http }}
         run: |
-          python3 - <<'PY'
-          import os, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          python3 -u - <<'PY'
+          import os, socket, ssl, time, http.client, urllib.parse, re
+          import xml.etree.ElementTree as ET
           from datetime import date
           from decimal import Decimal, InvalidOperation
-          key = os.environ['API_KEY'].strip()
+          HOST = 'data.ekape.or.kr'
+          PATH = '/openapi-data/service/user/grade/confirm/cattle'
+          TIMEOUT = 60
+          key = os.environ.get('API_KEY', '').strip()
           if not key: raise SystemExit('Missing GRADE_API_KEY secret')
-          if os.environ['ALLOW_HTTP'] != 'true': raise SystemExit('HTTP permission required; key is not encrypted in transit')
-          date.fromisoformat(os.environ['ISSUE_DATE'])
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args, **kwargs): return None
-          url = 'http://data.ekape.or.kr/openapi-data/service/user/grade/confirm/cattle?' + urllib.parse.urlencode({'ServiceKey':urllib.parse.unquote(key),'issueNo':os.environ['ISSUE_NO'],'issueDate':os.environ['ISSUE_DATE']})
+          if os.environ.get('ALLOW_HTTP','').lower() != 'true':
+              raise SystemExit('HTTP permission required; key is not encrypted in transit')
+          # Public repository: restrict inputs to the published guide sample.
+          if (os.environ['ISSUE_NO'], os.environ['ISSUE_DATE']) != ('0505-180','2013-01-10'):
+              raise SystemExit('Only public guide sample allowed in this public workflow')
+          print('VERSION 1.1; KEY PRESENT; HTTP explicitly allowed')
           try:
-              with urllib.request.build_opener(NoRedirect()).open(url, timeout=25) as res:
-                  print('HTTP STATUS', res.status)
-                  raw = res.read(2000001)
-              if len(raw)>2000000: raise ValueError('response too large')
-              root = ET.fromstring(raw)
-          except urllib.error.HTTPError as e:
-              raise SystemExit(f'HTTP ERROR {e.code}') from None
-          except Exception as e:
-              raise SystemExit('REQUEST/XML ERROR '+type(e).__name__) from None
-          for node in root.iter(): node.tag = node.tag.split('}')[-1]
-          code = root.findtext('.//resultCode') or root.findtext('.//returnReasonCode') or ''
-          print('RESULT CODE', code if code.isdigit() and len(code)<=5 else 'UNKNOWN')
-          if code != '00': raise SystemExit('API result not successful')
+              addresses = socket.getaddrinfo(HOST, 80, type=socket.SOCK_STREAM)
+              print('DNS OK; addresses', len(addresses))
+          except OSError as e:
+              print('DNS ERROR', type(e).__name__)
+          for port in (80,443):
+              try:
+                  with socket.create_connection((HOST,port),timeout=8) as s:
+                      print('TCP',port,'OK')
+                      if port == 443:
+                          with ssl.create_default_context().wrap_socket(s,server_hostname=HOST):
+                              print('HTTPS TLS OK; API authentication not tested')
+              except Exception as e:
+                  print('CONNECT/TLS',port,type(e).__name__)
+          # HTTPS endpoint probe without credentials or certificate identifiers.
+          c = http.client.HTTPSConnection(HOST,timeout=10)
+          try:
+              c.request('GET',PATH)
+              with c.getresponse() as r: print('HTTPS ENDPOINT STATUS',r.status)
+          except Exception as e: print('HTTPS ENDPOINT ERROR',type(e).__name__)
+          finally: c.close()
+          query = urllib.parse.urlencode({'ServiceKey':urllib.parse.unquote(key),'issueNo':os.environ['ISSUE_NO'],'issueDate':os.environ['ISSUE_DATE']})
+          def request():
+              c = http.client.HTTPConnection(HOST,timeout=TIMEOUT)
+              stage = 'TCP CONNECT'
+              try:
+                  c.connect()
+                  print('TCP CONNECT OK')
+                  stage = 'SEND REQUEST'
+                  c.request('GET',PATH+'?'+query,headers={'Accept':'application/xml','Connection':'close'})
+                  stage = 'WAIT RESPONSE HEADERS'
+                  with c.getresponse() as r:
+                      print('HTTP STATUS',r.status)
+                      if r.status in (408,500,502,503,504): return None
+                      if r.status != 200: raise SystemExit('HTTP ERROR '+str(r.status)+'; no redirect followed')
+                      stage = 'READ BODY'
+                      raw = r.read(2000001)
+                      if len(raw)>2000000: raise SystemExit('Response too large')
+                      print('BODY RECEIVED; bytes',len(raw))
+                  stage = 'XML PARSE'
+                  if re.search(br'<!\s*(DOCTYPE|ENTITY)',raw,re.I): raise SystemExit('Unsafe XML rejected')
+                  return ET.fromstring(raw)
+              except ET.ParseError:
+                  raise SystemExit('XML PARSE ERROR; body withheld') from None
+              except (OSError,http.client.HTTPException) as e:
+                  print('REQUEST ERROR',stage,type(e).__name__)
+                  return None
+              finally: c.close()
+          root = None
+          for attempt in range(1,5):
+              print('ATTEMPT',attempt,'OF 4; socket timeout 60s')
+              root = request()
+              if root is not None:
+                  for node in root.iter(): node.tag = node.tag.split('}')[-1]
+                  code = (root.findtext('.//resultCode') or root.findtext('.//returnReasonCode') or '').strip()
+                  print('RESULT CODE',code if re.fullmatch(r'[0-9]{1,5}',code) else 'UNKNOWN')
+                  if code not in ('01','04','05'): break
+                  root = None
+              if attempt < 4: time.sleep(5*2**(attempt-1))
+          if root is None: raise SystemExit('RETRY LIMIT REACHED')
+          if code != '00': raise SystemExit('API result not successful; check service approval and quota')
           rows = root.findall('.//body/items/item')
-          print('ROWS', len(rows))
-          if not rows: raise SystemExit('NO ROWS: try a valid recent certificate')
+          print('ROWS',len(rows))
+          if not rows: raise SystemExit('NO ROWS; public sample may be obsolete')
           required = {'judgeDate','judgeBreedNm','judgeSexNm','qgrade','wgrade','weight','rea','backfat','insfat'}
+          optional = {'gradeCd','gradeNm','birthMonth','costAmt','yuksak','fatsak','growth','tissue','windex'}
           missing = set()
-          for field in sorted(required):
+          for field in sorted(required|optional):
               present = sum(r.find(field) is not None for r in rows)
-              print('FIELD',field,'PRESENT',present,'OF',len(rows))
-              if present != len(rows): missing.add(field)
-          for field in ['weight','rea','backfat','insfat']:
-              valid=0
+              nonempty = sum((r.findtext(field) or '').strip().lower() not in ('','null','none') for r in rows)
+              print('FIELD',field,'PRESENT',present,'NONEMPTY',nonempty,'OF',len(rows))
+              if field in required and nonempty != len(rows): missing.add(field)
+          for field in ('weight','rea','backfat','insfat'):
+              valid = 0
               for r in rows:
                   try:
-                      n=Decimal((r.findtext(field) or '').strip())
+                      n = Decimal((r.findtext(field) or '').strip())
                       valid += int(n.is_finite() and n>=0)
                   except InvalidOperation: pass
               print('NUMERIC',field,valid,'OF',len(rows))
-              if not valid: missing.add(field)
+              if valid != len(rows): missing.add(field)
           if missing: raise SystemExit('SCHEMA OR VALUE CHECK FAILED: '+','.join(sorted(missing)))
           print('GRADE PROBE COMPLETE; no files written; not a national statistics test')
           PY
