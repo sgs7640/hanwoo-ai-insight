@@ -1,4 +1,4 @@
-# Version 1.2 (Hanwoo V4.7.2) - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
+# Version 1.3 (Hanwoo V4.7.3) - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
 name: Hanwoo Grade Stat Collection
 on:
   schedule:
@@ -34,7 +34,7 @@ jobs:
           MODE: ${{ inputs.mode || 'auto' }}
         run: |
           python3 -u - <<'PYCODE'
-          import os,json,csv,re,time,http.client,urllib.parse,xml.etree.ElementTree as ET
+          import os,json,csv,re,time,unicodedata,http.client,urllib.parse,xml.etree.ElementTree as ET
           from pathlib import Path
           from datetime import datetime,date,timedelta,timezone
           from decimal import Decimal
@@ -49,10 +49,10 @@ jobs:
           key=urllib.parse.unquote(os.environ.get('API_KEY','').strip()); assert key,'Missing GRADE_API_KEY'
           assert os.environ.get('ALLOW_HTTP')=='true','Explicit HTTP permission required'
           limit=int(os.environ['LIMIT']); batch=int(os.environ['BATCH']); assert 1<=limit<=1000 and 1<=batch<=limit
-          if state.get('collector_version')!='1.2':
+          if state.get('collector_version')!='1.3':
            for x in tasks.values():
             if x.get('status')=='pending': x['next']=day
-           state['collector_version']='1.2'
+           state['collector_version']='1.3'
           mode=os.environ['MODE']; calls=0; deadline=time.monotonic()+1800
           class Stop(Exception): pass
           class Bad(Exception): pass
@@ -86,37 +86,50 @@ jobs:
            try: n=Decimal(v.replace(',','')); return n if n.is_finite() and n>=0 else None
            except Exception: return None
           def normalize(rows,d,sex,market,kind):
-           out=[]; seen={}; reasons=set(); zeros=0
+           out=[]; seen={}; reasons=set(); zeros=0; summaries=[]; blank=0
+           def diag(reason,r):
+            # Only documented statistical fields, never raw URL/key or individual records.
+            fields=('gradeType','gradeCd','gradeNm','bmsNo','auctCnt','sumWeight','sumAuctAmt','weight','auctAmt')
+            safe={k:str(r.get(k,'<absent>'))[:80] for k in fields}
+            print('DIAG',d,sex,market,kind,reason,json.dumps(safe,ensure_ascii=False))
            for r in rows:
-            g=r.get('gradeNm','').strip(); b=r.get('bmsNo','').strip() if kind=='bms' else ''
+            g=unicodedata.normalize('NFKC',r.get('gradeNm','')).strip().upper()
+            g=re.sub(r'\s+','',g); g=re.sub(r'등급$','',g)
+            b=r.get('bmsNo','').strip() if kind=='bms' else ''
             n,w,a=[num(r.get(k,'')) for k in ('auctCnt','sumWeight','sumAuctAmt')]
-            if g in ('합계','전체','계','평균'): continue
-            if n==0 and all(v in (None,Decimal(0)) for v in (w,a)):
-             zeros+=1; continue
-            if kind=='bms' and (not re.fullmatch(r'1\+\+[ABC]?',g) or b not in ('7','8','9')):
-             reasons.add('unexpected_bms_grade'); continue
-            if kind=='grade' and not re.fullmatch(r'(?:1\+\+|1\+|1|2|3)[ABC]?|등외',g):
-             reasons.add('unexpected_grade'); continue
+            if g in ('합계','전체','계','총계','소계','평균'):
+             summaries.append((g,n,w,a)); diag('summary_excluded',r); continue
             if r.get('judgeSexCd')!=sex or r.get('judgeBreedCd')!='024001': raise Bad('Response scope mismatch')
             if any(re.sub(r'[^0-9]','',r.get(k,''))!=d.replace('-','') for k in ('startYmd','endYmd')): raise Bad('Response date mismatch')
             if r.get('defectIncludeYn') not in (None,'','Y'): raise Bad('Price scope mismatch')
             if r.get('abattCode') and r['abattCode']!=market: raise Bad('Market mismatch')
             if kind=='bms' and market!='ALL' and r.get('abattCode')!=market: raise Bad('Market missing')
+            if n==0 and all(v in (None,Decimal(0)) for v in (w,a)):
+             zeros+=1; continue
+            if all(not r.get(k,'').strip() for k in ('auctCnt','sumWeight','sumAuctAmt','weight','auctAmt')):
+             blank+=1; diag('blank_totals_unconfirmed',r); continue
+            valid=re.fullmatch(r'1\+\+[ABC]?',g) and b in ('7','8','9') if kind=='bms' else re.fullmatch(r'(?:1\+\+|1\+|1|2|3)[ABC]?|등외',g)
+            if not valid:
+             reason='unexpected_bms_grade' if kind=='bms' else 'unexpected_grade'; reasons.add(reason); diag(reason,r); continue
             if n is None or n<=0 or n!=n.to_integral_value() or w is None or w<=0 or a is None or a<=0:
-             reasons.add('missing_or_invalid_totals'); continue
+             reasons.add('missing_or_invalid_totals'); diag('missing_or_invalid_totals',r); continue
             values=(n,w,a)
             if (g,b) in seen:
-             if seen[g,b]!=values: reasons.add('conflicting_duplicate')
+             if seen[g,b]!=values: reasons.add('conflicting_duplicate'); diag('conflicting_duplicate',r)
              continue
             seen[g,b]=values
             out.append(dict(date=d,market=market,sex=sex,kind=kind,grade=g,bms=b,count=str(n),kg=str(w),won=str(a)))
            for (g,b),v in seen.items():
             if re.search(r'[ABC]$',g) or g=='등외': continue
             children=[seen[g+c,b] for c in 'ABC' if (g+c,b) in seen]
-            if children and tuple(map(sum,zip(*children)))!=v: reasons.add('grade_total_mismatch')
+            if children and tuple(map(sum,zip(*children)))!=v:
+             reasons.add('grade_total_mismatch'); print('DIAG grade_total_mismatch',g,b,str(v),str(tuple(map(sum,zip(*children)))))
            for g,b in seen:
             if re.search(r'[ABC]$',g) and (g[:-1],b) not in seen: reasons.add('missing_quality_total')
-           if not out and rows and not zeros: reasons.add('no_recognized_rows')
+           if blank: reasons.add('blank_totals_unconfirmed')
+           if not out and rows and (blank or not zeros): reasons.add('no_recognized_rows')
+           if summaries and not out and any(n is None or n!=0 or w not in (None,Decimal(0)) or a not in (None,Decimal(0)) for _,n,w,a in summaries): reasons.add('summary_without_detail')
+           print('DIAG counts',len(rows),'accepted',len(out),'zero',zeros,'blank',blank,'summary',len(summaries))
            return out,reasons
           # Keep known historical markets even if removed from current list.
           known='0101 0320 0302 1301 0323 0513 0613 0616 1005 0202 0201 1201 0905 0714 0809 1401 1101 1015 0717'.split()
@@ -166,7 +179,7 @@ jobs:
              if not missing and not out and old.get('rows'): missing=True
              if missing and old.get('status')=='ok':
               old.update(checked=day,next=str(today+timedelta(days=1)),retry=True)
-              tasks[t]=old; print(t,'retained validated snapshot; retry'); continue
+              tasks[t]=old; print(t,'retained validated snapshot; retry',old['reason']); continue
              if not missing or (out and not old.get('rows')): old['rows']=out
              old.update(status='pending' if missing else ('ok' if out else 'no_trade'),checked=day,next=str(today+timedelta(days=1)),retry=False)
              tasks[t]=old
