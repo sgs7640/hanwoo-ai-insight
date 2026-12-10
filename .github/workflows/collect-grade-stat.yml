@@ -1,4 +1,4 @@
-# Version 1.1 (Hanwoo V4.7.1) - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
+# Version 1.2 (Hanwoo V4.7.2) - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
 name: Hanwoo Grade Stat Collection
 on:
   schedule:
@@ -49,6 +49,10 @@ jobs:
           key=urllib.parse.unquote(os.environ.get('API_KEY','').strip()); assert key,'Missing GRADE_API_KEY'
           assert os.environ.get('ALLOW_HTTP')=='true','Explicit HTTP permission required'
           limit=int(os.environ['LIMIT']); batch=int(os.environ['BATCH']); assert 1<=limit<=1000 and 1<=batch<=limit
+          if state.get('collector_version')!='1.2':
+           for x in tasks.values():
+            if x.get('status')=='pending': x['next']=day
+           state['collector_version']='1.2'
           mode=os.environ['MODE']; calls=0; deadline=time.monotonic()+1800
           class Stop(Exception): pass
           class Bad(Exception): pass
@@ -82,26 +86,38 @@ jobs:
            try: n=Decimal(v.replace(',','')); return n if n.is_finite() and n>=0 else None
            except Exception: return None
           def normalize(rows,d,sex,market,kind):
-           out=[]; seen=set(); missing=False
+           out=[]; seen={}; reasons=set(); zeros=0
            for r in rows:
-            g=r.get('gradeNm','').strip(); b=r.get('bmsNo','') if kind=='bms' else ''
-            if kind=='bms' and (not re.fullmatch(r'1\+\+[ABC]?',g) or b not in ('7','8','9')): missing=True; continue
+            g=r.get('gradeNm','').strip(); b=r.get('bmsNo','').strip() if kind=='bms' else ''
+            n,w,a=[num(r.get(k,'')) for k in ('auctCnt','sumWeight','sumAuctAmt')]
+            if g in ('합계','전체','계','평균'): continue
+            if n==0 and all(v in (None,Decimal(0)) for v in (w,a)):
+             zeros+=1; continue
+            if kind=='bms' and (not re.fullmatch(r'1\+\+[ABC]?',g) or b not in ('7','8','9')):
+             reasons.add('unexpected_bms_grade'); continue
             if kind=='grade' and not re.fullmatch(r'(?:1\+\+|1\+|1|2|3)[ABC]?|등외',g):
-              if g in ('합계','전체','계','평균'): continue
-              missing=True; continue
+             reasons.add('unexpected_grade'); continue
             if r.get('judgeSexCd')!=sex or r.get('judgeBreedCd')!='024001': raise Bad('Response scope mismatch')
             if any(re.sub(r'[^0-9]','',r.get(k,''))!=d.replace('-','') for k in ('startYmd','endYmd')): raise Bad('Response date mismatch')
-            if kind=='bms' and market=='ALL' and r.get('abattCode'): raise Bad('Unexpected market in national response')
-            if kind=='bms' and market!='ALL' and r.get('abattCode')!=market: raise Bad('Market mismatch')
-            n,w,a=[num(r.get(k,'')) for k in ('auctCnt','sumWeight','sumAuctAmt')]
-            if n is None or n!=n.to_integral_value(): missing=True; continue
-            if n==0:
-             if (w is not None and w>0) or (a is not None and a>0): missing=True
+            if r.get('defectIncludeYn') not in (None,'','Y'): raise Bad('Price scope mismatch')
+            if r.get('abattCode') and r['abattCode']!=market: raise Bad('Market mismatch')
+            if kind=='bms' and market!='ALL' and r.get('abattCode')!=market: raise Bad('Market missing')
+            if n is None or n<=0 or n!=n.to_integral_value() or w is None or w<=0 or a is None or a<=0:
+             reasons.add('missing_or_invalid_totals'); continue
+            values=(n,w,a)
+            if (g,b) in seen:
+             if seen[g,b]!=values: reasons.add('conflicting_duplicate')
              continue
-            if w is None or w<=0 or a is None or a<=0: missing=True; continue
-            if (g,b) in seen: raise Bad('Duplicate grade')
-            seen.add((g,b)); out.append(dict(date=d,market=market,sex=sex,kind=kind,grade=g,bms=b,count=str(n),kg=str(w),won=str(a)))
-           return out,missing
+            seen[g,b]=values
+            out.append(dict(date=d,market=market,sex=sex,kind=kind,grade=g,bms=b,count=str(n),kg=str(w),won=str(a)))
+           for (g,b),v in seen.items():
+            if re.search(r'[ABC]$',g) or g=='등외': continue
+            children=[seen[g+c,b] for c in 'ABC' if (g+c,b) in seen]
+            if children and tuple(map(sum,zip(*children)))!=v: reasons.add('grade_total_mismatch')
+           for g,b in seen:
+            if re.search(r'[ABC]$',g) and (g[:-1],b) not in seen: reasons.add('missing_quality_total')
+           if not out and rows and not zeros: reasons.add('no_recognized_rows')
+           return out,reasons
           # Keep known historical markets even if removed from current list.
           known='0101 0320 0302 1301 0323 0513 0613 0616 1005 0202 0201 1201 0905 0714 0809 1401 1101 1015 0717'.split()
           for m in known: state['markets'].setdefault(m,'')
@@ -124,9 +140,10 @@ jobs:
             x=tasks.get(t,{}); return not x or ((x.get('retry') or x.get('status') not in ('ok','no_trade')) and x.get('next','')<=day)
            recent=list(ids(days[-3:])); historical=list(ids(days)); fresh=[t for t in recent if tasks.get(t,{}).get('checked')!=day]
            # Reserve most of the batch for historical coverage; recent refresh rotates by oldest check.
-           fresh.sort(key=lambda t:(tasks.get(t,{}).get('checked',''),t.split('|')[2]!='ALL',-date.fromisoformat(t.split('|')[0]).toordinal()))
-           pending=[t for t in historical if due(t)]; pending.sort(key=lambda t:(bool(tasks.get(t)),t))
+           fresh.sort(key=lambda t:(t.split('|')[2]!='ALL',tasks.get(t,{}).get('checked',''),-date.fromisoformat(t.split('|')[0]).toordinal()))
+           pending=[t for t in historical if due(t)]; pending.sort(key=lambda t:(t.split('|')[2]!='ALL',bool(tasks.get(t)),t))
            retry=[t for t in pending if tasks.get(t)]
+           retry.sort(key=lambda t:(not bool(tasks[t].get('rows')),t.split('|')[2]!='ALL',tasks[t].get('checked','')))
            pending=retry[:max(1,batch//4)]+pending
            queue=list(dict.fromkeys((fresh[:max(1,batch//4)] if mode=='auto' else fresh if mode=='refresh' else [])+(pending if mode!='refresh' else [])))
            for t in queue:
@@ -135,19 +152,28 @@ jobs:
             if m!='ALL': p['abattCode']=m
             try:
              rows=request('auct/cattlePriceDetail' if k=='grade' else 'auct/cattleDetailPriceDetail',p)
-             out,missing=normalize(rows,d,s,m,k)
+             out,reasons=normalize(rows,d,s,m,k)
+             missing=bool(reasons)
+             if not out and not missing:
+              if old.get('empty_checked')!=day:
+               old['empty_confirmations']=old.get('empty_confirmations',0)+1; old['empty_checked']=day
+              if old['empty_confirmations']<2 or (today-date.fromisoformat(d)).days<3:
+               missing=True; reasons.add('empty_unconfirmed')
+             elif out:
+              old.pop('empty_confirmations',None); old.pop('empty_checked',None)
+             old['reason']=','.join(sorted(reasons))
              # Never overwrite a previous complete snapshot with a partial/empty response.
              if not missing and not out and old.get('rows'): missing=True
              if missing and old.get('status')=='ok':
               old.update(checked=day,next=str(today+timedelta(days=1)),retry=True)
               tasks[t]=old; print(t,'retained validated snapshot; retry'); continue
-             if not missing or not old.get('rows'): old['rows']=out
+             if not missing or (out and not old.get('rows')): old['rows']=out
              old.update(status='pending' if missing else ('ok' if out else 'no_trade'),checked=day,next=str(today+timedelta(days=1)),retry=False)
              tasks[t]=old
-             print(t,old['status'],len(out))
+             print(t,old['status'],len(out),old.get('reason',''))
             except Bad as e:
              old.update(status=old.get('status') if old.get('status')=='ok' else 'pending',retry=True,checked=day,next=str(today+timedelta(days=1))); tasks[t]=old
-             print(t,str(e)); fatal=True; break
+             old['reason']=str(e); print(t,str(e)); fatal=True; break
           except Stop: print('Batch or daily budget reached')
           except Bad as e: print(str(e)); fatal=True
           save()
