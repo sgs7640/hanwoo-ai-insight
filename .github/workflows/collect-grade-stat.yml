@@ -1,0 +1,179 @@
+# Version 1.0 - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
+name: Hanwoo Grade Stat Collection
+on:
+  schedule:
+    - cron: '47 1,4,7,10 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [auto, backfill, refresh]
+        default: auto
+      allow_http:
+        description: 'Allow unencrypted HTTP transmission of grade API key'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: hanwoo-grade-stat-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect grade statistics
+        env:
+          API_KEY: ${{ secrets.GRADE_API_KEY }}
+          ALLOW_HTTP: ${{ vars.HANWOO_GRADE_ALLOW_HTTP == 'true' || inputs.allow_http == true }}
+          LIMIT: ${{ vars.HANWOO_GRADE_DAILY_LIMIT || '100' }}
+          BATCH: ${{ vars.HANWOO_GRADE_BATCH || '25' }}
+          MODE: ${{ inputs.mode || 'auto' }}
+        run: |
+          python3 -u - <<'PYCODE'
+          import os,json,csv,re,time,http.client,urllib.parse,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from datetime import datetime,date,timedelta,timezone
+          from decimal import Decimal
+          from collections import defaultdict
+          KST=timezone(timedelta(hours=9)); today=datetime.now(KST).date(); end=today-timedelta(days=1)
+          try: start=end.replace(year=end.year-2)+timedelta(days=1)
+          except ValueError: start=end.replace(year=end.year-2,day=28)+timedelta(days=1)
+          root=Path('data/grades'); root.mkdir(parents=True,exist_ok=True)
+          statepath=root/'state.json'; state=json.loads(statepath.read_text()) if statepath.exists() else {'start':str(start),'tasks':{},'usage':{},'markets':{}}
+          start=date.fromisoformat(state['start']); tasks=state['tasks']; usage=state['usage']; day=str(today)
+          if usage.get('date')!=day: usage.update(date=day,calls=0)
+          key=urllib.parse.unquote(os.environ.get('API_KEY','').strip()); assert key,'Missing GRADE_API_KEY'
+          assert os.environ.get('ALLOW_HTTP')=='true','Explicit HTTP permission required'
+          limit=int(os.environ['LIMIT']); batch=int(os.environ['BATCH']); assert 1<=limit<=1000 and 1<=batch<=limit
+          mode=os.environ['MODE']; calls=0; deadline=time.monotonic()+1800
+          class Stop(Exception): pass
+          class Bad(Exception): pass
+          def save(): statepath.write_text(json.dumps(state,ensure_ascii=False,indent=1))
+          def request(path,params):
+           global calls
+           for attempt in range(4):
+            if calls>=batch or usage['calls']>=limit or time.monotonic()>deadline: raise Stop()
+            calls+=1; usage['calls']+=1
+            c=http.client.HTTPConnection('data.ekape.or.kr',timeout=60)
+            try:
+             c.request('GET','/openapi-data/service/user/grade/'+path+'?'+urllib.parse.urlencode(dict(params,serviceKey=key)),headers={'Accept':'application/xml','Connection':'close'})
+             r=c.getresponse()
+             if r.status in (408,429,500,502,503,504): raise OSError()
+             if r.status!=200: raise Bad('HTTP '+str(r.status))
+             raw=r.read(2000001)
+             if len(raw)>2000000 or re.search(br'<!\s*(DOCTYPE|ENTITY)',raw,re.I): raise Bad('Unsafe XML')
+             x=ET.fromstring(raw); local=lambda t:t.rsplit('}',1)[-1]
+             code=next((n.text for n in x.iter() if local(n.tag)=='resultCode'),'')
+             if code not in ('00','0000'): raise Bad('API result not successful')
+             if not any(local(n.tag)=='body' for n in x.iter()): raise Bad('Missing body')
+             return [{local(n.tag):(n.text or '').strip() for n in item} for item in x.iter() if local(item.tag)=='item']
+            except (OSError,http.client.HTTPException,ET.ParseError):
+             if attempt==3: raise Bad('Retry exhausted')
+             time.sleep(3*(attempt+1))
+            finally: c.close()
+          def num(v):
+           if not v: return None
+           try: n=Decimal(v.replace(',','')); return n if n.is_finite() and n>=0 else None
+           except Exception: return None
+          def normalize(rows,d,sex,market,kind):
+           out=[]; seen=set(); missing=False
+           for r in rows:
+            g=r.get('gradeNm','').strip(); b=r.get('bmsNo','') if kind=='bms' else ''
+            if kind=='bms' and (g!='1++' or b not in ('7','8','9')): continue
+            if kind=='grade' and not re.fullmatch(r'(?:1\+\+|1\+|1|2|3)[ABC]?|등외',g): continue
+            if r.get('judgeSexCd')!=sex or r.get('judgeBreedCd')!='024001': raise Bad('Response scope mismatch')
+            if any(re.sub(r'[^0-9]','',r.get(k,''))!=d.replace('-','') for k in ('startYmd','endYmd')): raise Bad('Response date mismatch')
+            if kind=='bms' and market!='ALL' and r.get('abattCode')!=market: raise Bad('Market mismatch')
+            n,w,a=[num(r.get(k,'')) for k in ('auctCnt','sumWeight','sumAuctAmt')]
+            if n is None or n!=n.to_integral_value(): missing=True; continue
+            if n==0: continue
+            if w is None or w<=0 or a is None or a<=0: missing=True; continue
+            if (g,b) in seen: raise Bad('Duplicate grade')
+            seen.add((g,b)); out.append(dict(date=d,market=market,sex=sex,kind=kind,grade=g,bms=b,count=str(n),kg=str(w),won=str(a)))
+           return out,missing or not out
+          # Keep known historical markets even if removed from current list.
+          known='0101 0320 0302 1301 0323 0513 0613 0616 1005 0202 0201 1201 0905 0714 0809 1401 1101 1015 0717'.split()
+          for m in known: state['markets'].setdefault(m,'')
+          fatal=False
+          try:
+           if state.get('market_date')!=day:
+            rows=request('abattoir',{'kindCd':'023001'})
+            for r in rows:
+             m=r.get('abattCode',''); name=r.get('auctionMarkgetNm','')
+             if re.fullmatch(r'\d{4}',m): state['markets'][m]=name
+            state['market_date']=day
+           markets=['ALL']+sorted(state['markets']); sexes=['025001','025002','025003','025004']
+           days=[str(start+timedelta(days=i)) for i in range((end-start).days+1)]
+           def ids(ds):
+            for d in ds:
+             for s in sexes:
+              for m in markets:
+               for k in ('grade','bms'): yield '|'.join((d,s,m,k))
+           def due(t):
+            x=tasks.get(t,{}); return not x or (x.get('status')!='ok' and x.get('next','')<=day)
+           recent=list(ids(days[-3:])); historical=list(ids(days)); fresh=[t for t in recent if tasks.get(t,{}).get('checked')!=day]
+           # Reserve half the batch for historical coverage; recent refresh rotates by oldest check.
+           fresh.sort(key=lambda t:tasks.get(t,{}).get('checked',''))
+           pending=[t for t in historical if due(t)]; pending.sort(key=lambda t:(bool(tasks.get(t)),t))
+           queue=list(dict.fromkeys((fresh[:max(1,batch//2)] if mode=='auto' else fresh if mode=='refresh' else [])+(pending if mode!='refresh' else [])))
+           for t in queue:
+            d,s,m,k=t.split('|'); old=tasks.get(t,{})
+            p=dict(startYmd=d.replace('-',''),endYmd=d.replace('-',''),breedCd='024001',sexCd=s,defectIncludeYn='Y')
+            if m!='ALL': p['abattCode']=m
+            try:
+             rows=request('auct/cattlePriceDetail' if k=='grade' else 'auct/cattleDetailPriceDetail',p)
+             out,missing=normalize(rows,d,s,m,k)
+             # Never overwrite a previous complete snapshot with a partial/empty response.
+             if not missing or not old.get('rows'): old['rows']=out
+             old.update(status='pending' if missing else 'ok',checked=day,next=str(today+timedelta(days=7 if missing else 1)))
+             tasks[t]=old
+             print(t,old['status'],len(out))
+            except Bad as e:
+             old.update(status='pending',checked=day,next=str(today+timedelta(days=1))); tasks[t]=old
+             print(t,str(e)); fatal=True; break
+          except Stop: print('Batch or daily budget reached')
+          except Bad as e: print(str(e)); fatal=True
+          save()
+          # Preserve separate quality/combined grades; never add ALL to market totals.
+          rows=[dict(r,status=x['status']) for x in tasks.values() for r in x.get('rows',[])]
+          fields=['date','market','sex','kind','grade','bms','count','kg','won','status']
+          def write(name,fields,rows):
+           with (root/name).open('w',newline='',encoding='utf-8-sig') as f:
+            w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
+          write('daily.csv',fields+['avg_weight','avg_price'],[dict(r,avg_weight=str(round(Decimal(r['kg'])/Decimal(r['count']),2)),avg_price=str(round(Decimal(r['won'])/Decimal(r['kg']),2))) for r in sorted(rows,key=lambda r:tuple(r[k] for k in fields[:6]))])
+          for name,length in [('monthly.csv',7),('yearly.csv',4)]:
+           groups=defaultdict(lambda:[Decimal(0),Decimal(0),Decimal(0),0])
+           for r in rows:
+            if r['status']!='ok': continue
+            g=tuple([r['date'][:length]]+[r[k] for k in fields[1:6]])
+            a=groups[g]
+            for i,k in enumerate(('count','kg','won')): a[i]+=Decimal(r[k])
+            a[3]+=1
+           result=[]
+           for g,(n,w,a,nd) in sorted(groups.items()):
+            result.append(dict(zip(['period']+fields[1:6],g),count=str(n),kg=str(w),won=str(a),avg_weight=str(round(w/n,2)),avg_price=str(round(a/w,2)),observed_days=nd))
+           write(name,['period']+fields[1:9]+['avg_weight','avg_price','observed_days'],result)
+          write('markets.csv',['market','name'],[dict(market=m,name=n) for m,n in sorted(state['markets'].items())])
+          write('bms.csv',fields,[r for r in rows if r['kind']=='bms'])
+          total=((end-start).days+1)*4*(len(state['markets'])+1)*2; ok=sum(x['status']=='ok' for x in tasks.values()); pending=sum(x['status']=='pending' for x in tasks.values())
+          summary=f'Validated {ok}/{total}; attempted {len(tasks)}; pending {pending}; calls {calls}; daily {usage["calls"]}/{limit}. Auction only; aggregates partial until coverage verified.'
+          print(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(summary+'\n')
+          if fatal: Path(os.environ['RUNNER_TEMP'],'grade-fatal').touch()
+          PYCODE
+      - name: Save grade data only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/grades/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update Hanwoo grade statistics'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Report collection error
+        run: |
+          if test -f "$RUNNER_TEMP/grade-fatal"; then exit 1; fi
