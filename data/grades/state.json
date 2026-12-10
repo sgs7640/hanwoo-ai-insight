@@ -193,7 +193,9 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-11",
+   "reason": "missing_or_invalid_totals,unexpected_grade",
+   "retry": false
   },
   "2026-12-07|025001|ALL|bms": {
    "rows": [
@@ -222,43 +224,45 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-11",
+   "reason": "missing_or_invalid_totals",
+   "retry": false
   },
   "2026-12-07|025001|0101|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0101|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0201|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0201|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0202|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0202|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0302|grade": {
    "rows": [
@@ -287,49 +291,49 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0302|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0320|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0320|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0323|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0323|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0513|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0513|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0613|grade": {
    "rows": [
@@ -435,13 +439,13 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0613|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0616|grade": {
    "rows": [
@@ -514,37 +518,37 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0616|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0714|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0714|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0717|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-07|025001|0717|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-17"
+   "next": "2026-12-10"
   },
   "2026-12-09|025001|ALL|grade": {
    "rows": [
@@ -783,7 +787,8 @@
    "status": "pending",
    "checked": "2026-12-10",
    "next": "2026-12-11",
-   "retry": false
+   "retry": false,
+   "reason": "unexpected_grade"
   },
   "2026-12-09|025001|ALL|bms": {
    "rows": [
@@ -975,13 +980,14 @@
    "status": "pending",
    "checked": "2026-12-10",
    "next": "2026-12-11",
-   "retry": false
+   "retry": false,
+   "reason": "missing_or_invalid_totals,unexpected_grade"
   },
   "2026-12-09|025002|ALL|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2026-12-09|025003|ALL|grade": {
@@ -1210,7 +1216,8 @@
    "status": "pending",
    "checked": "2026-12-10",
    "next": "2026-12-11",
-   "retry": false
+   "retry": false,
+   "reason": "missing_or_invalid_totals,unexpected_grade"
   },
   "2026-12-09|025003|ALL|bms": {
    "rows": [
@@ -1356,28 +1363,28 @@
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0101|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0201|bms": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0201|grade": {
    "rows": [],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0202|bms": {
@@ -1746,7 +1753,8 @@
    "status": "pending",
    "checked": "2026-12-10",
    "next": "2026-12-11",
-   "retry": false
+   "retry": false,
+   "reason": "missing_or_invalid_totals,unexpected_grade"
   },
   "2024-12-10|025001|0302|bms": {
    "rows": [
@@ -1841,7 +1849,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0302|grade": {
@@ -2036,7 +2044,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0320|bms": {
@@ -2165,7 +2173,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0320|grade": {
@@ -2393,7 +2401,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0323|bms": {
@@ -2522,7 +2530,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0323|grade": {
@@ -2750,7 +2758,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0513|bms": {
@@ -3129,7 +3137,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0613|bms": {
@@ -3236,7 +3244,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0613|grade": {
@@ -3442,7 +3450,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0616|bms": {
@@ -3571,7 +3579,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0616|grade": {
@@ -3810,12 +3818,1885 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025001|0714|bms": {
    "rows": [],
    "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-10",
+   "retry": false
+  },
+  "2026-12-09|025004|ALL|grade": {
+   "reason": "missing_or_invalid_totals,no_recognized_rows,unexpected_grade",
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2026-12-09|025004|ALL|bms": {
+   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2026-12-08|025001|ALL|grade": {
+   "reason": "unexpected_grade",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++A",
+     "bms": "",
+     "count": "98",
+     "kg": "38968",
+     "won": "1093458018"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++B",
+     "bms": "",
+     "count": "146",
+     "kg": "61313",
+     "won": "1661695979"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "등외",
+     "bms": "",
+     "count": "2",
+     "kg": "256",
+     "won": "1846660"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3C",
+     "bms": "",
+     "count": "38",
+     "kg": "14741",
+     "won": "215057184"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3B",
+     "bms": "",
+     "count": "118",
+     "kg": "38659",
+     "won": "609130976"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3A",
+     "bms": "",
+     "count": "84",
+     "kg": "28614",
+     "won": "463020426"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2C",
+     "bms": "",
+     "count": "88",
+     "kg": "35747",
+     "won": "625665715"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2B",
+     "bms": "",
+     "count": "171",
+     "kg": "63860",
+     "won": "1193684966"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2A",
+     "bms": "",
+     "count": "125",
+     "kg": "43455",
+     "won": "825551993"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1C",
+     "bms": "",
+     "count": "91",
+     "kg": "38179",
+     "won": "783936600"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1B",
+     "bms": "",
+     "count": "224",
+     "kg": "89735",
+     "won": "1976967315"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1A",
+     "bms": "",
+     "count": "116",
+     "kg": "42681",
+     "won": "962923003"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++C",
+     "bms": "",
+     "count": "96",
+     "kg": "42523",
+     "won": "1078100745"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+A",
+     "bms": "",
+     "count": "82",
+     "kg": "32002",
+     "won": "789663305"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+B",
+     "bms": "",
+     "count": "142",
+     "kg": "57336",
+     "won": "1377867167"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+C",
+     "bms": "",
+     "count": "87",
+     "kg": "36506",
+     "won": "807048690"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3",
+     "bms": "",
+     "count": "240",
+     "kg": "82014",
+     "won": "1287208586"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2",
+     "bms": "",
+     "count": "384",
+     "kg": "143062",
+     "won": "2644902674"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1",
+     "bms": "",
+     "count": "431",
+     "kg": "170595",
+     "won": "3723826918"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+",
+     "bms": "",
+     "count": "311",
+     "kg": "125844",
+     "won": "2974579162"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++",
+     "bms": "",
+     "count": "340",
+     "kg": "142804",
+     "won": "3833254742"
+    }
+   ],
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2026-12-08|025001|ALL|bms": {
+   "reason": "",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "9",
+     "count": "48",
+     "kg": "19399",
+     "won": "569557314"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "8",
+     "count": "34",
+     "kg": "13308",
+     "won": "359477744"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "7",
+     "count": "16",
+     "kg": "6261",
+     "won": "164422960"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "9",
+     "count": "55",
+     "kg": "23173",
+     "won": "667436478"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "8",
+     "count": "50",
+     "kg": "21139",
+     "won": "559705139"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "7",
+     "count": "41",
+     "kg": "17001",
+     "won": "434554362"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "9",
+     "count": "42",
+     "kg": "18529",
+     "won": "499354281"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "8",
+     "count": "23",
+     "kg": "10382",
+     "won": "251587616"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "7",
+     "count": "31",
+     "kg": "13612",
+     "won": "327158848"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "9",
+     "count": "145",
+     "kg": "61101",
+     "won": "1736348073"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "8",
+     "count": "107",
+     "kg": "44829",
+     "won": "1170770499"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "7",
+     "count": "88",
+     "kg": "36874",
+     "won": "926136170"
+    }
+   ],
+   "status": "ok",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2026-12-08|025002|ALL|grade": {
+   "reason": "missing_or_invalid_totals,unexpected_grade",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3C",
+     "bms": "",
+     "count": "1",
+     "kg": "611",
+     "won": "8792290"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3B",
+     "bms": "",
+     "count": "6",
+     "kg": "3333",
+     "won": "48687069"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3A",
+     "bms": "",
+     "count": "4",
+     "kg": "1719",
+     "won": "25678914"
+    },
+    {
+     "date": "2026-12-08",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3",
+     "bms": "",
+     "count": "11",
+     "kg": "5663",
+     "won": "83158273"
+    }
+   ],
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2026-12-08|025002|ALL|bms": {
+   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-10|025001|ALL|bms": {
+   "reason": "",
+   "rows": [
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "9",
+     "count": "44",
+     "kg": "17138",
+     "won": "413669872"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "8",
+     "count": "23",
+     "kg": "8621",
+     "won": "185708517"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "7",
+     "count": "25",
+     "kg": "9566",
+     "won": "197228362"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "9",
+     "count": "53",
+     "kg": "22421",
+     "won": "522597165"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "8",
+     "count": "57",
+     "kg": "23445",
+     "won": "500197926"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "7",
+     "count": "47",
+     "kg": "18706",
+     "won": "380400821"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "9",
+     "count": "16",
+     "kg": "7268",
+     "won": "164314188"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "8",
+     "count": "19",
+     "kg": "7969",
+     "won": "156292617"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "7",
+     "count": "28",
+     "kg": "12259",
+     "won": "232301134"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "9",
+     "count": "113",
+     "kg": "46827",
+     "won": "1100581225"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "8",
+     "count": "99",
+     "kg": "40035",
+     "won": "842199060"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "7",
+     "count": "100",
+     "kg": "40531",
+     "won": "809930317"
+    }
+   ],
+   "status": "ok",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-10|025001|ALL|grade": {
+   "reason": "unexpected_grade",
+   "rows": [
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++A",
+     "bms": "",
+     "count": "92",
+     "kg": "35325",
+     "won": "796606751"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++B",
+     "bms": "",
+     "count": "157",
+     "kg": "64572",
+     "won": "1403195912"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "등외",
+     "bms": "",
+     "count": "2",
+     "kg": "282",
+     "won": "1800210"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3C",
+     "bms": "",
+     "count": "31",
+     "kg": "10711",
+     "won": "118668641"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3B",
+     "bms": "",
+     "count": "125",
+     "kg": "37445",
+     "won": "456616858"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3A",
+     "bms": "",
+     "count": "66",
+     "kg": "21927",
+     "won": "285932128"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2C",
+     "bms": "",
+     "count": "67",
+     "kg": "26168",
+     "won": "357373599"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2B",
+     "bms": "",
+     "count": "194",
+     "kg": "69527",
+     "won": "997332358"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2A",
+     "bms": "",
+     "count": "125",
+     "kg": "43188",
+     "won": "631605621"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1C",
+     "bms": "",
+     "count": "96",
+     "kg": "39390",
+     "won": "624324152"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1B",
+     "bms": "",
+     "count": "230",
+     "kg": "87873",
+     "won": "1477624492"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1A",
+     "bms": "",
+     "count": "109",
+     "kg": "39214",
+     "won": "669759489"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++C",
+     "bms": "",
+     "count": "63",
+     "kg": "27496",
+     "won": "552907939"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+A",
+     "bms": "",
+     "count": "84",
+     "kg": "30993",
+     "won": "587872286"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+B",
+     "bms": "",
+     "count": "182",
+     "kg": "71850",
+     "won": "1321892340"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+C",
+     "bms": "",
+     "count": "99",
+     "kg": "41888",
+     "won": "727296817"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3",
+     "bms": "",
+     "count": "222",
+     "kg": "70083",
+     "won": "861217627"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2",
+     "bms": "",
+     "count": "386",
+     "kg": "138883",
+     "won": "1986311578"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1",
+     "bms": "",
+     "count": "435",
+     "kg": "166477",
+     "won": "2771708133"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+",
+     "bms": "",
+     "count": "365",
+     "kg": "144731",
+     "won": "2637061443"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++",
+     "bms": "",
+     "count": "312",
+     "kg": "127393",
+     "won": "2752710602"
+    }
+   ],
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-10|025002|ALL|bms": {
+   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-10|025002|ALL|grade": {
+   "reason": "missing_or_invalid_totals,unexpected_grade",
+   "rows": [
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3B",
+     "bms": "",
+     "count": "3",
+     "kg": "1541",
+     "won": "17924769"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3A",
+     "bms": "",
+     "count": "6",
+     "kg": "2759",
+     "won": "31941639"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "2B",
+     "bms": "",
+     "count": "1",
+     "kg": "355",
+     "won": "4733215"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3",
+     "bms": "",
+     "count": "9",
+     "kg": "4300",
+     "won": "49866408"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "2",
+     "bms": "",
+     "count": "1",
+     "kg": "355",
+     "won": "4733215"
+    }
+   ],
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-10|025003|ALL|bms": {
+   "reason": "",
+   "rows": [
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "9",
+     "count": "182",
+     "kg": "87814",
+     "won": "2071908417"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "8",
+     "count": "112",
+     "kg": "53009",
+     "won": "1136195772"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "7",
+     "count": "80",
+     "kg": "36061",
+     "won": "738215912"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "9",
+     "count": "181",
+     "kg": "90836",
+     "won": "2042737320"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "8",
+     "count": "132",
+     "kg": "65718",
+     "won": "1357851073"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "7",
+     "count": "138",
+     "kg": "68122",
+     "won": "1352496966"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "9",
+     "count": "47",
+     "kg": "24099",
+     "won": "507689391"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "8",
+     "count": "39",
+     "kg": "19686",
+     "won": "378998697"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "7",
+     "count": "53",
+     "kg": "27313",
+     "won": "511113333"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "9",
+     "count": "410",
+     "kg": "202749",
+     "won": "4622335128"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "8",
+     "count": "283",
+     "kg": "138413",
+     "won": "2873045542"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "7",
+     "count": "271",
+     "kg": "131496",
+     "won": "2601826211"
+    }
+   ],
+   "status": "ok",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-10|025003|ALL|grade": {
+   "reason": "missing_or_invalid_totals,unexpected_grade",
+   "rows": [
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1++A",
+     "bms": "",
+     "count": "374",
+     "kg": "176884",
+     "won": "3946320101"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1++B",
+     "bms": "",
+     "count": "451",
+     "kg": "224676",
+     "won": "4753085359"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "3B",
+     "bms": "",
+     "count": "10",
+     "kg": "2685",
+     "won": "30177981"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "3A",
+     "bms": "",
+     "count": "5",
+     "kg": "1727",
+     "won": "22446177"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "2C",
+     "bms": "",
+     "count": "17",
+     "kg": "7897",
+     "won": "109208232"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "2B",
+     "bms": "",
+     "count": "90",
+     "kg": "38234",
+     "won": "552687485"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "2A",
+     "bms": "",
+     "count": "81",
+     "kg": "33349",
+     "won": "493366466"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1C",
+     "bms": "",
+     "count": "99",
+     "kg": "47857",
+     "won": "763363608"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1B",
+     "bms": "",
+     "count": "233",
+     "kg": "109091",
+     "won": "1855914423"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1A",
+     "bms": "",
+     "count": "168",
+     "kg": "73498",
+     "won": "1285504800"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1++C",
+     "bms": "",
+     "count": "139",
+     "kg": "71098",
+     "won": "1397801421"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1+A",
+     "bms": "",
+     "count": "242",
+     "kg": "108454",
+     "won": "2062486788"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1+B",
+     "bms": "",
+     "count": "341",
+     "kg": "161225",
+     "won": "2964101762"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1+C",
+     "bms": "",
+     "count": "132",
+     "kg": "66211",
+     "won": "1135868288"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "3",
+     "bms": "",
+     "count": "15",
+     "kg": "4412",
+     "won": "52624158"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "2",
+     "bms": "",
+     "count": "188",
+     "kg": "79480",
+     "won": "1155262183"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1",
+     "bms": "",
+     "count": "500",
+     "kg": "230446",
+     "won": "3904782831"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1+",
+     "bms": "",
+     "count": "715",
+     "kg": "335890",
+     "won": "6162456838"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "grade",
+     "grade": "1++",
+     "bms": "",
+     "count": "964",
+     "kg": "472658",
+     "won": "10097206881"
+    }
+   ],
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-10|025004|ALL|bms": {
+   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-10|025004|ALL|grade": {
+   "reason": "missing_or_invalid_totals,no_recognized_rows,unexpected_grade",
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-11|025001|ALL|bms": {
+   "reason": "",
+   "rows": [
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "9",
+     "count": "52",
+     "kg": "20712",
+     "won": "503708513"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "8",
+     "count": "20",
+     "kg": "7560",
+     "won": "163389709"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "7",
+     "count": "36",
+     "kg": "13937",
+     "won": "288899054"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "9",
+     "count": "29",
+     "kg": "11739",
+     "won": "268276246"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "8",
+     "count": "34",
+     "kg": "13127",
+     "won": "269121013"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "7",
+     "count": "47",
+     "kg": "18818",
+     "won": "375840048"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "9",
+     "count": "22",
+     "kg": "10024",
+     "won": "218386168"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "8",
+     "count": "15",
+     "kg": "6367",
+     "won": "126036897"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "7",
+     "count": "22",
+     "kg": "9209",
+     "won": "176396006"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "9",
+     "count": "103",
+     "kg": "42475",
+     "won": "990370927"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "8",
+     "count": "69",
+     "kg": "27054",
+     "won": "558547619"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "7",
+     "count": "105",
+     "kg": "41964",
+     "won": "841135108"
+    }
+   ],
+   "status": "ok",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-11|025001|ALL|grade": {
+   "reason": "unexpected_grade",
+   "rows": [
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++A",
+     "bms": "",
+     "count": "108",
+     "kg": "42209",
+     "won": "955997276"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++B",
+     "bms": "",
+     "count": "110",
+     "kg": "43684",
+     "won": "913237307"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "등외",
+     "bms": "",
+     "count": "9",
+     "kg": "1357",
+     "won": "9753896"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3C",
+     "bms": "",
+     "count": "33",
+     "kg": "10345",
+     "won": "119076784"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3B",
+     "bms": "",
+     "count": "112",
+     "kg": "34263",
+     "won": "428042505"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3A",
+     "bms": "",
+     "count": "64",
+     "kg": "21116",
+     "won": "273838916"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2C",
+     "bms": "",
+     "count": "68",
+     "kg": "26659",
+     "won": "363474325"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2B",
+     "bms": "",
+     "count": "216",
+     "kg": "76135",
+     "won": "1089511345"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2A",
+     "bms": "",
+     "count": "134",
+     "kg": "47273",
+     "won": "698752626"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1C",
+     "bms": "",
+     "count": "101",
+     "kg": "42120",
+     "won": "659922274"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1B",
+     "bms": "",
+     "count": "211",
+     "kg": "81020",
+     "won": "1366042186"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1A",
+     "bms": "",
+     "count": "147",
+     "kg": "53025",
+     "won": "911997183"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++C",
+     "bms": "",
+     "count": "59",
+     "kg": "25600",
+     "won": "520819071"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+A",
+     "bms": "",
+     "count": "106",
+     "kg": "39722",
+     "won": "751363184"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+B",
+     "bms": "",
+     "count": "175",
+     "kg": "68681",
+     "won": "1279996148"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+C",
+     "bms": "",
+     "count": "84",
+     "kg": "35317",
+     "won": "613257779"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "3",
+     "bms": "",
+     "count": "209",
+     "kg": "65724",
+     "won": "820958205"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "2",
+     "bms": "",
+     "count": "418",
+     "kg": "150067",
+     "won": "2151738296"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1",
+     "bms": "",
+     "count": "459",
+     "kg": "176165",
+     "won": "2937961643"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1+",
+     "bms": "",
+     "count": "365",
+     "kg": "143720",
+     "won": "2644617111"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "1++",
+     "bms": "",
+     "count": "277",
+     "kg": "111493",
+     "won": "2390053654"
+    }
+   ],
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-11|025002|ALL|bms": {
+   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-11|025002|ALL|grade": {
+   "reason": "missing_or_invalid_totals,unexpected_grade",
+   "rows": [
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3B",
+     "bms": "",
+     "count": "2",
+     "kg": "1125",
+     "won": "14274550"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3A",
+     "bms": "",
+     "count": "3",
+     "kg": "1400",
+     "won": "16596177"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "1+A",
+     "bms": "",
+     "count": "1",
+     "kg": "384",
+     "won": "6424320"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "3",
+     "bms": "",
+     "count": "5",
+     "kg": "2525",
+     "won": "30870727"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025002",
+     "kind": "grade",
+     "grade": "1+",
+     "bms": "",
+     "count": "1",
+     "kg": "384",
+     "won": "6424320"
+    }
+   ],
+   "status": "pending",
+   "checked": "2026-12-10",
+   "next": "2026-12-11",
+   "retry": false
+  },
+  "2024-12-11|025003|ALL|bms": {
+   "reason": "",
+   "rows": [
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "9",
+     "count": "148",
+     "kg": "70654",
+     "won": "1669242719"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "8",
+     "count": "106",
+     "kg": "49743",
+     "won": "1060674212"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++A",
+     "bms": "7",
+     "count": "83",
+     "kg": "37786",
+     "won": "780886643"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "9",
+     "count": "182",
+     "kg": "92521",
+     "won": "2066031338"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "8",
+     "count": "127",
+     "kg": "62936",
+     "won": "1299762210"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++B",
+     "bms": "7",
+     "count": "126",
+     "kg": "61951",
+     "won": "1238722258"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "9",
+     "count": "57",
+     "kg": "30610",
+     "won": "640082736"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "8",
+     "count": "61",
+     "kg": "31520",
+     "won": "607694812"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++C",
+     "bms": "7",
+     "count": "50",
+     "kg": "24911",
+     "won": "472813171"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "9",
+     "count": "387",
+     "kg": "193785",
+     "won": "4375356793"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "8",
+     "count": "294",
+     "kg": "144199",
+     "won": "2968131234"
+    },
+    {
+     "date": "2024-12-11",
+     "market": "ALL",
+     "sex": "025003",
+     "kind": "bms",
+     "grade": "1++",
+     "bms": "7",
+     "count": "259",
+     "kg": "124648",
+     "won": "2492422072"
+    }
+   ],
+   "status": "ok",
    "checked": "2026-12-10",
    "next": "2026-12-11",
    "retry": false
@@ -3823,7 +5704,7 @@
  },
  "usage": {
   "date": "2026-12-10",
-  "calls": 50
+  "calls": 75
  },
  "markets": {
   "0101": "",
@@ -3846,5 +5727,6 @@
   "1015": "",
   "0717": ""
  },
- "market_date": "2026-12-10"
+ "market_date": "2026-12-10",
+ "collector_version": "1.2"
 }
