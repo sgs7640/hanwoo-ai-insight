@@ -185,6 +185,62 @@
     "daily/20251015_20251015",
     "daily/20251016_20251016",
     "daily/20251017_20251017",
+    "daily/20251021_20251021",
+    "daily/20251022_20251022",
+    "daily/20251023_20251023",
+    "daily/20251024_20251024",
+    "daily/20251028_20251028",
+    "daily/20251029_20251029",
+    "daily/20251030_20251030",
+    "daily/20251031_20251031",
+    "daily/20251104_20251104",
+    "daily/20251105_20251105",
+    "daily/20251106_20251106",
+    "daily/20251111_20251111",
+    "daily/20251112_20251112",
+    "daily/20251113_20251113",
+    "daily/20251114_20251114",
+    "daily/20251118_20251118",
+    "daily/20251119_20251119",
+    "daily/20251120_20251120",
+    "daily/20251121_20251121",
+    "daily/20251125_20251125",
+    "daily/20251126_20251126",
+    "daily/20251127_20251127",
+    "daily/20251128_20251128",
+    "daily/20251202_20251202",
+    "daily/20251203_20251203",
+    "daily/20251204_20251204",
+    "daily/20251205_20251205",
+    "daily/20251209_20251209",
+    "daily/20251210_20251210",
+    "daily/20251211_20251211",
+    "daily/20251212_20251212",
+    "daily/20251216_20251216",
+    "daily/20251217_20251217",
+    "daily/20251218_20251218",
+    "daily/20251219_20251219",
+    "daily/20251223_20251223",
+    "daily/20251224_20251224",
+    "daily/20251225_20251225",
+    "daily/20251226_20251226",
+    "daily/20251230_20251230",
+    "daily/20251231_20251231",
+    "daily/20260102_20260102",
+    "daily/20260106_20260106",
+    "daily/20260107_20260107",
+    "daily/20260108_20260108",
+    "daily/20260109_20260109",
+    "daily/20260113_20260113",
+    "daily/20260114_20260114",
+    "daily/20260115_20260115",
+    "daily/20260116_20260116",
+    "daily/20260119_20260119",
+    "daily/20260120_20260120",
+    "daily/20260121_20260121",
+    "daily/20260122_20260122",
+    "daily/20260123_20260123",
+    "daily/20260124_20260124",
     "daily/20261203_20261203",
     "daily/20261204_20261204",
     "daily/20261208_20261208",
@@ -857,12 +913,232 @@
       "reason": "missing_price",
       "attempts": 1,
       "last_retry": "2026-12-10"
+    },
+    "daily/20251019_20251019": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251020_20251020": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251025_20251025": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251026_20251026": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251027_20251027": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251101_20251101": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251102_20251102": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251103_20251103": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251107_20251107": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251108_20251108": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251109_20251109": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251110_20251110": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251115_20251115": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251116_20251116": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251117_20251117": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251122_20251122": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251123_20251123": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251124_20251124": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251129_20251129": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251130_20251130": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251201_20251201": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251206_20251206": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251207_20251207": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251208_20251208": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251213_20251213": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251214_20251214": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251215_20251215": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251220_20251220": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251221_20251221": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251222_20251222": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251227_20251227": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251228_20251228": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20251229_20251229": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260101_20260101": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260103_20260103": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260104_20260104": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260105_20260105": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260110_20260110": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260111_20260111": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260112_20260112": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260117_20260117": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260118_20260118": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260125_20260125": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
+    },
+    "daily/20260126_20260126": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-10"
     }
   },
   "last_refresh": "2026-12-10",
   "api_usage": {
     "date": "2026-12-10",
-    "calls": 300
+    "calls": 400
   },
   "deferred": {}
 }
