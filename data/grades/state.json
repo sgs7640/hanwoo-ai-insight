@@ -224,7 +224,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "reason": "blank_totals_unconfirmed",
    "retry": false
   },
@@ -4661,7 +4661,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025002|ALL|bms": {
@@ -4732,7 +4732,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025003|ALL|bms": {
@@ -5091,7 +5091,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-10|025004|ALL|bms": {
@@ -5486,7 +5486,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-11|025002|ALL|bms": {
@@ -5557,7 +5557,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-11|025003|ALL|bms": {
@@ -5938,7 +5938,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2026-12-08|025003|ALL|bms": {
@@ -6086,14 +6086,14 @@
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2026-12-08|025004|ALL|bms": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2026-12-07|025002|ALL|grade": {
@@ -6124,14 +6124,14 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2026-12-07|025002|ALL|bms": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-11|025003|ALL|grade": {
@@ -6360,21 +6360,21 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-11|025004|ALL|bms": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-11|025004|ALL|grade": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-12|025001|ALL|bms": {
@@ -6755,14 +6755,14 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-12|025002|ALL|bms": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-12|025002|ALL|grade": {
@@ -6848,7 +6848,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-12|025003|ALL|bms": {
@@ -7207,21 +7207,21 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-12|025004|ALL|bms": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-12|025004|ALL|grade": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   },
   "2024-12-13|025001|ALL|bms": {
@@ -7602,7 +7602,7 @@
    ],
    "status": "pending",
    "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "next": "2026-12-10",
    "retry": false
   }
  },
@@ -7632,5 +7632,5 @@
   "0717": ""
  },
  "market_date": "2026-12-10",
- "collector_version": "1.3"
+ "collector_version": "1.4"
 }
