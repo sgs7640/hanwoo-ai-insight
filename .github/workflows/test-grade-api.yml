@@ -1,0 +1,76 @@
+name: Hanwoo Grade API Test
+on:
+  workflow_dispatch:
+    inputs:
+      issue_no:
+        description: 'Certificate number (guide sample by default)'
+        default: '0505-180'
+        required: true
+      issue_date:
+        description: 'Certificate issue date YYYY-MM-DD'
+        default: '2013-01-10'
+        required: true
+      allow_http:
+        description: 'Allow unencrypted HTTP transmission of API key'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe grade API (no data saved)
+        env:
+          API_KEY: ${{ secrets.GRADE_API_KEY }}
+          ISSUE_NO: ${{ inputs.issue_no }}
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          ALLOW_HTTP: ${{ inputs.allow_http }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          from datetime import date
+          from decimal import Decimal, InvalidOperation
+          key = os.environ['API_KEY'].strip()
+          if not key: raise SystemExit('Missing GRADE_API_KEY secret')
+          if os.environ['ALLOW_HTTP'] != 'true': raise SystemExit('HTTP permission required; key is not encrypted in transit')
+          date.fromisoformat(os.environ['ISSUE_DATE'])
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs): return None
+          url = 'http://data.ekape.or.kr/openapi-data/service/user/grade/confirm/cattle?' + urllib.parse.urlencode({'ServiceKey':urllib.parse.unquote(key),'issueNo':os.environ['ISSUE_NO'],'issueDate':os.environ['ISSUE_DATE']})
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(url, timeout=25) as res:
+                  print('HTTP STATUS', res.status)
+                  raw = res.read(2000001)
+              if len(raw)>2000000: raise ValueError('response too large')
+              root = ET.fromstring(raw)
+          except urllib.error.HTTPError as e:
+              raise SystemExit(f'HTTP ERROR {e.code}') from None
+          except Exception as e:
+              raise SystemExit('REQUEST/XML ERROR '+type(e).__name__) from None
+          for node in root.iter(): node.tag = node.tag.split('}')[-1]
+          code = root.findtext('.//resultCode') or root.findtext('.//returnReasonCode') or ''
+          print('RESULT CODE', code if code.isdigit() and len(code)<=5 else 'UNKNOWN')
+          if code != '00': raise SystemExit('API result not successful')
+          rows = root.findall('.//body/items/item')
+          print('ROWS', len(rows))
+          if not rows: raise SystemExit('NO ROWS: try a valid recent certificate')
+          required = {'judgeDate','judgeBreedNm','judgeSexNm','qgrade','wgrade','weight','rea','backfat','insfat'}
+          missing = set()
+          for field in sorted(required):
+              present = sum(r.find(field) is not None for r in rows)
+              print('FIELD',field,'PRESENT',present,'OF',len(rows))
+              if present != len(rows): missing.add(field)
+          for field in ['weight','rea','backfat','insfat']:
+              valid=0
+              for r in rows:
+                  try:
+                      n=Decimal((r.findtext(field) or '').strip())
+                      valid += int(n.is_finite() and n>=0)
+                  except InvalidOperation: pass
+              print('NUMERIC',field,valid,'OF',len(rows))
+              if not valid: missing.add(field)
+          if missing: raise SystemExit('SCHEMA OR VALUE CHECK FAILED: '+','.join(sorted(missing)))
+          print('GRADE PROBE COMPLETE; no files written; not a national statistics test')
+          PY
