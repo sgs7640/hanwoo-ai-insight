@@ -1,4 +1,4 @@
-# Version 1.4
+# Version 1.4.1
 name: Hanwoo Price Collection
 on:
   schedule:
@@ -30,7 +30,7 @@ jobs:
         env:
           API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           MODE: ${{ inputs.mode || 'auto' }}
-          ALLOW_HTTP: ${{ github.event_name == 'schedule' && vars.HANWOO_ALLOW_HTTP == 'true' || inputs.allow_http == true }}
+          ALLOW_HTTP: ${{ vars.HANWOO_ALLOW_HTTP == 'true' || inputs.allow_http == true }}
           DAILY_LIMIT: ${{ vars.HANWOO_DAILY_LIMIT || '400' }}
         run: |
           python3 - <<'PY'
@@ -232,7 +232,7 @@ jobs:
           held=sum(task_id(t) in deferred for t in historical)
           summary=f'Historical: {complete}/{total} ({100*complete/total:.1f}%); deferred: {held}; pending: {len(pending)}; API calls: {run_calls}; today: {calls}/{daily_limit}'
           print(summary)
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('## Hanwoo V1.4\n'+summary+'\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('## Hanwoo V1.4.1\n'+summary+'\n')
           if fatal:
               Path(os.environ['RUNNER_TEMP'],'hanwoo-fatal').touch()
           PY
