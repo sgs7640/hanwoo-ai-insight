@@ -77,17 +77,24 @@ jobs:
               rows=[]
               for item in root.findall('.//item'):
                   r={c.tag:c.text or '' for c in item if re.fullmatch(r'(?:[A-Za-z][A-Za-z0-9_]*)(?:Amt|Cnt)|gradeCd|gradeNm|gradeType|judgeBreedCd|judgeBreedNm|judgeSexCd|judgeSexNm|qgradeYn|defectIncludeYn|startYmd|endYmd',c.tag)}
-                  if not {'gradeCd','gradeNm','CTotAmt','CTotCnt'} <= r.keys(): fail('SCHEMA MISMATCH')
+                  required = {'gradeCd','gradeNm','CTotAmt','CTotCnt'}
+                  missing = required - r.keys()
+                  if missing:
+                      print('SCHEMA MISSING:', ', '.join(sorted(missing)))
+                      if mode != 'probe': fail('SCHEMA MISMATCH; run probe first')
+                  if mode == 'probe':
+                      names = sorted({c.tag for c in item if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,79}', c.tag) and key not in c.tag})
+                      print('ACTUAL FIELDS:', ', '.join(names))
                   if any(key in v for v in r.values()): fail('SECRET IN RESPONSE')
                   rows.append(r)
-              if rows and not any(r.get('CTotAmt','').replace(',','').isdigit() for r in rows): fail('NO NUMERIC PRICE')
+              if mode != 'probe' and rows and not any(r.get('CTotAmt','').replace(',','').isdigit() for r in rows): fail('NO NUMERIC PRICE')
               return rows
           if mode=='probe':
               for a,b in [(end-timedelta(days=2),end-timedelta(days=2)),(end-timedelta(days=6),end),(end.replace(day=1),end)]:
                   rows=fetch(a,b)
                   print('PROBE',fmt(a),fmt(b),'ROWS',len(rows))
-                  for r in rows[:3]: print({k:r.get(k) for k in ('gradeCd','gradeNm','judgeSexCd','judgeSexNm','CTotAmt','CTotCnt','startYmd','endYmd')})
-              print('PROBE COMPLETE; no files written')
+                  for r in rows[:3]: print('NUMERIC SAMPLE:', {k:v for k,v in r.items() if k in ('CTotAmt','CTotCnt') and re.fullmatch(r'[0-9,.]+',v) and key not in v})
+              print('PROBE DIAGNOSTICS COMPLETE; no files written; schema may still require mapping')
               sys.exit(0)
           if mode=='refresh':
               # Refresh recent days and their complete month/year-to-date windows.
