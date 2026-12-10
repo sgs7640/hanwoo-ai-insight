@@ -1,4 +1,4 @@
-# Version 1.3 (Hanwoo V4.7.3) - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
+# Version 1.4 (Hanwoo V4.7.4) - auction statistics only; source: EKAPE Grade OpenAPI guide 2026-01-21
 name: Hanwoo Grade Stat Collection
 on:
   schedule:
@@ -49,10 +49,11 @@ jobs:
           key=urllib.parse.unquote(os.environ.get('API_KEY','').strip()); assert key,'Missing GRADE_API_KEY'
           assert os.environ.get('ALLOW_HTTP')=='true','Explicit HTTP permission required'
           limit=int(os.environ['LIMIT']); batch=int(os.environ['BATCH']); assert 1<=limit<=1000 and 1<=batch<=limit
-          if state.get('collector_version')!='1.3':
+          if state.get('collector_version')!='1.4':
            for x in tasks.values():
             if x.get('status')=='pending': x['next']=day
-           state['collector_version']='1.3'
+            if x.get('status')=='ok' and any(r.get('kind')=='grade' for r in x.get('rows',[])): x.update(retry=True,next=day)
+           state['collector_version']='1.4'
           mode=os.environ['MODE']; calls=0; deadline=time.monotonic()+1800
           class Stop(Exception): pass
           class Bad(Exception): pass
@@ -97,18 +98,21 @@ jobs:
             g=re.sub(r'\s+','',g); g=re.sub(r'등급$','',g)
             b=r.get('bmsNo','').strip() if kind=='bms' else ''
             n,w,a=[num(r.get(k,'')) for k in ('auctCnt','sumWeight','sumAuctAmt')]
-            if g in ('합계','전체','계','총계','소계','평균'):
+            if kind=='bms' and g in ('합계','전체','계','총계','소계','평균'):
              summaries.append((g,n,w,a)); diag('summary_excluded',r); continue
             if r.get('judgeSexCd')!=sex or r.get('judgeBreedCd')!='024001': raise Bad('Response scope mismatch')
             if any(re.sub(r'[^0-9]','',r.get(k,''))!=d.replace('-','') for k in ('startYmd','endYmd')): raise Bad('Response date mismatch')
             if r.get('defectIncludeYn') not in (None,'','Y'): raise Bad('Price scope mismatch')
             if r.get('abattCode') and r['abattCode']!=market: raise Bad('Market mismatch')
             if kind=='bms' and market!='ALL' and r.get('abattCode')!=market: raise Bad('Market missing')
+            typ=r.get('gradeType','').strip().upper(); cd=r.get('gradeCd','').strip().upper()
+            special={'C':{'A':'A','B':'B','C':'C'},'D':{'S':'S'},'E':{'ST':'ST'},'F':{'T':'T'}}
+            if kind=='grade' and typ in special and cd in special[typ]: g=special[typ][cd]
             if n==0 and all(v in (None,Decimal(0)) for v in (w,a)):
              zeros+=1; continue
             if all(not r.get(k,'').strip() for k in ('auctCnt','sumWeight','sumAuctAmt','weight','auctAmt')):
              blank+=1; diag('blank_totals_unconfirmed',r); continue
-            valid=re.fullmatch(r'1\+\+[ABC]?',g) and b in ('7','8','9') if kind=='bms' else re.fullmatch(r'(?:1\+\+|1\+|1|2|3)[ABC]?|등외',g)
+            valid=re.fullmatch(r'1\+\+[ABC]?',g) and b in ('7','8','9') if kind=='bms' else (g in ('A','B','C','S','ST','T') and typ in special and cd in special[typ] or typ in ('A','B') and re.fullmatch(r'(?:1\+\+|1\+|1|2|3)[ABC]?|등외',g))
             if not valid:
              reason='unexpected_bms_grade' if kind=='bms' else 'unexpected_grade'; reasons.add(reason); diag(reason,r); continue
             if n is None or n<=0 or n!=n.to_integral_value() or w is None or w<=0 or a is None or a<=0:
@@ -120,13 +124,18 @@ jobs:
             seen[g,b]=values
             out.append(dict(date=d,market=market,sex=sex,kind=kind,grade=g,bms=b,count=str(n),kg=str(w),won=str(a)))
            for (g,b),v in seen.items():
-            if re.search(r'[ABC]$',g) or g=='등외': continue
+            if g in ('A','B','C','S','ST','T','등외') or re.search(r'[ABC]$',g): continue
             children=[seen[g+c,b] for c in 'ABC' if (g+c,b) in seen]
             if children and tuple(map(sum,zip(*children)))!=v:
              reasons.add('grade_total_mismatch'); print('DIAG grade_total_mismatch',g,b,str(v),str(tuple(map(sum,zip(*children)))))
            for g,b in seen:
-            if re.search(r'[ABC]$',g) and (g[:-1],b) not in seen: reasons.add('missing_quality_total')
+            if len(g)>1 and re.search(r'[ABC]$',g) and (g[:-1],b) not in seen: reasons.add('missing_quality_total')
            if blank: reasons.add('blank_totals_unconfirmed')
+           if kind=='grade' and out:
+            total=seen.get(('T','')); quality=[v for (g,b),v in seen.items() if g in ('1++','1+','1','2','3','등외')]
+            if total is None or not quality or tuple(map(sum,zip(*quality)))!=total: reasons.add('quality_total_mismatch')
+            yieldrows=[v for (g,b),v in seen.items() if g in ('A','B','C')]
+            if ('ST','') in seen and yieldrows and tuple(map(sum,zip(*yieldrows)))!=seen['ST','']: reasons.add('yield_total_mismatch')
            if not out and rows and (blank or not zeros): reasons.add('no_recognized_rows')
            if summaries and not out and any(n is None or n!=0 or w not in (None,Decimal(0)) or a not in (None,Decimal(0)) for _,n,w,a in summaries): reasons.add('summary_without_detail')
            print('DIAG counts',len(rows),'accepted',len(out),'zero',zeros,'blank',blank,'summary',len(summaries))
@@ -151,13 +160,13 @@ jobs:
                for k in ('grade','bms'): yield '|'.join((d,s,m,k))
            def due(t):
             x=tasks.get(t,{}); return not x or ((x.get('retry') or x.get('status') not in ('ok','no_trade')) and x.get('next','')<=day)
-           recent=list(ids(days[-3:])); historical=list(ids(days)); fresh=[t for t in recent if tasks.get(t,{}).get('checked')!=day]
+           recent=list(ids(days[-3:])); historical=list(ids(days)); fresh=[t for t in recent if tasks.get(t,{}).get('checked')!=day and (not tasks.get(t) or tasks[t].get('next','')<=day or tasks[t].get('status')=='ok')]
            # Reserve most of the batch for historical coverage; recent refresh rotates by oldest check.
            fresh.sort(key=lambda t:(t.split('|')[2]!='ALL',tasks.get(t,{}).get('checked',''),-date.fromisoformat(t.split('|')[0]).toordinal()))
            pending=[t for t in historical if due(t)]; pending.sort(key=lambda t:(t.split('|')[2]!='ALL',bool(tasks.get(t)),t))
            retry=[t for t in pending if tasks.get(t)]
            retry.sort(key=lambda t:(not bool(tasks[t].get('rows')),t.split('|')[2]!='ALL',tasks[t].get('checked','')))
-           pending=retry[:max(1,batch//4)]+pending
+           pending=retry[:max(1,batch//2)]+pending
            queue=list(dict.fromkeys((fresh[:max(1,batch//4)] if mode=='auto' else fresh if mode=='refresh' else [])+(pending if mode!='refresh' else [])))
            for t in queue:
             d,s,m,k=t.split('|'); old=tasks.get(t,{})
@@ -176,7 +185,7 @@ jobs:
               old.pop('empty_confirmations',None); old.pop('empty_checked',None)
              old['reason']=','.join(sorted(reasons))
              # Never overwrite a previous complete snapshot with a partial/empty response.
-             if not missing and not out and old.get('rows'): missing=True
+             if not missing and not out and old.get('rows'): missing=True; old['reason']='empty_conflicts_with_previous_rows'
              if missing and old.get('status')=='ok':
               old.update(checked=day,next=str(today+timedelta(days=1)),retry=True)
               tasks[t]=old; print(t,'retained validated snapshot; retry',old['reason']); continue
@@ -193,7 +202,8 @@ jobs:
           # Preserve separate quality/combined grades; never add ALL to market totals.
           rows=[dict(r,status=x['status']) for x in tasks.values() for r in x.get('rows',[])]
           fields=['date','market','sex','kind','grade','bms','count','kg','won','status']
-          def family(r): return 'combined' if re.search(r'[ABC]$',r['grade']) else 'quality'
+          def family(r):
+           g=r['grade']; return {'A':'yield','B':'yield','C':'yield','S':'defect_excluded','ST':'offgrade_excluded','T':'total'}.get(g,'combined' if re.search(r'[ABC]$',g) else 'quality')
           for r in rows: r['grade_family']=family(r)
           def write(name,fields,rows):
            with (root/name).open('w',newline='',encoding='utf-8-sig') as f:
@@ -209,7 +219,7 @@ jobs:
             a[3]+=1
            result=[]
            for g,(n,w,a,nd) in sorted(groups.items()):
-            result.append(dict(zip(['period']+fields[1:6],g),count=str(n),kg=str(w),won=str(a),avg_weight=str(round(w/n,2)),avg_price=str(round(a/w,2)),observed_days=nd,grade_family='combined' if re.search(r'[ABC]$',g[4]) else 'quality'))
+            result.append(dict(zip(['period']+fields[1:6],g),count=str(n),kg=str(w),won=str(a),avg_weight=str(round(w/n,2)),avg_price=str(round(a/w,2)),observed_days=nd,grade_family=family({'grade':g[4]})))
            write(name,['period']+fields[1:9]+['avg_weight','avg_price','observed_days','grade_family'],result)
           write('markets.csv',['market','name'],[dict(market=m,name=n) for m,n in sorted(state['markets'].items())])
           write('bms.csv',fields+['grade_family'],[r for r in rows if r['kind']=='bms'])
