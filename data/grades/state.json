@@ -290,8 +290,10 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10"
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "reason": "blank_totals_unconfirmed",
+   "retry": false
   },
   "2026-12-07|025001|0302|bms": {
    "rows": [],
@@ -438,8 +440,10 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10"
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "reason": "blank_totals_unconfirmed",
+   "retry": false
   },
   "2026-12-07|025001|0613|bms": {
    "rows": [],
@@ -517,8 +521,10 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10"
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "reason": "blank_totals_unconfirmed",
+   "retry": false
   },
   "2026-12-07|025001|0616|bms": {
    "rows": [],
@@ -1423,9 +1429,10 @@
     }
    ],
    "status": "ok",
-   "checked": "2026-12-10",
-   "next": "2026-12-11",
-   "retry": false
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false,
+   "reason": ""
   },
   "2024-12-10|025001|0101|bms": {
    "rows": [],
@@ -2601,9 +2608,10 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
-   "retry": false
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false,
+   "reason": "blank_totals_unconfirmed"
   },
   "2024-12-10|025001|0323|grade": {
    "rows": [
@@ -2829,9 +2837,10 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
-   "retry": false
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false,
+   "reason": "blank_totals_unconfirmed"
   },
   "2024-12-10|025001|0513|bms": {
    "rows": [
@@ -3205,12 +3214,79 @@
      "count": "59",
      "kg": "23963",
      "won": "512959696"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0513",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "C",
+     "bms": "",
+     "count": "44",
+     "kg": "18623",
+     "won": "326701987"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0513",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "B",
+     "bms": "",
+     "count": "115",
+     "kg": "44346",
+     "won": "788642858"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0513",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "A",
+     "bms": "",
+     "count": "95",
+     "kg": "34476",
+     "won": "611714259"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0513",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "S",
+     "bms": "",
+     "count": "239",
+     "kg": "91596",
+     "won": "1625379782"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0513",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "ST",
+     "bms": "",
+     "count": "254",
+     "kg": "97445",
+     "won": "1727059104"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0513",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "T",
+     "bms": "",
+     "count": "255",
+     "kg": "97581",
+     "won": "1727723872"
     }
    ],
-   "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
-   "retry": false
+   "status": "ok",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false,
+   "reason": ""
   },
   "2024-12-10|025001|0613|bms": {
    "rows": [
@@ -3315,9 +3391,10 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
-   "retry": false
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false,
+   "reason": "blank_totals_unconfirmed"
   },
   "2024-12-10|025001|0613|grade": {
    "rows": [
@@ -3521,9 +3598,10 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
-   "retry": false
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false,
+   "reason": "blank_totals_unconfirmed"
   },
   "2024-12-10|025001|0616|bms": {
    "rows": [
@@ -3650,9 +3728,10 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
-   "retry": false
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false,
+   "reason": "blank_totals_unconfirmed"
   },
   "2024-12-10|025001|0616|grade": {
    "rows": [
@@ -3886,12 +3965,79 @@
      "count": "50",
      "kg": "20007",
      "won": "430277021"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0616",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "C",
+     "bms": "",
+     "count": "37",
+     "kg": "15319",
+     "won": "248732597"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0616",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "B",
+     "bms": "",
+     "count": "107",
+     "kg": "39459",
+     "won": "695039345"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0616",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "A",
+     "bms": "",
+     "count": "69",
+     "kg": "24512",
+     "won": "457221412"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0616",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "S",
+     "bms": "",
+     "count": "205",
+     "kg": "76451",
+     "won": "1349270713"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0616",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "ST",
+     "bms": "",
+     "count": "213",
+     "kg": "79290",
+     "won": "1400993354"
+    },
+    {
+     "date": "2024-12-10",
+     "market": "0616",
+     "sex": "025001",
+     "kind": "grade",
+     "grade": "T",
+     "bms": "",
+     "count": "214",
+     "kg": "79436",
+     "won": "1402128796"
     }
    ],
-   "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
-   "retry": false
+   "status": "ok",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false,
+   "reason": ""
   },
   "2024-12-10|025001|0714|bms": {
    "rows": [],
@@ -3901,17 +4047,17 @@
    "retry": false
   },
   "2026-12-09|025004|ALL|grade": {
-   "reason": "missing_or_invalid_totals,no_recognized_rows,unexpected_grade",
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
    "retry": false
   },
   "2026-12-09|025004|ALL|bms": {
-   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
    "retry": false
   },
   "2026-12-08|025001|ALL|grade": {
@@ -4357,8 +4503,8 @@
     }
    ],
    "status": "ok",
-   "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
    "retry": false
   },
   "2026-12-08|025002|ALL|grade": {
@@ -4415,10 +4561,10 @@
    "retry": false
   },
   "2026-12-08|025002|ALL|bms": {
-   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
    "retry": false
   },
   "2024-12-10|025001|ALL|bms": {
@@ -4869,10 +5015,10 @@
    "retry": false
   },
   "2024-12-10|025002|ALL|bms": {
-   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
    "retry": false
   },
   "2024-12-10|025002|ALL|grade": {
@@ -5299,10 +5445,10 @@
    "retry": false
   },
   "2024-12-10|025004|ALL|bms": {
-   "reason": "missing_or_invalid_totals,no_recognized_rows",
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
-   "checked": "2026-12-10",
-   "next": "2026-12-10",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
    "retry": false
   },
   "2024-12-10|025004|ALL|grade": {
@@ -6414,8 +6560,8 @@
     }
    ],
    "status": "ok",
-   "checked": "2026-12-10",
-   "next": "2026-12-11",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
    "retry": false
   },
   "2026-12-08|025004|ALL|grade": {
@@ -9745,11 +9891,60 @@
    "checked": "2026-12-11",
    "next": "2026-12-12",
    "retry": false
+  },
+  "2024-12-15|025001|ALL|grade": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false
+  },
+  "2024-12-15|025002|ALL|bms": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false
+  },
+  "2024-12-15|025002|ALL|grade": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false
+  },
+  "2024-12-15|025003|ALL|bms": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false
+  },
+  "2024-12-15|025003|ALL|grade": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false
+  },
+  "2024-12-15|025004|ALL|bms": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false
+  },
+  "2024-12-15|025004|ALL|grade": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-11",
+   "next": "2026-12-12",
+   "retry": false
   }
  },
  "usage": {
   "date": "2026-12-11",
-  "calls": 50
+  "calls": 75
  },
  "markets": {
   "0101": "",
