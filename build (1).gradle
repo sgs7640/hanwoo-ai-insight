@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'kr.hanwoo.insight.sgs7640'
+ compileSdk 36
+ defaultConfig { applicationId 'kr.hanwoo.insight.sgs7640'; minSdk 24; targetSdk 36; versionCode 50202; versionName '5.2.2' }
+}
