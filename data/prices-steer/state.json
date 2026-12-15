@@ -8,6 +8,30 @@
     "daily/20241227_20241227",
     "daily/20250104_20250104",
     "daily/20261208_20261208",
+    "monthly/20220101_20220131",
+    "monthly/20220201_20220228",
+    "monthly/20220301_20220331",
+    "monthly/20220401_20220430",
+    "monthly/20220501_20220531",
+    "monthly/20220601_20220630",
+    "monthly/20220701_20220731",
+    "monthly/20220801_20220831",
+    "monthly/20220901_20220930",
+    "monthly/20221001_20221031",
+    "monthly/20221101_20221130",
+    "monthly/20221201_20221231",
+    "monthly/20230101_20230131",
+    "monthly/20230201_20230228",
+    "monthly/20230301_20230331",
+    "monthly/20230401_20230430",
+    "monthly/20230501_20230531",
+    "monthly/20230601_20230630",
+    "monthly/20230701_20230731",
+    "monthly/20230801_20230831",
+    "monthly/20230901_20230930",
+    "monthly/20231001_20231031",
+    "monthly/20231101_20231130",
+    "monthly/20231201_20231231",
     "monthly/20240101_20240131",
     "monthly/20240201_20240229",
     "monthly/20240301_20240331",
@@ -45,6 +69,11 @@
     "monthly/20261001_20261031",
     "monthly/20261101_20261130",
     "monthly/20261201_20261214",
+    "monthly/20261201_20261215",
+    "weekly/20260810_20260816",
+    "weekly/20260817_20260823",
+    "weekly/20260824_20260830",
+    "weekly/20260831_20260906",
     "weekly/20260907_20260913",
     "weekly/20260914_20260920",
     "weekly/20261005_20261011",
@@ -53,6 +82,9 @@
     "weekly/20261109_20261115",
     "weekly/20261130_20261206",
     "weekly/20261207_20261213",
+    "yearly/20040101_20041231",
+    "yearly/20050101_20051231",
+    "yearly/20060101_20061231",
     "yearly/20070101_20071231",
     "yearly/20080101_20081231",
     "yearly/20090101_20091231",
@@ -73,44 +105,45 @@
     "yearly/20240101_20241231",
     "yearly/20241215_20241231",
     "yearly/20250101_20251231",
-    "yearly/20260101_20261214"
+    "yearly/20260101_20261214",
+    "yearly/20260101_20261215"
   ],
-  "last_refresh": "2026-12-15",
+  "last_refresh": "2026-12-16",
   "api_usage": {
-    "date": "2026-12-15",
-    "calls": 100
+    "date": "2026-12-16",
+    "calls": 50
   },
   "deferred": {},
   "pending": {
     "daily/20261209_20261209": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "daily/20261210_20261210": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "daily/20261211_20261211": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "daily/20261212_20261212": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "daily/20261213_20261213": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "daily/20261214_20261214": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "daily/20241215_20241215": {
       "reason": "missing_price",
@@ -194,33 +227,58 @@
     },
     "weekly/20261123_20261129": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "weekly/20261116_20261122": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "weekly/20261019_20261025": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "weekly/20261012_20261018": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "weekly/20260928_20261004": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-15"
+      "attempts": 2,
+      "last_retry": "2026-12-16"
     },
     "weekly/20260921_20260927": {
       "reason": "missing_price",
+      "attempts": 2,
+      "last_retry": "2026-12-16"
+    },
+    "daily/20261215_20261215": {
+      "reason": "missing_price",
       "attempts": 1,
-      "last_retry": "2026-12-15"
+      "last_retry": "2026-12-16"
+    },
+    "yearly/20030101_20031231": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-16"
+    },
+    "yearly/20020101_20021231": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-16"
+    },
+    "yearly/20010101_20011231": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-16"
+    },
+    "yearly/20000101_20001231": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-16"
     }
   }
 }
