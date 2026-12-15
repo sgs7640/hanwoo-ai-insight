@@ -1,4 +1,4 @@
-# Version 1.5.0
+# Version 1.5.1
 name: Hanwoo Steer Price Collection
 on:
   schedule:
@@ -171,14 +171,14 @@ jobs:
           # Add full calendar months and completed Monday-Sunday weeks.
           month_start=(latest.replace(day=1)-timedelta(days=1)).replace(day=1)
           monthly=[]
-          for _ in range(35):
+          for _ in range(59):
               monthly.append(('monthly',month_start,date(month_start.year,month_start.month,calendar.monthrange(month_start.year,month_start.month)[1])))
               month_start=(month_start-timedelta(days=1)).replace(day=1)
           monthly.insert(0,('monthly',latest.replace(day=1),latest))
           sunday=latest-timedelta(days=(latest.weekday()+1)%7)
-          weekly=[('weekly',sunday-timedelta(days=6+7*i),sunday-timedelta(days=7*i)) for i in range(52)]
-          yearly=[('yearly',date(y,1,1),min(latest,date(y,12,31))) for y in range(latest.year,latest.year-5,-1)]
-          priority=monthly+weekly+yearly
+          weekly=[('weekly',sunday-timedelta(days=6+7*i),sunday-timedelta(days=7*i)) for i in range(104)]
+          yearly=[('yearly',date(y,1,1),min(latest,date(y,12,31))) for y in range(latest.year,1999,-1)]
+          priority=yearly+monthly+weekly
           all_tasks=list(dict.fromkeys(priority+historical+extension+refresh))
           new=[task(t) for t in all_tasks if task_id(t) not in done and task_id(t) not in pending and task_id(t) not in deferred]
           retry=[task(t) for t in all_tasks if task_id(t) in pending and pending[task_id(t)].get('last_retry')!=quota_day]
@@ -189,7 +189,7 @@ jobs:
           elif mode in ('backfill','auto'):
               # Prefer new monthly/weekly windows over retries of incomplete daily data.
               candidates=list(dict.fromkeys(new+retry))
-              rank={'monthly':0,'weekly':1,'yearly':2,'daily':3}
+              rank={'yearly':0,'monthly':1,'weekly':2,'daily':3}
               candidates.sort(key=lambda t:(rank[t[0]],-t[1].toordinal()))
               selected=(fresh if mode=='auto' else [])+candidates
           selected=list({t[3]:t for t in selected}.values())[:100]
@@ -251,10 +251,13 @@ jobs:
           held=sum(task_id(t) in deferred for t in historical)
           summary=f'Historical: {complete}/{total} ({100*complete/total:.1f}%); deferred: {held}; pending: {len(pending)}; API calls: {run_calls}; today: {calls}/{daily_limit}'
           print(summary)
-          for kind in ('monthly','weekly','yearly'):
+          progress=[]
+          for kind in ('yearly','monthly','weekly'):
               targets=[t for t in priority if t[0]==kind]
-              print('PRIORITY',kind,sum(task_id(t) in done for t in targets),'/',len(targets))
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('## Hanwoo V1.5.0\n'+summary+'\n')
+              line=f'{kind}: {sum(task_id(t) in done for t in targets)}/{len(targets)}; deferred: {sum(task_id(t) in deferred for t in targets)}'
+              progress.append(line)
+              print('PRIORITY',line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('## Hanwoo V1.5.1\n'+summary+'\n\n'+'\n\n'.join(progress)+'\n')
           if fatal:
               Path(os.environ['RUNNER_TEMP'],'hanwoo-fatal').touch()
           PY
