@@ -563,53 +563,53 @@
     },
     "daily/20250510_20250510": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250511_20250511": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250512_20250512": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250517_20250517": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250518_20250518": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250519_20250519": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250524_20250524": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250525_20250525": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250526_20250526": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250531_20250531": {
       "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-10"
+      "attempts": 2,
+      "last_retry": "2026-12-15"
     },
     "daily/20250601_20250601": {
       "reason": "missing_price",
@@ -1880,7 +1880,7 @@
   "last_refresh": "2026-12-15",
   "api_usage": {
     "date": "2026-12-15",
-    "calls": 29
+    "calls": 39
   },
   "deferred": {
     "daily/20241214_20241214": {
