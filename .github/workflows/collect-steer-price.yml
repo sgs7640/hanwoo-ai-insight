@@ -1,6 +1,8 @@
-# Version 1.4.1
+# Version 1.5.0
 name: Hanwoo Steer Price Collection
 on:
+  schedule:
+    - cron: "17 20 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -29,6 +31,7 @@ jobs:
           API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           MODE: ${{ inputs.mode || 'auto' }}
           ALLOW_HTTP: ${{ vars.HANWOO_ALLOW_HTTP == 'true' || inputs.allow_http == true }}
+          RUN_LIMIT: ${{ vars.HANWOO_STEER_RUN_LIMIT || '30' }}
           DAILY_LIMIT: ${{ vars.HANWOO_STEER_DAILY_LIMIT || '30' }}
         run: |
           python3 - <<'PY'
@@ -83,7 +86,8 @@ jobs:
           quota_day=today.isoformat()
           usage=state.get('api_usage',{})
           calls=int(usage.get('calls',0)) if usage.get('date')==quota_day else 0
-          daily_limit=int(os.environ['DAILY_LIMIT'])
+          daily_limit=max(1,int(os.environ['DAILY_LIMIT']))
+          run_limit=max(1,int(os.environ['RUN_LIMIT']))
           run_calls=0
           deadline=time.monotonic()+1800
           def fetch(a,b):
@@ -91,7 +95,7 @@ jobs:
               params={'ServiceKey':key,'startYmd':fmt(a),'endYmd':fmt(b),'breedCd':'024001','sexCd':'025003','qgradeYn':'N','defectIncludeYn':'Y'}
               url='http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle?'+urlencode(params)
               for attempt in range(3):
-                  if calls>=daily_limit or run_calls>=30 or time.monotonic()>deadline: raise BudgetStop()
+                  if calls>=daily_limit or run_calls>=run_limit or time.monotonic()>deadline: raise BudgetStop()
                   calls+=1; run_calls+=1
                   p=subprocess.run(['curl','-4','--http1.1','-s','--fail','--connect-timeout','10','--max-time','30',url],capture_output=True)
                   if p.returncode==0: break
@@ -164,14 +168,30 @@ jobs:
           while d<=latest:
               refresh += [('monthly',d.replace(day=1),min(latest,date(d.year,d.month,calendar.monthrange(d.year,d.month)[1]))),('yearly',date(d.year,1,1),min(latest,date(d.year,12,31)))]
               d+=timedelta(days=1)
-          all_tasks=list(dict.fromkeys(historical+extension+refresh))
+          # Add full calendar months and completed Monday-Sunday weeks.
+          month_start=(latest.replace(day=1)-timedelta(days=1)).replace(day=1)
+          monthly=[]
+          for _ in range(35):
+              monthly.append(('monthly',month_start,date(month_start.year,month_start.month,calendar.monthrange(month_start.year,month_start.month)[1])))
+              month_start=(month_start-timedelta(days=1)).replace(day=1)
+          monthly.insert(0,('monthly',latest.replace(day=1),latest))
+          sunday=latest-timedelta(days=(latest.weekday()+1)%7)
+          weekly=[('weekly',sunday-timedelta(days=6+7*i),sunday-timedelta(days=7*i)) for i in range(52)]
+          yearly=[('yearly',date(y,1,1),min(latest,date(y,12,31))) for y in range(latest.year,latest.year-5,-1)]
+          priority=monthly+weekly+yearly
+          all_tasks=list(dict.fromkeys(priority+historical+extension+refresh))
           new=[task(t) for t in all_tasks if task_id(t) not in done and task_id(t) not in pending and task_id(t) not in deferred]
           retry=[task(t) for t in all_tasks if task_id(t) in pending and pending[task_id(t)].get('last_retry')!=quota_day]
           # Refresh at most once per day, prioritising the latest seven days.
           fresh=[task(t) for t in list(dict.fromkeys(refresh[:11])) if state.get('last_refresh')!=quota_day and task_id(t) not in deferred]
+          fresh.sort(key=lambda t: {'monthly':0,'yearly':1,'daily':2}[t[0]])
           if mode=='refresh': selected=[task(t) for t in dict.fromkeys(refresh[:11])]
-          elif mode=='backfill': selected=retry[:10]+new
-          else: selected=fresh+retry[:10]+new
+          elif mode in ('backfill','auto'):
+              # Prefer new monthly/weekly windows over retries of incomplete daily data.
+              candidates=list(dict.fromkeys(new+retry))
+              rank={'monthly':0,'weekly':1,'yearly':2,'daily':3}
+              candidates.sort(key=lambda t:(rank[t[0]],-t[1].toordinal()))
+              selected=(fresh if mode=='auto' else [])+candidates
           selected=list({t[3]:t for t in selected}.values())[:100]
           refreshed=set()
           fatal=False
@@ -216,7 +236,7 @@ jobs:
           folder.mkdir(parents=True,exist_ok=True)
           state['done']=sorted(done)
           statefile.write_text(json.dumps(state,indent=2))
-          for kind in ('daily','monthly','yearly'):
+          for kind in ('daily','monthly','yearly','weekly'):
               with (folder/(kind+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
                   w=csv.writer(f); w.writerow(['start','end','grade_code','grade_name','sex_code','sex_name','market_code','price','count','grade_type','breed_code','breed_name'])
                   for p in sorted((folder/kind).glob('*.json')):
@@ -231,7 +251,10 @@ jobs:
           held=sum(task_id(t) in deferred for t in historical)
           summary=f'Historical: {complete}/{total} ({100*complete/total:.1f}%); deferred: {held}; pending: {len(pending)}; API calls: {run_calls}; today: {calls}/{daily_limit}'
           print(summary)
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('## Hanwoo V1.4.1\n'+summary+'\n')
+          for kind in ('monthly','weekly','yearly'):
+              targets=[t for t in priority if t[0]==kind]
+              print('PRIORITY',kind,sum(task_id(t) in done for t in targets),'/',len(targets))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('## Hanwoo V1.5.0\n'+summary+'\n')
           if fatal:
               Path(os.environ['RUNNER_TEMP'],'hanwoo-fatal').touch()
           PY
