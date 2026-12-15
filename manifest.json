@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "한우 AI 인사이트",
-  "short_name": "한우 AI 인사이트",
+  "name": "한우플러스",
+  "short_name": "한우플러스",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f5f2",
-  "theme_color": "#087F65",
+  "theme_color": "#063d25",
   "icons": [
     {
       "src": "icon-192.png",
