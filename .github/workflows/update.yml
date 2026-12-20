@@ -1,6 +1,18 @@
 name: Hanwoo Auto Update
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.json'
+      - 'media.json'
+      - 'icon-*.png'
+      - 'sidonhansi.png'
+      - 'app_icon.png'
+      - '.github/workflows/update.yml'
   schedule:
     - cron: '0 3,9,21 * * *'
 permissions:
@@ -85,6 +97,34 @@ jobs:
           Path('public').mkdir(exist_ok=True)
           Path('public/index.html').write_text(html,encoding='utf-8')
           PY
+      - name: Stage web assets and public market data
+        run: |
+          python - <<'PY_STAGE'
+          from pathlib import Path
+          import shutil
+
+          public = Path('public')
+          required = ('sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'sidonhansi.png')
+          optional = ('media.json', 'app_icon.png')
+          for name in required:
+              source = Path(name)
+              if not source.is_file():
+                  raise FileNotFoundError(f'Required web asset missing: {name}')
+              shutil.copy2(source, public / name)
+          for name in optional:
+              source = Path(name)
+              if source.is_file():
+                  shutil.copy2(source, public / name)
+
+          for directory in ('data/prices', 'data/prices-steer', 'data/grades'):
+              root = Path(directory)
+              for source in root.rglob('*'):
+                  if source.is_file() and not source.is_symlink() and source.suffix.lower() in ('.csv', '.json'):
+                      target = public / source
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(source, target)
+          print('Prepared app assets and public statistical datasets.')
+          PY_STAGE
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
