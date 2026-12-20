@@ -449,6 +449,7 @@
     "monthly/20261201_20261216",
     "monthly/20261201_20261217",
     "monthly/20261201_20261218",
+    "monthly/20261201_20261219",
     "yearly/20241210_20241231",
     "yearly/20250101_20251231",
     "yearly/20260101_20261209",
@@ -460,7 +461,8 @@
     "yearly/20260101_20261215",
     "yearly/20260101_20261216",
     "yearly/20260101_20261217",
-    "yearly/20260101_20261218"
+    "yearly/20260101_20261218",
+    "yearly/20260101_20261219"
   ],
   "pending": {
     "daily/20261205_20261205": {
@@ -473,55 +475,15 @@
       "attempts": 4,
       "last_retry": "2026-12-13"
     },
-    "daily/20250622_20250622": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-19"
-    },
-    "daily/20250623_20250623": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-19"
-    },
-    "daily/20250628_20250628": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-19"
-    },
-    "daily/20250629_20250629": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-19"
-    },
-    "daily/20250630_20250630": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-19"
-    },
-    "daily/20250705_20250705": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-19"
-    },
-    "daily/20250706_20250706": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-19"
-    },
-    "daily/20250707_20250707": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-19"
-    },
     "daily/20250712_20250712": {
       "reason": "missing_price",
-      "attempts": 3,
-      "last_retry": "2026-12-19"
+      "attempts": 4,
+      "last_retry": "2026-12-20"
     },
     "daily/20250713_20250713": {
       "reason": "missing_price",
-      "attempts": 3,
-      "last_retry": "2026-12-19"
+      "attempts": 4,
+      "last_retry": "2026-12-20"
     },
     "daily/20250714_20250714": {
       "reason": "missing_price",
@@ -1672,12 +1634,17 @@
       "reason": "missing_price",
       "attempts": 1,
       "last_retry": "2026-12-11"
+    },
+    "daily/20261219_20261219": {
+      "reason": "missing_price",
+      "attempts": 1,
+      "last_retry": "2026-12-20"
     }
   },
-  "last_refresh": "2026-12-19",
+  "last_refresh": "2026-12-20",
   "api_usage": {
-    "date": "2026-12-19",
-    "calls": 47
+    "date": "2026-12-20",
+    "calls": 17
   },
   "deferred": {
     "daily/20241214_20241214": {
@@ -2099,6 +2066,46 @@
       "reason": "missing_price",
       "attempts": 5,
       "last_retry": "2026-12-19"
+    },
+    "daily/20250622_20250622": {
+      "reason": "missing_price",
+      "attempts": 5,
+      "last_retry": "2026-12-20"
+    },
+    "daily/20250623_20250623": {
+      "reason": "missing_price",
+      "attempts": 5,
+      "last_retry": "2026-12-20"
+    },
+    "daily/20250628_20250628": {
+      "reason": "missing_price",
+      "attempts": 5,
+      "last_retry": "2026-12-20"
+    },
+    "daily/20250629_20250629": {
+      "reason": "missing_price",
+      "attempts": 5,
+      "last_retry": "2026-12-20"
+    },
+    "daily/20250630_20250630": {
+      "reason": "missing_price",
+      "attempts": 5,
+      "last_retry": "2026-12-20"
+    },
+    "daily/20250705_20250705": {
+      "reason": "missing_price",
+      "attempts": 5,
+      "last_retry": "2026-12-20"
+    },
+    "daily/20250706_20250706": {
+      "reason": "missing_price",
+      "attempts": 5,
+      "last_retry": "2026-12-20"
+    },
+    "daily/20250707_20250707": {
+      "reason": "missing_price",
+      "attempts": 5,
+      "last_retry": "2026-12-20"
     }
   }
 }
