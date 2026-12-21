@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "date": "2026-12-20",
+      "part": "등심",
+      "grade": "1등급",
+      "kind": "national",
+      "region": "전국",
+      "name": "전국",
+      "price": 11910,
+      "source": "https://www.ekapepia.com/v3/supplyStatus/supplyStatusDashboard.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "national",
+      "region": "전국",
+      "name": "전국",
+      "price": 16230,
+      "source": "https://www.ekapepia.com/v3/supplyStatus/supplyStatusDashboard.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "서울",
+      "name": "서울",
+      "price": 17684,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "부산",
+      "name": "부산",
+      "price": 16432,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "대구",
+      "name": "대구",
+      "price": 16723,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "인천",
+      "name": "인천",
+      "price": 18563,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "전남광주",
+      "name": "전남광주",
+      "price": 16146,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "대전",
+      "name": "대전",
+      "price": 16577,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "울산",
+      "name": "울산",
+      "price": 15433,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "세종",
+      "name": "세종",
+      "price": 15931,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "경기",
+      "name": "경기",
+      "price": 16980,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "강원",
+      "name": "강원",
+      "price": 16794,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "충북",
+      "name": "충북",
+      "price": 17503,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "충남",
+      "name": "충남",
+      "price": 16036,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "전북",
+      "name": "전북",
+      "price": 16660,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "경북",
+      "name": "경북",
+      "price": 15416,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "경남",
+      "name": "경남",
+      "price": 16392,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "region",
+      "region": "제주",
+      "name": "제주",
+      "price": 17142,
+      "source": "https://www.ekapepia.com/v4/price/consumer/periodPrice.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1++등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "대형마트",
+      "price": 26407,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1++등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "슈퍼마켓",
+      "price": 16845,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1++등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "정육점",
+      "price": 17241,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1+등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "대형마트",
+      "price": 23880,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1+등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "슈퍼마켓",
+      "price": 15493,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1+등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "정육점",
+      "price": 14737,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "대형마트",
+      "price": 22841,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "슈퍼마켓",
+      "price": 14177,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    },
+    {
+      "date": "2026-12-20",
+      "part": "안심",
+      "grade": "1등급",
+      "kind": "channel",
+      "region": "전국",
+      "name": "정육점",
+      "price": 13191,
+      "source": "https://www.ekapepia.com/v4/hereMeat/businessTypePriceInfo.do"
+    }
+  ]
+}
