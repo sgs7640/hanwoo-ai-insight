@@ -1,0 +1,47 @@
+name: Hanwoo Supply Monitor
+on:
+  workflow_dispatch:
+  schedule:
+    # 10:42 KST, after the previous day's correction window
+    - cron: '42 1 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'collect_hanwoo_monitor.py'
+      - '.github/workflows/hanwoo-monitor.yml'
+permissions:
+  contents: write
+concurrency:
+  group: hanwoo-supply-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect verified source data
+        id: collect
+        continue-on-error: true
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: python3 collect_hanwoo_monitor.py
+      - name: Commit changed validated snapshot
+        run: |
+          git add -- hanwoo-monitor.json
+          if git diff --cached --quiet; then
+            echo 'No changes to published snapshot.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update verified Hanwoo supply monitor'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Report collection failure without erasing previous data
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
