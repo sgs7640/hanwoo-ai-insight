@@ -1683,10 +1683,10 @@ document.addEventListener('wheel',e=>{let i=active();if(i<0||isIgnored(e.target)
 #v5tabs button[data-v5tab] .v51icon,#v5tabs button[data-v5tab="농가"] .hp542cow{width:28px!important;height:28px!important;flex:none}
 body[data-hp-page="유통"] #v5menu{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr}
 body[data-hp-page="유통"] #v5menu>button{min-width:0;grid-column:auto}
-body[data-hp-page="유통"] #v5menu>button[data-target="hp567forecast"]{background:#b8dec8!important;color:#0f4730!important;box-shadow:inset 0 0 0 1px #97c8ad}
-body[data-hp-page="유통"] #v5menu>button[data-target="v5trade"]{background:#165b41!important;color:#fff!important}
-body[data-hp-page="유통"] #v5menu>button[data-target="hp567forecast"] small{color:#1f5941!important}
-body[data-hp-page="유통"] #v5menu>button[data-target="v5trade"] small{color:#edf8f1!important}
+body[data-hp-page="유통"] #v5menu>button[data-target="hp567forecast"]{background:#0e746d!important;color:#fff!important;box-shadow:inset 0 0 0 1px #0a5c56}
+body[data-hp-page="유통"] #v5menu>button[data-target="v5trade"]{background:#165b41!important;color:#fff!important;box-shadow:inset 0 0 0 1px #104732}
+body[data-hp-page="유통"] #v5menu>button[data-target="hp567forecast"] small{color:#d8f5f0!important}
+body[data-hp-page="유통"] #v5menu>button[data-target="v5trade"] small{color:#dceee3!important}
 .h560nav .h560rail button[data-target="hp567forecast"]:not([aria-current="page"]){background:#dceee3!important;color:#16573c!important}
 .h560nav .h560rail button[data-target="v5trade"]:not([aria-current="page"]){background:#165b41!important;color:#fff!important}
 .h560nav .h560rail button[data-target="v5trade"][aria-current="page"]{outline:2px solid #a3ceb6;outline-offset:-2px}
@@ -2878,19 +2878,29 @@ body[data-hp-sector="유통"] main>section,body[data-hp-sector="농가"] main>se
 #hp589sectorNav [data-hp589sector="농가"][aria-pressed="true"]{background:#89541f}
 #hp589sectorNav [data-hp589sector="소비자"][aria-pressed="true"]{background:#a84c38}
 #hp589sectorNav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-/* 한우유통 서브메뉴 카드: 블루 3단계 강약 팔레트 (AI 전망·AI 컨설팅은 기존 유지) */
-body[data-hp-page="유통"] #v5menu>button[data-target="market"]{background:#1b4a94!important;color:#fff!important;box-shadow:inset 0 0 0 1px #133c7c}
-body[data-hp-page="유통"] #v5menu>button[data-target="market"] small{color:#dce9ff!important}
+/* 한우유통 서브메뉴 카드: 위→아래 4단 블루 그라데이션 + AI 포인트 컬러 */
+/* 1행 아이스 블루: 시장가격비교·유통동향 */
 body[data-hp-page="유통"] #v5menu>button[data-target="prices45"],
-body[data-hp-page="유통"] #v5menu>button[data-target="market41compare"],
-body[data-hp-page="유통"] #v5menu>button[data-target="market41"]{background:#b9d4f4!important;color:#123a6b!important;box-shadow:inset 0 0 0 1px #9dc2ec}
+body[data-hp-page="유통"] #v5menu>button[data-target="distribution"]{background:#eaf3fc!important;color:#123a5c!important;box-shadow:inset 0 0 0 1px #cce0f2}
 body[data-hp-page="유통"] #v5menu>button[data-target="prices45"] small,
+body[data-hp-page="유통"] #v5menu>button[data-target="distribution"] small{color:#2e5a78!important}
+/* 2행 중간 연블루: 통계비교·연간통계 */
+body[data-hp-page="유통"] #v5menu>button[data-target="market41compare"],
+body[data-hp-page="유통"] #v5menu>button[data-target="market41"]{background:#c4daf4!important;color:#103563!important;box-shadow:inset 0 0 0 1px #a3c4ea}
 body[data-hp-page="유통"] #v5menu>button[data-target="market41compare"] small,
 body[data-hp-page="유통"] #v5menu>button[data-target="market41"] small{color:#1b4272!important}
-body[data-hp-page="유통"] #v5menu>button[data-target="distribution"],
-body[data-hp-page="유통"] #v5menu>button[data-target="hp563distNews"]{background:#e6f2fa!important;color:#123a5c!important;box-shadow:inset 0 0 0 1px #c9e0ee}
-body[data-hp-page="유통"] #v5menu>button[data-target="distribution"] small,
-body[data-hp-page="유통"] #v5menu>button[data-target="hp563distNews"] small{color:#2e5a78!important}
+/* 3행 진한 블루: 관련뉴스(라이트 진청 #3c6eb0: 흰 글씨 4.5:1 이상 보정) / 시황(딥 네이비) */
+body[data-hp-page="유통"] #v5menu>button[data-target="hp563distNews"]{background:#3c6eb0!important;color:#fff!important;box-shadow:inset 0 0 0 1px #2e5f9c}
+body[data-hp-page="유통"] #v5menu>button[data-target="hp563distNews"] small{color:#e8f1ff!important}
+body[data-hp-page="유통"] #v5menu>button[data-target="market"]{background:#1b4a94!important;color:#fff!important;box-shadow:inset 0 0 0 1px #133c7c}
+body[data-hp-page="유통"] #v5menu>button[data-target="market"] small{color:#dce9ff!important}
+/* 4행 AI 포인트: AI 전망(틸) / AI 컨설팅(딥그린) */
+body[data-hp-page="유통"] #v5menu>button[data-target="hp567forecast"]{background:#0e746d!important;color:#fff!important;box-shadow:inset 0 0 0 1px #0a5c56}
+body[data-hp-page="유통"] #v5menu>button[data-target="hp567forecast"] small{color:#d8f5f0!important}
+body[data-hp-page="유통"] #v5menu>button[data-target="v5trade"]{background:#165b41!important;color:#fff!important;box-shadow:inset 0 0 0 1px #104732}
+body[data-hp-page="유통"] #v5menu>button[data-target="v5trade"] small{color:#dceee3!important}
+/* 홈 상단 한우유통 탭: 유통 서브메뉴 활성 탭과 같은 진청색(#3069b5)으로 통일 */
+body[data-hp-page="홈"] #v5tabs>button[data-v5tab="유통"]{background:#3069b5!important;color:#fff!important}
 /* 한우유통 가로 서브메뉴 바: 상단 위치·좌우 폭을 시장가격비교 기준(섹션 padding 12px, nav margin-top -2px → top 129.5px / x 28px / w 334px)으로 통일 */
 body[data-hp-page="detail"] #distribution>.h560nav,
 body[data-hp-page="detail"] #hp563distNews>.h560nav,
@@ -3094,6 +3104,37 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
  function compactRoles(){for(const b of $('v5tabs').querySelectorAll('button[data-v5tab]')){const key=b.dataset.v5tab;if(!outline[key])continue;b.querySelectorAll('.v521desc,small').forEach(e=>e.remove());if(!b.querySelector('[data-hp5810icon="outline"]')){b.querySelectorAll('svg,img').forEach(e=>e.remove());b.insertAdjacentHTML('beforeend','<svg class="v51icon'+(key==='농가'?' hp542cow':'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-hp5810icon="outline">'+outline[key]+'</svg>')}}}
  new MutationObserver(compactRoles).observe($('v5tabs'),{childList:true,subtree:true});
  compactRoles();apply();sync();
+})();
+</script>
+<script id="hp589swipe">
+/* 상위 4개 뷰(홈·유통·농가·소비자) 좌우 스와이프 이동 */
+(()=>{
+ const order=['홈','유통','농가','소비자'];
+ const IGNORE='input,textarea,select,canvas,svg,.h560rail,.news-rail,[data-swipe-ignore],.scroll,.x-scroll';
+ let sx=0,sy=0,st=0,tracking=false;
+ const hScroll=el=>{for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.nodeType!==1)continue;const cs=getComputedStyle(n);if(n.scrollWidth>n.clientWidth+1&&/(auto|scroll)/.test(cs.overflowX))return true}return false};
+ addEventListener('touchstart',e=>{
+  tracking=false;
+  if(e.touches.length!==1)return;
+  const page=document.body.dataset.hpPage;
+  if(!order.includes(page))return;
+  const t=e.target;
+  if(t&&t.closest&&t.closest(IGNORE))return;
+  if(t&&hScroll(t))return;
+  const p=e.touches[0];sx=p.clientX;sy=p.clientY;st=Date.now();tracking=true;
+ },{passive:true});
+ addEventListener('touchend',e=>{
+  if(!tracking)return;tracking=false;
+  const page=document.body.dataset.hpPage;
+  if(!order.includes(page))return;
+  const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+  const dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-st;
+  if(dt>=700||Math.abs(dx)<64||Math.abs(dx)<=Math.abs(dy)*1.6)return;
+  const i=order.indexOf(page),next=order[i+(dx<0?1:-1)];
+  if(!next)return;
+  if(typeof window.v5Select==='function'){window.v5Select(next);window.scrollTo({top:0})}
+ },{passive:true});
+ addEventListener('touchcancel',()=>{tracking=false},{passive:true});
 })();
 </script>
 </body></html>
