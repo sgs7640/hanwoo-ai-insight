@@ -2901,6 +2901,12 @@ body[data-hp-page="유통"] #v5menu>button[data-target="v5trade"]{background:#16
 body[data-hp-page="유통"] #v5menu>button[data-target="v5trade"] small{color:#dceee3!important}
 /* 홈 상단 한우유통 탭: 유통 서브메뉴 활성 탭과 같은 진청색(#3069b5)으로 통일 */
 body[data-hp-page="홈"] #v5tabs>button[data-v5tab="유통"]{background:#3069b5!important;color:#fff!important}
+/* 홈 상단 4탭 바: 유통·농가·소비자 서브메뉴 탭(#hp589sectorNav)과 같은 위치·폭·배경으로 고정(스와이프 전환 시 튐 제거).
+   #v5dash 흰 카드 위쪽 여백 밖으로 탭 바를 꺼내고, 흰 카드는 탭 바 6px 아래에서 시작한다. */
+body[data-hp-page="홈"] #v5dash{--hp589pad:14px;position:relative;z-index:0;background:transparent!important;margin-top:0!important;padding-top:0!important}
+body[data-hp-page="홈"] #v5dash::before{content:"";position:absolute;left:0;right:0;top:40px;bottom:0;background:#fff;border-radius:18px;z-index:-1;pointer-events:none}
+body[data-hp-page="홈"] #v5tabs{margin:0 calc(var(--hp589pad)*-1) calc(var(--hp589pad) + 6px)!important;padding:0 9px;background:#f3f5f2;border-radius:12px;overflow:hidden}
+@media(max-width:600px){body[data-hp-page="홈"] #v5dash{--hp589pad:9px}}
 /* 한우유통 가로 서브메뉴 바: 상단 위치·좌우 폭을 시장가격비교 기준(섹션 padding 12px, nav margin-top -2px → top 129.5px / x 28px / w 334px)으로 통일 */
 body[data-hp-page="detail"] #distribution>.h560nav,
 body[data-hp-page="detail"] #hp563distNews>.h560nav,
