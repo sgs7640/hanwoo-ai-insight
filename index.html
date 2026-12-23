@@ -2891,6 +2891,37 @@ body[data-hp-page="유통"] #v5menu>button[data-target="distribution"],
 body[data-hp-page="유통"] #v5menu>button[data-target="hp563distNews"]{background:#e6f2fa!important;color:#123a5c!important;box-shadow:inset 0 0 0 1px #c9e0ee}
 body[data-hp-page="유통"] #v5menu>button[data-target="distribution"] small,
 body[data-hp-page="유통"] #v5menu>button[data-target="hp563distNews"] small{color:#2e5a78!important}
+/* 한우유통 가로 서브메뉴 바: 상단 위치·좌우 폭을 시장가격비교 기준(섹션 padding 12px, nav margin-top -2px → top 129.5px / x 28px / w 334px)으로 통일 */
+body[data-hp-page="detail"] #distribution>.h560nav,
+body[data-hp-page="detail"] #hp563distNews>.h560nav,
+body[data-hp-page="detail"] #market>.h560nav{margin:-12px -10px 9px}
+body[data-hp-page="detail"] #hp567forecast>.h560nav,
+body[data-hp-page="detail"] #v5trade>.h560nav{margin:4px 2px 6px}
+@media(max-width:360px){body[data-hp-page="detail"] #hp567forecast>.h560nav,body[data-hp-page="detail"] #v5trade>.h560nav{margin:7px 5px 6px}}
+/* 한우유통 가로 서브메뉴 알약: 메뉴 카드와 같은 3단계 블루 + AI 연/딥그린 팔레트, 활성은 진한 배경+흰 글씨 */
+body[data-hp-page="detail"] .h560nav{border-color:#d3e0ef;background:#f2f6fb}
+body[data-hp-page="detail"] .h560nav .h560arrow{background:#e3ecf8!important;color:#1e528f!important}
+body[data-hp-page="detail"] .h560nav .h560rail button{font-weight:700!important;border:1px solid transparent!important}
+/* 강조 블루: 시장가격비교·시황 */
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="prices45"],
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market"]{background:#dce9ff!important;color:#123a6b!important;border-color:#a8c5ee!important}
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="prices45"][aria-current="page"],
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market"][aria-current="page"]{background:#1b4a94!important;color:#fff!important;border-color:#133c7c!important;font-weight:800!important;box-shadow:0 2px 5px rgba(19,60,124,.30)}
+/* 중간 연블루: 통계비교·연간통계 */
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market41compare"],
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market41"]{background:#cfe1f7!important;color:#123a6b!important;border-color:#9fc1e6!important}
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market41compare"][aria-current="page"],
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market41"][aria-current="page"]{background:#1e528f!important;color:#fff!important;border-color:#16416f!important;font-weight:800!important;box-shadow:0 2px 5px rgba(22,65,111,.30)}
+/* 밝은 아이스 블루: 유통동향·관련뉴스 */
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="distribution"],
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="hp563distNews"]{background:#e6f2fa!important;color:#123a5c!important;border-color:#b9d7ea!important}
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="distribution"][aria-current="page"],
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="hp563distNews"][aria-current="page"]{background:#1c5c7a!important;color:#fff!important;border-color:#144a63!important;font-weight:800!important;box-shadow:0 2px 5px rgba(20,74,99,.30)}
+/* AI 전망(연그린)·AI 컨설팅(딥그린) */
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="hp567forecast"]{background:#dceee3!important;color:#16573c!important;border-color:#b7d9c6!important}
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="hp567forecast"][aria-current="page"]{background:#16573c!important;color:#fff!important;border-color:#0f402b!important;font-weight:800!important;box-shadow:0 2px 5px rgba(15,64,43,.28)}
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="v5trade"]{background:#cfe7d9!important;color:#124a34!important;border-color:#a6ccb6!important}
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="v5trade"][aria-current="page"]{background:#165b41!important;color:#fff!important;border-color:#0f4330!important;font-weight:800!important;outline:0!important;box-shadow:0 2px 5px rgba(15,67,48,.28)}
 </style>
 <style id="hp5810homeStyle">
 body[data-hp-page="홈"] #v5tabs>button[data-v5tab]{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:34px!important;min-height:34px!important;padding:2px 3px!important}
