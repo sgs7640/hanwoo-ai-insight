@@ -2,10 +2,10 @@
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from html.parser import HTMLParser
-import json, os, re, sys, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import json, os, re, subprocess, sys, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 
 BOARD='https://www.hanwooboard.or.kr/pages/main/main.html'
-API='https://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle'
+API='http://data.ekape.or.kr/openapi-data/service/user/grade/auct/cattle'
 KST=timezone(timedelta(hours=9))
 FIELDS={
  'four_markets':(r'농협\s*4대\s*공판장\s*경락\s*마릿수',r'마리|두'),
@@ -67,6 +67,22 @@ def get(url):
         if len(raw)>4_000_000: raise ValueError('response too large')
         return raw,r.headers.get_content_charset() or 'utf-8'
 
+def get_ekape(url):
+    # data.ekape.or.kr stalls on HTTPS and on urllib connections from Actions; the working price
+    # collectors call its HTTP endpoint via curl -4 --http1.1 with retries. Never log URL or key.
+    for attempt in range(3):
+        p=subprocess.run(['curl','-4','--http1.1','-s','--fail','--connect-timeout','10','--max-time','30',url],capture_output=True)
+        if p.returncode==0:
+            if len(p.stdout)>4_000_000: raise ValueError('response too large')
+            return p.stdout
+        print('EKAPE connection attempt '+str(attempt+1)+'/3 failed: curl exit '+str(p.returncode))
+        if attempt<2: time.sleep(3*(attempt+1))
+    raise ConnectionError('EKAPE network failure: curl exit '+str(p.returncode))
+
+def error_summary(exc):
+    detail=re.sub(r'(?i)(servicekey|certkey)=[^&\s]+',r'\1=***',str(exc)).strip()
+    return type(exc).__name__+((': '+detail[:160]) if detail else '')
+
 def count_value(value):
     s=str(value or '').replace(',','').strip()
     if not re.fullmatch(r'\d+',s): raise ValueError('count unavailable')
@@ -76,7 +92,8 @@ def count_value(value):
 
 def parse_auction(raw,start,end):
     root=ET.fromstring(raw)
-    if root.findtext('.//resultCode') not in ('00','0'): raise ValueError('API result error')
+    code=(root.findtext('.//resultCode') or '').strip()
+    if code not in ('00','0'): raise ValueError('API result error'+((': resultCode '+code) if re.fullmatch(r'[0-9]{1,4}',code) else ''))
     if root.findtext('.//totalCount') and root.findtext('.//numOfRows') and int(root.findtext('.//totalCount'))>int(root.findtext('.//numOfRows')): raise ValueError('incomplete API pagination')
     si=start.strftime('%Y%m%d'); ei=end.strftime('%Y%m%d')
     rows={}
@@ -100,11 +117,12 @@ def parse_auction(raw,start,end):
 
 def fetch_count(start,end,key):
     # Omit optional sexCd for all sexes. Use documented total grade, include defects.
-    # Never transmit credentials over HTTP or print URL/exception content.
+    # The endpoint has no working HTTPS from Actions, so the key is sent to the documented HTTP
+    # endpoint exactly like the price collectors; never print the URL or exception content.
     params={'startYmd':start.strftime('%Y%m%d'),'endYmd':end.strftime('%Y%m%d'),
             'breedCd':'024001','qgradeYn':'N','defectIncludeYn':'Y','serviceKey':key,
             'numOfRows':'100','pageNo':'1'}
-    raw,_=get(API+'?'+urllib.parse.urlencode(params))
+    raw=get_ekape(API+'?'+urllib.parse.urlencode(params))
     return parse_auction(raw,start,end)
 
 def collect_daily(today,key,previous):
@@ -155,7 +173,7 @@ def main(path):
         changed=update_part(data,'board',parse_board(raw.decode(charset),now.date()),now)
         print('Hanwoo Board: '+('updated' if changed else 'unchanged'))
     except Exception as e:
-        errors.append('board');print('Hanwoo Board failed: '+type(e).__name__+'; existing valid values retained.')
+        errors.append('board');print('Hanwoo Board failed: '+error_summary(e)+'; existing valid values retained.')
     key=urllib.parse.unquote(os.environ.get('DATA_GO_KR_API_KEY','').strip())
     if not key: errors.append('api_key'); print('DATA_GO_KR_API_KEY missing; existing national data retained.')
     else:
@@ -164,13 +182,13 @@ def main(path):
             changed=update_part(data,'daily',collect_daily(today,key,data.get('daily')),now)
             print('EKAPE daily: '+('updated' if changed else 'unchanged'))
         except Exception as e:
-            errors.append('daily');print('EKAPE daily failed: '+type(e).__name__+'; existing valid values retained.')
+            errors.append('daily');print('EKAPE daily failed: '+error_summary(e)+'; existing valid values retained.')
         if 'daily' not in errors:
             try:
                 changed=update_part(data,'monthly',collect_monthly(today,key),now)
                 print('EKAPE monthly: '+('updated' if changed else 'unchanged'))
             except Exception as e:
-                errors.append('monthly');print('EKAPE monthly failed: '+type(e).__name__+'; existing valid values retained.')
+                errors.append('monthly');print('EKAPE monthly failed: '+error_summary(e)+'; existing valid values retained.')
     encoded=json.dumps(data,ensure_ascii=False,indent=2)+'\n'
     if encoded!=path.read_text(encoding='utf-8'):
         tmp=path.with_suffix('.tmp');tmp.write_text(encoded,encoding='utf-8');tmp.replace(path)
