@@ -2878,16 +2878,16 @@ body[data-hp-sector="유통"] main>section,body[data-hp-sector="농가"] main>se
 #hp589sectorNav [data-hp589sector="농가"][aria-pressed="true"]{background:#89541f}
 #hp589sectorNav [data-hp589sector="소비자"][aria-pressed="true"]{background:#a84c38}
 #hp589sectorNav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-/* 한우유통 서브메뉴 카드: 왼쪽 열 = 3단 세이지/민트/진한 그린, 오른쪽 열 = 3단 아이스/연/진블루 + AI 포인트 컬러 */
-/* 왼쪽 1행 세이지 그린: 시장가격비교 */
-body[data-hp-page="유통"] #v5menu>button[data-target="prices45"]{background:#e6f3ec!important;color:#164a35!important;box-shadow:inset 0 0 0 1px #c6e0d2}
+/* 한우유통 서브메뉴 카드: 왼쪽 열 = 3단 밝은 그린(연세이지→세이지→밝은 그린, 어두운 글씨) / 오른쪽 열 = 3단 아이스/연/진블루 + AI 포인트 컬러 */
+/* 왼쪽 1행 연세이지 그린: 시장가격비교 (제목 9.31:1 / 설명 6.39:1) */
+body[data-hp-page="유통"] #v5menu>button[data-target="prices45"]{background:#eef7f2!important;color:#164a35!important;box-shadow:inset 0 0 0 1px #cde5d8}
 body[data-hp-page="유통"] #v5menu>button[data-target="prices45"] small{color:#2f634c!important}
-/* 왼쪽 2행 민트 그린: 통계비교 */
-body[data-hp-page="유통"] #v5menu>button[data-target="market41compare"]{background:#b9e0cc!important;color:#0f442e!important;box-shadow:inset 0 0 0 1px #93c8ad}
+/* 왼쪽 2행 세이지 그린: 통계비교 (제목 8.56:1 / 설명 6.30:1) */
+body[data-hp-page="유통"] #v5menu>button[data-target="market41compare"]{background:#cde8da!important;color:#0f442e!important;box-shadow:inset 0 0 0 1px #a8d4bc}
 body[data-hp-page="유통"] #v5menu>button[data-target="market41compare"] small{color:#1f5941!important}
-/* 왼쪽 3행 진한 그린: 시황 */
-body[data-hp-page="유통"] #v5menu>button[data-target="market"]{background:#1e6b4c!important;color:#fff!important;box-shadow:inset 0 0 0 1px #15533a}
-body[data-hp-page="유통"] #v5menu>button[data-target="market"] small{color:#dcf2e6!important}
+/* 왼쪽 3행 밝은 그린: 시황 (제목 6.81:1 / 설명 5.36:1 — 바로 아래 AI 전망 #0e746d 진한 틸과 확실히 구분) */
+body[data-hp-page="유통"] #v5menu>button[data-target="market"]{background:#8fd0b2!important;color:#0b3e2a!important;box-shadow:inset 0 0 0 1px #6bb996}
+body[data-hp-page="유통"] #v5menu>button[data-target="market"] small{color:#164f38!important}
 /* 오른쪽 1행 아이스 블루: 유통동향 */
 body[data-hp-page="유통"] #v5menu>button[data-target="distribution"]{background:#eaf3fc!important;color:#123a5c!important;box-shadow:inset 0 0 0 1px #cce0f2}
 body[data-hp-page="유통"] #v5menu>button[data-target="distribution"] small{color:#2e5a78!important}
@@ -2921,14 +2921,14 @@ body[data-hp-page="detail"] #v5trade>.h560nav{margin:4px 2px 6px}
 body[data-hp-page="detail"] .h560nav{border-color:#d3e0ef;background:#f2f6fb}
 body[data-hp-page="detail"] .h560nav .h560arrow{background:#e3ecf8!important;color:#1e528f!important}
 body[data-hp-page="detail"] .h560nav .h560rail button{font-weight:700!important;border:1px solid transparent!important}
-/* 왼쪽 1행 세이지 그린: 시장가격비교 */
-body[data-hp-page="detail"] .h560nav .h560rail button[data-target="prices45"]{background:#e6f3ec!important;color:#164a35!important;border-color:#c6e0d2!important}
+/* 왼쪽 1행 연세이지 그린: 시장가격비교 (비활성 = 카드와 동일 #eef7f2) */
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="prices45"]{background:#eef7f2!important;color:#164a35!important;border-color:#cde5d8!important}
 body[data-hp-page="detail"] .h560nav .h560rail button[data-target="prices45"][aria-current="page"]{background:#2b7a58!important;color:#fff!important;border-color:#1d5a3e!important;font-weight:800!important;box-shadow:0 2px 5px rgba(29,90,62,.30)}
-/* 왼쪽 2행 민트 그린: 통계비교 */
-body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market41compare"]{background:#b9e0cc!important;color:#0f442e!important;border-color:#93c8ad!important}
+/* 왼쪽 2행 세이지 그린: 통계비교 (비활성 = 카드와 동일 #cde8da) */
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market41compare"]{background:#cde8da!important;color:#0f442e!important;border-color:#a8d4bc!important}
 body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market41compare"][aria-current="page"]{background:#1f6a4b!important;color:#fff!important;border-color:#154d36!important;font-weight:800!important;box-shadow:0 2px 5px rgba(21,77,54,.30)}
-/* 왼쪽 3행 그린: 시황 */
-body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market"]{background:#d3ebdf!important;color:#164a35!important;border-color:#a4d1ba!important}
+/* 왼쪽 3행 밝은 그린: 시황 (비활성 = 카드와 동일 #8fd0b2, 활성은 진한 그린 #1e6b4c) */
+body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market"]{background:#8fd0b2!important;color:#0b3e2a!important;border-color:#6bb996!important}
 body[data-hp-page="detail"] .h560nav .h560rail button[data-target="market"][aria-current="page"]{background:#1e6b4c!important;color:#fff!important;border-color:#15533a!important;font-weight:800!important;box-shadow:0 2px 5px rgba(21,83,58,.30)}
 /* 오른쪽 1행 아이스 블루: 유통동향 */
 body[data-hp-page="detail"] .h560nav .h560rail button[data-target="distribution"]{background:#eaf3fc!important;color:#123a5c!important;border-color:#cce0f2!important}
