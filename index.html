@@ -3082,6 +3082,25 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
 .v52cards.hp5813-cols2 #hp579CompareLegend{grid-template-columns:1fr!important}
 .v52cards.hp5813-cols2 #hp579CompareLegend .hp579legendRow{grid-template-columns:5px minmax(0,1fr) auto!important}
 .v52cards.hp5813-cols2 #hp579CompareLegend .hp579legendRow>strong{font-size:8px!important}
+/* 2열 반폭에서 가독성이 떨어지는 카드(가격동향·핵심지표·시장별 가격비교)는 요약형으로 표시하고 누르면 자세히 보기 */
+[data-hp5811-card]>.hp5813Summary{display:none}
+.v52cards.hp5813-cols2 [data-hp5811-card].hp5813SummaryCard>:not(.hp5813Summary){display:none!important}
+.v52cards.hp5813-cols2 [data-hp5811-card].hp5813SummaryCard>.hp5813Summary{display:flex;flex-direction:column;gap:4px;min-width:0;width:100%;grid-column:1/-1;cursor:pointer;text-align:left;color:inherit}
+.hp5813Summary .hp5813SumTitle{font-size:14px;font-weight:800;line-height:1.2;color:#155239;word-break:keep-all}
+.hp5813Summary .hp5813SumValue{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;font-size:19px;font-weight:850;line-height:1.12;color:#174b89;font-variant-numeric:tabular-nums}
+.hp5813Summary .hp5813SumValue small{font-size:10px;font-weight:650;color:#3a6496}
+.hp5813Summary .hp5813SumSub{font-size:9.5px;line-height:1.28;color:#4e6659;overflow-wrap:anywhere}
+.hp5813Summary .hp5813SumChange{font-size:10px;font-weight:750;line-height:1.2}
+.hp5813Summary .hp5813SumChange.down{color:#245fb4}.hp5813Summary .hp5813SumChange.up{color:#a72428}
+.hp5813Summary .hp5813SumRows{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hp5813SumRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 4px;align-items:baseline;border-top:1px solid #dbe7df;padding-top:3px;min-width:0}
+.hp5813SumRow>span{font-size:9px;font-weight:700;color:#446055;overflow-wrap:anywhere;line-height:1.2}
+.hp5813SumRow>strong{font-size:13px;font-weight:800;color:#174d38;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
+.hp5813SumRow>strong small{display:inline!important;font-size:8.5px;font-weight:600}
+.hp5813SumRow>em{grid-column:1/-1;font-style:normal;font-size:8.5px;font-weight:700;line-height:1.2}
+.hp5813SumRow>em.down{color:#245fb4}.hp5813SumRow>em.up{color:#a72428}
+.hp5813Summary .hp5813SumMore{margin-top:2px;font-size:9.5px;font-weight:750;color:#1e6b4c;text-align:right}
+.hp5813Summary:focus-visible{outline:2px solid #2b7a58;outline-offset:2px;border-radius:6px}
 </style>
 <dialog id="hp5810Settings" aria-labelledby="hp5810SettingsTitle">
 <div class="hp5810Header"><h2 id="hp5810SettingsTitle">홈 화면 표시 설정</h2><form method="dialog"><button class="hp5810Action">닫기</button></form></div>
@@ -3173,6 +3192,72 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
    const resize=make('button','↕ 100%');resize.type='button';resize.className='hp5813Resize';resize.dataset.swipeIgnore='';resize.setAttribute('aria-label',titles[key]+' 세로 크기 조절 · 위아래로 끌기');resize.setAttribute('aria-valuemin','0');resize.setAttribute('aria-valuemax','100');resize.setAttribute('aria-valuenow','100');
    wrap.append(drag,resize);wrapOf[key]=wrap;dragOf[key]=drag;resizeOf[key]=resize;
  }
+ /* 2열 반폭 요약 카드: 대표값 + 자세히 보기(기존 상세 모달/화면으로 연결) */
+ const summaryOf={};
+ for(const key of ['price','supply','farmMarket']){
+   const node=nodes[key],sum=make('div');sum.className='hp5813Summary';sum.dataset.hp5813Summary=key;sum.setAttribute('role','button');sum.tabIndex=0;sum.setAttribute('aria-label',titles[key]+' 요약 · 눌러서 자세히 보기');
+   if(key==='price')sum.innerHTML='<div class="hp5813SumTitle">가격동향</div><div class="hp5813SumValue" data-s="price"></div><div class="hp5813SumSub" data-s="sub"></div><div class="hp5813SumChange" data-s="change"></div><div class="hp5813SumSub" data-s="date"></div><div class="hp5813SumMore">가격 상세분석 ›</div>';
+   else if(key==='supply')sum.innerHTML='<div class="hp5813SumTitle">핵심지표</div><div class="hp5813SumRows" data-s="rows"></div><div class="hp5813SumMore">9개 지표 전체 보기 ›</div>';
+   else sum.innerHTML='<div class="hp5813SumTitle">시장별 가격비교</div><div class="hp5813SumSub" data-s="sub"></div><div class="hp5813SumRows" data-s="rows"></div><div class="hp5813SumMore">조건 비교 ›</div>';
+   sum.addEventListener('click',()=>{
+     if(editing)return;
+     if(key==='price')$('v52open').click();
+     else if(key==='supply')supply.querySelector('.hp5810Header .hp5810Action').click();
+     else farmMarket.querySelector('.hp5810Header .hp5810Action').click();
+   });
+   sum.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sum.click()}});
+   node.classList.add('hp5813SummaryCard');node.append(sum);summaryOf[key]=sum;
+ }
+ let summaryBusy=false;
+ function updateSummaries(){
+   if(summaryBusy)return;summaryBusy=true;
+   try{
+     const price=summaryOf.price;
+     if(price){
+       const val=$('v538price'),label=$('v53homeLabel'),beneath=$('hp5810GraphBeneath'),meta=$('v52meta');
+       const vq=price.querySelector('[data-s="price"]');vq.replaceChildren();
+       const m=(val?.textContent||'').trim().match(/^([\d,]+)\s*(.*)$/);
+       if(m){vq.append(document.createTextNode(m[1]+' '));vq.append(make('small',m[2]||'원/kg'))}else vq.textContent='확인 중';
+       price.querySelector('[data-s="sub"]').textContent=(label?.textContent||'').trim();
+       const ch=price.querySelector('[data-s="change"]');
+       const cm=(meta?.textContent||'').match(/전월\s*대비\s*([+-]?[\d.]+%)/);
+       if(cm){const num=parseFloat(cm[1]);ch.textContent='전월 대비 '+(num>=0?'▲ +':'▼ ')+cm[1].replace('+','');ch.className='hp5813SumChange '+(num>=0?'up':'down')}
+       else{ch.textContent='';ch.className='hp5813SumChange'}
+       price.querySelector('[data-s="date"]').textContent=(beneath?.textContent||'').trim();
+     }
+     const supplySum=summaryOf.supply;
+     if(supplySum){
+       const rows=supplySum.querySelector('[data-s="rows"]');
+       const tiles=[...homeGrid.querySelectorAll('.hp563stat')].slice(0,3);
+       rows.replaceChildren(...tiles.map(tile=>{
+         const row=make('div');row.className='hp5813SumRow';
+         const label=make('span',tile.querySelector('small')?.textContent||'');
+         const val=tile.querySelector('.hp563value'),strong=make('strong');
+         if(val){strong.append(document.createTextNode(val.querySelector('strong')?.textContent||''));const u=val.querySelector('span')?.textContent;if(u)strong.append(make('small',' '+u))}
+         const date=tile.querySelector('.hp563date'),em=make('em');
+         if(date){em.textContent=[...date.children].map(c=>c.textContent.trim()).filter(Boolean).join(' ')||date.textContent.trim();if(date.querySelector('.h560down,.down,.neg'))em.className='down';else if(date.querySelector('.h560up,.up,.pos'))em.className='up'}
+         row.append(label,strong,em);return row;
+       }));
+     }
+     const farmSum=summaryOf.farmMarket;
+     if(farmSum){
+       const note=$('hp5812MarketBasis'),dm=(note?.textContent||'').match(/20\d\d-\d\d-\d\d~20\d\d-\d\d-\d\d/);
+       farmSum.querySelector('[data-s="sub"]').textContent=dm?('한우 거세 · '+dm[0]):(note?.textContent||'').trim();
+       const rows=farmSum.querySelector('[data-s="rows"]');
+       const trs=[...farmBody.querySelectorAll('tr')].slice(0,3);
+       rows.replaceChildren(...trs.map(tr=>{
+         const cells=[...tr.children].map(c=>c.textContent.trim());
+         const row=make('div');row.className='hp5813SumRow';
+         const label=make('span',cells[0]||''),strong=make('strong');
+         strong.append(document.createTextNode((cells[1]||'')+' '));strong.append(make('small','원/kg'));
+         const em=make('em');em.textContent=cells[2]?('거래 '+cells[2]+'두'):'';
+         row.append(label,strong,em);return row;
+       }));
+     }
+   }finally{summaryBusy=false}
+ }
+ const summaryMo=new MutationObserver(()=>updateSummaries());
+ [homeGrid,farmBody,farmNote,$('v538price'),$('v52meta'),$('v53homeLabel'),$('hp5810GraphBeneath')].forEach(e=>{if(e)summaryMo.observe(e,{childList:true,subtree:true,characterData:true})});
  const toolbar=make('div');toolbar.id='hp5813Toolbar';
  const editToggle=make('button','↕ 순서·크기 변경');editToggle.type='button';editToggle.id='hp5813EditToggle';editToggle.setAttribute('aria-label','홈 카드 순서와 크기 편집 켜기');editToggle.setAttribute('aria-expanded','false');
  const editBar=make('div');editBar.id='hp5813EditBar';
@@ -3265,7 +3350,7 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
    colBtn2.disabled=n<3;colBtn1.disabled=false;
    hint.textContent='카드 우측 상단 ⠿를 위아래로 끌어 순서를 바꾸고, 카드 하단 ↕ 핸들을 위아래로 끌어 세로 크기를 조절하세요.'+(n<3?' 1열/2열은 표시 카드가 3개 이상일 때 선택할 수 있습니다 (현재 '+n+'개).':'');
    layoutBtns.forEach(b=>{const c=b.dataset.cols;b.setAttribute('aria-pressed',eff===c?'true':'false');b.disabled=c==='2'&&n<3;});
-   const note=$('hp5813LayoutNote');if(note)note.textContent='현재 표시 카드 '+n+'개 · '+(n<3?'표시 카드가 3개 이상일 때 2열을 사용할 수 있습니다.':'2열을 선택하면 한 줄에 카드 2개씩 표시됩니다.');
+   const note=$('hp5813LayoutNote');if(note)note.textContent='현재 표시 카드 '+n+'개 · '+(n<3?'표시 카드가 3개 이상일 때 2열을 사용할 수 있습니다.':'2열에서는 가격동향·핵심지표·시장별 가격비교가 대표값 요약으로 바뀌고, 누르면 자세히 볼 수 있습니다.');
  }
  function sizeLimits(key,natural){
    const min=Math.min(natural,Math.max(SIZE_MIN_PX,Math.round(natural*SIZE_MIN_F),MIN_PX[key]||0));
@@ -3283,6 +3368,7 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
      node.style.height=h+'px';node.classList.add('hp5813Sized');
      const pct=Math.round(h/natural*100);btn.textContent='↕ '+pct+'%';btn.setAttribute('aria-valuenow',String(pct));
    }
+   updateSummaries();
  }
  const sizeDragState={active:false};
  for(const key of standard){
