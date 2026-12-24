@@ -280,10 +280,10 @@ body[data-hp-page="홈"] #topnews{background:#fff!important;padding:10px!importa
     <input id="hp590Input" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="예: 002123456789" aria-describedby="hp590Hint hp590AndroidTip">
     <button type="button" id="hp590Go" class="hp590btn primary">조회</button>
   </div>
-  <div class="hp590row2">
+  <div class="hp590row2" id="hp590FileWrap" data-swipe-ignore>
     <button type="button" id="hp590Scan" class="hp590btn">📷 QR 스캔</button>
-    <label class="hp590btn hp590file" for="hp590Photo">🖼 사진 선택</label>
-    <input id="hp590Photo" type="file" accept="image/*" hidden>
+    <label class="hp590btn hp590btnAlt hp590file" for="hp590File" role="button" tabindex="0">🖼 사진 선택</label>
+    <input id="hp590File" class="hp590fileinput" type="file" accept="image/*" aria-label="라벨 사진 선택" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">
   </div>
   <p class="hp590hint" id="hp590Hint">QR 스캔은 카메라 권한이 필요합니다. 권한을 주기 어려우면 라벨을 찍은 [사진 선택]으로도 조회할 수 있어요.</p>
   <p class="hp590hint" id="hp590AndroidTip">다른 앱 오버레이·인앱 브라우저에서 권한이 막히면 ⋮ → Chrome에서 열기 또는 사진 선택을 이용하세요.</p>
@@ -2957,7 +2957,12 @@ function hp578TracePanel(parent,v){
 #hp590consumerTrace .hp590btn:not(.primary){background:#fce9e4;color:#7d3324}
 #hp590consumerTrace .hp590btn[disabled]{opacity:.55;cursor:not-allowed}
 #hp590consumerTrace .hp590row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
-#hp590consumerTrace .hp590file{margin:0}
+#hp590consumerTrace .hp590btnAlt{background:#fce9e4;color:#7d3324}
+#hp590consumerTrace .hp590file{margin:0;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#hp590consumerTrace .hp590file:active{filter:brightness(.96)}
+#hp590consumerTrace .hp590file:focus-visible{outline:2px solid #a84c38;outline-offset:2px}
+#hp590consumerTrace .hp590file.hp590busy{opacity:.7}
+#hp590consumerTrace .hp590fileinput{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;opacity:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
 #hp590consumerTrace .hp590hint,#hp590consumerTrace .hp590note{margin:6px 0 0;font-size:12px;color:#6b7684;line-height:1.5}
 #hp590consumerTrace .hp590status{margin:8px 0 0;font-size:13px;color:#7d3324;font-weight:650;min-height:1em}
 #hp590consumerTrace .hp590video{position:relative;margin:8px 0;border-radius:12px;overflow:hidden;background:#000}
@@ -3545,7 +3550,7 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
 /* 상위 4개 뷰(홈·유통·농가·소비자) 좌우 스와이프 이동 */
 (()=>{
  const order=['홈','유통','농가','소비자'];
- const IGNORE='input,textarea,select,canvas,svg,dialog,.h560rail,.news-rail,[data-swipe-ignore],.scroll,.x-scroll';
+ const IGNORE='input,textarea,select,label,canvas,svg,dialog,.h560rail,.news-rail,[data-swipe-ignore],.scroll,.x-scroll';
  let sx=0,sy=0,st=0,tracking=false;
  const hScroll=el=>{for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.nodeType!==1)continue;const cs=getComputedStyle(n);if(n.scrollWidth>n.clientWidth+1&&/(auto|scroll)/.test(cs.overflowX))return true}return false};
  addEventListener('touchstart',e=>{
@@ -3584,7 +3589,7 @@ window.HP_TRACE_API_BASE = window.HP_TRACE_API_BASE || HP_TRACE_API_BASE;
 var MTRACE_URL = 'https://www.mtrace.go.kr/mobile/customerMtraceSearch.jsp';
 var JSQR_URL = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
 var $ = function(id){ return document.getElementById(id); };
-var input = $('hp590Input'), goBtn = $('hp590Go'), scanBtn = $('hp590Scan'), photoInput = $('hp590Photo');
+var input = $('hp590Input'), goBtn = $('hp590Go'), scanBtn = $('hp590Scan'), fileInput = $('hp590File'), fileLabel = document.querySelector('#hp590consumerTrace .hp590file');
 var statusEl = $('hp590Status'), resultEl = $('hp590Result'), videoWrap = $('hp590VideoWrap'), video = $('hp590Video'), stopBtn = $('hp590Stop');
 if(!input || !goBtn || !resultEl) return;
 
@@ -3738,9 +3743,20 @@ function loadJsQR(){
 function hasNativeDetector(){
   return (typeof BarcodeDetector !== 'undefined');
 }
+var nativeDetectorCache = null, nativeDetectorChecked = false;
+function nativeDetector(){
+  if(nativeDetectorChecked) return nativeDetectorCache;
+  nativeDetectorChecked = true; nativeDetectorCache = null;
+  if(!hasNativeDetector()) return null;
+  try{
+    // 'qr_code' 형식을 지원하지 않는 기기에서는 생성 단계에서 예외가 난다 → 이때는 jsQR로 대체한다.
+    nativeDetectorCache = new BarcodeDetector({ formats:['qr_code'] });
+  }catch(e){ nativeDetectorCache = null; }
+  return nativeDetectorCache;
+}
 function detectFromVideo(){
-  if(hasNativeDetector()){
-    var det = new BarcodeDetector({ formats:['qr_code'] });
+  var det = nativeDetector();
+  if(det){
     return det.detect(video).then(function(codes){
       return codes && codes.length ? codes[0].rawValue : null;
     }).catch(function(){ return null; });
@@ -3779,7 +3795,7 @@ function startScan(){
       return video.play();
     })
     .then(function(){
-      if(!hasNativeDetector()){
+      if(!nativeDetector()){
         return loadJsQR().then(function(jsQR){
           if(!jsQR){ stopScan(); setStatus('QR 인식 기능을 불러오지 못했어요. [사진 선택]이나 직접 입력을 이용해 주세요.'); return; }
           scanTimer = setInterval(tick, 300);
@@ -3803,36 +3819,56 @@ function startScan(){
 }
 
 /* ---------------- 라벨 사진 선택 ---------------- */
+function jsQrPass(canvas, attempts){
+  return loadJsQR().then(function(jsQR){
+    if(!jsQR) return null;
+    var g = canvas.getContext('2d', { willReadFrequently:true });
+    var imgData = g.getImageData(0, 0, canvas.width, canvas.height);
+    var r = jsQR(imgData.data, canvas.width, canvas.height, { inversionAttempts: attempts || 'attemptOnly' });
+    return r ? r.data : null;
+  }).catch(function(){ return null; });
+}
 function decodeImageFile(file){
   return new Promise(function(resolve, reject){
     if(!file){ resolve(null); return; }
     var url = URL.createObjectURL(file);
     var img = new Image();
     img.onload = function(){
+      var done = false;
+      function finish(v){
+        if(done) return; done = true;
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        resolve(v || null);
+      }
       try{
-        var maxSide = 2000;
-        var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
-        var w = Math.max(1, Math.round(img.naturalWidth * scale));
-        var h = Math.max(1, Math.round(img.naturalHeight * scale));
-        var c = document.createElement('canvas'); c.width = w; c.height = h;
-        var g = c.getContext('2d', { willReadFrequently:true });
-        g.drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
-
-        if(hasNativeDetector()){
-          var det = new BarcodeDetector({ formats:['qr_code'] });
-          det.detect(c).then(function(codes){
-            if(codes && codes.length){ resolve(codes[0].rawValue); return; }
-            resolve(null);
-          }).catch(function(){ resolve(null); });
+        function makeCanvas(maxSide){
+          var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.max(1, Math.round(img.naturalWidth * scale));
+          var h = Math.max(1, Math.round(img.naturalHeight * scale));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var g = c.getContext('2d', { willReadFrequently:true });
+          g.drawImage(img, 0, 0, w, h);
+          return c;
+        }
+        function jsQrFallback(){
+          // 1차: 1200px로 줄여 빠르게 → 2차: 2000px·반전 시도까지
+          return jsQrPass(makeCanvas(1200), 'attemptOnly').then(function(v1){
+            if(v1) return v1;
+            return jsQrPass(makeCanvas(2000), 'attemptBoth');
+          });
+        }
+        var det = nativeDetector();
+        if(det){
+          // 안드로이드 Chrome: 네이티브 BarcodeDetector 우선 → 미검출/오류 시 jsQR 폴백
+          det.detect(makeCanvas(2000)).then(function(codes){
+            if(codes && codes.length && codes[0].rawValue){ finish(codes[0].rawValue); return; }
+            jsQrFallback().then(finish, function(){ finish(null); });
+          }).catch(function(){
+            jsQrFallback().then(finish, function(){ finish(null); });
+          });
           return;
         }
-        loadJsQR().then(function(jsQR){
-          if(!jsQR){ resolve(null); return; }
-          var imgData = g.getImageData(0, 0, w, h);
-          var r = jsQR(imgData.data, w, h, { inversionAttempts:'attemptBoth' });
-          resolve(r ? r.data : null);
-        });
+        jsQrFallback().then(finish, function(){ finish(null); });
       }catch(e){ try{ URL.revokeObjectURL(url); }catch(_e){} reject(e); }
     };
     img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error('image load failed')); };
@@ -3845,21 +3881,79 @@ goBtn.addEventListener('click', function(){ lookup(input.value); });
 input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); lookup(input.value); } });
 scanBtn.addEventListener('click', startScan);
 stopBtn.addEventListener('click', function(){ stopScan(); setStatus(''); });
-photoInput.addEventListener('change', function(){
-  var f = photoInput.files && photoInput.files[0];
+
+var photoPickTimer = null, photoPickPending = false, photoBusy = false;
+function clearPhotoPickTimer(){
+  if(photoPickTimer){ clearTimeout(photoPickTimer); photoPickTimer = null; }
+  photoPickPending = false;
+}
+function setPhotoBusy(busy){
+  photoBusy = !!busy;
+  if(!fileLabel) return;
+  fileLabel.classList.toggle('hp590busy', photoBusy);
+  fileLabel.setAttribute('aria-disabled', photoBusy ? 'true' : 'false');
+}
+function handlePhotoFile(el){
+  var f = el.files && el.files[0];
+  clearPhotoPickTimer();
   if(!f) return;
-  setStatus('사진에서 QR을 찾는 중…');
-  decodeImageFile(f).then(function(text){
-    photoInput.value = '';
-    if(!text){ setStatus('사진에서 QR을 찾지 못했어요. 라벨의 이력번호를 직접 입력해 주세요.'); return; }
-    var n = extractTraceFromText(text);
-    if(!n){ setStatus('QR 내용에서 이력번호를 찾지 못했어요. 이력번호를 직접 입력해 주세요.'); return; }
-    lookup(n);
-  }).catch(function(){
-    photoInput.value = '';
-    setStatus('사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.');
+  // 같은 사진을 다시 골라도 다음에 change가 오도록 바로 비운다(File 객체는 계속 유효).
+  try{ el.value = ''; }catch(e){}
+  if(f.type && f.type.indexOf('image/') !== 0){
+    setStatus('사진 파일(이미지)만 선택할 수 있어요. 라벨을 찍은 사진을 골라 주세요.');
+    return;
+  }
+  if(photoBusy) return;
+  setPhotoBusy(true);
+  setStatus('사진에서 QR 코드 읽는 중…');
+  setTimeout(function(){
+    decodeImageFile(f).then(function(text){
+      setPhotoBusy(false);
+      if(!text){
+        setStatus('사진에서 QR 코드를 찾지 못했습니다. QR이 선명하게 보이도록 다시 선택하거나 12자리 번호를 직접 입력해 주세요.');
+        return;
+      }
+      var n = extractTraceFromText(text);
+      if(!n){
+        setStatus('QR 내용에서 이력번호를 찾지 못했어요. 이력번호를 12자리 직접 입력해 주세요.');
+        return;
+      }
+      lookup(n);
+    }).catch(function(){
+      setPhotoBusy(false);
+      setStatus('사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.');
+    });
+  }, 40);
+}
+if(fileInput){
+  // hidden(display:none) 파일 입력은 안드로이드 크롬·웹뷰에서 선택창이 열리지 않는 경우가 있어
+  // 1px·opacity 0 입력(화면 밖 배치) + 진짜 <label for>로 연결한다.
+  fileInput.addEventListener('change', function(){ handlePhotoFile(fileInput); });
+  fileInput.addEventListener('click', function(){
+    try{ fileInput.value = ''; }catch(e){}
+    clearPhotoPickTimer();
+    // 안드로이드에서는 파일 선택창이 열리면 화면이 백그라운드(hidden)로 내려간다.
+    // 앱 미리보기(WebView)처럼 선택 요청 자체를 취소하는 환경에서는 아무 일도 없으므로 안내를 띄운다.
+    if(/Android/i.test(navigator.userAgent || '')){
+      photoPickPending = true;
+      photoPickTimer = setTimeout(function(){
+        photoPickTimer = null;
+        if(photoPickPending && document.visibilityState === 'visible' && (!document.hasFocus || document.hasFocus()) && !photoBusy){
+          photoPickPending = false;
+          setStatus('사진 선택 창이 열리지 않았어요. 앱 안 미리보기 화면이라면 오른쪽 위 ⋮ → Chrome에서 열기로 다시 시도해 주세요.');
+        }
+      }, 2200);
+    }
   });
-});
+}
+if(fileLabel){
+  fileLabel.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+      e.preventDefault();
+      if(fileInput) fileInput.click();
+    }
+  });
+}
 
 // 탭이 숨겨지거나 화면을 떠나면 카메라를 정리한다.
 var traceSection = $('hp590consumerTrace');
@@ -3867,7 +3961,7 @@ if(traceSection && typeof MutationObserver !== 'undefined'){
   new MutationObserver(function(){ if(traceSection.hidden) stopScan(); })
     .observe(traceSection, { attributes:true, attributeFilter:['hidden'] });
 }
-document.addEventListener('visibilitychange', function(){ if(document.hidden) stopScan(); });
+document.addEventListener('visibilitychange', function(){ if(document.hidden){ stopScan(); clearPhotoPickTimer(); } });
 window.addEventListener('pagehide', function(){ stopScan(); });
 })();
 </script>
