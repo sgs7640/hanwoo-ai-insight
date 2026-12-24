@@ -404,6 +404,7 @@ $('sex').onchange=()=>{refreshFilters();draw()};$('gradeOpen').onclick=()=>{cons
 $('nation').onclick=()=>{selected.clear();if(marketCatalog.has('CTot'))selected.add('CTot');renderChoices();draw()};$('clear').onclick=()=>{selected.clear();renderChoices();draw()};$('apply').onclick=()=>{draw(true);if(!editing)window.scrollTo({top:0,behavior:'instant'})};
 
 new MutationObserver(()=>{if(section.hidden){for(let id of ['dateDialog','gradeDialog'])if($(id).open)$(id).close();setEditing(false)}else if(!loaded||(!busy&&!rows.length)){setEditing(false);load()}else if(!busy)draw(true)}).observe(section,{attributes:true,attributeFilter:['hidden']});document.addEventListener('DOMContentLoaded',()=>{if(!section.hidden&&!loaded)load()},{once:true});
+ window.hp557Ensure=async()=>{if(busy)return;if(loaded&&rows.length)return;await load();};
 })();
 </script>
 <section id="market41">
@@ -3028,11 +3029,31 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
 body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #v52mini svg{max-height:106px!important}
 body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #v52open{padding:3px 6px!important}
 body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #hp5812SettingsRow{margin-top:0!important}
+/* ==== HP5815: 홈 시장가격비교(요약·차트) · 유통단계 지표 · 수급동향 · 연간통계 ==== */
+#v5dash .hp5815Market{display:flex;flex-direction:column;gap:4px;min-width:0}
+#v5dash .hp5815Market .hp557summaryhead{font-size:clamp(13px,3.8vw,16px);font-weight:800;color:#16563c;margin:2px 0 0;line-height:1.25;cursor:pointer}
+#v5dash .hp5815Market .hp557note{font-size:clamp(9.5px,2.75vw,12px);line-height:1.35;color:#5a6b62;margin:1px 0;overflow-wrap:anywhere}
+#v5dash .hp5815Market .hp557summarygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:2px 0}
+#v5dash .hp5815Market .hp557metric{padding:5px 6px;border:1px solid #dbe7dc;border-left:3px solid var(--hp557color);border-radius:8px;background:#f8fbf8;min-width:0}
+#v5dash .hp5815Market .hp557metric small{display:block;font-size:clamp(9.5px,2.7vw,11.5px);line-height:1.25;overflow-wrap:anywhere;color:#4c6358}
+#v5dash .hp5815Market .hp557metric strong{display:block;font-size:clamp(13px,4.2vw,18px);line-height:1.28;color:#154b35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#v5dash .hp5815Market .hp5815Chart{background:#fff;border:1px solid #e2e8e1;border-radius:10px;padding:2px;min-width:0;overflow:hidden}
+#v5dash .hp5815Market .hp5815Chart svg{display:block;width:100%;height:auto;max-width:100%}
+#v5dash .hp5815Market .hp5815Legend{display:flex;flex-wrap:wrap;gap:3px 7px;margin:1px 0}
+#v5dash .hp5815Market .hp5815Legend span{display:inline-flex;gap:4px;align-items:center;font-size:clamp(9.5px,2.7vw,11.5px);min-width:0;color:#3e564a}
+#v5dash .hp5815Market .hp5815Legend i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+#v5dash [data-hp5811-card="annual"] .hp5810Grid>.h560stat{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:55px;padding:4px 2px;background:#fff;border:1px solid #d5e4d8;border-radius:8px;color:#174d38;margin:0;gap:1px;cursor:default}
+#v5dash [data-hp5811-card="annual"] .hp5810Grid>.h560stat>small{display:block;font-size:clamp(9px,2.7vw,12.5px);font-weight:680;line-height:1.2;min-height:0;overflow-wrap:anywhere}
+#v5dash [data-hp5811-card="annual"] .hp5810Grid .h560value{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:2px;flex-wrap:nowrap;max-width:100%;white-space:nowrap}
+#v5dash [data-hp5811-card="annual"] .hp5810Grid .h560value strong{font-size:clamp(13px,3.9vw,20px);line-height:1.22;font-variant-numeric:tabular-nums;white-space:nowrap}
+#v5dash [data-hp5811-card="annual"] .hp5810Grid .h560value span{font-size:clamp(8px,2.25vw,10px);color:#537367;white-space:nowrap}
+#v5dash [data-hp5811-card="annual"] .hp5810Grid .h560delta{font-size:clamp(8.5px,2.35vw,10.5px);font-weight:750;line-height:1.15;white-space:nowrap}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) [data-hp5811-card="annual"] .hp5810Grid>.h560stat{min-height:0!important;padding:3px 2px!important}
 </style>
 <dialog id="hp5810Settings" aria-labelledby="hp5810SettingsTitle">
 <div class="hp5810Header"><h2 id="hp5810SettingsTitle">홈 화면 표시 설정</h2><form method="dialog"><button class="hp5810Action">닫기</button></form></div>
 <p>홈에 표시할 항목만 선택하세요. 표시 선택과 순서는 이 기기에 저장됩니다. 각 행의 ⠿ 핸들을 위아래로 끌거나 ↑↓ 버튼으로 순서를 바꿀 수 있습니다.</p>
-<fieldset><legend>홈 표시 항목 (순서 변경)</legend><div id="hp5811CardChoices"><label><input type="checkbox" data-home-key="price">가격동향그래프</label><label><input type="checkbox" data-home-key="supply">핵심지표</label><label><input type="checkbox" data-home-key="markets">시장가격비교</label><label><input type="checkbox" data-home-key="distribution">유통동향</label><label><input type="checkbox" data-home-key="farmMarket">시장별 가격비교</label><label><input type="checkbox" data-home-key="stages">유통단계 지표</label><label><input type="checkbox" data-home-key="retail">소비자가격</label><label><input type="checkbox" data-home-key="guide">한우 구매 가이드</label></div></fieldset>
+<fieldset><legend>홈 표시 항목 (순서 변경)</legend><div id="hp5811CardChoices"><label><input type="checkbox" data-home-key="price">가격동향그래프</label><label><input type="checkbox" data-home-key="supply">핵심지표</label><label><input type="checkbox" data-home-key="markets">시장가격비교</label><label><input type="checkbox" data-home-key="distribution">유통단계 지표</label><label><input type="checkbox" data-home-key="demand">수급동향</label><label><input type="checkbox" data-home-key="annual">연간통계</label><label><input type="checkbox" data-home-key="farmMarket">시장별 가격비교</label><label><input type="checkbox" data-home-key="retail">소비자가격</label><label><input type="checkbox" data-home-key="guide">한우 구매 가이드</label></div></fieldset>
 <p id="hp5811SaveStatus" role="status"></p>
 <div class="hp5813SettingsFoot"><button class="hp5810Action" type="button" id="hp5810ResetAll">기본 순서로 복원</button><button class="hp5810Action" type="button" id="hp5810GraphSettings">가격동향 그래프 설정 ›</button></div>
 </dialog>
@@ -3055,18 +3076,23 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
  const homeGrid=make('div');homeGrid.className='hp5810Grid';supply.append(homeGrid);
  const scope=make('p');scope.className='hp5810Note hp5810Scope';supply.append(scope);
  const market=panel('시장가격비교','조건 비교 ›',()=>route('prices45'));
- const marketGrid=make('div');marketGrid.className='hp5810Grid';market.append(marketGrid);const marketSource=make('p','유통단계별 참고가격 · 집계 조건과 기준일은 카드별로 다릅니다.');marketSource.className='hp5810Note';market.append(marketSource);
- const distribution=panel('유통동향','동향 보기 ›',()=>route('distribution'));
- const distSummary=make('div');distSummary.className='hp5810Grid';distribution.append(distSummary);const distNote=make('p','자조금 조사 재고·마트 표본 · 기준일과 비교 범위는 카드에서 확인하세요.');distNote.className='hp5810Note';distribution.append(distNote);
+ const marketNote=make('p');marketNote.className='hp5810Note';marketNote.textContent='가격 자료를 불러오는 중입니다.';market.append(marketNote);
+ const marketBody=make('div');marketBody.id='hp5815MarketBody';marketBody.className='hp5815Market';market.append(marketBody);
+ const distribution=panel('유통단계 지표','동향 보기 ›',()=>route('distribution'));
+ const stageGrid=make('div');stageGrid.className='hp5810Grid';distribution.append(stageGrid);
+ const stageNote=make('p','산지·경락·포장 대표가격 · 단위와 기준일이 달라 가격차를 유통마진으로 볼 수 없습니다.');stageNote.className='hp5810Note';distribution.append(stageNote);
+ const demand=panel('수급동향','동향 보기 ›',()=>route('distribution'));
+ const demandGrid=make('div');demandGrid.className='hp5810Grid';demand.append(demandGrid);
+ const demandNote=make('p');demandNote.className='hp5810Note';demand.append(demandNote);
+ const annual=panel('연간통계','연간통계 ›',()=>route('market41'));
+ const annualGrid=make('div');annualGrid.className='hp5810Grid';annual.append(annualGrid);
+ const annualNote=make('p');annualNote.className='hp5810Note';annual.append(annualNote);
  const farmMarket=panel('시장별 가격비교','조건 비교 ›',()=>route('prices45'));
  const farmNote=make('p');farmNote.className='hp5810Note';farmNote.id='hp5812MarketBasis';farmMarket.append(farmNote);
  const farmTable=make('table');farmTable.id='hp5812MarketTable';farmTable.hidden=true;farmTable.setAttribute('aria-label','작업장별 경락가격 비교');farmTable.setAttribute('aria-describedby',farmNote.id);
  const header=farmTable.createTHead().insertRow();
  for(const label of ['작업장','가격(원/kg)','거래두수(두)']){const th=make('th',label);th.scope='col';header.append(th)}
  const farmBody=farmTable.createTBody();farmMarket.append(farmTable);
- const stages=panel('유통단계 지표','동향 보기 ›',()=>route('distribution'));
- const stageGrid=make('div');stageGrid.className='hp5810Grid';stages.append(stageGrid);
- const stageNote=make('p','산지·경락·포장 대표가격 · 단위와 기준일이 달라 가격차를 유통마진으로 볼 수 없습니다.');stageNote.className='hp5810Note';stages.append(stageNote);
  const retailRoute=()=>window.v5Jump('소비자','v5consumer');
  const retail=panel('소비자가격','가격 비교 ›',retailRoute);
  const retailGrid=make('div');retailGrid.className='hp5810Grid';retail.append(retailGrid);
@@ -3074,22 +3100,30 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
  const guide=panel('한우 구매 가이드','전체 보기 ›',()=>window.v5Jump('소비자','hp572consumerInfo'));
  const guideGrid=make('div');guideGrid.className='hp5810Grid';guide.append(guideGrid);
  const guideNote=make('p','부위·등급·원산지와 100g당 가격을 같은 조건에서 비교해 보세요.');guideNote.className='hp5810Note';guide.append(guideNote);
- const nodes={price:$('v52price'),supply,markets:market,distribution,farmMarket,stages,retail,guide};
+ const nodes={price:$('v52price'),supply,markets:market,distribution,demand,annual,farmMarket,retail,guide};
  const standard=Object.keys(nodes),fields=[...settings.querySelectorAll('[data-home-key]')];
- const layouts={basic:['price','supply'],trade:['price','supply'],farm:['farmMarket','stages'],consumer:['retail','guide']};
+ const layouts={basic:['price','supply'],trade:['price','supply'],farm:['farmMarket','distribution'],consumer:['retail','guide']};
  const has=(table,key)=>Object.prototype.hasOwnProperty.call(table,key);
  const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
  const newKey='hanwoo5813HomeCards',orderKey='hp-home-card-order-v1';
  const current=read(newKey),roleState=read('hanwoo5811HomeLayout'),older=read(store);
  const fromRole=typeof roleState?.role==='string'&&has(layouts,roleState.role)?roleState.role:'basic';
  const previous=roleState?.prefs?.[fromRole];
- const normalizeOrder=list=>[...new Set([...(Array.isArray(list)?list:[]).filter(key=>standard.includes(key)),...standard])];
+ const normalizeOrder=list=>[...new Set([...(Array.isArray(list)?list:[]).map(key=>key==='stages'?'distribution':key).filter(key=>standard.includes(key)),...standard])];
  try{localStorage.removeItem('hp-home-card-size-v1');localStorage.removeItem('hp-home-card-layout-v1')}catch{}
  const savedOrder=read(orderKey);
  const order=normalizeOrder(Array.isArray(savedOrder)?savedOrder:Array.isArray(current?.order)?current.order:layouts[fromRole]);
  const prefs=Object.fromEntries(standard.map(key=>{
-   const upstream=current?.visible?.[key], role=previous?.[key], backup=fromRole==='basic'?older?.[key]:null;
-   return [key,typeof upstream==='boolean'?upstream:typeof role==='boolean'?role:typeof backup==='boolean'?backup:layouts[fromRole].includes(key)];
+   const ups=current?.visible, role=previous||{}, backup=(fromRole==='basic'&&older)?older:{};
+   if(key==='distribution'){
+     for(const group of [[ups?.distribution,ups?.stages],[role.distribution,role.stages],[backup.distribution,backup.stages]]){
+       const found=group.filter(x=>typeof x==='boolean');if(found.length)return [key,found.some(Boolean)];
+     }
+     return [key,layouts[fromRole].includes('distribution')];
+   }
+   const upstream=ups?.[key], r=role[key], b=backup[key];
+   const pick=typeof upstream==='boolean'?upstream:typeof r==='boolean'?r:typeof b==='boolean'?b:layouts[fromRole].includes(key);
+   return [key,pick];
  }));
  function persist(message){
    const status=$('hp5811SaveStatus');
@@ -3100,7 +3134,7 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
    }catch{if(status)status.textContent='저장할 수 없어 이 탭에서만 적용됩니다.';}
  }
  /* ==== HP5813: 홈 카드 순서(설정 다이얼로그에서만 변경) ==== */
- const titles={price:'가격동향',supply:'핵심지표',markets:'시장가격비교',distribution:'유통동향',farmMarket:'시장별 가격비교',stages:'유통단계 지표',retail:'소비자가격',guide:'한우 구매 가이드'};
+ const titles={price:'가격동향',supply:'핵심지표',markets:'시장가격비교',distribution:'유통단계 지표',demand:'수급동향',annual:'연간통계',farmMarket:'시장별 가격비교',retail:'소비자가격',guide:'한우 구매 가이드'};
  const wrapOf={},rowOf={};
  for(const key of standard){
    const node=nodes[key],wrap=make('div');wrap.className='hp5813Wrap';wrap.dataset.hp5813Key=key;
@@ -3197,6 +3231,7 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
   dash.classList.toggle('hp-home-compact2',visibleCount===2);cards.classList.toggle('hp-home-compact2',visibleCount===2);
   renderSettingsRows();
   if(prefs.farmMarket)loadFarmMarket();
+  if(prefs.markets)ensureMarket();
   if(prefs.retail)document.dispatchEvent(new Event('hp5811-retail-on'));
  }
  fields.forEach(e=>e.onchange=()=>{prefs[e.dataset.homeKey]=e.checked;persist();apply()});
@@ -3212,16 +3247,33 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
  const guideMo=new MutationObserver(retailAndGuide);[originalRetail,originalGuide].filter(Boolean).forEach(node=>guideMo.observe(node,{childList:true,subtree:true}));retailAndGuide();
  $('hp5810GraphSettings').onclick=()=>{settings.close();$('v53settings').click()};
  ['hp5810Settings','hp5810Zoom'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target!==$(id))return;const r=$(id).getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$(id).close()}));
- const source=$('h558distSupplyCards'),prices=$('h558distPriceCards');
+ const source=$('h558distSupplyCards'),prices=$('h558distPriceCards'),annualSrc=$('h558annualCards');
+ const p45summary=$('p45summary'),p45chart=$('p45chart'),p45legend=$('p45legend'),p45resultNote=$('p45resultNote');
  function copy(cards,host,openZoom=false){host.replaceChildren(...cards.map(x=>{if(openZoom){const e=make('button');e.className=x.className;e.type='button';e.setAttribute('aria-label',x.title+' · 핵심지표 확대');e.append(...[...x.childNodes].map(n=>n.cloneNode(true)));e.onclick=()=>open(zoom);return e}const e=x.cloneNode(true);if(e.tagName==='BUTTON')e.onclick=()=>route('prices45');return e}))}
- function sync(){const x=[...source.children]; copy(x,homeGrid,true);copy(x,$('hp5810ZoomGrid'));copy(x.filter(el=>el.classList.contains('hp5810Board')),distSummary);
-  const entries=[...prices.children];
-  copy(entries.slice(0,3),marketGrid);
-  copy(['수송아지','경락 거세','포장등심1+'].map(label=>entries.find(e=>e.querySelector('small')?.textContent===label)).filter(Boolean),stageGrid);
-  document.querySelectorAll('.hp5810Scope').forEach(e=>e.textContent='사육·출하·판정: 한우 · 수입: 전체 쇠고기 · 재고·마트: 자조금 조사');
-  const p=$('hp576BoardPeriod');zoom.querySelector('.hp5810Period').textContent=p.textContent; $('hp5810Status').textContent=$('hp576Status').textContent;$('hp5810Refresh').disabled=$('hp576Refresh').disabled;
+ const trim=node=>[...node.childNodes].filter(n=>n.nodeType!==3||n.textContent.trim());
+ function syncMarket(){
+   const summary=trim(p45summary),chart=trim(p45chart),legend=trim(p45legend);
+   marketBody.replaceChildren();
+   marketNote.textContent=p45resultNote?.textContent||'가격 자료를 불러오는 중입니다.';
+   if(!summary.length)return;
+   for(const n of summary)marketBody.append(n.cloneNode(true));
+   if(chart.length){const box=make('div');box.className='hp5815Chart';for(const n of chart)box.append(n.cloneNode(true));marketBody.append(box)}
+   if(legend.length){const row=make('div');row.className='hp5815Legend';for(const n of legend)row.append(n.cloneNode(true));marketBody.append(row)}
+   const head=marketBody.querySelector('.hp557summaryhead');if(head){head.setAttribute('role','button');head.tabIndex=0;head.addEventListener('click',()=>route('prices45'));head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();route('prices45')}})}
  }
- const mo=new MutationObserver(sync);[source,prices,$('hp576BoardPeriod'),$('hp576Status'),$('hp576Refresh')].forEach(e=>mo.observe(e,{childList:true,subtree:true,attributes:e.id==='hp576Refresh',attributeFilter:e.id==='hp576Refresh'?['disabled']:undefined}));
+ let marketAsked=false;
+ function ensureMarket(){if(marketAsked||typeof window.hp557Ensure!=='function')return;marketAsked=true;try{Promise.resolve(window.hp557Ensure()).then(()=>{syncMarket();if(!trim(p45summary).length)marketAsked=false},()=>{marketAsked=false})}catch{marketAsked=false}}
+ function sync(){const x=[...source.children]; copy(x,homeGrid,true);copy(x,$('hp5810ZoomGrid'));copy(x,demandGrid);
+   const supplyNote=source.parentElement?.querySelector('p.hp563note');if(supplyNote)demandNote.textContent=supplyNote.textContent;
+   copy([...prices.children],stageGrid);
+   annualGrid.replaceChildren(...[...annualSrc.children].map(x=>{const e=x.cloneNode(true);if(e.tagName==='BUTTON')e.onclick=()=>route('market41');return e}));
+   const basis=$('h558kpiBasis');if(basis)annualNote.textContent=basis.textContent;
+   document.querySelectorAll('.hp5810Scope').forEach(e=>e.textContent='사육·출하·판정: 한우 · 수입: 전체 쇠고기 · 재고·마트: 자조금 조사');
+   const p=$('hp576BoardPeriod');zoom.querySelector('.hp5810Period').textContent=p.textContent; $('hp5810Status').textContent=$('hp576Status').textContent;$('hp5810Refresh').disabled=$('hp576Refresh').disabled;
+   syncMarket();
+ }
+ const mo=new MutationObserver(sync);[source,prices,annualSrc,$('h558kpiBasis'),$('hp576BoardPeriod'),$('hp576Status'),$('hp576Refresh')].forEach(e=>e&&mo.observe(e,{childList:true,subtree:true,attributes:e.id==='hp576Refresh',attributeFilter:e.id==='hp576Refresh'?['disabled']:undefined}));
+ const moMarket=new MutationObserver(syncMarket);[p45summary,p45chart,p45legend,p45resultNote].forEach(e=>e&&moMarket.observe(e,{childList:true,subtree:true,characterData:true}));
  $('hp5810Refresh').onclick=()=>$('hp576Refresh').click();
  const outline={"유통":"<path d=\"M6.6 17.5H2.5v-12h11v12h-2.7m2.7-8h4.4l3.6 4.2v3.8h-1.7m-4 0h-2.3\"/><path d=\"M15.3 10.2v3.1h5.5\"/><circle cx=\"8.8\" cy=\"17.8\" r=\"2\"/><circle cx=\"17.8\" cy=\"17.8\" r=\"2\"/>","농가":"<path d=\"M8.2 7.7C5 8.6 2.7 6.9 2.8 4.2c1.8 1.2 3.5 1 5.2 1.2M15.8 7.7c3.2.9 5.5-.8 5.4-3.5-1.8 1.2-3.5 1-5.2 1.2M7.7 9C4.5 8.3 3.5 9 3.3 10.3c-.1 1.5 1.8 2.3 3.3 2.2M16.3 9c3.2-.7 4.2 0 4.4 1.3.1 1.5-1.8 2.3-3.3 2.2\"/><path d=\"M12 5.5c4 0 5.5 2.2 5.4 5.5-.2 4.8-1.6 9.2-5.4 9.2s-5.2-4.4-5.4-9.2C6.5 7.7 8 5.5 12 5.5Z\"/><path d=\"M8.5 16.5c1.3-1.3 5.7-1.3 7 0M10 11h.01m4 0h.01m-3.5 6.6h.01m2.9 0h.01\"/>","소비자":"<path d=\"m5.6 9.5 4.2-5.7m8.6 5.7-4.2-5.7M3 10h18l-1.6 8.6a2 2 0 0 1-2 1.4H6.6a2 2 0 0 1-2-1.4L3 10Zm6.5 3.8.6 3m4.4-3-.6 3\"/>"};
  function compactRoles(){for(const b of $('v5tabs').querySelectorAll('button[data-v5tab]')){const key=b.dataset.v5tab;if(!outline[key])continue;b.querySelectorAll('.v521desc,small').forEach(e=>e.remove());if(!b.querySelector('[data-hp5810icon="outline"]')){b.querySelectorAll('svg,img').forEach(e=>e.remove());b.insertAdjacentHTML('beforeend','<svg class="v51icon'+(key==='농가'?' hp542cow':'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-hp5810icon="outline">'+outline[key]+'</svg>')}}}
