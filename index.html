@@ -269,6 +269,31 @@ body[data-hp-page="홈"] #topnews{background:#fff!important;padding:10px!importa
 <div id="hp582PriceCards" class="hp582pricegrid" aria-live="polite"></div>
 <p id="hp582PriceMeta" class="hp572meta">소매 조사 평균 · 원/100g · 축산물품질평가원 다봄</p>
 </section>
+<section id="hp590consumerTrace" hidden>
+  <div class="hp572head">
+    <h2>이력번호 조회</h2>
+    <a class="hp590mtrace" href="https://www.mtrace.go.kr/mobile/customerMtraceSearch.jsp" target="_blank" rel="noopener">공식 조회 ↗</a>
+  </div>
+  <p class="hp590lead">소고기 라벨·포장의 12자리 이력번호(또는 410으로 시작하는 15자리)를 입력하거나 QR·라벨 사진으로 확인하세요.</p>
+  <div class="hp590row">
+    <label class="hp590sr" for="hp590Input" style="position:absolute;left:-9999px">이력번호</label>
+    <input id="hp590Input" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="예: 002123456789" aria-describedby="hp590Hint">
+    <button type="button" id="hp590Go" class="hp590btn primary">조회</button>
+  </div>
+  <div class="hp590row2">
+    <button type="button" id="hp590Scan" class="hp590btn">📷 QR 스캔</button>
+    <label class="hp590btn hp590file" for="hp590Photo">🖼 사진 선택</label>
+    <input id="hp590Photo" type="file" accept="image/*" hidden>
+  </div>
+  <p class="hp590hint" id="hp590Hint">QR 스캔은 카메라 권한이 필요합니다. 권한을 주기 어려우면 라벨을 찍은 [사진 선택]으로도 조회할 수 있어요.</p>
+  <p class="hp590status" id="hp590Status" role="status" aria-live="polite"></p>
+  <div id="hp590VideoWrap" class="hp590video" data-swipe-ignore hidden>
+    <video id="hp590Video" playsinline muted aria-label="QR 스캔 카메라"></video>
+    <button type="button" id="hp590Stop" class="hp590btn">닫기</button>
+  </div>
+  <article id="hp590Result" class="hp590card" hidden aria-live="polite"></article>
+  <p class="hp590note">등심단면적·등지방두께·육량등급·육색·지방색 등은 공공 이력정보에서 제공하지 않아 이 화면에 표시하지 않습니다. <a href="https://www.mtrace.go.kr/mobile/customerMtraceSearch.jsp" target="_blank" rel="noopener">공식 mtrace에서 자세히 보기 ↗</a></p>
+</section>
 <section id="hp582consumerNews" hidden>
 <div class="hp572head"><h2>한우 소비 소식</h2></div>
 <div id="hp582NewsCards" class="hp582newsrail" aria-label="최근 한우 소비 소식 좌우 스크롤"></div>
@@ -709,7 +734,7 @@ fetch('public-stats.json').then(r=>{if(!r.ok)throw Error();return r.json()}).the
 <script>
 (async()=>{const root=document.getElementById('o44');const add=(tag,t,p=root)=>{const e=document.createElement(tag);e.textContent=t;p.append(e);return e};try{const res=await fetch('official44.json',{cache:'no-store'});if(!res.ok)throw Error();const d=await res.json(), rows=Object.values(d.market).flat();add('p','최근 수집 시도: '+(d.attempt||'미연동'));const controls=add('div','');const select=(values)=>{let s=add('select','',controls);for(const [v,t] of values){let o=add('option',t,s);o.value=v}return s};const period=select([['8','일별'],['6','월별'],['4','연도별']]);const sex=select([['','전체 성별'],['025001','암'],['025002','수'],['025003','거세']]);const grade=select([['','전체 수집 등급'],...['1++','1+','1','2','3'].map(x=>[x,x])]);const market=select([['','전체 수집 시장'],...Array.from(new Set(rows.map(r=>r.market))).sort().map(x=>[x,x])]);const panel=add('div','');function draw(){panel.replaceChildren();const groups={};for(const r of rows){if(sex.value&&r.sex!==sex.value||grade.value&&r.grade.slice(0,-1)!==grade.value||market.value&&r.market!==market.value)continue;let k=r.date.slice(0,+period.value);let a=groups[k]??=[0,0,0];a[0]+=r.won;a[1]+=r.kg;a[2]+=r.heads}const data=Object.entries(groups).sort();if(!data.length){add('p','수집 자료 없음',panel);return}let max=Math.max(...data.map(([k,a])=>a[0]/a[1]));for(const [k,a] of data){let line=add('div',`${k} · ${Math.round(a[0]/a[1]).toLocaleString()}원/kg · ${a[2]}두`,panel);let bar=add('div','',line);bar.style.cssText=`height:8px;background:#3182f6;width:${a[0]/a[1]/max*100}%;margin-bottom:8px`}}for(const s of [period,sex,grade,market])s.onchange=draw;draw();for(const [k,title] of Object.entries({bms:'1++ 근내지방도 (거세)',parts:'부분육 가격',retail:'소비자가격',stock:'소 재고량'})){add('h3',title);let x=d.extra[k];if(!x){add('p','미수집');continue}add('p','요청 기준일 '+x.date);let table=add('table','');let keys=Array.from(new Set(x.rows.flatMap(Object.keys)));let tr=add('tr','',table);for(const k of keys)add('th',k,tr);for(const r of x.rows){tr=add('tr','',table);for(const k of keys)add('td',r[k]??'',tr)}table.style.display='block';table.style.overflowX='auto'}let statuses=Object.values(d.status);add('p',`최근 요청 ${statuses.length}건 · 성공 ${statuses.filter(x=>x==='ok').length}건 · 실패 ${statuses.filter(x=>x.startsWith('failed')).length}건`)}catch{add('p','공식 자료를 불러올 수 없습니다. GitHub Pages 또는 로컬 HTTP 서버에서 실행하세요.')}})();
 </script>
-<script>(()=>{const base=new URL('./',location.href);const safe=v=>{try{const u=new URL(v,base);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};fetch('./media.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{const m=document.getElementById('sh-money');if(d.moneyplus_url&&safe(d.moneyplus_url)){const a=document.createElement('a');a.href=safe(d.moneyplus_url);a.textContent='AI 머니플러스 바로가기';a.target='_blank';a.rel='noopener noreferrer';m.replaceChildren(a)}const cards=document.getElementById('sh-cards');if(Array.isArray(d.cards)&&d.cards.length){cards.replaceChildren();for(const c of d.cards){const u=c.url&&safe(c.url);if(!u)continue;const a=document.createElement('a');a.href=u;a.textContent=String(c.title||'카드뉴스');a.target='_blank';a.rel='noopener noreferrer';const p=document.createElement('p');p.append(a);cards.append(p)}}}).catch(()=>{});if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(console.warn)})();</script><script id="v5script">(()=>{const E=id=>document.getElementById(id);const sets={홈:[['경락가격','유통','prices45','₩'],['연간통계','유통','market41','▥'],['유통정보','유통','distribution','▤'],['소비정보','소비자','v5consumer','◇'],['농가경영','농가','farmmenu','♧'],['출하수익','농가','calculator','＋']],유통:[['시장가격비교','유통','prices45','₩'],['유통동향','유통','distribution','▤'],['통계비교','유통','market41compare','▥'],['연간통계','유통','market41','▥'],['시황','유통','market','↗'],['관련뉴스','유통','hp563distNews','▤'],['AI 전망','유통','hp567forecast','↗'],['AI 컨설팅','유통','v5trade','＋']],농가:[['농가자료','농가','storage40','▣'],['개체·번식관리','농가','hp574breed','♧'],['스마트축산','농가','hp573smart','▦'],['사양·출하관리','농가','hp574feeding','₩'],['AI 한우개량','농가','hp574improve','＋'],['연간통계','농가','hp574stats','▥'],['종합분석','농가','farmmenu','▥']],소비자:[['구매가격 비교','소비자','v5consumer','₩'],['한우소비가이드','소비자','hp572consumerInfo','▤']]};let mode='홈',limit=20;const common=['v5dash','topnews','news','sidon-media'];const groups={홈:['prices45'],'AI 컨설팅':['hp568consultHub'],유통:['prices45','market','hp567forecast','market41','market41compare','distribution','v5trade'],농가:['farmmenu','farmtools','calculator','storage40','education','market41','official44','hp573smart','hp574breed','hp574improve','hp574feeding','hp574stats'],소비자:['v5consumer','hp572consumerInfo'],검색:['hp550search','hp542switch'], '교육·자료':['education','hp542education'], '분석·계산':['prices45','market41','calculator','farmtools','v54tools'], '관심정보':['v54interest','hp550search','hp542switch'], '한플뉴스':['topnews','hp548detail','news','sidon-media'],'마이한플':['hp547my']};const legacy=[...document.querySelectorAll('main > section[id^="v5legacy"]')].map(x=>x.id);function el(tag,t){let x=document.createElement(tag);x.textContent=t;return x}window.v5Select=(t,scroll=true)=>{mode=t;let visible=new Set(t==='홈'?['v5dash','topnews']:t==='소비자'?['hp582consumerPrices','hp582consumerNews','v5dash','hp572consumerHome']:['유통','농가'].includes(t)?['v5dash','topnews']:groups[t]||[]); document.body.dataset.hpPage=t;document.body.dataset.hpSector=['유통','농가','소비자'].includes(t)?t:'';document.querySelectorAll('#hp589sectorNav [data-hp589sector]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hp589sector===t)));document.querySelectorAll('main > section').forEach(x=>x.hidden=!visible.has(x.id));document.querySelectorAll('[data-v5tab]').forEach(b=>{b.classList.toggle('active',b.dataset.v5tab===t);b.setAttribute('aria-pressed',String(b.dataset.v5tab===t))});E('v5menutitle').textContent=t==='홈'?'한우 스마트 서비스':({'농가':'한우농가','소비자':'한우소비자','유통':'한우유통'}[t]||t);E('v5menu').replaceChildren();for(const [label,target,id,icon] of sets[t]||[]){let b=el('button','');b.dataset.area=target;b.dataset.target=id;b.append(el('b',icon),el('span',label));const descriptions={'시장가격비교':'전국 도매시장 경락가격','연간통계':'공식 등급판정 연보','통계비교':'연도·성별 비교','유통동향':'유통 및 수급 정보','관련뉴스':'최신 유통·수급 뉴스','AI 컨설팅':'사업·수익·판로 분석','시황':'시장 가격 및 수급','AI 전망':'AI 시장 인사이트','농가자료':'이력제·농가자료 등록','종합분석':'종합진단·AI 전문보고서','개체·번식관리':'개체·번식·교배계획','AI 한우개량':'우량암소·정액추천','사양·출하관리':'성장·사료·출하관리','나의 농장':'농가 분석·번식·사양·경영','출하 수익':'출하 예상 수익 계산','번식·사양관리':'번식 및 사양관리 도구','스마트축산':'ICT 장비·농장 데이터','교육자료':'농가 교육 및 전문자료','농가 저장':'농가 기록 저장·관리','구매가격 비교':'지역·업체별 소매가격','한우소비가이드':'구매·마블링·조리·보관'};if(descriptions[label]){const d=el('small',descriptions[label]);d.className='hp547desc';b.append(d);}b.onclick=()=>v5Jump(target,id);E('v5menu').append(b)}refresh();if(scroll)window.scrollTo({top:0,left:0,behavior:'instant'})};window.hp556ShowSection=id=>{const target=E(id);if(!target)return;const parent=target.closest('main > section');if(parent)document.querySelectorAll('main > section').forEach(e=>{e.hidden=e!==parent});target.hidden=false;document.body.dataset.hpPage='detail'};window.v5Jump=(t,id)=>{v5Select(t,false);window.hp556ShowSection(id);window.scrollTo({top:0,left:0,behavior:'instant'})};for(const t of ['유통','농가','소비자']){let b=el('button','');b.type='button';b.dataset.v5tab=t;b.append(el('span',({'농가':'한우농가','소비자':'소비자','유통':'한우유통'}[t]||t)));let desc=el('small',{'농가':'사양·경영·출하','유통':'가격·등급·시장','소비자':'구매·가격·품질'}[t]);desc.className='v521desc';b.append(desc);b.onclick=()=>v5Select(t);E('v5tabs').append(b)}const date=x=>Date.parse(x.published);const title=x=>(x.title||'').replace(/\s+-\s+[^-]+$/,'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');function grams(t){return new Set(Array.from({length:Math.max(0,t.length-1)},(_,i)=>t.slice(i,i+2)))}function similar(a,b){let x=title(a),y=title(b);if(!x||!y)return false;if(x===y||a.url&&a.url===b.url)return true;let g=grams(x),h=grams(y),n=[...g].filter(k=>h.has(k)).length;return x.length>=12&&y.length>=12&&n/(g.size+h.size-n)>=.65}function unique(xs){let out=[];for(let x of xs)if(x.title&&!out.some(y=>similar(x,y)))out.push(x);return out}const live=Array.isArray(window.HANWOO_DATA?.items)?window.HANWOO_DATA.items:[];let archive=live;try{let old=JSON.parse(localStorage.getItem('hanwoo-v5-news-archive')||'[]');archive=unique([...live,...(Array.isArray(old)?old:[])]).sort((a,b)=>(date(b)||0)-(date(a)||0)).slice(0,2000);localStorage.setItem('hanwoo-v5-news-archive',JSON.stringify(archive))}catch{}for(const c of [...new Set(archive.map(x=>x.category).filter(Boolean))]){let o=el('option',c);o.value=c;E('v5category').append(o)}function card(x,i){let a=el('article','');a.append(el('h3',(i==null?'':(i+1)+'. ')+x.title),el('small',[x.source||'출처 미확인',Number.isFinite(date(x))?new Date(date(x)).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'}):'날짜 미확인'].join(' · ')));if(x.summary||x.ai)a.append(el('p',String(x.summary||x.ai).slice(0,240)+(x.ai&&!x.summary?' (AI 요약 미검수)':'')));try{let u=new URL(x.url);if(['https:','http:'].includes(u.protocol)){let l=el('a','원문 보기 →');l.href=u.href;l.target='_blank';l.rel='noopener noreferrer';a.append(l)}}catch{}return a}const relevant=x=>mode==='홈'||mode==='검색'||mode==='한플뉴스'||(mode==='유통'?/유통|도매|경락|수급|가격|시장|해외/.test(x.category+' '+x.title):mode==='농가'?/농가|사양|등급|정책|방역|출하|사료|번식/.test(x.category+' '+x.title):/소비|소매|구매|부위|요리|할인|등급/.test(x.category+' '+x.title));function refresh(){let now=Date.now(),recent=live.filter(x=>relevant(x)&&Number.isFinite(date(x))&&now-date(x)>=-3600000&&now-date(x)<=7*86400000).sort((a,b)=>date(b)-date(a));const score=x=>[/방역|구제역/,/경락|수급|가격/,/지원|정책/,/한우/].reduce((n,r,i)=>n+(r.test(x.title)?[8,6,5,4][i]:0),0);let top=unique(recent).slice(0,10);if(window.hp548Render)window.hp548Render(mode,top);else{E('toprail').replaceChildren(...top.map((x,i)=>{let a=card(x,i);a.className='story';return a}));E('topstatus').textContent=top.length?'최근 7일 최신 기사 '+top.length+'건':'최신 기사 없음';}let day=x=>new Date(x).toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'});let today=unique(recent.filter(x=>day(date(x))===day(now)&&!top.some(y=>similar(x,y)))).slice(0,5);E('heading').textContent='오늘의 한우정보 뉴스';E('articles').replaceChildren(...today.map(x=>card(x)));if(!today.length)E('articles').append(el('p','오늘 추가로 표시할 기사가 없습니다. 지난 뉴스 검색을 이용하세요.'));E('status').textContent='한국시간 오늘 · 핵심뉴스 제외 · 최대 5건';let q=E('v5query').value.trim().toLowerCase(),c=E('v5category').value;let found=archive.filter(x=>(!c||x.category===c)&&[x.title,x.summary,x.source,x.ai].join(' ').toLowerCase().includes(q));E('v5results').replaceChildren(...found.slice(0,limit).map(x=>card(x)));if(!found.length)E('v5results').append(el('p','검색 결과 없음'));E('v5more').hidden=found.length<=limit}E('v5query').oninput=E('v5category').onchange=()=>{limit=20;refresh()};E('v5more').onclick=()=>{limit+=20;refresh()};const n=id=>Number(E(id).value),valid=ids=>ids.every(id=>E(id).value!==''&&Number.isFinite(n(id))&&n(id)>=0),fmt=x=>Math.round(x).toLocaleString('ko-KR');function calc5(){let b=['v5pa','v5wa','v5pb','v5wb'];E('v5consumerout').textContent=valid(b)&&n(b[1])>0&&n(b[3])>0?'100g당 A '+fmt(n(b[0])*100/n(b[1]))+'원 · B '+fmt(n(b[2])*100/n(b[3]))+'원':'가격과 양수 중량을 입력하세요.'}for(const id of ['v5pa','v5wa','v5pb','v5wb'])E(id).oninput=calc5;calc5();window.hp548Refresh=refresh;v5Select('홈',false);})();</script><script>(()=>{const paths={home:'M3 10 12 3l9 7v11H3z M9 21v-7h6v7',farm:'M12 22V11 M12 15C3 15 3 5 3 5c8 0 9 6 9 10 M12 11c0-6 5-9 9-9 0 7-3 10-9 10',truck:'M2 5h13v12H2z M15 9h4l3 4v4h-7 M6 17a2 2 0 1 0 4 0 M17 17a2 2 0 1 0 4 0',shop:'M3 9h18l-2 12H5z M7 9l5-7 5 7 M9 13v4 M15 13v4',search:'M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',chart:'M3 3v18h18 M6 15l5-6 4 3 6-7',calc:'M5 2h14v20H5z M8 6h8 M8 11h1 M15 11h1 M8 16h1 M15 16h1',book:'M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-6-2-10 1v16'};const area={'홈':'home','농가':'farm','유통':'truck','소비자':'shop','검색':'search'};function icon(k){let s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','v51icon');s.setAttribute('aria-hidden','true');let p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',paths[k]);s.append(p);return s}function decorate(){document.querySelectorAll('.v5tabs button,.bottom button,.v5grid button').forEach(b=>{if(b.querySelector('svg'))return;let t=b.textContent,k=area[b.dataset.v5tab]||({storage40:'book',farmmenu:'chart',hp574breed:'farm',hp574improve:'chart',hp574feeding:'calc',hp573smart:'book',hp574stats:'chart'}[b.dataset.target])||(/가격|통계|등급|전망/.test(t)?'chart':/수익|계산|비교/.test(t)?'calc':/교육|정보/.test(t)?'book':area[b.dataset.area]||'book');let old=b.querySelector('b,.v5navicon');if(old)old.replaceWith(icon(k));else b.prepend(icon(k))})}decorate();new MutationObserver(decorate).observe(document.getElementById('v5menu'),{childList:true});const rail=document.getElementById('toprail'),ctrl=document.getElementById('v51controls'),dots=document.getElementById('v51dots'),pause=document.getElementById('v51pause');let idx=0,paused=false,last=0;const count=()=>rail.children.length;function paint(){[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}function go(i){if(count()<2)return;idx=(i+count())%count();rail.scrollTo({left:idx*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});paint()}function reset(){idx=0;rail.scrollLeft=0;ctrl.hidden=count()<2;dots.replaceChildren();for(let i=0;i<count();i++){let b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${i+1}번째 뉴스`);b.onclick=()=>{last=Date.now();go(i)};dots.append(b)}paint();last=Date.now()}new MutationObserver(reset).observe(rail,{childList:true});reset();rail.addEventListener('scroll',()=>{if(rail.clientWidth){idx=Math.min(count()-1,Math.round(rail.scrollLeft/rail.clientWidth));paint()}},{passive:true});for(let e of ['pointerdown','touchstart','wheel','keydown'])rail.addEventListener(e,()=>last=Date.now(),{passive:true});document.getElementById('v51prev').onclick=()=>{last=Date.now();go(idx-1)};document.getElementById('v51next').onclick=()=>{last=Date.now();go(idx+1)};pause.onclick=()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'자동 롤링 시작':'자동 롤링 일시정지');last=Date.now()};setInterval(()=>{if(!paused&&!document.hidden&&rail.offsetWidth&&count()>1&&!rail.matches(':focus-within')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&Date.now()-last>=6000){go(idx+1);last=Date.now()}},1000);})();</script><dialog id="hp579GradeDialog" aria-labelledby="hp579GradeHeading"><div class="hp579gradeHead"><h2 id="hp579GradeHeading">등급 선택</h2><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">닫기 ×</button></div><div id="hp579GradeGroups"></div><small>육질·육량별 가격은 수집된 세부등급 기준 참고가격입니다.</small></dialog><dialog class="v52dialog" id="v52dialog"><button id="v52close" type="button" style="float:right">닫기 ×</button><h2>가격동향 상세 분석</h2><select id="v52kind" aria-label="가격 종류"><option value="auction">한우 경락가격</option><option value="wholesale">쇠고기 도매가격</option><option value="retail">쇠고기 소비자가격</option><option value="calf">송아지 가격</option><option value="adult">큰소 가격</option><option value="feed">사료 가격</option></select><div class="v52period"><button type="button" data-period="weekly">주별</button><button type="button" data-period="monthly">월별</button><button type="button" data-period="yearly">연도별</button></div><div id="v53filters" class="grid"></div><div id="hp579CompareSettings"><div class="hp579compareHead"><strong>복수 가격 비교</strong><button type="button" id="hp579AddCompare">＋ 비교항목 추가</button></div><small>위 조건을 선택한 뒤 추가 (최대 4개). 목록을 비우면 단일 조회.</small><div id="hp579CompareList"></div></div><div id="v53actions"><button id="v53save" type="button">저장 후 홈에 적용</button> <button id="v53favorite">☆ 관심 가격 저장</button><select id="v53favorites" aria-label="관심 가격"></select><button id="v53delete">관심 가격 삭제</button></div><div id="v532range" role="group" aria-label="조회 기간"><button data-months="12">12개월</button><button data-months="24" aria-pressed="true">24개월</button><button data-months="36">36개월</button><button data-months="all">전체</button></div><div id="v52detail"></div><button id="v52official" type="button">기존 경락가격 상세 조회 →</button></dialog>
+<script>(()=>{const base=new URL('./',location.href);const safe=v=>{try{const u=new URL(v,base);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};fetch('./media.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{const m=document.getElementById('sh-money');if(d.moneyplus_url&&safe(d.moneyplus_url)){const a=document.createElement('a');a.href=safe(d.moneyplus_url);a.textContent='AI 머니플러스 바로가기';a.target='_blank';a.rel='noopener noreferrer';m.replaceChildren(a)}const cards=document.getElementById('sh-cards');if(Array.isArray(d.cards)&&d.cards.length){cards.replaceChildren();for(const c of d.cards){const u=c.url&&safe(c.url);if(!u)continue;const a=document.createElement('a');a.href=u;a.textContent=String(c.title||'카드뉴스');a.target='_blank';a.rel='noopener noreferrer';const p=document.createElement('p');p.append(a);cards.append(p)}}}).catch(()=>{});if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(console.warn)})();</script><script id="v5script">(()=>{const E=id=>document.getElementById(id);const sets={홈:[['경락가격','유통','prices45','₩'],['연간통계','유통','market41','▥'],['유통정보','유통','distribution','▤'],['소비정보','소비자','v5consumer','◇'],['농가경영','농가','farmmenu','♧'],['출하수익','농가','calculator','＋']],유통:[['시장가격비교','유통','prices45','₩'],['유통동향','유통','distribution','▤'],['통계비교','유통','market41compare','▥'],['연간통계','유통','market41','▥'],['시황','유통','market','↗'],['관련뉴스','유통','hp563distNews','▤'],['AI 전망','유통','hp567forecast','↗'],['AI 컨설팅','유통','v5trade','＋']],농가:[['농가자료','농가','storage40','▣'],['개체·번식관리','농가','hp574breed','♧'],['스마트축산','농가','hp573smart','▦'],['사양·출하관리','농가','hp574feeding','₩'],['AI 한우개량','농가','hp574improve','＋'],['연간통계','농가','hp574stats','▥'],['종합분석','농가','farmmenu','▥']],소비자:[['구매가격 비교','소비자','v5consumer','₩'],['한우소비가이드','소비자','hp572consumerInfo','▤']]};let mode='홈',limit=20;const common=['v5dash','topnews','news','sidon-media'];const groups={홈:['prices45'],'AI 컨설팅':['hp568consultHub'],유통:['prices45','market','hp567forecast','market41','market41compare','distribution','v5trade'],농가:['farmmenu','farmtools','calculator','storage40','education','market41','official44','hp573smart','hp574breed','hp574improve','hp574feeding','hp574stats'],소비자:['v5consumer','hp572consumerInfo'],검색:['hp550search','hp542switch'], '교육·자료':['education','hp542education'], '분석·계산':['prices45','market41','calculator','farmtools','v54tools'], '관심정보':['v54interest','hp550search','hp542switch'], '한플뉴스':['topnews','hp548detail','news','sidon-media'],'마이한플':['hp547my']};const legacy=[...document.querySelectorAll('main > section[id^="v5legacy"]')].map(x=>x.id);function el(tag,t){let x=document.createElement(tag);x.textContent=t;return x}window.v5Select=(t,scroll=true)=>{mode=t;let visible=new Set(t==='홈'?['v5dash','topnews']:t==='소비자'?['hp590consumerTrace','hp582consumerPrices','hp582consumerNews','v5dash','hp572consumerHome']:['유통','농가'].includes(t)?['v5dash','topnews']:groups[t]||[]); document.body.dataset.hpPage=t;document.body.dataset.hpSector=['유통','농가','소비자'].includes(t)?t:'';document.querySelectorAll('#hp589sectorNav [data-hp589sector]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hp589sector===t)));document.querySelectorAll('main > section').forEach(x=>x.hidden=!visible.has(x.id));document.querySelectorAll('[data-v5tab]').forEach(b=>{b.classList.toggle('active',b.dataset.v5tab===t);b.setAttribute('aria-pressed',String(b.dataset.v5tab===t))});E('v5menutitle').textContent=t==='홈'?'한우 스마트 서비스':({'농가':'한우농가','소비자':'한우소비자','유통':'한우유통'}[t]||t);E('v5menu').replaceChildren();for(const [label,target,id,icon] of sets[t]||[]){let b=el('button','');b.dataset.area=target;b.dataset.target=id;b.append(el('b',icon),el('span',label));const descriptions={'시장가격비교':'전국 도매시장 경락가격','연간통계':'공식 등급판정 연보','통계비교':'연도·성별 비교','유통동향':'유통 및 수급 정보','관련뉴스':'최신 유통·수급 뉴스','AI 컨설팅':'사업·수익·판로 분석','시황':'시장 가격 및 수급','AI 전망':'AI 시장 인사이트','농가자료':'이력제·농가자료 등록','종합분석':'종합진단·AI 전문보고서','개체·번식관리':'개체·번식·교배계획','AI 한우개량':'우량암소·정액추천','사양·출하관리':'성장·사료·출하관리','나의 농장':'농가 분석·번식·사양·경영','출하 수익':'출하 예상 수익 계산','번식·사양관리':'번식 및 사양관리 도구','스마트축산':'ICT 장비·농장 데이터','교육자료':'농가 교육 및 전문자료','농가 저장':'농가 기록 저장·관리','구매가격 비교':'지역·업체별 소매가격','한우소비가이드':'구매·마블링·조리·보관'};if(descriptions[label]){const d=el('small',descriptions[label]);d.className='hp547desc';b.append(d);}b.onclick=()=>v5Jump(target,id);E('v5menu').append(b)}refresh();if(scroll)window.scrollTo({top:0,left:0,behavior:'instant'})};window.hp556ShowSection=id=>{const target=E(id);if(!target)return;const parent=target.closest('main > section');if(parent)document.querySelectorAll('main > section').forEach(e=>{e.hidden=e!==parent});target.hidden=false;document.body.dataset.hpPage='detail'};window.v5Jump=(t,id)=>{v5Select(t,false);window.hp556ShowSection(id);window.scrollTo({top:0,left:0,behavior:'instant'})};for(const t of ['유통','농가','소비자']){let b=el('button','');b.type='button';b.dataset.v5tab=t;b.append(el('span',({'농가':'한우농가','소비자':'소비자','유통':'한우유통'}[t]||t)));let desc=el('small',{'농가':'사양·경영·출하','유통':'가격·등급·시장','소비자':'구매·가격·품질'}[t]);desc.className='v521desc';b.append(desc);b.onclick=()=>v5Select(t);E('v5tabs').append(b)}const date=x=>Date.parse(x.published);const title=x=>(x.title||'').replace(/\s+-\s+[^-]+$/,'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');function grams(t){return new Set(Array.from({length:Math.max(0,t.length-1)},(_,i)=>t.slice(i,i+2)))}function similar(a,b){let x=title(a),y=title(b);if(!x||!y)return false;if(x===y||a.url&&a.url===b.url)return true;let g=grams(x),h=grams(y),n=[...g].filter(k=>h.has(k)).length;return x.length>=12&&y.length>=12&&n/(g.size+h.size-n)>=.65}function unique(xs){let out=[];for(let x of xs)if(x.title&&!out.some(y=>similar(x,y)))out.push(x);return out}const live=Array.isArray(window.HANWOO_DATA?.items)?window.HANWOO_DATA.items:[];let archive=live;try{let old=JSON.parse(localStorage.getItem('hanwoo-v5-news-archive')||'[]');archive=unique([...live,...(Array.isArray(old)?old:[])]).sort((a,b)=>(date(b)||0)-(date(a)||0)).slice(0,2000);localStorage.setItem('hanwoo-v5-news-archive',JSON.stringify(archive))}catch{}for(const c of [...new Set(archive.map(x=>x.category).filter(Boolean))]){let o=el('option',c);o.value=c;E('v5category').append(o)}function card(x,i){let a=el('article','');a.append(el('h3',(i==null?'':(i+1)+'. ')+x.title),el('small',[x.source||'출처 미확인',Number.isFinite(date(x))?new Date(date(x)).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'}):'날짜 미확인'].join(' · ')));if(x.summary||x.ai)a.append(el('p',String(x.summary||x.ai).slice(0,240)+(x.ai&&!x.summary?' (AI 요약 미검수)':'')));try{let u=new URL(x.url);if(['https:','http:'].includes(u.protocol)){let l=el('a','원문 보기 →');l.href=u.href;l.target='_blank';l.rel='noopener noreferrer';a.append(l)}}catch{}return a}const relevant=x=>mode==='홈'||mode==='검색'||mode==='한플뉴스'||(mode==='유통'?/유통|도매|경락|수급|가격|시장|해외/.test(x.category+' '+x.title):mode==='농가'?/농가|사양|등급|정책|방역|출하|사료|번식/.test(x.category+' '+x.title):/소비|소매|구매|부위|요리|할인|등급/.test(x.category+' '+x.title));function refresh(){let now=Date.now(),recent=live.filter(x=>relevant(x)&&Number.isFinite(date(x))&&now-date(x)>=-3600000&&now-date(x)<=7*86400000).sort((a,b)=>date(b)-date(a));const score=x=>[/방역|구제역/,/경락|수급|가격/,/지원|정책/,/한우/].reduce((n,r,i)=>n+(r.test(x.title)?[8,6,5,4][i]:0),0);let top=unique(recent).slice(0,10);if(window.hp548Render)window.hp548Render(mode,top);else{E('toprail').replaceChildren(...top.map((x,i)=>{let a=card(x,i);a.className='story';return a}));E('topstatus').textContent=top.length?'최근 7일 최신 기사 '+top.length+'건':'최신 기사 없음';}let day=x=>new Date(x).toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'});let today=unique(recent.filter(x=>day(date(x))===day(now)&&!top.some(y=>similar(x,y)))).slice(0,5);E('heading').textContent='오늘의 한우정보 뉴스';E('articles').replaceChildren(...today.map(x=>card(x)));if(!today.length)E('articles').append(el('p','오늘 추가로 표시할 기사가 없습니다. 지난 뉴스 검색을 이용하세요.'));E('status').textContent='한국시간 오늘 · 핵심뉴스 제외 · 최대 5건';let q=E('v5query').value.trim().toLowerCase(),c=E('v5category').value;let found=archive.filter(x=>(!c||x.category===c)&&[x.title,x.summary,x.source,x.ai].join(' ').toLowerCase().includes(q));E('v5results').replaceChildren(...found.slice(0,limit).map(x=>card(x)));if(!found.length)E('v5results').append(el('p','검색 결과 없음'));E('v5more').hidden=found.length<=limit}E('v5query').oninput=E('v5category').onchange=()=>{limit=20;refresh()};E('v5more').onclick=()=>{limit+=20;refresh()};const n=id=>Number(E(id).value),valid=ids=>ids.every(id=>E(id).value!==''&&Number.isFinite(n(id))&&n(id)>=0),fmt=x=>Math.round(x).toLocaleString('ko-KR');function calc5(){let b=['v5pa','v5wa','v5pb','v5wb'];E('v5consumerout').textContent=valid(b)&&n(b[1])>0&&n(b[3])>0?'100g당 A '+fmt(n(b[0])*100/n(b[1]))+'원 · B '+fmt(n(b[2])*100/n(b[3]))+'원':'가격과 양수 중량을 입력하세요.'}for(const id of ['v5pa','v5wa','v5pb','v5wb'])E(id).oninput=calc5;calc5();window.hp548Refresh=refresh;v5Select('홈',false);})();</script><script>(()=>{const paths={home:'M3 10 12 3l9 7v11H3z M9 21v-7h6v7',farm:'M12 22V11 M12 15C3 15 3 5 3 5c8 0 9 6 9 10 M12 11c0-6 5-9 9-9 0 7-3 10-9 10',truck:'M2 5h13v12H2z M15 9h4l3 4v4h-7 M6 17a2 2 0 1 0 4 0 M17 17a2 2 0 1 0 4 0',shop:'M3 9h18l-2 12H5z M7 9l5-7 5 7 M9 13v4 M15 13v4',search:'M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',chart:'M3 3v18h18 M6 15l5-6 4 3 6-7',calc:'M5 2h14v20H5z M8 6h8 M8 11h1 M15 11h1 M8 16h1 M15 16h1',book:'M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-6-2-10 1v16'};const area={'홈':'home','농가':'farm','유통':'truck','소비자':'shop','검색':'search'};function icon(k){let s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','v51icon');s.setAttribute('aria-hidden','true');let p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',paths[k]);s.append(p);return s}function decorate(){document.querySelectorAll('.v5tabs button,.bottom button,.v5grid button').forEach(b=>{if(b.querySelector('svg'))return;let t=b.textContent,k=area[b.dataset.v5tab]||({storage40:'book',farmmenu:'chart',hp574breed:'farm',hp574improve:'chart',hp574feeding:'calc',hp573smart:'book',hp574stats:'chart'}[b.dataset.target])||(/가격|통계|등급|전망/.test(t)?'chart':/수익|계산|비교/.test(t)?'calc':/교육|정보/.test(t)?'book':area[b.dataset.area]||'book');let old=b.querySelector('b,.v5navicon');if(old)old.replaceWith(icon(k));else b.prepend(icon(k))})}decorate();new MutationObserver(decorate).observe(document.getElementById('v5menu'),{childList:true});const rail=document.getElementById('toprail'),ctrl=document.getElementById('v51controls'),dots=document.getElementById('v51dots'),pause=document.getElementById('v51pause');let idx=0,paused=false,last=0;const count=()=>rail.children.length;function paint(){[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}function go(i){if(count()<2)return;idx=(i+count())%count();rail.scrollTo({left:idx*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});paint()}function reset(){idx=0;rail.scrollLeft=0;ctrl.hidden=count()<2;dots.replaceChildren();for(let i=0;i<count();i++){let b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${i+1}번째 뉴스`);b.onclick=()=>{last=Date.now();go(i)};dots.append(b)}paint();last=Date.now()}new MutationObserver(reset).observe(rail,{childList:true});reset();rail.addEventListener('scroll',()=>{if(rail.clientWidth){idx=Math.min(count()-1,Math.round(rail.scrollLeft/rail.clientWidth));paint()}},{passive:true});for(let e of ['pointerdown','touchstart','wheel','keydown'])rail.addEventListener(e,()=>last=Date.now(),{passive:true});document.getElementById('v51prev').onclick=()=>{last=Date.now();go(idx-1)};document.getElementById('v51next').onclick=()=>{last=Date.now();go(idx+1)};pause.onclick=()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'자동 롤링 시작':'자동 롤링 일시정지');last=Date.now()};setInterval(()=>{if(!paused&&!document.hidden&&rail.offsetWidth&&count()>1&&!rail.matches(':focus-within')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&Date.now()-last>=6000){go(idx+1);last=Date.now()}},1000);})();</script><dialog id="hp579GradeDialog" aria-labelledby="hp579GradeHeading"><div class="hp579gradeHead"><h2 id="hp579GradeHeading">등급 선택</h2><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">닫기 ×</button></div><div id="hp579GradeGroups"></div><small>육질·육량별 가격은 수집된 세부등급 기준 참고가격입니다.</small></dialog><dialog class="v52dialog" id="v52dialog"><button id="v52close" type="button" style="float:right">닫기 ×</button><h2>가격동향 상세 분석</h2><select id="v52kind" aria-label="가격 종류"><option value="auction">한우 경락가격</option><option value="wholesale">쇠고기 도매가격</option><option value="retail">쇠고기 소비자가격</option><option value="calf">송아지 가격</option><option value="adult">큰소 가격</option><option value="feed">사료 가격</option></select><div class="v52period"><button type="button" data-period="weekly">주별</button><button type="button" data-period="monthly">월별</button><button type="button" data-period="yearly">연도별</button></div><div id="v53filters" class="grid"></div><div id="hp579CompareSettings"><div class="hp579compareHead"><strong>복수 가격 비교</strong><button type="button" id="hp579AddCompare">＋ 비교항목 추가</button></div><small>위 조건을 선택한 뒤 추가 (최대 4개). 목록을 비우면 단일 조회.</small><div id="hp579CompareList"></div></div><div id="v53actions"><button id="v53save" type="button">저장 후 홈에 적용</button> <button id="v53favorite">☆ 관심 가격 저장</button><select id="v53favorites" aria-label="관심 가격"></select><button id="v53delete">관심 가격 삭제</button></div><div id="v532range" role="group" aria-label="조회 기간"><button data-months="12">12개월</button><button data-months="24" aria-pressed="true">24개월</button><button data-months="36">36개월</button><button data-months="all">전체</button></div><div id="v52detail"></div><button id="v52official" type="button">기존 경락가격 상세 조회 →</button></dialog>
 <dialog id="hp583Zoom" class="hp590viewer" aria-labelledby="hp583ZoomTitle">
  <div class="hp590head">
   <div class="hp590titles"><h2 id="hp583ZoomTitle">가격동향 그래프</h2><small id="hp583ZoomLabel" class="hp590label"></small></div>
@@ -1869,7 +1894,7 @@ function sync(){const a=active();routes.forEach(([id],i)=>{let v=navs.get(id);v.
 const observer=new MutationObserver(sync);for(let [id] of routes)observer.observe(document.getElementById(id),{attributes:true,attributeFilter:['hidden']});observer.observe(document.body,{attributes:true,attributeFilter:['data-hp-page']});sync();
 // Horizontal page swipe. Preserve native form interaction, horizontal charts/tables/nav, vertical scrolling, dialogs and multi-touch.
 let start=null;
-const ignored='input,select,textarea,label,summary,nav,table,svg,dialog,[contenteditable],.hp557scroll';
+const ignored='input,select,textarea,label,summary,nav,table,svg,dialog,[data-swipe-ignore],[contenteditable],.hp557scroll';
 const isIgnored=t=>!!t.closest(ignored)&&!t.closest('#p45chart');
 document.addEventListener('touchstart',e=>{start=null;if(e.touches.length!==1||isIgnored(e.target))return;let i=active();if(i<0||!e.target.closest('#'+routes[i][0]))return;const t=e.touches[0];start={i,x:t.clientX,y:t.clientY,time:Date.now()}},{passive:true});
 document.addEventListener('touchmove',e=>{if(!start||e.touches.length!==1){start=null;return}const t=e.touches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)*1.35){start=null;return}if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)*1.6&&e.cancelable)e.preventDefault()},{passive:false});
@@ -2865,7 +2890,7 @@ function hp578TracePanel(parent,v){
   const g=groupFor(id),d=details[g],i=d?.findIndex(a=>matched(a,id))??-1;if(i>=0){if(d[i+step]){go(d[i+step][1],d[i+step][2]);return true}if(g==='hp574stats'){const adjacent=routes[routes.findIndex(r=>r[0]===g)+step];if(adjacent){go(adjacent[0]);return true}}return false}
   const n=routes.findIndex(r=>r[0]===id)+step;if(routes[n]){go(routes[n][0]);return true}return false;
  }
- const ignore=t=>!!t.closest('input,textarea,select,label,summary,nav,table,.scrolltable,.hp556links,svg,dialog,[contenteditable],.hp557scroll');
+ const ignore=t=>!!t.closest('input,textarea,select,label,summary,nav,table,.scrolltable,.hp556links,svg,dialog,[data-swipe-ignore],[contenteditable],.hp557scroll');
  document.addEventListener('touchstart',e=>{start=null;let id=current();if(!id||e.touches.length!==1||ignore(e.target)||!e.target.closest('#'+id))return;let t=e.touches[0];start={id,x:t.clientX,y:t.clientY,time:Date.now(),target:e.target}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!start||e.touches.length!==1){start=null;return}let t=e.touches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)*1.35){start=null;return}if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)*1.6&&e.cancelable)e.preventDefault()},{passive:false});
  document.addEventListener('touchend',e=>{let a=start;start=null;if(!a||e.changedTouches.length!==1||current()!==a.id||Date.now()-a.time>1200)return;let t=e.changedTouches[0],dx=t.clientX-a.x,dy=t.clientY-a.y;if(Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(dy)*1.6&&direction(a.id,dx<0?1:-1,a.target)){if(e.cancelable)e.preventDefault();suppress=Date.now()+450}},{passive:false});
@@ -2919,6 +2944,36 @@ function hp578TracePanel(parent,v){
 .hp582actions{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.hp582actions button{flex:1;background:#e7f2ea;color:#165b41;border-radius:8px;padding:8px;font-size:12px;min-height:35px}
 .hp582net{font-weight:700;background:#e6f2ea;color:#165b41;border-radius:8px;padding:9px;font-size:13px}
 @media(min-width:680px){.hp582newscard{flex-basis:44%}}
+</style>
+<style id="hp590style">
+#hp590consumerTrace{padding:14px}
+#hp590consumerTrace #hp590Input{width:auto;box-sizing:border-box}
+#hp590consumerTrace .hp590lead{margin:0 0 10px;font-size:13px;color:#4e5968;line-height:1.5}
+#hp590consumerTrace .hp590row{display:flex;gap:6px;align-items:stretch;margin:6px 0}
+#hp590consumerTrace #hp590Input{flex:1;min-width:0;margin:0;padding:12px;border:1px solid #e3c9c2;border-radius:12px;background:#fff;font-size:17px;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+#hp590consumerTrace .hp590btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:10px 14px;border:0;border-radius:12px;font-size:15px;font-weight:750;cursor:pointer;text-align:center;line-height:1.2}
+#hp590consumerTrace .hp590btn.primary{background:#a84c38;color:#fff;white-space:nowrap}
+#hp590consumerTrace .hp590btn:not(.primary){background:#fce9e4;color:#7d3324}
+#hp590consumerTrace .hp590btn[disabled]{opacity:.55;cursor:not-allowed}
+#hp590consumerTrace .hp590row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
+#hp590consumerTrace .hp590file{margin:0}
+#hp590consumerTrace .hp590hint,#hp590consumerTrace .hp590note{margin:6px 0 0;font-size:12px;color:#6b7684;line-height:1.5}
+#hp590consumerTrace .hp590status{margin:8px 0 0;font-size:13px;color:#7d3324;font-weight:650;min-height:1em}
+#hp590consumerTrace .hp590video{position:relative;margin:8px 0;border-radius:12px;overflow:hidden;background:#000}
+#hp590consumerTrace .hp590video video{display:block;width:100%;max-height:60vh;object-fit:cover}
+#hp590consumerTrace .hp590video button{position:absolute;right:8px;top:8px;background:#000c;color:#fff}
+#hp590consumerTrace .hp590card{margin:10px 0 0;padding:14px;border-radius:14px;background:#fbf5f3;border:1px solid #efd8d1;color:#3a2a26}
+#hp590consumerTrace .hp590card h3{margin:0 0 8px;font-size:17px;color:#7d3324;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#hp590consumerTrace .hp590badge{font-size:11px;font-weight:750;padding:3px 8px;border-radius:999px;background:#a84c38;color:#fff}
+#hp590consumerTrace .hp590badge.live{background:#2f6b57}
+#hp590consumerTrace .hp590grid{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:0;font-size:14px}
+#hp590consumerTrace .hp590grid dt{color:#6b5b56;font-weight:650;margin:0}
+#hp590consumerTrace .hp590grid dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#hp590consumerTrace .hp590grid dd.empty{color:#9a8d88;font-weight:500}
+#hp590consumerTrace .hp590num{font-size:13px;color:#6b5b56;margin:0 0 6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#hp590consumerTrace .hp590card a{display:inline-block;margin-top:10px;font-weight:750;color:#7d3324}
+#hp590consumerTrace .hp590mtrace{font-size:13px;font-weight:700;color:#7d3324;white-space:nowrap}
+@media(max-width:360px){#hp590consumerTrace .hp590btn{font-size:13px;padding:8px 10px}}
 </style>
 <style id="hp584refstyle">
 .hp584ref{font-size:max(9px,.74em)!important;font-weight:400!important;color:#5c6c66;white-space:nowrap}
@@ -3494,6 +3549,7 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
  addEventListener('touchstart',e=>{
   tracking=false;
   if(document.querySelector('dialog[open]'))return;
+  {const vw=document.getElementById('hp590VideoWrap');if(vw&&!vw.hidden)return;}
   if(e.touches.length!==1)return;
   const page=document.body.dataset.hpPage;
   if(!order.includes(page))return;
@@ -3514,6 +3570,303 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
   if(typeof window.v5Select==='function'){window.v5Select(next);window.scrollTo({top:0})}
  },{passive:true});
  addEventListener('touchcancel',()=>{tracking=false},{passive:true});
+})();
+</script>
+<script id="hp590tracejs">
+(function(){
+'use strict';
+// ▼▼ 배포한 Cloudflare Worker 주소를 여기에 넣습니다. 비어 있으면 공식 mtrace로 대체 동작합니다.
+var HP_TRACE_API_BASE = 'https://hanwoo-trace-proxy.sgs76405017.workers.dev'; // 예: 'https://hanwoo-trace-proxy.내서브도메인.workers.dev'
+window.HP_TRACE_API_BASE = window.HP_TRACE_API_BASE || HP_TRACE_API_BASE;
+
+var MTRACE_URL = 'https://www.mtrace.go.kr/mobile/customerMtraceSearch.jsp';
+var JSQR_URL = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+var $ = function(id){ return document.getElementById(id); };
+var input = $('hp590Input'), goBtn = $('hp590Go'), scanBtn = $('hp590Scan'), photoInput = $('hp590Photo');
+var statusEl = $('hp590Status'), resultEl = $('hp590Result'), videoWrap = $('hp590VideoWrap'), video = $('hp590Video'), stopBtn = $('hp590Stop');
+if(!input || !goBtn || !resultEl) return;
+
+var stream = null, scanTimer = null, jsQRloader = null;
+
+function apiBase(){ return String(window.HP_TRACE_API_BASE || '').replace(/\/+$/,''); }
+
+// 12자리 그대로, 15자리(410…)는 원문 그대로 서버에 넘긴다(정규화는 서버도 동일 규칙으로 한 번 더 확인).
+function normalizeTraceNo(raw){
+  if(raw===null||raw===undefined) return null;
+  var s = String(raw).normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g,'').trim().replace(/^KOR[-\s_]*/i,'').replace(/[\s\-._]/g,'');
+  if(!/^[0-9]+$/.test(s)) return null;
+  if(s.length===12) return s;
+  if(s.length===15 && s.indexOf('410')===0) return s;
+  return null;
+}
+function setStatus(msg){ if(statusEl) statusEl.textContent = msg || ''; }
+function setBusy(busy){ goBtn.disabled = !!busy; goBtn.textContent = busy ? '조회 중…' : '조회'; }
+
+function extractTraceFromText(text){
+  var s = String(text||'').normalize('NFKC').trim();
+  var q = s.match(/[?&](?:traceNo|histNo|cattleNo)=([^&#]+)/i);
+  if(q){ var n = normalizeTraceNo(decodeURIComponent(q[1])); if(n) return n; }
+  var compact = s.replace(/[\s\-._]/g,'');
+  var m = compact.match(/(?:^|[^0-9])(410[0-9]{12})(?![0-9])/);
+  if(m){ var n2 = normalizeTraceNo(m[1]); if(n2) return n2; }
+  m = compact.match(/(?:^|[^0-9])([0-9]{12})(?![0-9])/);
+  if(m) return normalizeTraceNo(m[1]);
+  return null;
+}
+
+function fallbackOfficial(traceNo){
+  var copied = false;
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(traceNo); copied = true; } }catch(e){}
+  setStatus('조회 서버가 아직 연결되지 않아 공식 이력조회 사이트를 엽니다.' + (copied ? ' 이력번호를 복사해 두었어요.' : ''));
+  try{ window.open(MTRACE_URL, '_blank', 'noopener'); }catch(e){ location.href = MTRACE_URL; }
+}
+
+function lookup(traceNo){
+  traceNo = normalizeTraceNo(traceNo);
+  if(!traceNo){
+    setStatus('이력번호는 숫자 12자리 또는 410으로 시작하는 15자리여야 합니다.');
+    input.focus();
+    return;
+  }
+  input.value = traceNo;
+  resultEl.hidden = true;
+  var base = apiBase();
+  if(!base){ fallbackOfficial(traceNo); return; }
+
+  setBusy(true); setStatus('이력정보를 불러오는 중…');
+  var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
+  var timer = setTimeout(function(){ try{ if(ctrl) ctrl.abort(); }catch(e){} }, 12000);
+  fetch(base + '/api/trace?traceNo=' + encodeURIComponent(traceNo), { method:'GET', signal: ctrl ? ctrl.signal : undefined })
+    .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(data){ return { status: res.status, data: data }; }); })
+    .then(function(r){
+      clearTimeout(timer);
+      if(r.status===200 && r.data && r.data.ok){ renderResult(r.data); setStatus(''); return; }
+      if(r.status===404){ setStatus('등록된 이력정보를 찾을 수 없습니다. 번호를 다시 확인해 주세요.'); return; }
+      if(r.status===400){ setStatus((r.data && r.data.message) || '이력번호 형식을 확인해 주세요.'); return; }
+      if(r.status===429){ setStatus('조회가 잠시 몰렸어요. 1분 뒤에 다시 시도해 주세요.'); return; }
+      setStatus('이력정보 서버가 응답하지 않아요. 잠시 뒤 다시 시도하거나 공식 사이트에서 조회하세요.');
+      showOfficialLinkRow(traceNo);
+    })
+    .catch(function(err){
+      clearTimeout(timer);
+      setStatus(err && err.name==='AbortError' ? '응답이 늦어 조회를 멈췄어요. 다시 시도해 주세요.' : '인터넷 연결을 확인하고 다시 시도해 주세요.');
+    })
+    .then(function(){ setBusy(false); });
+}
+
+function showOfficialLinkRow(traceNo){
+  resultEl.hidden = false;
+  resultEl.textContent = '';
+  var p = document.createElement('p');
+  p.style.margin = '0';
+  p.style.fontSize = '13px';
+  p.textContent = '이력번호 ' + traceNo;
+  var a = document.createElement('a');
+  a.href = MTRACE_URL; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = '공식 mtrace에서 자세히 보기 ↗';
+  resultEl.appendChild(p); resultEl.appendChild(a);
+}
+
+function fieldValue(v, suffix){ return (v===null||v===undefined||v==='') ? '' : String(v) + (suffix||''); }
+
+function renderResult(d){
+  resultEl.textContent = '';
+  var h3 = document.createElement('h3');
+  h3.appendChild(document.createTextNode((d.lsTypeNm || '소') + ' 이력정보'));
+  var badge = document.createElement('span');
+  badge.className = 'hp590badge' + (d.butcheryYmd ? '' : ' live');
+  badge.textContent = d.butcheryYmd ? '도축 완료' : '사육중·도축 정보 없음';
+  h3.appendChild(badge);
+  resultEl.appendChild(h3);
+
+  var num = document.createElement('p');
+  num.className = 'hp590num';
+  num.textContent = '이력번호 ' + (d.id || '') + (d.cattleNo && d.cattleNo !== d.id ? ' · 개체번호 ' + d.cattleNo : '');
+  resultEl.appendChild(num);
+
+  var dl = document.createElement('dl');
+  dl.className = 'hp590grid';
+  var rows = [
+    ['품종', fieldValue(d.lsTypeNm)],
+    ['성별', fieldValue(d.sex)],
+    ['출생일', fieldValue(d.birth)],
+    ['사육지(시군구)', fieldValue(d.farmAddrSigungu)],
+    ['도축일', fieldValue(d.butcheryYmd)],
+    ['도축장', fieldValue(d.butcheryPlaceNm)],
+    ['육질등급', fieldValue(d.gradeNm)],
+    ['도체중', fieldValue(d.weight, d.weight ? ' kg' : '')],
+    ['근내지방도', fieldValue(d.insfat, d.insfat ? ' 점' : '')]
+  ];
+  rows.forEach(function(r){
+    var dt = document.createElement('dt'); dt.textContent = r[0];
+    var dd = document.createElement('dd');
+    if(r[1]){ dd.textContent = r[1]; } else { dd.className = 'empty'; dd.textContent = '정보 없음'; }
+    dl.appendChild(dt); dl.appendChild(dd);
+  });
+  resultEl.appendChild(dl);
+
+  var a = document.createElement('a');
+  a.href = MTRACE_URL; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.textContent = '공식 mtrace에서 자세히 보기 ↗';
+  resultEl.appendChild(a);
+
+  if(!d.butcheryYmd){
+    var n = document.createElement('p');
+    n.className = 'hp590hint';
+    n.textContent = '도축 전 개체이거나 아직 도축·등급 정보가 등록되지 않았습니다.';
+    resultEl.appendChild(n);
+  }
+  resultEl.hidden = false;
+  try{ resultEl.scrollIntoView({ behavior:'smooth', block:'nearest' }); }catch(e){}
+}
+
+/* ---------------- QR 스캔 (Android Chrome 네이티브 BarcodeDetector → iOS Safari jsQR 폴백) ---------------- */
+function loadJsQR(){
+  if(window.jsQR) return Promise.resolve(window.jsQR);
+  if(jsQRloader) return jsQRloader;
+  jsQRloader = new Promise(function(resolve){
+    var sc = document.createElement('script');
+    sc.src = JSQR_URL; sc.async = true;
+    sc.onload = function(){ resolve(window.jsQR || null); };
+    sc.onerror = function(){ resolve(null); };
+    document.head.appendChild(sc);
+  });
+  return jsQRloader;
+}
+function hasNativeDetector(){
+  return (typeof BarcodeDetector !== 'undefined');
+}
+function detectFromVideo(){
+  if(hasNativeDetector()){
+    var det = new BarcodeDetector({ formats:['qr_code'] });
+    return det.detect(video).then(function(codes){
+      return codes && codes.length ? codes[0].rawValue : null;
+    }).catch(function(){ return null; });
+  }
+  return loadJsQR().then(function(jsQR){
+    if(!jsQR) return null;
+    var c = document.createElement('canvas');
+    var w = video.videoWidth, h = video.videoHeight;
+    if(!w || !h) return null;
+    c.width = w; c.height = h;
+    var g = c.getContext('2d', { willReadFrequently:true });
+    g.drawImage(video, 0, 0, w, h);
+    var img = g.getImageData(0, 0, w, h);
+    var r = jsQR(img.data, w, h, { inversionAttempts:'attemptBoth' });
+    return r ? r.data : null;
+  });
+}
+function stopScan(){
+  if(scanTimer){ clearInterval(scanTimer); scanTimer = null; }
+  if(stream){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} stream = null; }
+  if(video){ try{ video.srcObject = null; }catch(e){} }
+  videoWrap.hidden = true;
+}
+function startScan(){
+  stopScan();
+  setStatus('');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setStatus('이 브라우저에서는 카메라를 열 수 없어요. [사진 선택]을 이용해 주세요.');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:{ ideal:'environment' } } })
+    .then(function(s){
+      stream = s;
+      video.srcObject = s;
+      videoWrap.hidden = false;
+      return video.play();
+    })
+    .then(function(){
+      if(!hasNativeDetector()){
+        return loadJsQR().then(function(jsQR){
+          if(!jsQR){ stopScan(); setStatus('QR 인식 기능을 불러오지 못했어요. [사진 선택]이나 직접 입력을 이용해 주세요.'); return; }
+          scanTimer = setInterval(tick, 300);
+        });
+      }
+      scanTimer = setInterval(tick, 220);
+    })
+    .catch(function(){
+      stopScan();
+      setStatus('카메라 권한이 필요합니다. 권한을 주거나 [사진 선택]으로 라벨 사진을 골라 주세요.');
+    });
+  function tick(){
+    detectFromVideo().then(function(text){
+      if(!text) return;
+      var n = extractTraceFromText(text);
+      if(!n) return; // QR 안에 이력번호가 아닌 내용이면 계속 스캔
+      stopScan();
+      lookup(n);
+    }).catch(function(){});
+  }
+}
+
+/* ---------------- 라벨 사진 선택 ---------------- */
+function decodeImageFile(file){
+  return new Promise(function(resolve, reject){
+    if(!file){ resolve(null); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var maxSide = 2000;
+        var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.max(1, Math.round(img.naturalWidth * scale));
+        var h = Math.max(1, Math.round(img.naturalHeight * scale));
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var g = c.getContext('2d', { willReadFrequently:true });
+        g.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+
+        if(hasNativeDetector()){
+          var det = new BarcodeDetector({ formats:['qr_code'] });
+          det.detect(c).then(function(codes){
+            if(codes && codes.length){ resolve(codes[0].rawValue); return; }
+            resolve(null);
+          }).catch(function(){ resolve(null); });
+          return;
+        }
+        loadJsQR().then(function(jsQR){
+          if(!jsQR){ resolve(null); return; }
+          var imgData = g.getImageData(0, 0, w, h);
+          var r = jsQR(imgData.data, w, h, { inversionAttempts:'attemptBoth' });
+          resolve(r ? r.data : null);
+        });
+      }catch(e){ try{ URL.revokeObjectURL(url); }catch(_e){} reject(e); }
+    };
+    img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error('image load failed')); };
+    img.src = url;
+  });
+}
+
+/* ---------------- 이벤트 연결 ---------------- */
+goBtn.addEventListener('click', function(){ lookup(input.value); });
+input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); lookup(input.value); } });
+scanBtn.addEventListener('click', startScan);
+stopBtn.addEventListener('click', function(){ stopScan(); setStatus(''); });
+photoInput.addEventListener('change', function(){
+  var f = photoInput.files && photoInput.files[0];
+  if(!f) return;
+  setStatus('사진에서 QR을 찾는 중…');
+  decodeImageFile(f).then(function(text){
+    photoInput.value = '';
+    if(!text){ setStatus('사진에서 QR을 찾지 못했어요. 라벨의 이력번호를 직접 입력해 주세요.'); return; }
+    var n = extractTraceFromText(text);
+    if(!n){ setStatus('QR 내용에서 이력번호를 찾지 못했어요. 이력번호를 직접 입력해 주세요.'); return; }
+    lookup(n);
+  }).catch(function(){
+    photoInput.value = '';
+    setStatus('사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.');
+  });
+});
+
+// 탭이 숨겨지거나 화면을 떠나면 카메라를 정리한다.
+var traceSection = $('hp590consumerTrace');
+if(traceSection && typeof MutationObserver !== 'undefined'){
+  new MutationObserver(function(){ if(traceSection.hidden) stopScan(); })
+    .observe(traceSection, { attributes:true, attributeFilter:['hidden'] });
+}
+document.addEventListener('visibilitychange', function(){ if(document.hidden) stopScan(); });
+window.addEventListener('pagehide', function(){ stopScan(); });
 })();
 </script>
 </body></html>
