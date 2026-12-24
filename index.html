@@ -2996,13 +2996,100 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>.hp579legendDot,bod
 body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>small{display:none}
 body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:clamp(9px,2.55vw,12px)!important;white-space:nowrap}
 @media(min-width:580px){body[data-hp-page="홈"] #hp579CompareLegend:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ==== HP5813: 홈 카드 순서·크기·1열/2열 편집 ==== */
+.v52cards>.hp5813Wrap{position:relative;min-width:0;display:flex;flex-direction:column;grid-column:1/-1}
+.v52cards>.hp5813Wrap>[data-hp5811-card]{flex:1 1 auto;min-width:0}
+#hp5813Toolbar{grid-column:1/-1;display:flex;flex-direction:column;gap:5px;min-width:0}
+#hp5813EditToggle{align-self:flex-end;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid #bfd6c7;background:#fff;color:#155239;font-size:11px;font-weight:750;line-height:1.1}
+#v5dash.hp5813-editing #hp5813EditToggle{display:none}
+#hp5813EditBar{display:none}
+#v5dash.hp5813-editing #hp5813EditBar{display:flex;flex-direction:column;gap:5px;background:#eef6f1;border:1px solid #cfe2d6;border-radius:12px;padding:7px}
+.hp5813Hint{margin:0;font-size:10.5px;line-height:1.35;color:#335344;overflow-wrap:anywhere}
+#hp5813EditButtons{display:flex;flex-wrap:wrap;gap:4px}
+#hp5813EditButtons button{min-height:38px;padding:3px 8px;border-radius:8px;border:1px solid #c8dcd0;background:#fff;color:#155239;font-size:10.5px;font-weight:750;line-height:1.15}
+#hp5813EditButtons button[aria-pressed="true"]{background:#1e6b4c;color:#fff;border-color:#1e6b4c}
+#hp5813EditButtons button:disabled{opacity:.42}
+#hp5813EditButtons .hp5813Primary{background:#155239;color:#fff;border-color:#155239;margin-left:auto}
+.hp5813Status{margin:0;font-size:10px;color:#2b6046}.hp5813Status:empty{display:none}
+/* 편집 모드에서만 보이는 카드 핸들(일반 보기에서는 숨김) */
+.hp5813Wrap>.hp5813Drag,.hp5813Wrap>.hp5813Resize{display:none}
+#v5dash.hp5813-editing .hp5813Wrap:not([hidden]){padding:46px 0 44px}
+#v5dash.hp5813-editing .hp5813Wrap:not([hidden])>.hp5813Drag,
+#v5dash.hp5813-editing .hp5813Wrap:not([hidden])>.hp5813Resize{display:flex;align-items:center;justify-content:center;position:absolute;z-index:9;border:1.5px solid #2b7a58;color:#155239;background:#fffffff2;box-shadow:0 1px 5px rgba(16,44,36,.22);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;padding:0}
+#v5dash.hp5813-editing .hp5813Wrap:not([hidden])>.hp5813Drag{top:3px;right:4px;width:44px;height:40px;border-radius:10px;font-size:18px;font-weight:800;line-height:1}
+#v5dash.hp5813-editing .hp5813Wrap:not([hidden])>.hp5813Resize{left:50%;bottom:1px;transform:translateX(-50%);min-width:88px;height:40px;border-radius:999px;background:#155239f5;color:#fff;border-color:#0e3d2b;font-size:11px;font-weight:750;white-space:nowrap;cursor:ns-resize;letter-spacing:-.2px}
+.hp5813Wrap.hp5813Dragging{z-index:30}
+.hp5813Wrap.hp5813Dragging>[data-hp5811-card]{outline:2px solid #2b7a58;outline-offset:1px;box-shadow:0 8px 22px rgba(16,44,36,.28);opacity:.97}
+.hp5813Wrap.hp5813Resizing>[data-hp5811-card]{outline:2px dashed #2b7a58;outline-offset:1px}
+#v5dash.hp5813Sorting{user-select:none;-webkit-user-select:none}
+/* 크기를 바꾼 카드는 내용을 자르지 않고 내부 스크롤로 보존 */
+[data-hp5811-card].hp5813Sized{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.hp5810Panel.hp5813Sized{display:flex!important;flex-direction:column}
+.hp5810Panel.hp5813Sized>.hp5810Grid{flex:1 1 auto;align-content:stretch;grid-auto-rows:minmax(55px,1fr)}
+/* 설정 다이얼로그: 순서 이동 행 + 배치 선택 */
+#hp5811CardChoices{display:block!important}
+.hp5813Row{display:grid;grid-template-columns:38px minmax(0,1fr) 40px 40px;align-items:center;gap:3px;min-height:46px;border-bottom:1px solid #e3ece5}
+.hp5813Row:last-child{border-bottom:0}
+.hp5813Row>label{display:flex;align-items:center;gap:7px;min-height:44px;margin:0;font-size:clamp(11px,3.2vw,14px);overflow-wrap:anywhere}
+.hp5813Row>button{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:40px;padding:0;border-radius:8px;border:1px solid #c8dcd0;background:#fff;color:#155239;font-size:15px;font-weight:800;line-height:1}
+.hp5813Row>button.hp5813RowHandle{background:#e7f1e9;font-size:17px;cursor:grab;touch-action:none}
+.hp5813Row>button:disabled{opacity:.32}
+.hp5813Row.off>label{opacity:.5}
+.hp5813Row.hp5813Dragging{background:#e9f4ee;border-radius:8px;box-shadow:0 2px 8px rgba(16,44,36,.18)}
+#hp5811CardChoices.hp5813Sorting{user-select:none;-webkit-user-select:none}
+#hp5813LayoutChoices{display:flex;gap:5px;flex-wrap:wrap}
+#hp5813LayoutChoices button{flex:1 1 120px}
+#hp5813LayoutChoices button[aria-pressed="true"]{background:#1e6b4c!important;color:#fff!important;border-color:#1e6b4c!important}
+#hp5813LayoutChoices button:disabled{opacity:.42}
+#hp5813LayoutNote{margin:4px 0 0}
+.hp5813SettingsFoot{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.hp5813SettingsFoot .hp5810Action{flex:1 1 auto}
+/* 2열 배치(표시 카드 3개 이상): 390px에서 카드 폭 약 166px */
+.v52cards.hp5813-cols2{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start}
+.v52cards.hp5813-cols2>.hp5813Wrap{grid-column:auto!important}
+.v52cards.hp5813-cols2>#hp5813Toolbar,.v52cards.hp5813-cols2>#hp5812SettingsRow,.v52cards.hp5813-cols2>.v52farm{grid-column:1/-1!important}
+.v52cards.hp5813-cols2 .hp5813Wrap:not([hidden])>[data-hp5811-card]{min-width:0;max-width:100%}
+.v52cards.hp5813-cols2 .hp5810Panel{padding:6px;border-radius:12px;overflow:hidden}
+.v52cards.hp5813-cols2 .hp5810Header{gap:4px;margin-bottom:3px;min-width:0}
+.v52cards.hp5813-cols2 .hp5810Header h3{font-size:14px!important;line-height:1.2;min-width:0;word-break:keep-all}
+.v52cards.hp5813-cols2 .hp5810Header>.hp5810Action{min-height:28px!important;padding:2px 5px!important;font-size:9px!important;line-height:1.1;white-space:nowrap}
+.v52cards.hp5813-cols2 .hp5810Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}
+.v52cards.hp5813-cols2 .hp5810Grid .hp563stat{min-height:42px!important;padding:3px 2px!important;gap:1px!important;min-width:0}
+.v52cards.hp5813-cols2 .hp5810Grid .hp563stat>small{font-size:9px!important;line-height:1.15!important;overflow-wrap:anywhere}
+.v52cards.hp5813-cols2 .hp5810Grid .hp563value{font-size:8px!important;line-height:1.15!important;flex-wrap:wrap!important;justify-content:center!important;white-space:normal!important}
+.v52cards.hp5813-cols2 .hp5810Grid .hp563value strong{font-size:13px!important;line-height:1.1!important}
+.v52cards.hp5813-cols2 .hp5810Grid .hp563date{font-size:8px!important;line-height:1.15!important;overflow-wrap:anywhere}
+.v52cards.hp5813-cols2 .hp5810Note{font-size:8.5px!important;line-height:1.3!important;overflow-wrap:anywhere}
+.v52cards.hp5813-cols2 [data-hp5811-card="guide"] .hp5810Grid,
+.v52cards.hp5813-cols2 [data-hp5811-card="retail"] .hp5810Grid{grid-template-columns:1fr!important}
+.v52cards.hp5813-cols2 [data-hp5811-card="guide"] .hp563stat,
+.v52cards.hp5813-cols2 [data-hp5811-card="retail"] .hp563stat{align-items:flex-start!important;text-align:left!important;padding:4px 6px!important}
+.v52cards.hp5813-cols2 [data-hp5811-card="guide"] .hp563stat{font-size:10px!important}
+.v52cards.hp5813-cols2 [data-hp5811-card="guide"] .hp563stat small{font-size:8.5px!important}
+.v52cards.hp5813-cols2 #hp5812MarketTable{font-size:8.5px!important}
+.v52cards.hp5813-cols2 #hp5812MarketTable th,.v52cards.hp5813-cols2 #hp5812MarketTable td{padding:3px 1.5px!important;font-size:8.5px!important;line-height:1.15}
+.v52cards.hp5813-cols2 #hp5812MarketTable thead th{font-size:8px!important;white-space:normal!important}
+.v52cards.hp5813-cols2 .hp5813Wrap[data-hp5813-key="price"] #v52price{padding:7px!important;gap:2px 4px!important;overflow:hidden}
+.v52cards.hp5813-cols2 #v52price>strong{font-size:13px!important;line-height:1.15!important}
+.v52cards.hp5813-cols2 #v52price>small:first-child{display:none}
+.v52cards.hp5813-cols2 #v53settings{font-size:8.5px!important;padding:2px 4px!important;min-height:0!important;line-height:1.15!important;white-space:nowrap}
+.v52cards.hp5813-cols2 #v53homeLabel{font-size:8.5px!important;line-height:1.15!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v52cards.hp5813-cols2 #v538price{font-size:15px!important;line-height:1.12!important}
+.v52cards.hp5813-cols2 #v52mini{height:92px!important;min-height:0!important}
+.v52cards.hp5813-cols2 #v52mini svg{max-height:88px!important}
+.v52cards.hp5813-cols2 #hp5810GraphBeneath{font-size:8px!important;line-height:1.2}
+.v52cards.hp5813-cols2 #v52open{font-size:9px!important;padding:3px!important}
+.v52cards.hp5813-cols2 #hp579CompareLegend{grid-template-columns:1fr!important}
+.v52cards.hp5813-cols2 #hp579CompareLegend .hp579legendRow{grid-template-columns:5px minmax(0,1fr) auto!important}
+.v52cards.hp5813-cols2 #hp579CompareLegend .hp579legendRow>strong{font-size:8px!important}
 </style>
 <dialog id="hp5810Settings" aria-labelledby="hp5810SettingsTitle">
 <div class="hp5810Header"><h2 id="hp5810SettingsTitle">홈 화면 표시 설정</h2><form method="dialog"><button class="hp5810Action">닫기</button></form></div>
-<p>홈에 표시할 항목만 선택하세요. 선택은 이 기기에 저장됩니다.</p>
-<fieldset><legend>홈 표시 항목</legend><div id="hp5811CardChoices"><label><input type="checkbox" data-home-key="price">가격동향그래프</label><label><input type="checkbox" data-home-key="supply">핵심지표</label><label><input type="checkbox" data-home-key="markets">시장가격비교</label><label><input type="checkbox" data-home-key="distribution">유통동향</label><label><input type="checkbox" data-home-key="farmMarket">시장별 가격비교</label><label><input type="checkbox" data-home-key="stages">유통단계 지표</label><label><input type="checkbox" data-home-key="retail">소비자가격</label><label><input type="checkbox" data-home-key="guide">한우 구매 가이드</label></div></fieldset>
+<p>홈에 표시할 항목만 선택하세요. 표시 선택·순서·크기·배치는 이 기기에 저장됩니다. 각 행의 ⠿ 핸들을 위아래로 끌거나 ↑↓ 버튼으로 순서를 바꿀 수 있습니다.</p>
+<fieldset><legend>홈 표시 항목 (순서 변경)</legend><div id="hp5811CardChoices"><label><input type="checkbox" data-home-key="price">가격동향그래프</label><label><input type="checkbox" data-home-key="supply">핵심지표</label><label><input type="checkbox" data-home-key="markets">시장가격비교</label><label><input type="checkbox" data-home-key="distribution">유통동향</label><label><input type="checkbox" data-home-key="farmMarket">시장별 가격비교</label><label><input type="checkbox" data-home-key="stages">유통단계 지표</label><label><input type="checkbox" data-home-key="retail">소비자가격</label><label><input type="checkbox" data-home-key="guide">한우 구매 가이드</label></div></fieldset>
+<fieldset id="hp5813LayoutField"><legend>홈 카드 배치</legend><div id="hp5813LayoutChoices"><button type="button" class="hp5810Action" data-cols="1">1열 (전폭)</button><button type="button" class="hp5810Action" data-cols="2">2열 (한 줄에 2개)</button></div><p id="hp5813LayoutNote">표시 카드가 3개 이상일 때 2열을 사용할 수 있습니다.</p></fieldset>
 <p id="hp5811SaveStatus" role="status"></p>
-<button class="hp5810Action" type="button" id="hp5810GraphSettings">가격동향 그래프 설정 ›</button>
+<div class="hp5813SettingsFoot"><button class="hp5810Action" type="button" id="hp5813StartEdit">홈에서 직접 편집 ›</button><button class="hp5810Action" type="button" id="hp5810ResetAll">기본으로 복원</button><button class="hp5810Action" type="button" id="hp5810GraphSettings">가격동향 그래프 설정 ›</button></div>
 </dialog>
 <dialog id="hp5810Zoom" aria-labelledby="hp5810ZoomTitle">
 <div class="hp5810Header"><h2 id="hp5810ZoomTitle">핵심지표</h2><form method="dialog"><button class="hp5810Action">닫기</button></form></div>
@@ -3047,15 +3134,246 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
  const layouts={basic:['price','supply'],trade:['price','supply'],farm:['farmMarket','stages'],consumer:['retail','guide']};
  const has=(table,key)=>Object.prototype.hasOwnProperty.call(table,key);
  const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
- const newKey='hanwoo5813HomeCards',current=read(newKey),roleState=read('hanwoo5811HomeLayout'),older=read(store);
+ const newKey='hanwoo5813HomeCards',orderKey='hp-home-card-order-v1',sizeKey='hp-home-card-size-v1',layoutKey='hp-home-card-layout-v1';
+ const current=read(newKey),roleState=read('hanwoo5811HomeLayout'),older=read(store);
  const fromRole=typeof roleState?.role==='string'&&has(layouts,roleState.role)?roleState.role:'basic';
  const previous=roleState?.prefs?.[fromRole];
- const order=[...new Set([...(Array.isArray(current?.order)?current.order.filter(key=>standard.includes(key)):layouts[fromRole]),...standard])];
+ const SIZE_MIN_F=.7,SIZE_MAX_F=1.45,SIZE_MIN_PX=150,SIZE_MAX_PX=680,MIN_PX={price:180,supply:210,farmMarket:190};
+ const normalizeOrder=list=>[...new Set([...(Array.isArray(list)?list:[]).filter(key=>standard.includes(key)),...standard])];
+ const normalizeSizes=table=>Object.fromEntries(Object.entries(table&&typeof table==='object'?table:{}).filter(([key,v])=>standard.includes(key)&&typeof v==='number'&&Number.isFinite(v)&&v>=SIZE_MIN_F-.05&&v<=SIZE_MAX_F+.05).map(([key,v])=>[key,Math.min(SIZE_MAX_F,Math.max(SIZE_MIN_F,Math.round(v*100)/100))]));
+ const savedOrder=read(orderKey),savedSizes=read(sizeKey),savedLayout=read(layoutKey);
+ const order=normalizeOrder(Array.isArray(savedOrder)?savedOrder:Array.isArray(current?.order)?current.order:layouts[fromRole]);
+ const sizes=normalizeSizes(savedSizes);
+ let cols=savedLayout&&Number(savedLayout.cols)===2?'2':'1';
  const prefs=Object.fromEntries(standard.map(key=>{
    const upstream=current?.visible?.[key], role=previous?.[key], backup=fromRole==='basic'?older?.[key]:null;
    return [key,typeof upstream==='boolean'?upstream:typeof role==='boolean'?role:typeof backup==='boolean'?backup:layouts[fromRole].includes(key)];
  }));
- function persist(){try{localStorage.setItem(newKey,JSON.stringify({order,visible:prefs}));$('hp5811SaveStatus').textContent='이 기기에 저장했습니다.'}catch{$('hp5811SaveStatus').textContent='저장할 수 없어 이 탭에서만 적용됩니다.'}}
+ function persist(message){
+   const status=$('hp5811SaveStatus'),toolbarStatus=$('hp5813Status');
+   try{
+     localStorage.setItem(newKey,JSON.stringify({order:[...order],visible:prefs}));
+     localStorage.setItem(orderKey,JSON.stringify([...order]));
+     if(Object.keys(sizes).length)localStorage.setItem(sizeKey,JSON.stringify(sizes));else localStorage.removeItem(sizeKey);
+     localStorage.setItem(layoutKey,JSON.stringify({cols}));
+     if(status)status.textContent=message||'이 기기에 저장했습니다.';
+     if(toolbarStatus)toolbarStatus.textContent=message||'이 기기에 저장했습니다.';
+   }catch{if(status)status.textContent='저장할 수 없어 이 탭에서만 적용됩니다.';if(toolbarStatus)toolbarStatus.textContent='저장할 수 없어 이 탭에서만 적용됩니다.';}
+ }
+ /* ==== HP5813: 홈 카드 순서·크기·1열/2열 편집 ==== */
+ const titles={price:'가격동향',supply:'핵심지표',markets:'시장가격비교',distribution:'유통동향',farmMarket:'시장별 가격비교',stages:'유통단계 지표',retail:'소비자가격',guide:'한우 구매 가이드'};
+ const wrapOf={},dragOf={},resizeOf={},rowOf={};
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ const visibleCount=()=>standard.filter(key=>prefs[key]).length;
+ const effectiveCols=()=>cols==='2'&&visibleCount()>=3?'2':'1';
+ for(const key of standard){
+   const node=nodes[key],wrap=make('div');wrap.className='hp5813Wrap';wrap.dataset.hp5813Key=key;
+   cards.insertBefore(wrap,node);wrap.append(node);
+   const drag=make('button','⠿');drag.type='button';drag.className='hp5813Drag';drag.dataset.swipeIgnore='';drag.setAttribute('aria-label',titles[key]+' 순서 이동 핸들 · 위아래로 끌어 옮기기');
+   const resize=make('button','↕ 100%');resize.type='button';resize.className='hp5813Resize';resize.dataset.swipeIgnore='';resize.setAttribute('aria-label',titles[key]+' 세로 크기 조절 · 위아래로 끌기');resize.setAttribute('aria-valuemin','0');resize.setAttribute('aria-valuemax','100');resize.setAttribute('aria-valuenow','100');
+   wrap.append(drag,resize);wrapOf[key]=wrap;dragOf[key]=drag;resizeOf[key]=resize;
+ }
+ const toolbar=make('div');toolbar.id='hp5813Toolbar';
+ const editToggle=make('button','↕ 순서·크기 변경');editToggle.type='button';editToggle.id='hp5813EditToggle';editToggle.setAttribute('aria-label','홈 카드 순서와 크기 편집 켜기');editToggle.setAttribute('aria-expanded','false');
+ const editBar=make('div');editBar.id='hp5813EditBar';
+ const hint=make('p','');hint.className='hp5813Hint';
+ const editButtons=make('div');editButtons.id='hp5813EditButtons';
+ const colBtn1=make('button','1열'),colBtn2=make('button','2열');
+ [colBtn1,colBtn2].forEach((b,i)=>{b.type='button';b.dataset.cols=String(i+1);b.setAttribute('aria-pressed','false');editButtons.append(b)});
+ const resetBtn=make('button','기본으로 복원');resetBtn.type='button';resetBtn.id='hp5813Reset';
+ const doneBtn=make('button','편집 완료');doneBtn.type='button';doneBtn.id='hp5813Done';doneBtn.className='hp5813Primary';
+ editButtons.append(resetBtn,doneBtn);
+ const statusline=make('p');statusline.id='hp5813Status';statusline.setAttribute('role','status');statusline.className='hp5813Status';
+ editBar.append(hint,editButtons,statusline);toolbar.append(editToggle,editBar);cards.insertBefore(toolbar,cards.firstChild);
+ const layoutBtns=[...document.querySelectorAll('#hp5813LayoutChoices [data-cols]')];
+ const choices=$('hp5811CardChoices');
+ for(const field of fields){
+   const key=field.dataset.homeKey,label=field.closest('label'),row=make('div');row.className='hp5813Row';row.dataset.key=key;
+   const handle=make('button','⠿');handle.type='button';handle.className='hp5813RowHandle';handle.dataset.swipeIgnore='';handle.setAttribute('aria-label',titles[key]+' 순서 이동 핸들 · 위아래로 끌기');
+   const up=make('button','↑');up.type='button';up.className='hp5813Up';up.setAttribute('aria-label',titles[key]+' 위로 이동');
+   const down=make('button','↓');down.type='button';down.className='hp5813Down';down.setAttribute('aria-label',titles[key]+' 아래로 이동');
+   row.append(handle,label,up,down);choices.append(row);
+   rowOf[key]={row,handle,up,down};
+   up.onclick=()=>moveKey(key,-1);down.onclick=()=>moveKey(key,1);
+ }
+ function moveKey(key,dir){
+   const i=order.indexOf(key),j=i+dir;
+   if(i<0||j<0||j>=order.length)return;
+   [order[i],order[j]]=[order[j],order[i]];
+   persist('카드 순서를 저장했습니다.');apply();
+ }
+ function renderSettingsRows(){
+   for(const key of order){const entry=rowOf[key];if(!entry)continue;choices.append(entry.row);entry.row.classList.toggle('off',!prefs[key]);const i=order.indexOf(key);entry.up.disabled=i<=0;entry.down.disabled=i>=order.length-1;}
+ }
+ let rowDrag=null;
+ for(const key of standard){
+   const {row,handle}=rowOf[key];
+   handle.addEventListener('pointerdown',e=>{
+     if(e.pointerType==='mouse'&&e.button!==0)return;
+     e.preventDefault();
+     rowDrag={row,pointerId:e.pointerId};
+     row.classList.add('hp5813Dragging');choices.classList.add('hp5813Sorting');
+     const onMove=ev=>{
+       if(!rowDrag||ev.pointerId!==rowDrag.pointerId)return;
+       ev.preventDefault();
+       const rows=[...choices.querySelectorAll('.hp5813Row:not(.hp5813Dragging)')];
+       let target=null;
+       for(const r of rows){const b=r.getBoundingClientRect();if(ev.clientY<b.top+b.height/2){target=r;break;}}
+       if(target){if(rowDrag.row.nextElementSibling!==target)choices.insertBefore(rowDrag.row,target);}
+       else{const last=rows[rows.length-1];if(last&&rowDrag.row!==last)choices.appendChild(rowDrag.row);}
+     };
+     const endRow=ev=>{
+       if(!rowDrag||ev.pointerId!==rowDrag.pointerId)return;
+       window.removeEventListener('pointermove',onMove,true);window.removeEventListener('pointerup',endRow,true);window.removeEventListener('pointercancel',endRow,true);
+       rowDrag.row.classList.remove('hp5813Dragging');choices.classList.remove('hp5813Sorting');rowDrag=null;
+       const keys=[...choices.querySelectorAll('.hp5813Row')].map(r=>r.dataset.key);
+       const next=normalizeOrder(keys),changed=next.join()!==order.join();
+       order.splice(0,order.length,...next);
+       if(changed)persist('카드 순서를 저장했습니다.');
+       apply();
+     };
+     window.addEventListener('pointermove',onMove,true);window.addEventListener('pointerup',endRow,true);window.addEventListener('pointercancel',endRow,true);
+   });
+ }
+  function setCols(c){
+   const v=String(c)==='2'?'2':'1';
+   if(v==='2'&&visibleCount()<3){updateToolbar();return}
+   cols=v;persist(v==='2'?'2열 배치로 저장했습니다.':'1열 배치로 저장했습니다.');apply();
+ }
+ colBtn1.onclick=()=>setCols(1);colBtn2.onclick=()=>setCols(2);
+ layoutBtns.forEach(b=>b.onclick=()=>setCols(b.dataset.cols));
+ function resetAll(){
+   order.splice(0,order.length,...normalizeOrder(standard));
+   for(const k of Object.keys(sizes))delete sizes[k];
+   cols='1';
+   persist('기본 순서·크기·1열로 복원했습니다.');apply();
+ }
+ resetBtn.onclick=resetAll;
+ const dialogReset=$('hp5810ResetAll');if(dialogReset)dialogReset.onclick=resetAll;
+ let editing=false;
+ function setEditing(on){
+   editing=!!on;dash.classList.toggle('hp5813-editing',editing);
+   editToggle.setAttribute('aria-expanded',editing?'true':'false');
+   if(editing){const y=Math.max(0,window.scrollY+dash.getBoundingClientRect().top-4);window.scrollTo({top:y,behavior:'smooth'});}
+   updateToolbar();
+ }
+ editToggle.onclick=()=>setEditing(true);doneBtn.onclick=()=>setEditing(false);
+ const startEditBtn=$('hp5813StartEdit');if(startEditBtn)startEditBtn.onclick=()=>{settings.close();setEditing(true)};
+ function updateToolbar(){
+   const n=visibleCount(),eff=effectiveCols();
+   colBtn1.setAttribute('aria-pressed',eff==='1'?'true':'false');colBtn2.setAttribute('aria-pressed',eff==='2'?'true':'false');
+   colBtn2.disabled=n<3;colBtn1.disabled=false;
+   hint.textContent='카드 우측 상단 ⠿를 위아래로 끌어 순서를 바꾸고, 카드 하단 ↕ 핸들을 위아래로 끌어 세로 크기를 조절하세요.'+(n<3?' 1열/2열은 표시 카드가 3개 이상일 때 선택할 수 있습니다 (현재 '+n+'개).':'');
+   layoutBtns.forEach(b=>{const c=b.dataset.cols;b.setAttribute('aria-pressed',eff===c?'true':'false');b.disabled=c==='2'&&n<3;});
+   const note=$('hp5813LayoutNote');if(note)note.textContent='현재 표시 카드 '+n+'개 · '+(n<3?'표시 카드가 3개 이상일 때 2열을 사용할 수 있습니다.':'2열을 선택하면 한 줄에 카드 2개씩 표시됩니다.');
+ }
+ function sizeLimits(key,natural){
+   const min=Math.min(natural,Math.max(SIZE_MIN_PX,Math.round(natural*SIZE_MIN_F),MIN_PX[key]||0));
+   const max=Math.max(natural,Math.min(SIZE_MAX_PX,Math.round(natural*SIZE_MAX_F)));
+   return [min,max];
+ }
+ function applySizes(){
+   for(const key of standard){
+     const node=nodes[key],wrap=wrapOf[key],btn=resizeOf[key];
+     node.style.height='';node.classList.remove('hp5813Sized');btn.textContent='↕ 100%';btn.setAttribute('aria-valuenow','100');
+     if(wrap.hidden||!sizes[key])continue;
+     const natural=node.getBoundingClientRect().height;
+     if(!natural)continue;
+     const [min,max]=sizeLimits(key,natural),h=clamp(Math.round(natural*sizes[key]),min,max);
+     node.style.height=h+'px';node.classList.add('hp5813Sized');
+     const pct=Math.round(h/natural*100);btn.textContent='↕ '+pct+'%';btn.setAttribute('aria-valuenow',String(pct));
+   }
+ }
+ const sizeDragState={active:false};
+ for(const key of standard){
+   const btn=resizeOf[key],node=nodes[key],wrap=wrapOf[key];
+   const naturalOf=()=>{const prev=node.style.height;node.style.height='';const h=node.getBoundingClientRect().height;node.style.height=prev;return h};
+   btn.addEventListener('pointerdown',e=>{
+     if(!editing)return;
+     if(e.pointerType==='mouse'&&e.button!==0)return;
+     e.preventDefault();
+     const natural=naturalOf();if(!natural)return;
+     const [min,max]=sizeLimits(key,natural);
+     const current=parseFloat(node.style.height)||natural,startFactor=clamp(current/natural,min/natural,max/natural);
+     sizeDragState.active=true;Object.assign(sizeDragState,{key,node,wrap,btn,pointerId:e.pointerId,natural,min,max,startY:e.clientY,startFactor,factor:startFactor,moved:false});
+     wrap.classList.add('hp5813Resizing');
+     const onMove=ev=>{
+       const st=sizeDragState;if(!st.active||ev.pointerId!==st.pointerId)return;
+       ev.preventDefault();
+       const dy=ev.clientY-st.startY;if(Math.abs(dy)>1)st.moved=true;
+       const desired=clamp(st.startFactor*st.natural+dy,st.min,st.max);
+       st.factor=Math.round(desired/st.natural*100)/100;
+       st.node.style.height=Math.round(desired)+'px';st.node.classList.add('hp5813Sized');
+       const pct=Math.round(desired/st.natural*100);st.btn.textContent='↕ '+pct+'%';st.btn.setAttribute('aria-valuenow',String(pct));
+     };
+     const endResize=ev=>{
+       const st=sizeDragState;if(!st.active||ev.pointerId!==st.pointerId)return;
+       window.removeEventListener('pointermove',onMove,true);window.removeEventListener('pointerup',endResize,true);window.removeEventListener('pointercancel',endResize,true);
+       st.active=false;st.wrap.classList.remove('hp5813Resizing');
+       if(st.moved){
+         const f=st.factor;
+         if(Math.abs(f-1)<.02)delete sizes[st.key];else sizes[st.key]=f;
+         persist('카드 크기를 저장했습니다.');apply();
+       }else applySizes();
+     };
+     window.addEventListener('pointermove',onMove,true);window.addEventListener('pointerup',endResize,true);window.addEventListener('pointercancel',endResize,true);
+   });
+   btn.addEventListener('keydown',e=>{
+     if(!editing||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+     e.preventDefault();
+     const natural=naturalOf();if(!natural)return;
+     const [min,max]=sizeLimits(key,natural);
+     const cur=sizes[key]||clamp((parseFloat(node.style.height)||natural)/natural,min/natural,max/natural);
+     const next=clamp(Math.round((cur+(e.key==='ArrowUp'?-.05:.05))*100)/100,Math.round(min/natural*100)/100,Math.round(max/natural*100)/100);
+     if(Math.abs(next-1)<.02)delete sizes[key];else sizes[key]=next;
+     persist('카드 크기를 저장했습니다.');apply();
+   });
+ }
+  let cardDrag=null,autoRaf=0,autoSpeed=0;
+ function placeDragged(y){
+   if(!cardDrag)return;
+   const wrap=cardDrag.wrap;
+   const candidates=[...cards.querySelectorAll(':scope > .hp5813Wrap:not([hidden])')].filter(w=>w!==wrap);
+   let target=null;
+   for(const w of candidates){const b=w.getBoundingClientRect();if(y<b.top+b.height/2){target=w;break;}}
+   if(target){if(wrap.nextElementSibling!==target)cards.insertBefore(wrap,target);}
+   else if(wrap.nextElementSibling!==settingsRow)cards.insertBefore(wrap,settingsRow);
+ }
+ function autoStep(){
+   autoRaf=0;if(!cardDrag||!autoSpeed)return;
+   window.scrollBy(0,autoSpeed);placeDragged(cardDrag.lastY);if(cardDrag)autoRaf=requestAnimationFrame(autoStep);
+ }
+ function updateAuto(y){
+   const edge=84,speed=y<edge?-Math.min(16,Math.ceil((edge-y)/4)):y>innerHeight-edge?Math.min(16,Math.ceil((y-(innerHeight-edge))/4)):0;
+   autoSpeed=speed;if(speed&&!autoRaf)autoRaf=requestAnimationFrame(autoStep);
+ }
+ for(const key of standard){
+   const btn=dragOf[key],wrap=wrapOf[key];
+   btn.addEventListener('pointerdown',e=>{
+     if(!editing)return;
+     if(e.pointerType==='mouse'&&e.button!==0)return;
+     e.preventDefault();
+     cardDrag={key,wrap,pointerId:e.pointerId,lastY:e.clientY,moved:false};
+     wrap.classList.add('hp5813Dragging');dash.classList.add('hp5813Sorting');
+     const onMove=ev=>{
+       if(!cardDrag||ev.pointerId!==cardDrag.pointerId)return;
+       ev.preventDefault();
+       cardDrag.lastY=ev.clientY;cardDrag.moved=true;placeDragged(ev.clientY);updateAuto(ev.clientY);
+     };
+     const endDrag=ev=>{
+       if(!cardDrag||ev.pointerId!==cardDrag.pointerId)return;
+       window.removeEventListener('pointermove',onMove,true);window.removeEventListener('pointerup',endDrag,true);window.removeEventListener('pointercancel',endDrag,true);
+       const w=cardDrag.wrap;cardDrag=null;autoSpeed=0;if(autoRaf){cancelAnimationFrame(autoRaf);autoRaf=0;}
+       w.classList.remove('hp5813Dragging');dash.classList.remove('hp5813Sorting');
+       const next=normalizeOrder([...cards.querySelectorAll(':scope > .hp5813Wrap')].map(x=>x.dataset.hp5813Key));
+       const changed=next.join()!==order.join();
+       order.splice(0,order.length,...next);
+       if(changed)persist('카드 순서를 저장했습니다.');
+       apply();
+     };
+     window.addEventListener('pointermove',onMove,true);window.addEventListener('pointerup',endDrag,true);window.addEventListener('pointercancel',endDrag,true);
+   });
+ }
  const integer=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});let farmLoaded=false;
  async function loadFarmMarket(){
   if(farmLoaded)return;farmLoaded=true;
@@ -3082,9 +3400,13 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
  }
  function apply(){
   for(const key of order){
-   const node=nodes[key];node.dataset.hp5811Card=key;node.hidden=!prefs[key];cards.insertBefore(node,settingsRow);
+   const node=nodes[key],wrap=wrapOf[key];
+   node.dataset.hp5811Card=key;wrap.hidden=!prefs[key];node.hidden=!prefs[key];
+   cards.insertBefore(wrap,settingsRow);
   }
   fields.forEach(field=>{field.checked=prefs[field.dataset.homeKey]});
+  cards.classList.toggle('hp5813-cols2',effectiveCols()==='2');
+  renderSettingsRows();updateToolbar();applySizes();
   if(prefs.farmMarket)loadFarmMarket();
   if(prefs.retail)document.dispatchEvent(new Event('hp5811-retail-on'));
  }
@@ -3109,6 +3431,7 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
   copy(['수송아지','경락 거세','포장등심1+'].map(label=>entries.find(e=>e.querySelector('small')?.textContent===label)).filter(Boolean),stageGrid);
   document.querySelectorAll('.hp5810Scope').forEach(e=>e.textContent='사육·출하·판정: 한우 · 수입: 전체 쇠고기 · 재고·마트: 자조금 조사');
   const p=$('hp576BoardPeriod');zoom.querySelector('.hp5810Period').textContent=p.textContent; $('hp5810Status').textContent=$('hp576Status').textContent;$('hp5810Refresh').disabled=$('hp576Refresh').disabled;
+  applySizes();
  }
  const mo=new MutationObserver(sync);[source,prices,$('hp576BoardPeriod'),$('hp576Status'),$('hp576Refresh')].forEach(e=>mo.observe(e,{childList:true,subtree:true,attributes:e.id==='hp576Refresh',attributeFilter:e.id==='hp576Refresh'?['disabled']:undefined}));
  $('hp5810Refresh').onclick=()=>$('hp576Refresh').click();
@@ -3116,6 +3439,7 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
  function compactRoles(){for(const b of $('v5tabs').querySelectorAll('button[data-v5tab]')){const key=b.dataset.v5tab;if(!outline[key])continue;b.querySelectorAll('.v521desc,small').forEach(e=>e.remove());if(!b.querySelector('[data-hp5810icon="outline"]')){b.querySelectorAll('svg,img').forEach(e=>e.remove());b.insertAdjacentHTML('beforeend','<svg class="v51icon'+(key==='농가'?' hp542cow':'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-hp5810icon="outline">'+outline[key]+'</svg>')}}}
  new MutationObserver(compactRoles).observe($('v5tabs'),{childList:true,subtree:true});
  compactRoles();apply();sync();
+ let hp5813resizeTimer=0;addEventListener('resize',()=>{clearTimeout(hp5813resizeTimer);hp5813resizeTimer=setTimeout(applySizes,150)});
 })();
 </script>
 <script id="hp589swipe">
