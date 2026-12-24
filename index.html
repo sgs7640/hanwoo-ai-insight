@@ -2143,6 +2143,81 @@ function hp570Report(b){
  E('Print').onclick=()=>{if(!renderedPrompt)return;const page=host.querySelector('#report35');page.replaceChildren();add('h1','한우플러스 AI 농가 전문보고서',page);add('p',hp570State.source+' · '+currentScope+' · '+new Date().toLocaleDateString('ko-KR'),page);add('h3','출하실적 (원자료 기반 집계)',page);add('p',hp570Compact(hp570Stats(currentRows)),page);add('h3','AI 상담 주제',page);add('p',[...topics].join(' · '),page);add('h3',hp570Providers[active][0]+' 상담 결과 (사용자 입력 · 확인 필요)',page);const ans=add('div',E('Answer').value||'AI 답변 미입력',page);ans.className='hp570printtext';add('p','공식 인증 보고서 아님 · 원자료와 AI 의견 구분 · 전문가 검토 필요',page);page.hidden=false;document.body.classList.add('printing35','hp570printing');try{window.print()}finally{document.body.classList.remove('printing35','hp570printing');page.hidden=true}};
  useShared();
 }
+window.hp570AttachCompact=function(host){
+ if(!host)return null;
+ const state={rows:[],source:'',excluded:'',drafts:new Map()};
+ const topics=new Set(Object.keys(hp570Topics));
+ let active='gpt',resultKey='',renderedPrompt='',currentRows=[],currentScope='';
+ host.innerHTML=`
+  <div class="hp570c">
+   <p class="hp570cStatus" data-hp570-id="hp570DataStatus" role="status"></p>
+   <div class="hp570cRow"><button type="button" data-hp570-id="hp570Preview">통합 이력제 적용</button><button type="button" data-hp570-id="hp570Clear">농가자료 등록·관리</button></div>
+   <div class="hp570cFilter"><label>출하연도<select data-hp570-id="hp570Year"><option value="all">전체 연도</option></select></label><label>성별<select data-hp570-id="hp570Sex"><option value="all">전체 성별</option><option value="거세">거세</option><option value="암">암소</option><option value="수">수소</option><option value="미확인">미확인</option></select></label></div>
+   <h3 class="hp567sub">AI 분석 주제 <small>복수 선택</small></h3>
+   <div class="hp570cChips" data-hp570-id="hp570Topics"></div>
+   <details class="hp569more"><summary>사양·관리 추가정보 (선택)</summary><textarea data-hp570-id="hp570Memo" rows="2" maxlength="1500" placeholder="사료 종류·급여량, 성장 단계별 체중, 건강·환경, 출하 목표 등. 농장명·주소·이력번호 입력 금지."></textarea></details>
+   <details class="hp569more"><summary>출하 핵심지표·항목별 상세 집계</summary><div data-hp570-id="hp570Kpis" class="hp570cKpi"></div><p class="hp570cStatus" data-hp570-id="hp570Scope"></p><div data-hp570-id="hp570Detail" class="hp570cDetail"></div></details>
+   <div class="hp569requesthead"><h3>AI 전문보고서 요청서</h3><button type="button" data-hp570-id="hp570Copy">요청서 복사</button></div>
+   <div class="hp515RequestBrand"><span><b>한우</b>플러스</span><small lang="en">AI HANWOO PLUS</small></div>
+   <textarea data-hp570-id="hp570Prompt" rows="3" readonly aria-label="AI 전문보고서 요청서"></textarea>
+   <div data-hp570-id="hp570Links" class="hp569providers"></div>
+   <p class="hp570cStatus" data-hp570-id="hp570CopyStatus" role="status"></p>
+   <details class="hp569more"><summary>AI 결과 저장·확인</summary>
+    <label>AI 선택<select data-hp570-id="hp570Provider"><option value="gpt">GPT</option><option value="gemini">제미나이</option><option value="claude">클로드</option></select></label>
+    <textarea data-hp570-id="hp570Answer" rows="4" maxlength="40000" placeholder="선택한 AI 답변을 붙여넣으세요."></textarea>
+    <div class="hp569answeractions"><button type="button" data-hp570-id="hp570Save">기기에 저장</button><button type="button" data-hp570-id="hp570Load">저장 답변 확인</button><button type="button" data-hp570-id="hp570Delete">저장 삭제</button></div>
+    <p class="hp570cStatus" data-hp570-id="hp570AnswerStatus" role="status"></p>
+   </details>
+   <p class="hp570cNote">집계값만 복사됩니다. 추가 입력에도 개인정보를 제외하세요. AI 사이트에 직접 붙여넣고 결과를 확인하세요. A4 인쇄는 ‘전체 보기’의 AI 전문보고서에서 사용할 수 있습니다.</p>
+  </div>`;
+ const Q=id=>host.querySelector('[data-hp570-id="'+id+'"]');
+ const E=id=>Q('hp570'+id);
+ const mk=(tag,txt,parent)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;parent.append(n);return n};
+ const setStatus=t=>E('DataStatus').textContent=t;
+ const fingerprint=p=>{let h=2166136261;for(let i=0;i<p.length;i++){h^=p.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+ const storageKey=()=> 'hp570-report-answer-v1-'+active+'-'+resultKey;
+ const draftKey=()=>active+'|'+renderedPrompt;
+ function keepDraft(){if(resultKey&&E('Answer').value)state.drafts.set(draftKey(),E('Answer').value);else if(resultKey)state.drafts.delete(draftKey())}
+ function loadDraft(){E('Answer').value=resultKey?state.drafts.get(draftKey())||'':'';E('AnswerStatus').textContent=''}
+ function changeProvider(p){keepDraft();active=p;E('Provider').value=p;loadDraft()}
+ E('Provider').onchange=()=>changeProvider(E('Provider').value);
+ for(const [key,[label,url]] of Object.entries(hp570Providers)){const a=mk('a',label+' ↗',E('Links'));a.className='h558link';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.onclick=e=>{if(!renderedPrompt){e.preventDefault();return}changeProvider(key)}}
+ for(const label of Object.keys(hp570Topics)){const btn=mk('button',label,E('Topics'));btn.type='button';btn.setAttribute('aria-pressed','true');btn.onclick=()=>{if(topics.has(label))topics.delete(label);else topics.add(label);btn.setAttribute('aria-pressed',String(topics.has(label)));draw()}}
+ function recalcYears(){const current=E('Year').value;E('Year').replaceChildren();const opt=mk('option','전체 연도',E('Year'));opt.value='all';for(const y of [...new Set(state.rows.map(r=>r.date.slice(0,4)))].sort().reverse()){const o=mk('option',y+'년',E('Year'));o.value=y}E('Year').value=[...E('Year').options].some(o=>o.value===current)?current:'all'}
+ function adopt(rows,source,trace,extra='',confirmed=false){
+  const p=hp570Prepare(rows,trace);
+  if(!p.rows.length){setStatus('유효한 한우 출하 개체가 없습니다. 기존 자료는 유지합니다.');return}
+  if(!confirmed&&!confirm('본인 농장의 실제 한우 출하자료인지 확인하셨습니까?'))return;
+  state.rows=p.rows;state.source=source;state.excluded=[extra,'타품종 '+p.other+'건','출하일 누락·오류 '+p.unshipped+'건','중복 '+p.duplicate+'건','형식 불일치 '+p.invalid+'건',trace?'품종 미기재 '+p.unknownBreed+'건(사용자 확인)':''].filter(Boolean).join(' · ');
+  recalcYears();draw();
+ }
+ function useShared(){const r=hp578GetTrace();state.rows=[];state.source='';state.excluded='';if(r.length){adopt(r,'농가자료 통합 이력제 (사용자 확인)',true,'',true);if(!state.rows.length){recalcYears();draw()}}else{recalcYears();draw()}}
+ E('Preview').onclick=useShared;
+ E('Clear').onclick=()=>v5Jump('농가','storage40');
+ const pct=(n,d)=>hp570Fmt(hp570Pct(n,d));
+ function draw(){
+  const year=E('Year').value,sex=E('Sex').value;currentRows=state.rows.filter(r=>(year==='all'||r.date.startsWith(year))&&(sex==='all'||r.sex===sex));const st=hp570Stats(currentRows);currentScope=(year==='all'?'전체 연도':year+'년')+' · '+(sex==='all'?'전체 성별':sex);
+  setStatus(state.rows.length?state.source+' · '+state.rows.length+'두 | '+state.excluded:'자료 미등록 · 통합 이력제 적용 또는 농가자료 등록 후 AI 전문보고서 요청서가 만들어집니다.');
+  E('Kpis').replaceChildren();
+  const g=st.grade.counts,y=st.yield.counts;
+  const cards=[['출하두수',String(st.n)+'두',st.n],['1++ 출현율',pct(g['1++'],st.grade.n)+(st.grade.n?'%':''),st.grade.n],['1등급 이상',pct(g['1++']+g['1+']+g['1'],st.grade.n)+(st.grade.n?'%':''),st.grade.n],['도체중',hp570Fmt(st.means.weight.value)+(st.means.weight.n?'kg':''),st.means.weight.n],['등심면적',hp570Fmt(st.means.ema.value)+(st.means.ema.n?'cm²':''),st.means.ema.n],['등지방두께',hp570Fmt(st.means.bf.value)+(st.means.bf.n?'mm':''),st.means.bf.n],['근내지방도',hp570Fmt(st.means.ms.value)+(st.means.ms.n?'점':''),st.means.ms.n],['출하월령',hp570Fmt(st.means.age.value)+(st.means.age.n?'개월':''),st.means.age.n],['육량 A율',pct(y.A,st.yield.n)+(st.yield.n?'%':''),st.yield.n]];
+  for(const [label,value,n] of cards){const d=mk('div','',E('Kpis'));d.className='hp570kpi';mk('small',label,d);mk('strong',value,d);mk('small','유효 '+n+'두',d)}
+  E('Scope').textContent=currentScope+' · 미수록은 0으로 처리하지 않음 · 비율은 해당 등급 유효 두수 기준';
+  E('Detail').replaceChildren();mk('p',hp570Compact(st),E('Detail'));for(const x of ['거세','암','수','미확인']){const a=currentRows.filter(r=>r.sex===x);if(a.length)mk('p',x+' · '+hp570Compact(hp570Stats(a)),E('Detail'))}
+  const prompt=hp570Prompt(currentRows,state.source,currentScope,sex==='all'?'전체(성별 분리 분석)':sex,[...topics],E('Memo').value);
+  if(prompt!==renderedPrompt){keepDraft();renderedPrompt=prompt;resultKey=prompt?fingerprint(prompt):'';E('Prompt').value=hp515BrandRequest(prompt);loadDraft();E('CopyStatus').textContent=''}
+  E('Copy').disabled=!prompt;E('Save').disabled=!prompt;E('Load').disabled=!prompt;E('Delete').disabled=!prompt;for(const a of E('Links').children)a.setAttribute('aria-disabled',String(!prompt));
+ }
+ E('Year').onchange=E('Sex').onchange=draw;
+ E('Memo').oninput=draw;
+ E('Answer').oninput=keepDraft;
+ E('Copy').onclick=async()=>{if(!renderedPrompt)return;try{await navigator.clipboard.writeText(E('Prompt').value);E('CopyStatus').textContent='복사 완료 · 선택 AI에 붙여넣으세요.'}catch{E('Prompt').focus();E('Prompt').select();E('CopyStatus').textContent='선택된 요청서를 직접 복사하세요.'}};
+ E('Save').onclick=()=>{if(!resultKey||!E('Answer').value.trim())return;try{localStorage.setItem(storageKey(),JSON.stringify({answer:E('Answer').value,prompt:renderedPrompt,date:new Date().toISOString()}));keepDraft();E('AnswerStatus').textContent=hp570Providers[active][0]+' 답변 · 이 기기에 저장 완료'}catch{E('AnswerStatus').textContent='저장 실패'}};
+ E('Load').onclick=()=>{if(!resultKey)return;try{const r=JSON.parse(localStorage.getItem(storageKey())||'null');if(!r||r.prompt!==renderedPrompt){E('AnswerStatus').textContent='현재 자료·선택 조건에 해당하는 저장 답변 없음';return}E('Answer').value=r.answer;keepDraft();E('AnswerStatus').textContent='동일 요청서 저장 답변 불러옴'}catch{E('AnswerStatus').textContent='불러오기 실패'}};
+ E('Delete').onclick=()=>{if(!resultKey||!confirm('현재 조건의 '+hp570Providers[active][0]+' 저장 답변을 지울까요?'))return;try{const r=JSON.parse(localStorage.getItem(storageKey())||'null');if(r&&r.prompt!==renderedPrompt){E('AnswerStatus').textContent='조건이 다른 저장 답변은 삭제하지 않습니다.';return}localStorage.removeItem(storageKey());state.drafts.delete(draftKey());E('Answer').value='';E('AnswerStatus').textContent='삭제 완료'}catch{E('AnswerStatus').textContent='삭제 실패'}};
+ useShared();
+ return {draw,useShared,syncShared(){const r=hp578GetTrace();if(!state.rows.length||state.source.includes('통합 이력제')){if(r.length)useShared();else if(state.rows.length&&state.source.includes('통합 이력제')){state.rows=[];state.source='';state.excluded='';recalcYears();draw()}}}};
+};
 
 </script><script id="hp571educationJs">(()=>{
 'use strict';
@@ -2582,40 +2657,60 @@ const topics=[
 {id:'weight',name:'체중·출하',sub:'증체·성적',gear:'전자저울, 자동 체중측정 장비, 출하 기록 관리 소프트웨어',data:'측정일·체중, 일당증체량, 출하월령과 실제 도체성적',check:'측정 오차, 개체 식별과 동일 기간 비교를 확인하고 추정 체중과 실측값을 구분하세요.'},
 {id:'integrate',name:'통합관리',sub:'센서·기록',gear:'농장 관리 프로그램, 통신 게이트웨이, 데이터 통합 솔루션',data:'개체 이력, 번식·급이·환경·출하 기록 및 경보 대응 이력',check:'기존 장비 호환, 데이터 소유·내보내기, 접근 권한, 장애·백업·복구 조건을 확인하세요.'}
 ];
-const selected=new Set();
+
 const tabs=[...root.querySelectorAll('[data-smart-tab]')],panels=[...root.querySelectorAll('[data-smart-panel]')];
-const equipment=E('hp573equipmentCards'),detail=E('hp573equipmentDetail'),topicBox=E('hp573Topics'),topicButtons=new Map(),equipmentButtons=new Map();
+const equipment=E('hp573equipmentCards'),detail=E('hp573equipmentDetail'),equipmentButtons=new Map();
 function node(tag,value,cls){const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n;}
-function renderPrompt(){
- const count=E('hp573Count').value.trim();
- const valid=/^\d+$/.test(count)&&Number(count)>0&&Number.isSafeInteger(Number(count));
- const focus=topics.filter(t=>selected.has(t.id)).map(t=>t.name).join(' · ')||'종합 도입 검토';
- const context=E('hp573Context').value.trim()||'미입력';
- E('hp573Prompt').value=hp515BrandRequest([
- '한우플러스 스마트축산 AI 도입 상담 요청',
- '농장 유형: '+E('hp573Type').value+' / 사육두수: '+(valid?count+'두':'미확인'),
- '관심 분야: '+focus,'농장 여건·고민: '+context,typeof hp578SmartContext==='function'?hp578SmartContext():'통합 이력 자료 미등록',
- '1. 농장 현재 여건과 관리상 문제를 파악하고 필요한 추가 자료를 질문하세요.',
- '2. 관심 분야별 적합한 장비·데이터 수집 항목·기존 장비 호환성 및 농가 확인사항을 비교하세요.',
- '3. 도입 전후 비교 기간(예: 4주, 계절·사육단계 고려), 노동시간·정확도·관리 성과 등 측정 지표와 단계적 도입 계획을 제시하세요.',
- '4. 초기 설치비·유지비·통신비·교육·소모품 등 비용 항목을 구분하고 실제 견적을 요청하세요. 확인되지 않은 비용, 지원금, 성과를 지어내지 마세요.',
- '5. 전력·통신 장애, 오경보, 수동 대응, 데이터 보안과 백업, 유지보수 위험을 점검하세요. 센서로 질병을 진단하거나 치료를 결정하지 말고 수의사 확인이 필요한 경우를 구분하세요.',
- '6. 공식 자료의 최신 공고·기준일과 원문 링크를 확인하고, 확인된 사실과 AI 제안·가정을 구분하며 실천 우선순위를 표로 정리하세요.',
- '공식 참고: https://public.mtrace.go.kr/smart/pf/main.do ; https://www.ekape.or.kr/contents/list.do?menuId=menu296880'
- ].join('\n'));
+function makeAIForm(panelRoot){
+ if(!panelRoot)return null;
+ const q=id=>panelRoot.querySelector('[data-hp-ai-id="'+id+'"]')||panelRoot.querySelector('#'+id);
+ const el=id=>q('hp573'+id);
+ const typeEl=el('Type'),countEl=el('Count'),contextEl=el('Context'),prompt=el('Prompt'),status=el('Status'),copy=el('Copy'),topicBox=el('Topics');
+ if(!typeEl||!countEl||!contextEl||!prompt||!status||!copy||!topicBox)return null;
+ const selected=new Set(),topicButtons=new Map();
+ topicBox.replaceChildren();
+ for(const t of topics){
+  const x=node('button',t.name);x.type='button';x.setAttribute('aria-pressed','false');
+  x.addEventListener('click',()=>{if(selected.has(t.id))selected.delete(t.id);else selected.add(t.id);x.setAttribute('aria-pressed',String(selected.has(t.id)));renderPrompt();});
+  topicButtons.set(t.id,x);topicBox.append(x);
+ }
+ function renderPrompt(){
+  const count=countEl.value.trim();
+  const valid=/^\d+$/.test(count)&&Number(count)>0&&Number.isSafeInteger(Number(count));
+  const focus=topics.filter(t=>selected.has(t.id)).map(t=>t.name).join(' · ')||'종합 도입 검토';
+  const context=contextEl.value.trim()||'미입력';
+  prompt.value=hp515BrandRequest([
+   '한우플러스 스마트축산 AI 도입 상담 요청',
+   '농장 유형: '+typeEl.value+' / 사육두수: '+(valid?count+'두':'미확인'),
+   '관심 분야: '+focus,'농장 여건·고민: '+context,typeof hp578SmartContext==='function'?hp578SmartContext():'통합 이력 자료 미등록',
+   '1. 농장 현재 여건과 관리상 문제를 파악하고 필요한 추가 자료를 질문하세요.',
+   '2. 관심 분야별 적합한 장비·데이터 수집 항목·기존 장비 호환성 및 농가 확인사항을 비교하세요.',
+   '3. 도입 전후 비교 기간(예: 4주, 계절·사육단계 고려), 노동시간·정확도·관리 성과 등 측정 지표와 단계적 도입 계획을 제시하세요.',
+   '4. 초기 설치비·유지비·통신비·교육·소모품 등 비용 항목을 구분하고 실제 견적을 요청하세요. 확인되지 않은 비용, 지원금, 성과를 지어내지 마세요.',
+   '5. 전력·통신 장애, 오경보, 수동 대응, 데이터 보안과 백업, 유지보수 위험을 점검하세요. 센서로 질병을 진단하거나 치료를 결정하지 말고 수의사 확인이 필요한 경우를 구분하세요.',
+   '6. 공식 자료의 최신 공고·기준일과 원문 링크를 확인하고, 확인된 사실과 AI 제안·가정을 구분하며 실천 우선순위를 표로 정리하세요.',
+   '공식 참고: https://public.mtrace.go.kr/smart/pf/main.do ; https://www.ekape.or.kr/contents/list.do?menuId=menu296880'
+  ].join('\n'));
+ }
+ for(const n of [typeEl,countEl,contextEl]){n.addEventListener('input',renderPrompt);n.addEventListener('change',renderPrompt);}
+ copy.addEventListener('click',async()=>{
+  try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error();await navigator.clipboard.writeText(prompt.value);status.textContent='요청서를 복사했습니다. 원하는 AI에 붙여넣으세요.';}
+  catch(e){prompt.focus();prompt.select();try{if(document.execCommand('copy')){status.textContent='요청서를 복사했습니다. 원하는 AI에 붙여넣으세요.';return;}}catch(_){}status.textContent='자동 복사가 제한됩니다. 선택된 요청문을 직접 복사하세요.';}
+ });
+ renderPrompt();
+ return {renderPrompt,selectTopic(id){if(!topicButtons.has(id))return;selected.add(id);topicButtons.get(id).setAttribute('aria-pressed','true');renderPrompt();}};
 }
+const mainAI=makeAIForm(root.querySelector('[data-smart-panel="ai"]'));
+window.hp573AttachAIForm=makeAIForm;
 function showTab(id){
  if(!panels.some(p=>p.dataset.smartPanel===id))return;
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.smartTab===id)));
  panels.forEach(p=>p.hidden=p.dataset.smartPanel!==id);
- if(id==='ai')renderPrompt();
+ if(id==='ai'&&mainAI)mainAI.renderPrompt();
 }
-window.hp578SmartTab=showTab;window.hp578RefreshSmartPrompt=renderPrompt;
+window.hp578SmartTab=showTab;window.hp578RefreshSmartPrompt=()=>{if(mainAI)mainAI.renderPrompt();if(typeof window.hp5816RefreshSmart==='function')window.hp5816RefreshSmart();};
 window.hp577OpenSmartAI=()=>{window.v5Jump('농가','hp573smart');showTab('ai');};
-function setTopic(id){
- if(!topicButtons.has(id))return;
- selected.add(id);topicButtons.get(id).setAttribute('aria-pressed','true');showTab('ai');renderPrompt();
-}
+function setTopic(id){if(!mainAI)return;mainAI.selectTopic(id);showTab('ai');}
 function showEquipment(t){
  equipmentButtons.forEach((b,id)=>b.setAttribute('aria-pressed',String(id===t.id)));
  const h=node('h4',t.name),dl=node('dl');
@@ -2625,17 +2720,10 @@ function showEquipment(t){
 }
 topics.forEach(t=>{
  const b=node('button');b.type='button';b.append(node('span',t.name),node('small',t.sub));b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>showEquipment(t));equipmentButtons.set(t.id,b);equipment.append(b);
- const x=node('button',t.name);x.type='button';x.setAttribute('aria-pressed','false');x.addEventListener('click',()=>{selected.has(t.id)?selected.delete(t.id):selected.add(t.id);x.setAttribute('aria-pressed',String(selected.has(t.id)));renderPrompt();});topicButtons.set(t.id,x);topicBox.append(x);
 });
 tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.smartTab)));
 root.querySelectorAll('[data-smart-ai]').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.smartAi)));
-['hp573Type','hp573Count','hp573Context'].forEach(id=>{E(id).addEventListener('input',renderPrompt);E(id).addEventListener('change',renderPrompt);});
-E('hp573Copy').addEventListener('click',async()=>{
- const prompt=E('hp573Prompt'),status=E('hp573Status');
- try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error();await navigator.clipboard.writeText(prompt.value);status.textContent='요청서를 복사했습니다. 원하는 AI에 붙여넣으세요.';}
- catch(e){prompt.focus();prompt.select();try{if(document.execCommand('copy')){status.textContent='요청서를 복사했습니다. 원하는 AI에 붙여넣으세요.';return;}}catch(_){}status.textContent='자동 복사가 제한됩니다. 선택된 요청문을 직접 복사하세요.';}
-});
-showEquipment(topics[0]);showTab('equipment');renderPrompt();
+showEquipment(topics[0]);showTab('equipment');if(mainAI)mainAI.renderPrompt();
 })();
 </script>
 <style id="hp574farmstyle">
@@ -2828,6 +2916,7 @@ function hp578RefreshShared(){
   el.replaceChildren();hp554El('strong',t.n?'공통 이력 '+t.n.toLocaleString('ko-KR')+'두 · 출하일 확인 '+t.shipped.length+'두':'공통 이력자료 미등록',el);if(target==='hp573smart')hp554El('small',' · 실제 사육두수·센서 기록은 별도 확인',el);
  }
  if(typeof window.hp578RefreshSmartPrompt==='function')window.hp578RefreshSmartPrompt();
+ if(typeof window.hp5816RefreshFarm==='function')window.hp5816RefreshFarm();
 }
 function hp578TracePanel(parent,v){
  if(v==='report')return; // Report already computes the same source's detailed KPIs.
@@ -3030,7 +3119,6 @@ body[data-hp586-stats="true"] #market41 #h558kpiTitle{margin-top:0}
 </style>
 <script id="hp587consumerScript">
 (()=>{
-const E=id=>document.getElementById(id);
 const topics=[
  ['purchase','가격·할인 비교','소매가를 등급·부위·원산지·중량·판매일 기준으로 맞추어 100g당 가격을 비교하고 배송비·할인 조건을 구분'],
  ['online','온라인 구매요령','판매자와 원산지·이력번호·등급·중량·냉장/냉동·배송 조건 및 반품 조건 확인 방법'],
@@ -3042,39 +3130,49 @@ const topics=[
  ['gift','선물세트 선택','실중량·부위 구성·등급·포장비·배송비를 확인하는 비교 기준'],
  ['restaurant','정육점·식당 선택','지역과 예산에 맞는 실제 영업 중인 구매처·식당을 최신 확인 자료로 비교; 광고와 확인된 정보를 구분']
 ];
-const selected=new Set(['purchase','cut']);
-const topicBox=E('hp587Topics');
-for(const [id,label] of topics){
- const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.consumerTopic=id;b.setAttribute('aria-pressed',String(selected.has(id)));
- b.addEventListener('click',()=>{if(selected.has(id))selected.delete(id);else selected.add(id);b.setAttribute('aria-pressed',String(selected.has(id)));renderPrompt()});
- topicBox.append(b);
-}
-function renderPrompt(){
- const chosen=topics.filter(t=>selected.has(t[0]));
- const memo=E('hp587Memo').value.trim();
- const lines=[
- '한우플러스 AI 소비자 상담 요청',
- '구매·이용 목적: '+E('hp587Purpose').value+' / 예산: '+E('hp587Budget').value,
- '지역: '+E('hp587Region').value+' / 희망 부위: '+E('hp587Cut').value,
- '관심 주제: '+(chosen.map(t=>t[1]).join(' · ')||'종합 상담'),
- '추가 질문·조건: '+(memo||'미입력'),
- '검토 사항:',
- ...(chosen.length?chosen.map(t=>'- '+t[1]+': '+t[2]):['- 구매 목적과 조건에 맞는 부위·소매가격·품질·조리·보관의 핵심 확인사항을 정리']),
- '최신 가격·할인·업체 정보는 비교 조건, 조사일, 출처 링크를 함께 확인하고 확인되지 않은 가격, 행사, 업체를 지어내지 마세요. 소매가격과 경락·도매가격을 혼용하지 말고, 가격 자료가 없으면 확인 방법을 안내하세요.',
- '식품안전 정보는 식품의약품안전처 등 공식 기준을 확인하고, 의심되는 변질은 섭취하지 않도록 안내하세요. 실제 업체 가격·영업 여부는 구매 전 확인이 필요합니다.',
- '소비자가 바로 활용할 수 있는 선택지와 비교표, 구매 전 체크리스트, 추가 확인 질문 1~3개를 한국어로 제시하세요. 공식 출처를 우선하고 사실과 의견을 구분하세요.'
- ];
- E('hp587Prompt').value=hp515BrandRequest(lines.join('\n'));E('hp587Status').textContent='';
-}
-for(const id of ['hp587Purpose','hp587Budget','hp587Region','hp587Cut','hp587Memo']){
- E(id).addEventListener('input',renderPrompt);E(id).addEventListener('change',renderPrompt);
-}
-E('hp587Copy').addEventListener('click',async()=>{
- const p=E('hp587Prompt'),s=E('hp587Status');
- try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(p.value);s.textContent='요청서를 복사했습니다. 원하는 AI에 붙여넣으세요.';}
- catch(e){p.focus();p.select();try{if(document.execCommand('copy')){s.textContent='요청서를 복사했습니다. 원하는 AI에 붙여넣으세요.';return}}catch(_){}s.textContent='자동 복사가 제한됩니다. 선택된 요청문을 직접 복사하세요.';}
-});
-renderPrompt();
+
+window.hp587AttachForm=function(root){
+ if(!root)return null;
+ const q=id=>root.querySelector('[data-hp-ai-id="'+id+'"]')||root.querySelector('#'+id);
+ const E=id=>q('hp587'+id);
+ const topicBox=E('Topics'),promptEl=E('Prompt'),statusEl=E('Status'),copyEl=E('Copy');
+ if(!topicBox||!promptEl||!statusEl||!copyEl)return null;
+ const selected=new Set(['purchase','cut']);
+ topicBox.replaceChildren();
+ for(const [id,label] of topics){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.consumerTopic=id;b.setAttribute('aria-pressed',String(selected.has(id)));
+  b.addEventListener('click',()=>{if(selected.has(id))selected.delete(id);else selected.add(id);b.setAttribute('aria-pressed',String(selected.has(id)));renderPrompt()});
+  topicBox.append(b);
+ }
+ function renderPrompt(){
+  const chosen=topics.filter(t=>selected.has(t[0]));
+  const memo=E('Memo').value.trim();
+  const lines=[
+   '한우플러스 AI 소비자 상담 요청',
+   '구매·이용 목적: '+E('Purpose').value+' / 예산: '+E('Budget').value,
+   '지역: '+E('Region').value+' / 희망 부위: '+E('Cut').value,
+   '관심 주제: '+(chosen.map(t=>t[1]).join(' · ')||'종합 상담'),
+   '추가 질문·조건: '+(memo||'미입력'),
+   '검토 사항:',
+   ...(chosen.length?chosen.map(t=>'- '+t[1]+': '+t[2]):['- 구매 목적과 조건에 맞는 부위·소매가격·품질·조리·보관의 핵심 확인사항을 정리']),
+   '최신 가격·할인·업체 정보는 비교 조건, 조사일, 출처 링크를 함께 확인하고 확인되지 않은 가격, 행사, 업체를 지어내지 마세요. 소매가격과 경락·도매가격을 혼용하지 말고, 가격 자료가 없으면 확인 방법을 안내하세요.',
+   '식품안전 정보는 식품의약품안전처 등 공식 기준을 확인하고, 의심되는 변질은 섭취하지 않도록 안내하세요. 실제 업체 가격·영업 여부는 구매 전 확인이 필요합니다.',
+   '소비자가 바로 활용할 수 있는 선택지와 비교표, 구매 전 체크리스트, 추가 확인 질문 1~3개를 한국어로 제시하세요. 공식 출처를 우선하고 사실과 의견을 구분하세요.'
+  ];
+  promptEl.value=hp515BrandRequest(lines.join('\n'));statusEl.textContent='';
+ }
+ for(const id of ['Purpose','Budget','Region','Cut','Memo']){
+  const n=E(id);if(!n)continue;n.addEventListener('input',renderPrompt);n.addEventListener('change',renderPrompt);
+ }
+ copyEl.addEventListener('click',async()=>{
+  try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(promptEl.value);statusEl.textContent='요청서를 복사했습니다. 원하는 AI에 붙여넣으세요.';}
+  catch(e){promptEl.focus();promptEl.select();try{if(document.execCommand('copy')){statusEl.textContent='요청서를 복사했습니다. 원하는 AI에 붙여넣으세요.';return}}catch(_){}statusEl.textContent='자동 복사가 제한됩니다. 선택된 요청문을 직접 복사하세요.';}
+ });
+ renderPrompt();
+ return {renderPrompt};
+};
+const original=document.querySelector('#hp587consumerAI .hp587panel');
+if(original)window.hp587AttachForm(original);
 })();
 </script>
 <style id="hp588homeCompact">
@@ -3359,6 +3457,97 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
 #v5dash .hp5813AiPanel .hp569disclosure{font-size:10px;line-height:1.35;margin:5px 0 0}
 #v5dash .hp5813AiPanel .h558grid label{min-width:0}
 @media(max-width:360px){#v5dash .hp5813AiPanel .hp567examples button,#v5dash .hp5813AiPanel .hp567chips button{font-size:9.5px;letter-spacing:-.35px}}
+/* ==== HP5816: 홈 AI 컨설팅 4탭(유통·농가·스마트축산·소비자) ==== */
+#v5dash .hp5816Tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 6px}
+#v5dash .hp5816Tabs button{min-width:0;min-height:44px;padding:4px 1px;border:1px solid transparent;border-radius:9px;font-size:clamp(11px,3.05vw,13px);font-weight:750;line-height:1.1;white-space:nowrap;letter-spacing:-.4px;background:var(--tint);color:var(--accent)}
+#v5dash .hp5816Tabs button[data-ai-tab="trade"]{--accent:#3069b5;--tint:#e5eefc}
+#v5dash .hp5816Tabs button[data-ai-tab="farm"]{--accent:#89541f;--tint:#f7ebdd}
+#v5dash .hp5816Tabs button[data-ai-tab="smart"]{--accent:#087f65;--tint:#e1f4ec}
+#v5dash .hp5816Tabs button[data-ai-tab="consumer"]{--accent:#a84c38;--tint:#fce9e4}
+#v5dash .hp5816Tabs button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:inset 0 0 0 1px var(--accent)}
+#v5dash .hp5816Tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#v5dash .hp5816Pane[hidden]{display:none!important}
+#v5dash .hp5816Pane{min-width:0}
+#v5dash .hp5816Pane select,#v5dash .hp5816Pane input,#v5dash .hp5816Pane textarea{box-sizing:border-box;max-width:100%;min-width:0;color:#193f30}
+#v5dash .hp5816Pane .hp515RequestBrand{font-size:13px;padding:4px 8px;margin:4px 0 3px}
+#v5dash .hp5816Pane .hp569requesthead h3,#v5dash .hp5816Pane .hp569requesthead label,#v5dash .hp5816Pane .hp569requesthead h4{color:#14543d;font-size:14px;font-weight:750;margin:0}
+#v5dash .hp5816Pane .hp569requesthead button{font-size:12px;min-height:30px;padding:4px 8px;margin:0;white-space:nowrap}
+#v5dash .hp5816Pane .hp569providers .h558link{display:flex;justify-content:center;align-items:center;white-space:nowrap;min-width:0;min-height:32px;padding:4px 2px;margin:0!important;font-size:12px;text-align:center;line-height:1.2;background:#fff;color:#14543d;border:1px solid #bfdbca;border-radius:8px;text-decoration:none}
+#v5dash .hp5816Pane .h558link[aria-disabled="true"]{opacity:.45;pointer-events:none}
+#v5dash .hp5816Pane .hp569status{font-size:11px;margin:3px 0}
+#v5dash .hp5816Pane .hp569status:empty{display:none}
+#v5dash .hp5816Pane .hp569more{margin:5px 0 0;padding:5px;border:1px solid #dbe7dd;border-radius:8px}
+#v5dash .hp5816Pane .hp569more summary{font-size:12px;font-weight:700;color:#174e39;cursor:pointer;padding:2px}
+#v5dash .hp5816Pane .hp569more select,#v5dash .hp5816Pane .hp569more textarea{font-size:12px;padding:6px;margin:3px 0 0}
+#v5dash .hp5816Pane .hp569answeractions{display:flex;gap:5px;margin-top:5px}
+#v5dash .hp5816Pane .hp569answeractions button{flex:1;font-size:12px;min-height:34px;padding:5px 6px;margin:0}
+#v5dash .hp5816Pane .hp569disclosure,#v5dash .hp5816Pane .hp570cNote{font-size:10px;line-height:1.35;margin:5px 0 0;color:#52665e}
+/* 소비자 상담 */
+#v5dash .hp5816Pane .hp587fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#v5dash .hp5816Pane .hp587fields label{display:block;font-size:12px;font-weight:700;color:#21563f;min-width:0}
+#v5dash .hp5816Pane .hp587fields select{display:block;width:100%;height:34px;min-height:34px;margin:3px 0 0;padding:4px 6px;border:1px solid #d8e4dc;border-radius:9px;background:#fff;font-size:13px;line-height:1.2}
+#v5dash .hp5816Pane .hp587panel>h3{font-size:14px;color:#14543d;line-height:1.25;margin:6px 0 3px}
+#v5dash .hp5816Pane .hp587panel>h3 small{font-size:11px;font-weight:400;color:#64746b}
+#v5dash .hp5816Pane .hp587topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 5px}
+#v5dash .hp5816Pane .hp587topics button{border:1px solid #cfddd4;background:#fff;color:#174e39;border-radius:9px;height:32px;min-height:32px;margin:0;padding:3px 2px;font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px;white-space:nowrap;min-width:0;overflow:hidden;font-weight:650}
+#v5dash .hp5816Pane .hp587topics button[aria-pressed="true"]{background:#d7ebe0;border-color:#397b5d;color:#0e5035;font-weight:750}
+#v5dash .hp5816Pane .hp587panel>label{display:block;font-size:12px;font-weight:700;color:#21563f;margin:4px 0 0}
+#v5dash .hp5816Pane .hp587panel>textarea{display:block;width:100%;border:1px solid #d8e4dc;border-radius:9px;background:#fff;font-size:12px;line-height:1.35;padding:5px 6px;margin:3px 0 0;resize:vertical}
+#v5dash .hp5816Pane [data-hp-ai-id="hp587Memo"]{height:34px;min-height:34px}
+#v5dash .hp5816Pane [data-hp-ai-id="hp587Prompt"]{height:74px;min-height:74px;max-height:320px;overflow:auto;overscroll-behavior:contain}
+#v5dash .hp5816Pane .hp587note{font-size:10px;line-height:1.35;margin:5px 0 0;color:#52665e}
+/* 스마트축산 상담 */
+#v5dash .hp5816Pane .hp573fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#v5dash .hp5816Pane .hp573fields label,#v5dash .hp5816Pane .hp573label{display:block;font-size:12px;font-weight:700;color:#21563f;min-width:0}
+#v5dash .hp5816Pane .hp573fields select,#v5dash .hp5816Pane .hp573fields input{display:block;width:100%;height:34px;min-height:34px;margin:3px 0 0;padding:4px 6px;border:1px solid #d8e4dc;border-radius:9px;background:#fff;font-size:13px;line-height:1.2}
+#v5dash .hp5816Pane [data-smart-panel]>h3,#v5dash .hp5816Pane [data-hp-ai-id="hp573Title"],#v5dash .hp5816Pane .hp5813AiPanel>h3{font-size:14px;color:#14543d;line-height:1.25;margin:0 0 5px}
+#v5dash .hp5816Pane .hp573fields+h4,#v5dash .hp5816Pane h4{font-size:14px;color:#14543d;line-height:1.25;margin:6px 0 3px}
+#v5dash .hp5816Pane h4 small{font-size:11px;font-weight:400;color:#64746b}
+#v5dash .hp5816Pane .hp573grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:5px}
+#v5dash .hp5816Pane .hp573grid button{border:1px solid #cfddd4;background:#fff;color:#174e39;border-radius:9px;height:32px;min-height:32px;margin:0;padding:3px 2px;font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px;white-space:nowrap;min-width:0;overflow:hidden;font-weight:650}
+#v5dash .hp5816Pane .hp573grid button[aria-pressed="true"]{background:#d7ebe0;border-color:#397b5d;color:#0e5035;font-weight:750}
+#v5dash .hp5816Pane [data-hp-ai-id="hp573Context"]{display:block;width:100%;height:34px;min-height:34px;border:1px solid #d8e4dc;border-radius:9px;background:#fff;font-size:12px;line-height:1.35;padding:5px 6px;margin:3px 0 0;resize:vertical}
+#v5dash .hp5816Pane .hp573requesthead{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:6px}
+#v5dash .hp5816Pane .hp573requesthead button{font-size:12px;min-height:30px;padding:4px 8px;margin:0;white-space:nowrap}
+#v5dash .hp5816Pane [data-hp-ai-id="hp573Prompt"]{display:block;width:100%;height:74px;min-height:74px;max-height:320px;margin:4px 0;padding:5px 6px;border:1px solid #d8e4dc;border-radius:9px;background:#fff;font-size:12px;line-height:1.4;resize:vertical;overflow:auto;overscroll-behavior:contain}
+#v5dash .hp5816Pane .hp573out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}
+#v5dash .hp5816Pane .hp573out a{display:flex;justify-content:center;align-items:center;text-decoration:none;text-align:center;color:#14543d;background:#fff;border:1px solid #bfdbca;border-radius:8px;font-size:12px;font-weight:750;min-height:32px;padding:4px 2px;white-space:nowrap;min-width:0}
+#v5dash .hp5816Pane .hp573note{font-size:11px;line-height:1.35;margin:3px 0;color:#52665e}
+/* 농가 AI 전문보고서 */
+#v5dash .hp5816Pane .hp570cStatus{font-size:11px;line-height:1.35;margin:3px 0;color:#52665e;overflow-wrap:anywhere}
+#v5dash .hp5816Pane .hp570cStatus:empty{display:none}
+#v5dash .hp5816Pane .hp570cRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:3px 0 5px}
+#v5dash .hp5816Pane .hp570cRow button{min-height:32px;font-size:12px;font-weight:700;margin:0;padding:4px 5px;border-radius:8px;background:#e7f1e9;color:#155239;border:1px solid #c8dcd0;white-space:nowrap}
+#v5dash .hp5816Pane .hp570cFilter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#v5dash .hp5816Pane .hp570cFilter label{display:block;font-size:12px;line-height:1.2;font-weight:700;color:#21563f;min-width:0}
+#v5dash .hp5816Pane .hp570cFilter select{display:block;width:100%;height:34px;min-height:34px;margin:3px 0 0;padding:4px 6px;border:1px solid #d8e4dc;border-radius:9px;background:#fff;font-size:13px;line-height:1.2}
+#v5dash .hp5816Pane .hp570cChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#v5dash .hp5816Pane .hp570cChips button{border:1px solid #cfddd4;background:#fff;color:#174e39;border-radius:9px;height:32px;min-height:32px;margin:0;padding:3px 2px;font-size:clamp(9px,2.65vw,12px);letter-spacing:-.3px;white-space:nowrap;min-width:0;overflow:hidden;font-weight:650}
+#v5dash .hp5816Pane .hp570cChips button[aria-pressed="true"]{background:#d7ebe0;border-color:#397b5d;color:#0e5035;font-weight:750}
+#v5dash .hp5816Pane .hp570cKpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:3px 0}
+#v5dash .hp5816Pane .hp570cKpi .hp570kpi{display:grid;gap:1px;text-align:center;background:#fff;padding:4px 1px;border:1px solid #d9e5da;border-radius:8px;min-width:0}
+#v5dash .hp5816Pane .hp570cKpi .hp570kpi strong{font-size:clamp(12px,3.5vw,15px);color:#145a40;white-space:nowrap;letter-spacing:-.4px}
+#v5dash .hp5816Pane .hp570cKpi .hp570kpi small{font-size:10px;white-space:nowrap;color:#52635a;overflow:hidden;text-overflow:ellipsis}
+#v5dash .hp5816Pane .hp570cDetail p{font-size:11px;line-height:1.35;margin:2px 0;overflow-wrap:anywhere;color:#3e564a}
+#v5dash .hp5816Pane [data-hp570-id="hp570Memo"]{display:block;width:100%;height:34px;min-height:34px;border:1px solid #d8e4dc;border-radius:9px;background:#fff;font-size:12px;line-height:1.35;padding:5px 6px;margin:3px 0 0;resize:vertical}
+#v5dash .hp5816Pane [data-hp570-id="hp570Prompt"]{display:block;width:100%;height:74px;min-height:74px;max-height:360px;margin:4px 0;padding:5px 6px;border:1px solid #d8e4dc;border-radius:9px;line-height:1.4;font-size:12px;resize:vertical;overflow:auto;overscroll-behavior:contain;background:#fff;color:#263b31}
+#v5dash .hp5816Pane [data-hp570-id="hp570Copy"]:disabled,#v5dash .hp5816Pane .hp570cRow button:disabled{opacity:.45;cursor:not-allowed}
+#v5dash .hp5816Pane .hp569answeractions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:360px){#v5dash .hp5816Tabs{gap:3px}#v5dash .hp5816Tabs button{font-size:11px;letter-spacing:-.5px}#v5dash .hp5816Pane .hp587topics button,#v5dash .hp5816Pane .hp573grid button,#v5dash .hp5816Pane .hp570cChips button{font-size:9.5px;letter-spacing:-.35px}}
+/* ==== HP5817: 홈 가격동향 카드 연녹색 통일(시장가격비교 카드와 동일 팔레트) ==== */
+body[data-hp-page="홈"] #v5dash #v52price{background:#f2f7f3!important;border:1px solid #dce8df!important;color:#14543d!important}
+body[data-hp-page="홈"] #v5dash #v52price>strong{color:#14543d!important}
+body[data-hp-page="홈"] #v5dash #v52price #v538price{color:#154b35!important}
+body[data-hp-page="홈"] #v5dash #v52price #v53homeLabel,body[data-hp-page="홈"] #v5dash #v52price #v52meta,body[data-hp-page="홈"] #v5dash #v52price>small{color:#3e564a!important}
+body[data-hp-page="홈"] #v5dash #v52price #v53settings{background:#e7f1e9!important;color:#155239!important;border:1px solid #c8dcd0!important;border-radius:8px}
+body[data-hp-page="홈"] #v5dash #v52price #v52open{background:#e7f1e9!important;color:#155239!important;border:1px solid #c8dcd0!important}
+body[data-hp-page="홈"] #v5dash #v52price #v52mini{background:#fff!important;color:#3e564a!important;border:1px solid #e2e8e1!important}
+body[data-hp-page="홈"] #v5dash #v52price .hp579legendRow{background:#fff!important;color:#154b35!important;border:1px solid #e2e8e1}
+body[data-hp-page="홈"] #v5dash #v52price #hp5810GraphBeneath{color:#3e564a!important}
+body[data-hp-page="홈"] #v5dash #v52price #v52mini svg text{fill:#526758!important}
+body[data-hp-page="홈"] #v5dash #v52price #v52mini svg line[stroke="#b9cce7"]{stroke:#d9e5dc!important}
+body[data-hp-page="홈"] #v5dash #v52price #v52mini::after{background:#e7f1e9!important;color:#16563c!important}
+body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px solid #176348!important}
 </style>
 <dialog id="hp5810Settings" aria-labelledby="hp5810SettingsTitle">
 <div class="hp5810Header"><h2 id="hp5810SettingsTitle">홈 화면 표시 설정</h2><form method="dialog"><button class="hp5810Action">닫기</button></form></div>
@@ -3413,8 +3602,24 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
  const guide=panel('한우 구매 가이드','전체 보기 ›',()=>window.v5Jump('소비자','hp572consumerInfo'));
  const guideGrid=make('div');guideGrid.className='hp5810Grid';guide.append(guideGrid);
  const guideNote=make('p','부위·등급·원산지와 100g당 가격을 같은 조건에서 비교해 보세요.');guideNote.className='hp5810Note';guide.append(guideNote);
- const aiConsult=panel('AI 컨설팅','전체 보기 ›',()=>window.v5Jump('유통','v5trade'));
+ let aiTab='trade';
+ const AI_TABS=[['trade','유통'],['farm','농가'],['smart','스마트축산'],['consumer','소비자']];
+ const AI_STORE='hanwoo5816AiConsultTab';
+ const aiDetail=()=>{
+  if(aiTab==='farm')window.v5Jump('농가','farmtools','report');
+  else if(aiTab==='smart'){if(typeof window.hp577OpenSmartAI==='function')window.hp577OpenSmartAI();else window.v5Jump('농가','hp573smart');}
+  else if(aiTab==='consumer')window.v5Jump('AI 컨설팅','hp587consumerAI');
+  else window.v5Jump('유통','v5trade');
+ };
+ const aiConsult=panel('AI 컨설팅','전체 보기 ›',aiDetail);
  const aiHost=make('div');aiHost.className='hp5813AiConsult';aiConsult.append(aiHost);
+ const aiTabs=make('div');aiTabs.className='hp5816Tabs';aiTabs.setAttribute('role','tablist');aiTabs.setAttribute('aria-label','AI 컨설팅 분야 선택');aiTabs.setAttribute('data-swipe-ignore','');
+ const aiTabButtons=new Map();
+ for(const [key,label] of AI_TABS){const b=make('button',label);b.type='button';b.setAttribute('role','tab');b.dataset.aiTab=key;b.id='hp5816tab-'+key;b.setAttribute('aria-controls','hp5816pane-'+key);b.setAttribute('aria-selected','false');b.tabIndex=-1;b.addEventListener('click',()=>selectAiTab(key,true));aiTabs.append(b);aiTabButtons.set(key,b)}
+ aiHost.append(aiTabs);
+ function makeAiPane(key){const p=make('div');p.className='hp5816Pane';p.id='hp5816pane-'+key;p.dataset.aiPane=key;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','hp5816tab-'+key);p.hidden=true;p.setAttribute('data-swipe-ignore','');aiHost.append(p);return p}
+ function remapAiIds(root,prefix='hp5816-'){root.querySelectorAll('[id]').forEach(n=>{const old=n.id;n.setAttribute('data-hp-ai-id',old);n.id=prefix+old});root.querySelectorAll('[for]').forEach(n=>{const t=root.querySelector('[data-hp-ai-id="'+n.getAttribute('for')+'"]');if(t)n.setAttribute('for',t.id)})}
+ const tradePane=makeAiPane('trade'),farmPane=makeAiPane('farm'),smartPane=makeAiPane('smart'),consumerPane=makeAiPane('consumer');
  try{
   const aiSrc=document.querySelector('#v5trade .h558panel.hp564consult');
   if(aiSrc&&typeof window.hp564AttachBizForm==='function'){
@@ -3422,12 +3627,55 @@ body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"])
    aiClone.classList.add('hp5813AiPanel');aiClone.setAttribute('data-swipe-ignore','');
    const aiTitle=aiClone.querySelector('h2');if(aiTitle)aiTitle.remove();
    aiClone.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));
-   aiClone.querySelectorAll('[id]').forEach(n=>{const old=n.id;n.setAttribute('data-hp-ai-id',old);n.id='hp5816-'+old});
-   aiClone.querySelectorAll('[for]').forEach(n=>{const t=aiClone.querySelector('[data-hp-ai-id="'+n.getAttribute('for')+'"]');if(t)n.setAttribute('for',t.id)});
-   aiHost.append(aiClone);
+   remapAiIds(aiClone);
+   tradePane.append(aiClone);
    window.hp564AttachBizForm(aiClone);
   }
- }catch(e){console.warn('홈 AI 컨설팅 연결 실패',e)}
+ }catch(e){console.warn('홈 AI 유통 연결 실패',e)}
+ try{
+  if(typeof window.hp570AttachCompact==='function'){
+   const farmPanel=make('div');farmPanel.className='hp5813AiPanel hp5816Farm';
+   farmPane.append(farmPanel);
+   const farmApi=window.hp570AttachCompact(farmPanel);
+   window.__hp5816FarmApis=window.__hp5816FarmApis||[];if(farmApi)window.__hp5816FarmApis.push(farmApi);
+  }
+ }catch(e){console.warn('홈 AI 농가 연결 실패',e)}
+ if(typeof window.hp5816RefreshFarm!=='function')window.hp5816RefreshFarm=()=>{(window.__hp5816FarmApis||[]).forEach(a=>{try{a.syncShared()}catch{}})};
+ try{
+  const smartSrc=document.querySelector('#hp573smart [data-smart-panel="ai"]');
+  if(smartSrc&&typeof window.hp573AttachAIForm==='function'){
+   const smartClone=smartSrc.cloneNode(true);
+   smartClone.classList.add('hp5813AiPanel');smartClone.removeAttribute('data-smart-panel');smartClone.removeAttribute('hidden');smartClone.setAttribute('data-swipe-ignore','');
+   smartClone.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));
+   remapAiIds(smartClone);
+   smartPane.append(smartClone);
+   const smartApi=window.hp573AttachAIForm(smartClone);
+   if(smartApi)window.hp5816RefreshSmart=()=>{try{smartApi.renderPrompt()}catch{}};
+  }
+ }catch(e){console.warn('홈 AI 스마트축산 연결 실패',e)}
+ try{
+  const conSrc=document.querySelector('#hp587consumerAI .hp587panel');
+  if(conSrc&&typeof window.hp587AttachForm==='function'){
+   const conClone=conSrc.cloneNode(true);
+   conClone.classList.add('hp5813AiPanel');conClone.setAttribute('data-swipe-ignore','');
+   remapAiIds(conClone);
+   consumerPane.append(conClone);
+   window.hp587AttachForm(conClone);
+  }
+ }catch(e){console.warn('홈 AI 소비자 연결 실패',e)}
+ function selectAiTab(key,persist){
+  if(!AI_TABS.some(t=>t[0]===key))key='trade';
+  aiTab=key;
+  for(const [k,b] of aiTabButtons){const on=k===key;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;b.classList.toggle('active',on)}
+  for(const p of aiHost.querySelectorAll('.hp5816Pane'))p.hidden=p.dataset.aiPane!==key;
+  if(persist){try{localStorage.setItem(AI_STORE,key)}catch{}}
+  if(key==='farm'&&typeof window.hp5816RefreshFarm==='function'){try{window.hp5816RefreshFarm()}catch{}}
+  if(key==='smart'&&typeof window.hp5816RefreshSmart==='function'){try{window.hp5816RefreshSmart()}catch{}}
+ }
+ aiTabs.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const idx=AI_TABS.findIndex(t=>t[0]===aiTab);let next=idx;if(e.key==='ArrowLeft')next=(idx+AI_TABS.length-1)%AI_TABS.length;else if(e.key==='ArrowRight')next=(idx+1)%AI_TABS.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=AI_TABS.length-1;e.preventDefault();const k=AI_TABS[next][0];selectAiTab(k,true);aiTabButtons.get(k).focus()});
+ let savedAiTab='trade';try{savedAiTab=localStorage.getItem(AI_STORE)||'trade'}catch{}
+ if(!AI_TABS.some(t=>t[0]===savedAiTab))savedAiTab='trade';
+ selectAiTab(savedAiTab,false);
  const nodes={price:$('v52price'),supply,markets:market,distribution,demand,annual,farmMarket,retail,guide,aiConsult};
  const standard=Object.keys(nodes),fields=[...settings.querySelectorAll('[data-home-key]')];
  const layouts={basic:['price','supply'],trade:['price','supply'],farm:['farmMarket','distribution'],consumer:['retail','guide']};
