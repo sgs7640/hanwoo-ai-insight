@@ -3012,6 +3012,22 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
 #hp5811CardChoices.hp5813Sorting{user-select:none;-webkit-user-select:none}
 .hp5813SettingsFoot{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .hp5813SettingsFoot .hp5810Action{flex:1 1 auto}
+/* ==== HP5814: 홈 표시 카드가 1~2개일 때 자동 컴팩트(스크롤 없이 한 화면) ==== */
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]){padding-bottom:6px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #v5tabs{margin-bottom:11px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .v52cards{gap:6px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .v52cards>.hp5813Wrap[hidden]{display:none!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Panel{padding:5px 6px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Panel>.hp5810Header{margin-bottom:3px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Grid{gap:3px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Grid>.hp563stat{min-height:0!important;padding:3px 2px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Grid .hp563stat>small,body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Grid .hp563value strong,body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Grid .hp563value span,body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Grid .hp563date>span{margin:0!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) .hp5810Panel>.hp5810Note{margin:2px 0 0!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #v52price{padding:5px 6px!important;gap:1px 5px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #v52mini{height:106px!important;min-height:0!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #v52mini svg{max-height:106px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #v52open{padding:3px 6px!important}
+body[data-hp-page="홈"] #v5dash:is([data-home-count="1"],[data-home-count="2"]) #hp5812SettingsRow{margin-top:0!important}
 </style>
 <dialog id="hp5810Settings" aria-labelledby="hp5810SettingsTitle">
 <div class="hp5810Header"><h2 id="hp5810SettingsTitle">홈 화면 표시 설정</h2><form method="dialog"><button class="hp5810Action">닫기</button></form></div>
@@ -3176,6 +3192,9 @@ body[data-hp-page="홈"] #hp579CompareLegend .hp579legendRow>strong{font-size:cl
    cards.insertBefore(wrap,settingsRow);
   }
   fields.forEach(field=>{field.checked=prefs[field.dataset.homeKey]});
+  const visibleCount=standard.reduce((n,key)=>n+(prefs[key]?1:0),0);
+  dash.dataset.homeCount=String(visibleCount);cards.dataset.homeCount=String(visibleCount);
+  dash.classList.toggle('hp-home-compact2',visibleCount===2);cards.classList.toggle('hp-home-compact2',visibleCount===2);
   renderSettingsRows();
   if(prefs.farmMarket)loadFarmMarket();
   if(prefs.retail)document.dispatchEvent(new Event('hp5811-retail-on'));
