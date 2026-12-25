@@ -4340,6 +4340,42 @@ window.addEventListener('pagehide', function(){ stopScan(); });
 #hp600Soon #hp600SoonClose{background:#f2f7f3;border:1px solid #c8dcd0;color:#155239}
 #hp600Soon [hidden]{display:none!important}
 </style>
+<style id="hp601minimalWhite">
+/* ==== HP601: 홈 머플식 심플(흰색·무테두리) ==== */
+/* 전체 배경을 거의 흰색으로 */
+body{background:#f8faf9!important}
+header.sh-brand{background:#fbfcfb!important;border-bottom-color:#edf1ee!important}
+header.sh-brand .hp556brandactions .plus-mascot{background:#ffffff!important;border:1px solid #e9eeea!important;color:#1f5544!important}
+/* 상단 3탭: 비활성=순백 + 분야별 글자·아이콘 색, 활성=기존 진한 색 + 흰 글자 유지 */
+body[data-hp-page="홈"] #v5tabs{background:transparent!important}
+body[data-hp-page="홈"] #v5tabs>button[data-v5tab]:not(.active){background:#ffffff!important;box-shadow:0 0 0 1px #edf1ee!important}
+body[data-hp-page="홈"] #v5tabs>button[data-v5tab="유통"]:not(.active){color:#2f63ad!important}
+body[data-hp-page="홈"] #v5tabs>button[data-v5tab="농가"]:not(.active){color:#89541f!important}
+body[data-hp-page="홈"] #v5tabs>button[data-v5tab="소비자"]:not(.active){color:#a84c38!important}
+body[data-hp-page="홈"] #v5tabs>button[data-v5tab="유통"].active{background:#3069b5!important;color:#fff!important}
+body[data-hp-page="홈"] #v5tabs>button[data-v5tab="농가"].active{background:#89541f!important;color:#fff!important}
+body[data-hp-page="홈"] #v5tabs>button[data-v5tab="소비자"].active{background:#a84c38!important;color:#fff!important}
+#hp589sectorNav{background:transparent!important}
+#hp589sectorNav [data-hp589sector]:not([aria-pressed="true"]){background:#ffffff!important;box-shadow:0 0 0 1px #edf1ee!important}
+#hp589sectorNav [data-hp589sector="유통"]:not([aria-pressed="true"]){color:#2f63ad!important}
+#hp589sectorNav [data-hp589sector="농가"]:not([aria-pressed="true"]){color:#89541f!important}
+#hp589sectorNav [data-hp589sector="소비자"]:not([aria-pressed="true"]){color:#a84c38!important}
+/* 가격동향 카드: 순백 + 옅은 헤어라인, 내부 시장 4칸 테두리 제거 */
+body[data-hp-page="홈"] #v5dash #v52price{background:#ffffff!important;border:1px solid #ecefee!important}
+body[data-hp-page="홈"] #v5dash #v52price #v53settings{background:#ffffff!important;border:1px solid #e9eeea!important;color:#1d5240!important}
+body[data-hp-page="홈"] #v5dash #v52price #v52open{background:#f7f9f8!important;border:1px solid #e9eeea!important;color:#1d5240!important}
+body[data-hp-page="홈"] #v5dash #v52price #v52mini{border:1px solid #edf1ee!important}
+body[data-hp-page="홈"] #v5dash #v52price #v52mini::after{background:#f3f6f4!important;color:#3e564a!important}
+body[data-hp-page="홈"] #v5dash #v52price .hp579legendRow{background:#f8faf8!important;border-color:transparent!important}
+/* 홈 카드(가격동향·유통단계 지표·유튜브 카드·기타 패널): 순백 + 옅은 헤어라인, 내부 9칸 테두리 제거 */
+body[data-hp-page="홈"] #v5dash .hp5810Panel{background:#ffffff!important;border:1px solid #ecefee!important}
+body[data-hp-page="홈"] #v5dash .hp5810Header>.hp5810Action{background:#f7f9f8!important;border:1px solid #e9eeea!important;color:#1d5240!important}
+body[data-hp-page="홈"] #v5dash .hp5810Grid>.hp563stat,body[data-hp-page="홈"] #v5dash .hp5810Grid>.h560stat{background:#f8faf8!important;border:1px solid transparent!important}
+.hp600Card{border-color:#ecefee!important}
+.hp600Card:active{background:#f8faf9!important}
+body[data-hp-page="홈"] #hp5812SettingsRow .hp5810Action{background:#f7f9f8!important;border:1px solid #e9eeea!important;color:#1d5240!important}
+body[data-hp-page="홈"] #hp5812SettingsRow .hp5810Action:last-child{background:#ffffff!important}
+</style>
 <dialog id="hp600Soon" aria-labelledby="hp600SoonTitle">
 <span class="hp600soonThumb"><img alt="" width="640" height="360" decoding="async"></span>
 <h2 id="hp600SoonTitle">12/26(토) 오전 9시 공개 예정이에요!</h2>
