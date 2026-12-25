@@ -4410,6 +4410,40 @@ body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="소비자
 #hp590consumerTrace .hp590btn:not(.primary){background:#ffffff!important;border:1px solid #ecefee!important}
 #hp590consumerTrace .hp590row input{background:#ffffff!important}
 </style>
+<style id="hp604farmDetailLight">
+/* ==== HP604: 농가 상세(종합분석·AI 한우개량) 경량화 — 흰색·연민트 + 헤어라인 ==== */
+/* 상단 '공통 이력자료 미등록' 상태 바 → 차분한 회백 + 1px 헤어라인 */
+#farmmenu .hp578hubsummary,#hp574improve .hp578hubsummary{background:#F8FAF9!important;border:1px solid #ECEFEE!important;color:#4f6b5c!important}
+#farmmenu .hp578hubsummary strong,#hp574improve .hp578hubsummary strong{color:#4f6b5c!important}
+/* 종합분석 3칸 현황(출하실적·암소·번식·성장·사료) → 홈 유통단계 지표식 무테두리 회백 */
+#farmmenu .hp554statusgrid>div{background:#F8FAF9!important;border:0!important}
+/* 베이지 박스 → 순백 + 1px 헤어라인, 골드브라운 제목 / 회녹 부제 */
+#farmmenu .hp574grid>button,#hp574improve .hp574grid>button{background:#FFFFFF!important;border:1px solid #ECEFEE!important;color:#89541f!important}
+#farmmenu .hp574grid>button>strong,#hp574improve .hp574grid>button>strong{color:#89541f!important}
+#farmmenu .hp574grid>button:not(.hp574ai)>small,#hp574improve .hp574grid>button:nth-child(n+3)>small{color:#66756f!important}
+/* 진녹 강조 박스(AI 전문보고서·우량암소 선발·AI 정액추천) → 연한 민트 + 헤어라인, 진녹 제목 */
+#farmmenu .hp574grid>button.hp574ai,#hp574improve .hp574grid>button.hp574ai,#hp574improve .hp574grid>button:nth-child(2){background:#F1F7F4!important;border:1px solid #DCEAE2!important;color:#166534!important}
+#farmmenu .hp574grid>button.hp574ai>strong,#hp574improve .hp574grid>button.hp574ai>strong,#hp574improve .hp574grid>button:nth-child(2)>strong{color:#166534!important}
+#farmmenu .hp574grid>button.hp574ai>small,#hp574improve .hp574grid>button.hp574ai>small,#hp574improve .hp574grid>button:nth-child(2)>small{color:#4f6b5c!important}
+/* AI 한우개량 하단 버튼(전체 교배계획·AI 전문보고서) → 홈 버튼 톤 */
+#hp574improve .hp574foot button{background:#F7F9F8!important;border:1px solid #ECEFEE!important;color:#166534!important}
+/* 터치 피드백 */
+#farmmenu .hp574grid>button:not(.hp574ai):active,#hp574improve .hp574grid>button:nth-child(n+3):active{background:#F6F8F7!important}
+#hp574improve .hp574foot button:active{background:#F1F4F2!important}
+</style>
+<style id="hp605homeSoftChart">
+/* ==== HP605: 홈 가격동향 미니 그래프만 연한 톤(선·점 opacity 0.5) — 확대 모달·뷰어는 선명한 원색 유지 ==== */
+#v52mini svg line:not([stroke-dasharray]),#v52mini svg path,#v52mini svg polyline,#v52mini svg circle{opacity:.5!important}
+#hp579CompareLegend .hp579legendDot{opacity:.55!important}
+</style>
+<style id="hp606homeContentCard">
+/* ==== HP606: 홈 유튜브 콘텐츠 카드(#hp600HomeCard) — 앞·위·아래 패딩 제거, 썸네일 16:9 약 27% 확대 ==== */
+#hp600HomeCard{padding:0 12px 0 0!important;overflow:hidden!important;align-items:center!important;column-gap:9px!important}
+#hp600HomeCard .hp600thumb{width:clamp(142px,38vw,150px)!important;align-self:stretch!important;border-radius:0!important}
+#hp600HomeCard .hp600thumb img{width:100%!important;height:100%!important;object-fit:cover!important}
+#hp600HomeCard .hp600copy{justify-content:center!important}
+#hp600HomeCard .hp600go{align-self:center!important}
+</style>
 <dialog id="hp600Soon" aria-labelledby="hp600SoonTitle">
 <span class="hp600soonThumb"><img alt="" width="640" height="360" decoding="async"></span>
 <h2 id="hp600SoonTitle">12/26(토) 오전 9시 공개 예정이에요!</h2>
