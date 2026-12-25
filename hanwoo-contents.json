@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-25",
+  "channelUrl": "https://youtube.com/@sidondonsi",
+  "featured": [
+    {
+      "id": "yt-3week-2026",
+      "badge": "YouTube",
+      "title": "34년 축산전문가 AI 초보의 3주 앱 제작기",
+      "subtitle": "시돈돈시 · 12/26(토) 오전 9시 공개 예정",
+      "status": "coming_soon",
+      "videoUrl": "https://youtu.be/IjmrZsVdBYc",
+      "channelUrl": "https://youtube.com/@sidondonsi",
+      "thumb": "assets/yt-3week-thumb.webp",
+      "notice": "12/26(토) 오전 9시 공개 예정이에요!"
+    }
+  ]
+}

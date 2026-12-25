@@ -496,6 +496,7 @@ new MutationObserver(()=>{if(section.hidden){for(let id of ['dateDialog','gradeD
 <section id="hp563distNews" hidden><h2>관련뉴스</h2><p class="h558muted" id="hp563newsStatus" role="status">유통 관련 기사 연결 대기</p><div id="h558dNews" class="hp563news"></div><button type="button" onclick="go('한우 유통정보')">지난 뉴스 검색</button></section>
 <section id="hp542education" hidden>
 <h2 class="hp571title">전문자료</h2>
+<div id="hp600EduHost"></div>
 <div class="hp571control">
 <label class="hp571sr" for="hp571Search">전문자료 검색</label>
 <input id="hp571Search" type="search" placeholder="자료명·주제·기관 검색" autocomplete="off">
@@ -4309,6 +4310,130 @@ if(traceSection && typeof MutationObserver !== 'undefined'){
 }
 document.addEventListener('visibilitychange', function(){ if(document.hidden){ stopScan(); clearPhotoPickTimer(); } });
 window.addEventListener('pagehide', function(){ stopScan(); });
+})();
+</script>
+<style id="hp600ContentStyle">
+/* ==== HP600: 유튜브 콘텐츠 컴팩트 카드 (홈 가격동향 바로 아래 · 교육·자료 상단) ==== */
+.hp600Card{grid-column:1/-1;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px;width:100%;min-height:82px;margin:0!important;padding:6px 9px 6px 6px!important;border:1px solid #cfe2d5!important;border-radius:13px!important;background:#fff!important;background-color:#fff!important;color:#14543d!important;text-align:left!important;font:inherit!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hp600Card:active{background:#f4faf6!important}
+.hp600Card:focus-visible{outline:2px solid #176348!important;outline-offset:-3px!important}
+.hp600Card .hp600thumb{position:relative;display:block;flex:none;width:clamp(112px,30vw,122px);aspect-ratio:16/9;margin:0!important;border-radius:9px;overflow:hidden;background:#0d2a24}
+.hp600Card .hp600thumb img{display:block;width:100%;height:100%;object-fit:cover;margin:0!important}
+.hp600Card .hp600play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0!important;border-radius:50%;background:rgba(8,40,32,.66);color:#fff;font-size:9px;line-height:1;padding-left:1px;box-sizing:border-box}
+.hp600Card .hp600copy{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;margin:0!important}
+.hp600Card .hp600badge{align-self:flex-start;display:inline-block;flex:none;margin:0!important;padding:1px 6px;border-radius:999px;background:#e7f4ee;color:#0f6b52;font-size:9.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+.hp600Card.hp600Live .hp600badge{background:#fdeceb;color:#b3261e}
+.hp600Card .hp600title{display:-webkit-box;margin:0!important;font-size:clamp(12.4px,3.3vw,14px);font-weight:800;color:#123f31;letter-spacing:-.03em;line-height:1.2;overflow-wrap:anywhere;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hp600Card .hp600sub{display:block;margin:0!important;font-size:clamp(9.6px,2.7vw,11px);font-weight:650;color:#3f6a58;line-height:1.2;overflow-wrap:anywhere;word-break:keep-all}
+.hp600Card .hp600go{font-size:20px;font-weight:700;color:#86ab9d;line-height:1;margin:0!important;padding:0 2px}
+#hp600EduHost{grid-column:1/-1;margin:0 0 10px}
+#hp600Soon{box-sizing:border-box;width:min(340px,calc(100% - 28px));max-width:calc(100vw - 24px);padding:15px 15px 13px;border:1px solid #c8dcd0;border-radius:16px;background:#fff;color:#14543d;text-align:center;box-shadow:0 12px 34px rgba(16,44,36,.24)}
+#hp600Soon::backdrop{background:#102c24aa}
+#hp600Soon .hp600soonThumb{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0d2a24;margin:0 0 10px}
+#hp600Soon .hp600soonThumb img{display:block;width:100%;height:100%;object-fit:cover}
+#hp600Soon h2{margin:0 0 4px;font-size:17px;line-height:1.3;color:#14543d}
+#hp600Soon .hp600soonName{margin:0 0 4px;font-size:12.5px;font-weight:750;line-height:1.35;color:#1c5644}
+#hp600Soon .hp600soonText{margin:0 0 11px;font-size:11.5px;line-height:1.45;color:#5b6d64}
+#hp600Soon .hp600soonActions{display:grid;grid-template-columns:1fr;gap:6px}
+#hp600Soon .hp600soonActions a,#hp600Soon .hp600soonActions button{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-size:13.5px;font-weight:800;text-decoration:none;margin:0;box-sizing:border-box}
+#hp600Soon #hp600SoonChannel{background:#176147;color:#fff;border:0}
+#hp600Soon #hp600SoonClose{background:#f2f7f3;border:1px solid #c8dcd0;color:#155239}
+#hp600Soon [hidden]{display:none!important}
+</style>
+<dialog id="hp600Soon" aria-labelledby="hp600SoonTitle">
+<span class="hp600soonThumb"><img alt="" width="640" height="360" decoding="async"></span>
+<h2 id="hp600SoonTitle">12/26(토) 오전 9시 공개 예정이에요!</h2>
+<p class="hp600soonName" id="hp600SoonName">34년 축산전문가 AI 초보의 3주 앱 제작기</p>
+<p class="hp600soonText">유튜브 ‘시돈돈시’ 채널에서 먼저 만나 보세요.</p>
+<div class="hp600soonActions"><a id="hp600SoonChannel" href="https://youtube.com/@sidondonsi" target="_blank" rel="noopener noreferrer">채널 먼저 보기 ›</a><button type="button" id="hp600SoonClose">닫기</button></div>
+</dialog>
+<script id="hp600ContentsScript">
+(()=>{
+'use strict';
+try{
+const DEFAULTS={badge:'YouTube',title:'34년 축산전문가 AI 초보의 3주 앱 제작기',subtitle:'시돈돈시 · 12/26(토) 오전 9시 공개 예정',status:'coming_soon',videoUrl:'https://youtu.be/IjmrZsVdBYc',channelUrl:'https://youtube.com/@sidondonsi',thumb:'assets/yt-3week-thumb.webp',notice:'12/26(토) 오전 9시 공개 예정이에요!'};
+const state=Object.assign({},DEFAULTS);
+const safeHttp=u=>{try{const p=new URL(u,location.href);return (p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch(e){return ''}};
+const safeThumb=v=>{const s=String(v||'').trim();if(!s)return '';if(safeHttp(s))return s;if(/^assets\/[A-Za-z0-9._\-\/]+$/.test(s))return s;return ''};
+const isLive=()=>String(state.status||'').toLowerCase()==='live'&&!!safeHttp(state.videoUrl);
+const CARDS=[];
+function buildCard(id){
+  const b=document.createElement('button');
+  b.type='button';b.className='hp600Card';if(id)b.id=id;
+  b.innerHTML='<span class="hp600thumb"><img alt="" width="640" height="360" decoding="async"><span class="hp600play" aria-hidden="true">▶</span></span>'+
+    '<span class="hp600copy"><span class="hp600badge"></span><strong class="hp600title"></strong><span class="hp600sub"></span></span>'+
+    '<span class="hp600go" aria-hidden="true">›</span>';
+  b.addEventListener('click',()=>{ if(isLive()){ const u=safeHttp(state.videoUrl); if(u){ window.open(u,'_blank','noopener,noreferrer'); return; } } openSoon(); });
+  CARDS.push(b);return b;
+}
+const glueLast=s=>String(s||'').replace(/\s+(\S+)$/,'\u00A0$1');
+function paintCard(c){
+  const live=isLive(), thumb=safeThumb(state.thumb)||DEFAULTS.thumb;
+  const img=c.querySelector('img');
+  if(img.getAttribute('src')!==thumb)img.setAttribute('src',thumb);
+  img.alt=state.title||'';
+  c.querySelector('.hp600badge').textContent=live?(state.badge||'YouTube'):'공개 예정';
+  c.querySelector('.hp600title').textContent=glueLast(state.title||DEFAULTS.title);
+  c.querySelector('.hp600sub').textContent=glueLast(state.subtitle||'');
+  c.classList.toggle('hp600Live',live);
+  c.setAttribute('aria-label',(state.title||DEFAULTS.title)+' · '+(live?'유튜브에서 보기':'공개 예정 · 클릭하면 안내'));
+}
+function paintDialog(){
+  const dlg=document.getElementById('hp600Soon');if(!dlg)return;
+  const t=dlg.querySelector('#hp600SoonTitle'),n=dlg.querySelector('#hp600SoonName'),a=dlg.querySelector('#hp600SoonChannel'),im=dlg.querySelector('img');
+  if(t)t.textContent=state.notice||DEFAULTS.notice;
+  if(n)n.textContent=state.title||DEFAULTS.title;
+  const cu=safeHttp(state.channelUrl);
+  if(a){ if(cu){ a.href=cu; a.hidden=false; } else { a.hidden=true; } }
+  if(im){ const th=safeThumb(state.thumb)||DEFAULTS.thumb; if(im.getAttribute('src')!==th)im.setAttribute('src',th); im.alt=state.title||''; }
+}
+function openSoon(){
+  const dlg=document.getElementById('hp600Soon');if(!dlg)return;
+  paintDialog();
+  if(typeof dlg.showModal==='function'){ if(!dlg.open)dlg.showModal(); } else { dlg.setAttribute('open',''); }
+}
+function paint(){ CARDS.forEach(paintCard); paintDialog(); }
+
+/* 홈: 가격동향 카드 바로 아래 항상 표시 (홈 표시 설정과 무관) */
+const cards=document.querySelector('#v5dash .v52cards');
+let home=null;
+function placeHome(){
+  if(!cards||!home)return;
+  const price=cards.querySelector('.hp5813Wrap[data-hp5813-key="price"]');
+  if(!price){ if(cards.firstElementChild!==home)cards.insertBefore(home,cards.firstElementChild); return; }
+  if(home.parentNode!==cards||home.previousElementSibling!==price)cards.insertBefore(home,price.nextSibling);
+}
+if(cards&&!document.getElementById('hp600HomeCard')){
+  home=buildCard('hp600HomeCard');
+  cards.appendChild(home);placeHome();
+  if(typeof MutationObserver!=='undefined'){
+    let queued=false;
+    new MutationObserver(()=>{ if(queued)return; queued=true; Promise.resolve().then(()=>{ queued=false; try{ placeHome(); }catch(e){} }); }).observe(cards,{childList:true});
+  }
+}
+/* 교육·자료 탭: 전문자료 상단에도 같은 카드 */
+const eduHost=document.getElementById('hp600EduHost');
+if(eduHost&&!document.getElementById('hp600EduCard')) eduHost.appendChild(buildCard('hp600EduCard'));
+
+const dlg=document.getElementById('hp600Soon');
+if(dlg){
+  const closeBtn=dlg.querySelector('#hp600SoonClose');
+  if(closeBtn)closeBtn.addEventListener('click',()=>{ if(typeof dlg.close==='function')dlg.close(); else dlg.removeAttribute('open'); });
+  dlg.addEventListener('click',e=>{ if(e.target!==dlg)return; const r=dlg.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){ if(typeof dlg.close==='function')dlg.close(); } });
+}
+paint();
+fetch('./hanwoo-contents.json',{cache:'no-store'}).then(r=>{ if(!r.ok)throw new Error('http '+r.status); return r.json(); }).then(d=>{
+  if(d&&typeof d.channelUrl==='string'&&d.channelUrl.trim())state.channelUrl=d.channelUrl.trim();
+  const f=d&&Array.isArray(d.featured)?d.featured[0]:(d&&d.videoUrl?d:null);
+  if(f&&typeof f==='object'){
+    for(const k of ['badge','title','subtitle','status','videoUrl','channelUrl','thumb','notice']){
+      if(typeof f[k]==='string'&&f[k].trim())state[k]=f[k].trim();
+    }
+  }
+  paint();
+}).catch(()=>{});
+window.hp600={state,paint,openSoon};
+}catch(e){ console.error('hp600',e); }
 })();
 </script>
 </body></html>
