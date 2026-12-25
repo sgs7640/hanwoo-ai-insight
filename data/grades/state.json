@@ -1288,8 +1288,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false,
    "reason": "blank_totals_unconfirmed"
   },
@@ -8794,8 +8794,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-10|025002|ALL|bms": {
@@ -9085,8 +9085,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-10|025003|ALL|bms": {
@@ -11521,8 +11521,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-11|025002|ALL|bms": {
@@ -11812,8 +11812,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-11|025003|ALL|bms": {
@@ -21030,8 +21030,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-14|025001|ALL|bms": {
@@ -21061,8 +21061,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-14|025002|ALL|grade": {
@@ -21136,8 +21136,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-14|025002|ALL|bms": {
@@ -21361,8 +21361,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-14|025003|ALL|bms": {
@@ -21447,8 +21447,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2024-12-27|025003|ALL|bms": {
@@ -28019,8 +28019,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-16|025002|ALL|bms": {
@@ -50082,15 +50082,15 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-24",
-   "next": "2026-12-25",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-22|025002|ALL|bms": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
-   "checked": "2026-12-24",
-   "next": "2026-12-25",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-22|025003|ALL|grade": {
@@ -50373,8 +50373,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-24",
-   "next": "2026-12-25",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-22|025003|ALL|bms": {
@@ -50514,8 +50514,8 @@
     }
    ],
    "status": "ok",
-   "checked": "2026-12-24",
-   "next": "2026-12-25",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2025-01-23|025003|ALL|grade": {
@@ -51284,15 +51284,15 @@
   "2026-12-22|025004|ALL|grade": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
-   "checked": "2026-12-24",
-   "next": "2026-12-25",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2026-12-22|025004|ALL|bms": {
    "reason": "blank_totals_unconfirmed,no_recognized_rows",
    "status": "pending",
-   "checked": "2026-12-24",
-   "next": "2026-12-25",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2025-01-24|025002|ALL|grade": {
@@ -52148,8 +52148,8 @@
     }
    ],
    "status": "pending",
-   "checked": "2026-12-23",
-   "next": "2026-12-24",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
    "retry": false
   },
   "2025-01-25|025004|ALL|bms": {
@@ -54596,11 +54596,60 @@
    "checked": "2026-12-25",
    "next": "2026-12-26",
    "retry": false
+  },
+  "2025-02-01|025004|ALL|grade": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
+   "retry": false
+  },
+  "2025-02-02|025001|ALL|bms": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
+   "retry": false
+  },
+  "2025-02-02|025001|ALL|grade": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
+   "retry": false
+  },
+  "2025-02-02|025002|ALL|bms": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
+   "retry": false
+  },
+  "2025-02-02|025002|ALL|grade": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
+   "retry": false
+  },
+  "2025-02-02|025003|ALL|bms": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
+   "retry": false
+  },
+  "2025-02-02|025003|ALL|grade": {
+   "reason": "blank_totals_unconfirmed,no_recognized_rows",
+   "status": "pending",
+   "checked": "2026-12-25",
+   "next": "2026-12-26",
+   "retry": false
   }
  },
  "usage": {
   "date": "2026-12-25",
-  "calls": 75
+  "calls": 100
  },
  "markets": {
   "0101": "",
