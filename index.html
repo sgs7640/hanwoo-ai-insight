@@ -4782,4 +4782,125 @@ DASH.addEventListener('click',e=>{
 #hp588expertEdu .hp588qgrid button{min-height:44px;padding:12px 6px;border:1px solid #c5d8ca;border-radius:10px;background:#e5f1e9;color:#17583e;font-size:13px;font-weight:700}
 </style>
 <script id="hp609expertSubmenuScript">(()=>{'use strict';const dlg=document.getElementById('hp588expertEdu');if(!dlg)return;const tabs=[...dlg.querySelectorAll('[data-hp588view]')],views={course:document.getElementById('hp588courseView'),quality:document.getElementById('hp588qualityView')};function show(v){if(!views[v])v='course';for(const k in views)views[k].hidden=k!==v;tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.hp588view===v)))}tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.hp588view)));dlg.addEventListener('close',()=>show('course'));})();</script>
+
+<style id="hp610consumerPolish">
+/* ==== HP610: 구매가격 비교 — 빈 공간·구분선 최소화 + 진녹색 버튼 연녹색(#DCEEE5/#165B3A) 통일 ==== */
+#v5consumer{padding-top:10px!important;padding-bottom:10px!important}
+#v5consumer .hp572head{margin:0 0 5px!important}
+#v5consumer .hp572pricefilters{background:#fff!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+#v5consumer .hp575regionrow{margin:4px 0 0!important}
+#v5consumer .hp572pricefilters .hp572filtergrid{margin:4px 0 0!important}
+#v5consumer .hp572pricefilters .hp575searchrow{margin-top:4px!important}
+#v5consumer .hp572rankhead{margin:6px 0 0!important}
+#hp572RankStatus{margin:1px 0 3px!important}
+#hp572RankList .hp572empty{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:2px 0!important;margin:0!important}
+#hp572RankList>.hp572meta{margin:4px 0 2px!important}
+#v5consumer .hp575avg{background:#f8fbf9!important;border:0!important;border-radius:10px!important;box-shadow:none!important;padding:5px 3px!important;gap:1px!important}
+#v5consumer .hp582actions{margin:3px 0!important;gap:5px!important}
+#v5consumer .hp572note{margin:4px 0!important}
+#v5consumer .hp575official{margin:4px 0!important}
+#hp575OfficialHint{margin:4px 0!important}
+#v5consumer details.hp572details{border:0!important;border-radius:0!important;box-shadow:none!important;padding:7px 2px!important;margin:0!important}
+#v5consumer .hp572seg button[aria-pressed="true"]{background:#DCEEE5!important;color:#165B3A!important;border-color:#C2E2D1!important;font-weight:800!important}
+#v5consumer .hp575searchrow button,#v5consumer .hp575save{background:#DCEEE5!important;color:#165B3A!important;border:1px solid #C2E2D1!important;font-weight:800!important}
+#v5consumer .hp575sort button[aria-pressed="true"]{background:#DCEEE5!important;color:#165B3A!important;border-color:#C2E2D1!important;font-weight:800!important}
+#v5consumer .hp572rankrow:first-child .hp572ranknum{background:#DCEEE5!important;color:#165B3A!important}
+</style>
+<style id="hp610softGreen">
+/* ==== HP610: 앱 전체 진녹색 활성 탭·버튼 → 연녹색(#DCEEE5 / #165B3A) 통일 ==== */
+.hp610soft{background:#DCEEE5!important;background-image:none!important;color:#165B3A!important;border-color:#C2E2D1!important;box-shadow:none!important;text-shadow:none!important}
+.hp610soft *{color:#165B3A!important}
+</style>
+<script id="hp610softGreenScript">(()=>{'use strict';
+ const EXCL='.sh-brand,.sh-brand *,.hp542mark,.hp600thumb,.hp600play,.hp600soonThumb,.hp590badge,.hp610soft';
+ const CAND='button,a,[role="button"],[role="tab"],[aria-pressed],[aria-selected],[aria-current],.active,.chosen,.hp572ranknum';
+ const parse=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!m)return null;const p=m[1].split(',').map(Number);return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}};
+ const lum=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)};
+ const darkGreen=c=>c&&c.a>=0.5&&lum(c)<0.22&&c.g>c.r&&c.g>=c.b-4;
+ const lightText=c=>!c||lum(c)>0.5;
+ const touched=new Map();let queued=false;
+ function restore(){for(const [el,saved] of touched){for(const [p,v,pr] of saved){if(v)el.style.setProperty(p,v,pr);else el.style.removeProperty(p)}el.classList.remove('hp610soft')}touched.clear()}
+ function apply(el,props){const saved=[];for(const [p,v] of props){saved.push([p,el.style.getPropertyValue(p),el.style.getPropertyPriority(p)]);el.style.setProperty(p,v,'important')}touched.set(el,saved)}
+ function sweep(){
+  if(queued)queued=false;
+  const body=document.body;if(!body)return;
+  restore();
+  void body.offsetHeight;
+  for(const e of body.querySelectorAll(CAND)){
+   if(e.closest(EXCL))continue;
+   const cs=getComputedStyle(e);
+   if(!darkGreen(parse(cs.backgroundColor))||!lightText(parse(cs.color)))continue;
+   e.classList.add('hp610soft');
+   apply(e,[['background-color','#DCEEE5'],['background-image','none'],['color','#165B3A'],['border-color','#C2E2D1'],['box-shadow','none']]);
+   for(const d of e.querySelectorAll('*')){if(d.closest(EXCL))continue;const dc=getComputedStyle(d).color;if(dc&&lightText(parse(dc)))apply(d,[['color','#165B3A']])}
+  }
+ }
+ function schedule(){if(queued)return;queued=true;setTimeout(sweep,120)}
+ try{sweep()}catch(e){}
+ addEventListener('load',schedule,{once:true});
+ addEventListener('pageshow',schedule);
+ try{
+  new MutationObserver(ms=>{
+   for(const m of ms){
+    if(m.type==='childList'){schedule();return}
+    const t=m.target;
+    if(t&&t.nodeType===1&&t.classList&&t.classList.contains('hp610soft'))continue;
+    schedule();return;
+   }
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','aria-pressed','aria-selected','aria-current','hidden','open']});
+ }catch(e){}
+})();</script>
+<script id="hp610labelScript">(()=>{'use strict';
+ /* 상단 3탭 라벨을 유통·농가·소비(2글자 대칭)로 표기. 내부 data-v5tab/data-hp589sector 값은 그대로 유지 */
+ function relabel(){
+  for(const b of document.querySelectorAll('#v5tabs button[data-v5tab="소비자"]')){for(const s of b.querySelectorAll('span'))if(s.textContent.trim()==='소비자')s.textContent='소비'}
+  const sec=document.querySelector('#hp589sectorNav button[data-hp589sector="소비자"]');
+  if(sec)for(const n of sec.childNodes)if(n.nodeType===3&&n.textContent.indexOf('소비자')>=0)n.textContent=n.textContent.replace('소비자','소비');
+ }
+ relabel();
+ try{new MutationObserver(relabel).observe(document.getElementById('v5tabs')||document.body,{childList:true,subtree:true})}catch(e){}
+})();</script>
+<script id="hp610swipeScript">(()=>{'use strict';
+ /* 유통·농가·소비 3탭 좌우 순환 터치 스와이프: 좌측 스와이프 유통→농가→소비→유통, 우측 스와이프는 반대 방향 */
+ const ORDER=['유통','농가','소비자'];
+ const STRICT='input,select,textarea,label,summary,nav,table,svg,dialog,[data-swipe-ignore],[contenteditable]';
+ let g=null,blockClickUntil=0;
+ const cur=()=>{const p=document.body.dataset.hpPage;return ORDER.indexOf(p)>=0?p:''};
+ function inHScroll(el){for(let n=el;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if(n.scrollWidth>n.clientWidth+1&&/(auto|scroll)/.test(cs.overflowX))return true}return false}
+ function ignoreStart(t){if(!t||!t.closest)return true;if(t.closest(STRICT))return true;return inHScroll(t)}
+ addEventListener('touchstart',e=>{
+  g=null;
+  if(e.touches.length!==1)return;
+  if(!cur())return;
+  if(document.querySelector('dialog[open]'))return;
+  const vw=document.getElementById('hp590VideoWrap');if(vw&&!vw.hidden)return;
+  const pt=e.touches[0];
+  g={x:pt.clientX,y:pt.clientY,time:Date.now(),ignored:ignoreStart(e.target)};
+ },{capture:true,passive:true});
+ addEventListener('touchmove',e=>{
+  if(!g)return;
+  if(e.touches.length!==1){g=null;return}
+  if(g.ignored)return;
+  const pt=e.touches[0],dx=pt.clientX-g.x,dy=pt.clientY-g.y;
+  if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)*1.35){g=null;return}
+  if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)*1.4&&e.cancelable)e.preventDefault();
+ },{capture:true,passive:false});
+ addEventListener('touchcancel',()=>{g=null},{capture:true,passive:true});
+ addEventListener('touchend',e=>{
+  const s=g;g=null;
+  if(!s)return;
+  const p=cur();if(!p)return;
+  const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+  if(Date.now()-s.time>1200)return;
+  const dx=t.clientX-s.x,dy=t.clientY-s.y;
+  if(Math.abs(dx)<60||Math.abs(dx)<=Math.abs(dy)*1.4)return;
+  e.stopPropagation();
+  if(s.ignored)return;
+  if(e.cancelable)e.preventDefault();
+  blockClickUntil=Date.now()+450;
+  const i=ORDER.indexOf(p),next=ORDER[(i+(dx<0?1:ORDER.length-1))%ORDER.length];
+  if(typeof window.v5Select==='function'){window.v5Select(next);window.scrollTo({top:0,left:0})}
+ },{capture:true,passive:false});
+ document.addEventListener('click',e=>{if(Date.now()<blockClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+})();</script>
 </body></html>
