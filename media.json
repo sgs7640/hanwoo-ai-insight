@@ -16,6 +16,63 @@
         "channelUrl": "https://www.youtube.com/@sidonshi",
         "notice": "12/26(토) 오전 9시 공개 예정이에요!"
       }
-    ]
+    ],
+    "educationVideos": {
+      "updated": "2026-12-25",
+      "note": "영상은 공식·교육용 출처만 연결했습니다.",
+      "items": [
+        {
+          "id": "nias-breeding-guide",
+          "source": "국립축산과학원",
+          "badge": "16:38",
+          "durationSeconds": 998,
+          "title": "내 암소에 맞는 정액, 이렇게 고른다",
+          "officialTitle": "한우 교배계획 길라잡이 활용 가이드",
+          "line": "KPN 3대 혈통과 보유 정액으로 교배계획 세우기",
+          "url": "https://www.youtube.com/watch?v=SFGNqn5f2EI",
+          "channelUrl": "https://www.youtube.com/@smilenias",
+          "published": "2020-08-25",
+          "art": "mint",
+          "artLine1": "교배계획",
+          "artLine2": "길라잡이",
+          "artGlyph": "KPN",
+          "verified": "2026-12-25 YouTube oEmbed(제목·채널) + 재생 페이지 0:02/16:38"
+        },
+        {
+          "id": "kape-ai-grade",
+          "source": "축산물품질평가원",
+          "badge": "3:48",
+          "durationSeconds": 228,
+          "title": "AI는 소고기 등급을 어떻게 볼까?",
+          "officialTitle": "AI가 소고기 등급판정을 돕는다고? 먹어보지 않고 찾아내는 ‘이것’｜축산물 팩트.ZIP EP.2",
+          "line": "등심단면 사진으로 근내지방도·등심단면적을 측정하고 평가사가 최종 판정",
+          "url": "https://www.youtube.com/watch?v=I5xlah6oME0",
+          "channelUrl": "https://www.youtube.com/@eKAPE",
+          "published": "2026-11-24",
+          "art": "sky",
+          "artLine1": "AI가 보는",
+          "artLine2": "한우 등급",
+          "artGlyph": "AI",
+          "verified": "2026-12-25 YouTube oEmbed(제목·채널) + 재생 페이지 0:02/3:48"
+        },
+        {
+          "id": "kape-online-auction",
+          "source": "축산물품질평가원",
+          "badge": "12:45",
+          "durationSeconds": 765,
+          "title": "새벽 공판장, 한우 경매의 현장",
+          "officialTitle": "AI 등급판정과 한우 부분육 온라인 경매? 김기필이 찾아간 새벽 공판장 | 김기필의 육(肉)감 EP.2 유통의 변화",
+          "line": "AI 등급판정과 한우 부분육 온라인 경매, 등급·이력 확인까지",
+          "url": "https://www.youtube.com/watch?v=H-wJvUwbMyo",
+          "channelUrl": "https://www.youtube.com/@eKAPE",
+          "published": "2026-12-16",
+          "art": "lilac",
+          "artLine1": "새벽 공판장",
+          "artLine2": "온라인 경매",
+          "artGlyph": "경매",
+          "verified": "2026-12-25 YouTube oEmbed(제목·채널) + 재생 페이지 12분 45초"
+        }
+      ]
+    }
   }
 }

@@ -4451,6 +4451,51 @@ body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="소비자
 .hp600Card .hp600thumb::after,#hp600Soon .hp600soonThumb::after{content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;box-shadow:inset 0 0 0 1.5px #8dc4a5!important;pointer-events:none!important}
 .hp600Card .hp600play{width:26px!important;height:26px!important;background:#125033!important;color:#fff!important;font-size:11px!important;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 3px 10px rgba(22,91,58,.32)!important}
 </style>
+<style id="hp611eduVideos">
+/* ==== HP611: 교육·자료 > 전문자료 상단 추천 영상 2열 세로 카드 4장 (머니톡톡 74262f8 톤) ==== */
+#hp600EduHost{margin:0 0 12px}
+.hp611sec{display:block}
+.hp611head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.hp611head h3{margin:0!important;padding:0!important;font-size:16px!important;font-weight:900!important;color:#084d3c!important;letter-spacing:-.02em!important;line-height:1.2!important}
+.hp611head span{font-size:10.5px;font-weight:700;color:#63867a;letter-spacing:-.01em;white-space:nowrap}
+.hp611grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px;align-items:start}
+.hp611card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px;width:100%;min-width:0;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:inherit!important;font:inherit!important;text-align:left!important;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hp611card:active{opacity:.82}
+.hp611card:focus-visible{outline:2px solid #176348;outline-offset:3px;border-radius:12px}
+.hp611thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#EAF3EF;flex:none;box-sizing:border-box}
+.hp611thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* ① 시돈시: 밝은 v3 + 연민트 1.5px 테두리 + 옅은 초록 그림자 + 초록 ▶ 버튼 */
+.hp611soon .hp611thumb img{filter:contrast(1.08) saturate(1.18) brightness(.95)}
+.hp611soon .hp611thumb{box-shadow:0 5px 14px rgba(22,91,58,.22)}
+.hp611soon .hp611thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #8dc4a5;pointer-events:none;z-index:2}
+.hp611splay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#125033;color:#fff;font-size:11px;line-height:1;padding-left:2px;box-sizing:border-box;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 3px 10px rgba(22,91,58,.32)}
+.hp611soon .hp600badge{position:absolute;right:6px;bottom:6px;z-index:3;display:inline-block;margin:0!important;padding:4px 6px;border-radius:6px;background:rgba(7,36,28,.80);color:#fff;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.hp611soon.hp600Live .hp600badge{background:#b3261e;color:#fff}
+/* ②③④ 파스텔 카드형 아트(민트·스카이·라벤더/샌드) + 우상단 재생 칩 + 우하단 재생시간 배지 */
+.hp611art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:8px clamp(8px,2.6vw,10px) 9px;box-sizing:border-box;overflow:hidden;border-radius:12px}
+.hp611word{position:relative;z-index:2;display:block;font-size:clamp(12.4px,3.55vw,15px);font-weight:900;line-height:1.18;letter-spacing:-.045em;color:#064637;word-break:keep-all;max-width:calc(100% - 4px)}
+.hp611word span{display:block}
+.hp611word .em{color:#0B7A5C}
+.hp611glyph{position:absolute;right:-2px;top:50%;transform:translateY(-50%);z-index:1;font-size:clamp(38px,10.5vw,50px);font-weight:900;line-height:1;letter-spacing:-.06em;color:rgba(255,255,255,.62);pointer-events:none}
+.hp611play{position:absolute;top:7px;right:7px;z-index:2;display:flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.86);color:#07543F;font-size:7px;line-height:1;padding-left:2px;box-sizing:border-box}
+.hp611dur{position:absolute;right:6px;bottom:6px;z-index:3;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 6px;border-radius:6px;background:rgba(7,36,28,.80);color:#fff;font-style:normal;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.hp611art.mint{background:linear-gradient(135deg,#EAF9F2 0%,#CFF0E2 100%)}
+.hp611art.sky{background:linear-gradient(135deg,#ECF5FE 0%,#CBE3FC 100%)}
+.hp611art.sky .hp611word{color:#0E3A63}
+.hp611art.sky .hp611word .em{color:#1E64B4}
+.hp611art.lilac{background:linear-gradient(135deg,#F3EEFE 0%,#DACFFB 100%)}
+.hp611art.lilac .hp611word{color:#33246B}
+.hp611art.lilac .hp611word .em{color:#5B3FC4}
+.hp611art.sand{background:linear-gradient(135deg,#FBF4E6 0%,#F0DDBB 100%)}
+.hp611art.sand .hp611word{color:#5A3B12}
+.hp611art.sand .hp611word .em{color:#9A5B0E}
+/* 카드 아래: 출처 기관명 + 짧은 제목 1~2줄 */
+.hp611copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hp611src{display:block;font-size:10.3px;font-weight:750;color:#63867a;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp611title,.hp611card .hp600title{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0!important;font-size:13.6px!important;font-weight:850!important;line-height:1.27!important;color:#0A3D30!important;letter-spacing:-.03em!important;word-break:keep-all!important}
+.hp611soon .hp600sub{display:block;margin:0!important;font-size:10.3px;font-weight:650;color:#5c7f72;line-height:1.25;letter-spacing:-.01em;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp611note{margin:8px 0 0;font-size:10.5px;line-height:1.35;color:#7a8d84;letter-spacing:-.01em}
+</style>
 <dialog id="hp600Soon" aria-labelledby="hp600SoonTitle">
 <span class="hp600soonThumb"><img alt="" width="640" height="360" decoding="async"></span>
 <h2 id="hp600SoonTitle">12/26(토) 오전 9시 공개 예정이에요!</h2>
@@ -4488,7 +4533,10 @@ function paintCard(c){
   img.alt=state.title||'';
   c.querySelector('.hp600badge').textContent=live?(state.badge||'YouTube'):'공개 예정';
   c.querySelector('.hp600title').textContent=glueLast(state.title||DEFAULTS.title);
-  c.querySelector('.hp600sub').textContent=glueLast(state.subtitle||'');
+  const subEl=c.querySelector('.hp600sub');
+  let subText=glueLast(state.subtitle||'');
+  if(c.classList.contains('hp611soon')) subText=subText.replace(/^시돈시\s*·\s*/,'').replace(/\s*공개\s*예정\s*$/,'');
+  if(subEl)subEl.textContent=subText;
   c.classList.toggle('hp600Live',live);
   c.setAttribute('aria-label',(state.title||DEFAULTS.title)+' · '+(live?'유튜브에서 보기':'공개 예정 · 클릭하면 안내'));
 }
@@ -4508,6 +4556,75 @@ function openSoon(){
 }
 function paint(){ CARDS.forEach(paintCard); paintDialog(); }
 
+/* HP611: 전문자료 상단 추천 영상 2열 세로 카드 4장 (① 시돈시 공개 예정 + ②③④ 공식 교육 영상 3개) */
+const EDU_NOTE='영상은 공식·교육용 출처만 연결했습니다.';
+const EDU_DEFAULT=[
+ {id:'nias-breeding-guide',source:'국립축산과학원',badge:'16:38',durationSeconds:998,title:'내 암소에 맞는 정액, 이렇게 고른다',officialTitle:'한우 교배계획 길라잡이 활용 가이드',line:'KPN 3대 혈통과 보유 정액으로 교배계획 세우기',url:'https://www.youtube.com/watch?v=SFGNqn5f2EI',channelUrl:'https://www.youtube.com/@smilenias',published:'2020-08-25',art:'mint',artLine1:'교배계획',artLine2:'길라잡이',artGlyph:'KPN'},
+ {id:'kape-ai-grade',source:'축산물품질평가원',badge:'3:48',durationSeconds:228,title:'AI는 소고기 등급을 어떻게 볼까?',officialTitle:'AI가 소고기 등급판정을 돕는다고? 먹어보지 않고 찾아내는 ‘이것’｜축산물 팩트.ZIP EP.2',line:'등심단면 사진으로 근내지방도·등심단면적을 측정하고 평가사가 최종 판정',url:'https://www.youtube.com/watch?v=I5xlah6oME0',channelUrl:'https://www.youtube.com/@eKAPE',published:'2026-11-24',art:'sky',artLine1:'AI가 보는',artLine2:'한우 등급',artGlyph:'AI'},
+ {id:'kape-online-auction',source:'축산물품질평가원',badge:'12:45',durationSeconds:765,title:'새벽 공판장, 한우 경매의 현장',officialTitle:'AI 등급판정과 한우 부분육 온라인 경매? 김기필이 찾아간 새벽 공판장 | 김기필의 육(肉)감 EP.2 유통의 변화',line:'AI 등급판정과 한우 부분육 온라인 경매, 등급·이력 확인까지',url:'https://www.youtube.com/watch?v=H-wJvUwbMyo',channelUrl:'https://www.youtube.com/@eKAPE',published:'2026-12-16',art:'lilac',artLine1:'새벽 공판장',artLine2:'온라인 경매',artGlyph:'경매'}
+];
+let eduItems=EDU_DEFAULT, eduNote=EDU_NOTE;
+const EDU_ART=['mint','sky','lilac','sand'];
+const eduStr=v=>typeof v==='string'?v.trim():'';
+function buildEduSoonCard(){
+  const b=document.createElement('button');
+  b.type='button';b.className='hp611card hp611soon';b.id='hp600EduCard';
+  b.innerHTML='<span class="hp611thumb"><img alt="" width="640" height="360" decoding="async"><span class="hp611splay" aria-hidden="true">▶</span><span class="hp600badge"></span></span>'+
+    '<span class="hp611copy"><small class="hp611src">시돈시</small><strong class="hp600title"></strong><span class="hp600sub"></span></span>';
+  b.addEventListener('click',()=>{ if(isLive()){ const u=safeHttp(state.videoUrl); if(u){ window.open(u,'_blank','noopener,noreferrer'); return; } } openSoon(); });
+  const im=b.querySelector('img');
+  if(im)im.addEventListener('error',()=>{ if(im.dataset.fb)return; im.dataset.fb='1'; im.setAttribute('src',FALLBACK_THUMB); });
+  CARDS.push(b);return b;
+}
+function buildEduVideoCard(v){
+  if(!v||typeof v!=='object')return null;
+  const url=safeHttp(eduStr(v.url)); if(!url)return null;
+  const a=document.createElement('a');
+  a.className='hp611card hp611video';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+  const th=document.createElement('span'); th.className='hp611thumb';
+  const art=document.createElement('span'); art.className='hp611art '+(EDU_ART.indexOf(v.art)>=0?v.art:'mint');
+  const word=document.createElement('span'); word.className='hp611word';
+  const l1=document.createElement('span'); l1.textContent=eduStr(v.artLine1);
+  const l2=document.createElement('span'); l2.className='em'; l2.textContent=eduStr(v.artLine2);
+  word.append(l1,l2);
+  const glyph=document.createElement('span'); glyph.className='hp611glyph'; glyph.setAttribute('aria-hidden','true'); glyph.textContent=eduStr(v.artGlyph)||'▶';
+  const play=document.createElement('span'); play.className='hp611play'; play.setAttribute('aria-hidden','true'); play.textContent='▶';
+  art.append(word,glyph,play);
+  const badge=eduStr(v.badge);
+  if(badge){ const dur=document.createElement('i'); dur.className='hp611dur'; dur.textContent=badge; art.append(dur); }
+  th.appendChild(art);
+  const copy=document.createElement('span'); copy.className='hp611copy';
+  const src=document.createElement('small'); src.className='hp611src'; src.textContent=eduStr(v.source);
+  const ttl=document.createElement('strong'); ttl.className='hp611title'; ttl.textContent=eduStr(v.title)||eduStr(v.officialTitle)||'한우 교육 영상';
+  copy.append(src,ttl);
+  a.append(th,copy);
+  a.setAttribute('aria-label',[eduStr(v.source),eduStr(v.title),badge,eduStr(v.officialTitle)].filter(Boolean).join(' · '));
+  a.title=eduStr(v.officialTitle)||eduStr(v.title)||'';
+  return a;
+}
+function renderEduVideos(){
+  const grid=document.getElementById('hp600EduVideos'); if(!grid)return;
+  grid.querySelectorAll('a.hp611video').forEach(n=>n.remove());
+  const list=Array.isArray(eduItems)&&eduItems.length?eduItems:EDU_DEFAULT;
+  list.slice(0,3).forEach(v=>{ const c=buildEduVideoCard(v); if(c) grid.appendChild(c); });
+  const note=document.getElementById('hp611note');
+  if(note&&eduNote) note.textContent=eduNote;
+}
+function buildEdu(){
+  const host=document.getElementById('hp600EduHost'); if(!host||document.getElementById('hp600EduCard'))return;
+  const sec=document.createElement('div'); sec.className='hp611sec'; sec.setAttribute('aria-label','추천 영상');
+  const head=document.createElement('div'); head.className='hp611head';
+  const h=document.createElement('h3'); h.textContent='추천 영상';
+  const tag=document.createElement('span'); tag.textContent='공식·교육용 출처';
+  head.append(h,tag);
+  const grid=document.createElement('div'); grid.className='hp611grid'; grid.id='hp600EduVideos';
+  grid.appendChild(buildEduSoonCard());
+  const note=document.createElement('p'); note.className='hp611note'; note.id='hp611note'; note.textContent=eduNote;
+  sec.append(head,grid,note);
+  host.appendChild(sec);
+  renderEduVideos();
+}
+
 /* 홈: 가격동향 카드 바로 아래 항상 표시 (홈 표시 설정과 무관) */
 const cards=document.querySelector('#v5dash .v52cards');
 let home=null;
@@ -4525,9 +4642,8 @@ if(cards&&!document.getElementById('hp600HomeCard')){
     new MutationObserver(()=>{ if(queued)return; queued=true; Promise.resolve().then(()=>{ queued=false; try{ placeHome(); }catch(e){} }); }).observe(cards,{childList:true});
   }
 }
-/* 교육·자료 탭: 전문자료 상단에도 같은 카드 */
-const eduHost=document.getElementById('hp600EduHost');
-if(eduHost&&!document.getElementById('hp600EduCard')) eduHost.appendChild(buildCard('hp600EduCard'));
+/* 교육·자료 탭: 전문자료 상단 추천 영상 2열 그리드(시돈시 + 공식 교육 영상 3개) */
+buildEdu();
 
 const dlg=document.getElementById('hp600Soon');
 if(dlg){
@@ -4547,9 +4663,15 @@ fetch('./media.json',{cache:'no-store'}).then(r=>{ if(!r.ok)throw new Error('htt
       if(typeof f[k]==='string'&&f[k].trim())state[k]=f[k].trim();
     }
   }
+  const ev=c&&c.educationVideos;
+  if(ev&&typeof ev==='object'){
+    if(Array.isArray(ev.items)&&ev.items.length) eduItems=ev.items;
+    if(typeof ev.note==='string'&&ev.note.trim()) eduNote=ev.note.trim();
+    renderEduVideos();
+  }
   paint();
 }).catch(()=>{});
-window.hp600={state,paint,openSoon};
+window.hp600={state,paint,openSoon,renderEduVideos,get eduItems(){return eduItems},get eduNote(){return eduNote}};
 }catch(e){ console.error('hp600',e); }
 })();
 </script>
