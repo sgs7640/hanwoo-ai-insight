@@ -4546,4 +4546,223 @@ window.hp600={state,paint,openSoon};
 }catch(e){ console.error('hp600',e); }
 })();
 </script>
+<style id="hp607homeDistClean">
+/* ==== HP607: 홈 유통단계 지표 초간결(여백0·무선·약자 그룹) + 핵심지표·수급동향 간략화 ==== */
+/* 홈 카드 외곽 경계선 제거 + 위아래 여백 컴팩트 */
+body[data-hp-page="홈"] #v5dash .v52cards{gap:5px!important}
+body[data-hp-page="홈"] #v5dash #v52price,
+body[data-hp-page="홈"] #v5dash #hp600HomeCard,
+body[data-hp-page="홈"] #v5dash .hp5810Panel{border:0!important;box-shadow:none!important}
+body[data-hp-page="홈"] #v5dash .hp5810Panel{padding:4px 3px 4px!important}
+body[data-hp-page="홈"] #v5dash .hp5810Panel>.hp5810Header{margin-bottom:2px!important}
+body[data-hp-page="홈"] #v5dash #v52price{padding:5px 6px!important}
+/* 유통단계 지표: 행별 약자 그룹(산지 3열 · 경락/포장/소비 2열) */
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp5810Grid{display:block!important;gap:0!important}
+.hp607groups{display:flex;flex-direction:column;gap:0;min-width:0}
+.hp607grp{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:0;min-width:0;background:#fff}
+@media(max-width:370px){.hp607grp{grid-template-columns:41px minmax(0,1fr)}}
+.hp607grphead{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:0 2px;background:#fff;line-height:1.15;min-width:0}
+.hp607grphead strong{font-size:clamp(10.5px,2.95vw,12px);font-weight:800;color:#1b5a43;letter-spacing:-.2px;white-space:nowrap}
+.hp607grphead span{font-size:clamp(8.5px,2.35vw,9.5px);font-weight:600;color:#687872;letter-spacing:-.2px;white-space:nowrap}
+.hp607row{display:grid;gap:0;min-width:0;background:#fff}
+.hp607row.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hp607row.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp563stat{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;margin:0!important;padding:1px 2px 4px!important;gap:0!important;width:100%!important;min-width:0!important;color:#174d38!important;text-align:center!important;overflow:visible!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp563stat>small{display:block!important;font-size:clamp(10px,2.85vw,11.5px)!important;font-weight:650!important;color:#5a6d64!important;line-height:1.2!important;letter-spacing:-.25px!important;margin:0!important;white-space:nowrap!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp607row .hp563value{display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:center!important;gap:2px!important;line-height:1.18!important;margin:0!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp607row .hp563value>span{display:none!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp607row .hp563value strong{font-size:clamp(15px,4.6vw,19px)!important;font-weight:800!important;letter-spacing:-.45px!important;line-height:1.2!important;font-variant-numeric:tabular-nums}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp563date{display:flex!important;justify-content:center!important;gap:0!important;margin:0!important;line-height:1.15!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp563date .h560up,
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp563date .h560down,
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp563date .h560flat{font-size:clamp(10px,2.8vw,11.5px)!important;font-weight:800!important;letter-spacing:-.2px!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap[data-hp5813-key="distribution"] .hp5810Note{font-size:9.5px!important;line-height:1.35!important;color:#66756f!important;margin:2px 2px 0!important;padding:0!important}
+/* 홈에서는 기준일·출처 숨김(등락 %만 유지) */
+body[data-hp-page="홈"] #v5dash .hp5813Wrap:is([data-hp5813-key="distribution"],[data-hp5813-key="supply"],[data-hp5813-key="demand"]) .hp563date>span:not(.h560up):not(.h560down):not(.h560flat){display:none!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap:is([data-hp5813-key="distribution"],[data-hp5813-key="supply"],[data-hp5813-key="demand"]) .hp563date:not(:has(.h560up,.h560down,.h560flat)){display:none!important}
+/* 핵심지표 · 수급동향: 여백0·무선 순백 타일, 보조 설명 숨김 */
+body[data-hp-page="홈"] #v5dash .hp5813Wrap:is([data-hp5813-key="supply"],[data-hp5813-key="demand"]) .hp5810Note{display:none!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap:is([data-hp5813-key="supply"],[data-hp5813-key="demand"]) .hp5810Grid{gap:0!important}
+body[data-hp-page="홈"] #v5dash .hp5813Wrap:is([data-hp5813-key="supply"],[data-hp5813-key="demand"]) .hp5810Grid>.hp563stat{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;margin:0!important;padding:4px 2px 4px!important;gap:1px!important}
+/* 지표 상세 팝업 */
+#hp607Detail{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(92vw,420px);max-width:92vw;max-height:86dvh;overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;padding:16px 16px 14px;background:#fff;color:#173c2e;box-shadow:0 14px 44px rgba(10,40,28,.28)}
+#hp607Detail::backdrop{background:#0d2a20aa}
+#hp607Detail .hp607x{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;background:transparent;border:0;color:#5a6d64;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#hp607Detail .hp607x:active{background:#f1f4f2}
+#hp607Detail .hp607kicker{margin:0 34px 3px 0;font-size:11.5px;font-weight:750;color:#2d7a5c;letter-spacing:-.1px}
+#hp607Detail h2{margin:0 34px 2px 0;font-size:20px;line-height:1.25;color:#14543d;letter-spacing:-.5px}
+#hp607Detail .hp607full{margin:0 0 8px;font-size:12px;line-height:1.45;color:#5a6d64;overflow-wrap:anywhere}
+#hp607Detail .hp607val{display:flex;align-items:baseline;gap:4px;margin:2px 0 10px;font-variant-numeric:tabular-nums}
+#hp607Detail .hp607val strong{font-size:30px;line-height:1.1;font-weight:850;color:#174d38;letter-spacing:-.9px}
+#hp607Detail .hp607val span{font-size:13px;font-weight:700;color:#4e6659}
+#hp607Detail .hp607meta{margin:0;padding:8px 10px;border-radius:12px;background:#f8faf9;display:grid;gap:5px}
+#hp607Detail .hp607meta>div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;align-items:baseline}
+#hp607Detail .hp607meta dt{font-size:11.5px;font-weight:750;color:#5a6d64}
+#hp607Detail .hp607meta dd{margin:0;font-size:12.5px;font-weight:650;line-height:1.4;color:#1d4635;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#hp607Detail .hp607note{margin:9px 0 0;font-size:11px;line-height:1.45;color:#5a6d64;overflow-wrap:anywhere}
+#hp607Detail .hp607actions{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+#hp607Detail .hp607act{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border-radius:11px;font-size:13px;font-weight:750;text-decoration:none;box-sizing:border-box;background:#176147;color:#fff;border:0;cursor:pointer;text-align:center;line-height:1.25}
+#hp607Detail .hp607act.hp607ghost{background:#f1f5f3;color:#1d5240;border:1px solid #e3eae6}
+#hp607Detail .hp607act:active{filter:brightness(.96)}
+</style>
+<script id="hp607homeDistScript">
+(()=>{
+'use strict';
+try{
+const DASH=document.getElementById('v5dash');
+if(!DASH)return;
+const WRAP_KEY=key=>DASH.querySelector('.hp5813Wrap[data-hp5813-key="'+key+'"]');
+const PANEL_TITLE={distribution:'유통단계 지표',supply:'핵심지표',demand:'수급동향'};
+const ABBR={
+ '수송아지':['산지','송아지·수'],
+ '암송아지':['산지','송아지·암'],
+ '큰암소':['산지','큰암소'],
+ '경락 거세':['경락','거세'],
+ '경락 암소':['경락','암소'],
+ '포장등심1++':['포장','등심 1++'],
+ '포장등심1+':['포장','등심 1+'],
+ '소비등심1':['소비','등심 1'],
+ '소비안심1':['소비','안심 1']
+};
+const GROUPS=[['산지','천원/두',3],['경락','원/kg',2],['포장','원/kg',2],['소비','원/100g',2]];
+function groupDist(){
+  const wrap=WRAP_KEY('distribution');if(!wrap)return;
+  const grid=wrap.querySelector('.hp5810Grid');if(!grid)return;
+  if(grid.querySelector(':scope > .hp607groups'))return;
+  const tiles=[...grid.querySelectorAll(':scope > .hp563stat')];
+  if(tiles.length<9)return;
+  const buckets=new Map(GROUPS.map(g=>[g[0],[]]));
+  for(const t of tiles){
+    const orig=((t.querySelector('small')?.textContent)||'').trim();
+    const map=ABBR[orig];
+    if(!map)return;
+    buckets.get(map[0]).push({t,abbr:map[1],orig});
+  }
+  const box=document.createElement('div');box.className='hp607groups';
+  for(const [name,fallbackUnit,cols] of GROUPS){
+    const list=buckets.get(name);if(!list.length)continue;
+    const grp=document.createElement('div');grp.className='hp607grp';grp.dataset.hp607Group=name;
+    const head=document.createElement('div');head.className='hp607grphead';
+    const nm=document.createElement('strong');nm.textContent=name;
+    const un=document.createElement('span');
+    const unitSpan=list[0].t.querySelector('.hp563value span');
+    un.textContent=((unitSpan&&unitSpan.textContent)||'').trim()||fallbackUnit;
+    head.append(nm,un);
+    const row=document.createElement('div');row.className='hp607row '+(cols===3?'cols3':'cols2');
+    for(const {t,abbr,orig} of list){
+      t.dataset.hp607Orig=orig;
+      const sm=t.querySelector('small');if(sm)sm.textContent=abbr;
+      row.append(t);
+    }
+    grp.append(head,row);box.append(grp);
+  }
+  grid.replaceChildren(box);
+}
+let rafPending=false;
+function scheduleGroup(){if(rafPending)return;rafPending=true;requestAnimationFrame(()=>{rafPending=false;try{groupDist()}catch(e){}})}
+const distWrap=WRAP_KEY('distribution');
+if(distWrap){const g=distWrap.querySelector('.hp5810Grid');if(g)new MutationObserver(scheduleGroup).observe(g,{childList:true});scheduleGroup()}
+let dlg=null;
+function ensureDialog(){
+  if(dlg)return dlg;
+  dlg=document.createElement('dialog');dlg.id='hp607Detail';dlg.className='hp607dialog';dlg.setAttribute('aria-labelledby','hp607DetailTitle');
+  dlg.innerHTML='<button type="button" class="hp607x" aria-label="닫기">×</button>'+
+   '<p class="hp607kicker"></p><h2 id="hp607DetailTitle"></h2><p class="hp607full"></p>'+
+   '<div class="hp607val"><strong></strong><span></span></div>'+
+   '<dl class="hp607meta">'+
+   '<div><dt>기준일</dt><dd data-hp607-k="date"></dd></div>'+
+   '<div><dt>출처</dt><dd data-hp607-k="source"></dd></div>'+
+   '<div><dt>단위</dt><dd data-hp607-k="unit"></dd></div>'+
+   '<div><dt>등락</dt><dd data-hp607-k="delta"></dd></div>'+
+   '</dl><p class="hp607note"></p><div class="hp607actions"></div>';
+  document.body.append(dlg);
+  dlg.querySelector('.hp607x').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
+  return dlg;
+}
+function hostName(host){
+  if(/ekapepia\.com$/i.test(host))return '축산물품질평가원 다봄(ekapepia.com)';
+  if(/ekape\.or\.kr$/i.test(host))return '축산물품질평가원(data.ekape.or.kr)';
+  if(/hanwooboard\.or\.kr$/i.test(host))return '한우자조금 한우보드(hanwooboard.or.kr)';
+  return host;
+}
+function findSourceTile(key,label){
+  const sel=key==='distribution'?'#h558distPriceCards':key==='supply'?'#h558distSupplyCards':null;
+  if(!sel)return null;
+  return [...document.querySelectorAll(sel+' > .hp563stat')].find(x=>(((x.querySelector('small')||{}).textContent)||'').trim()===label)||null;
+}
+function parseDate(text,fallback){
+  let m=text.match(/(\d{4}-\d{2}-\d{2})(?:\s*~\s*(\d{4}-\d{2}-\d{2}))?/);
+  if(m)return m[2]?m[1]+' ~ '+m[2]:m[1];
+  m=text.match(/(\d{4})년\s*(\d{1,2})월/);if(m)return m[1]+'년 '+m[2]+'월';
+  m=text.match(/(\d{4})년\s*(\d{1,2})주/);if(m)return m[1]+'년 '+m[2]+'주';
+  return fallback||'확인 필요';
+}
+function openDetail(tile,key){
+  const wrap=WRAP_KEY(key);if(!wrap)return;
+  const origLabel=((tile.dataset.hp607Orig||tile.querySelector('small')?.textContent)||'').trim();
+  const valEl=tile.querySelector('.hp563value');
+  const value=((valEl?.querySelector('strong')?.textContent)||'').trim();
+  const unit=((valEl?.querySelector('span')?.textContent)||'').trim();
+  const dateEl=tile.querySelector('.hp563date');
+  const deltaEl=dateEl?.querySelector('.h560up,.h560down,.h560flat');
+  const deltaTxt=((deltaEl?.textContent)||'').trim();
+  const deltaBasis=(deltaEl?.getAttribute('title')||'').trim();
+  const srcTile=findSourceTile(key,origLabel);
+  let full=(tile.getAttribute('title')||'').trim();
+  const aria=(tile.getAttribute('aria-label')||'').replace(/\s*·\s*핵심지표 확대$/,'').trim();
+  if(!full)full=aria||(srcTile?(srcTile.getAttribute('title')||''):'');
+  let href=tile.getAttribute('href')||(srcTile?srcTile.getAttribute('href'):'')||'';
+  if(href&&!/^https?:\/\//i.test(href))href='';
+  let host='';try{host=href?new URL(href,location.href).hostname:''}catch(e){}
+  let source=host?hostName(host):'';
+  if(!source&&/일별 CSV|수집 CSV/.test(full))source='축산물품질평가원 경락가격 일별 수집 CSV';
+  if(!source&&/관세청/.test(full))source='관세청 수입현황';
+  if(!source)source='원문 자료 확인 필요';
+  const dateFb=((dateEl?.querySelector('span')?.textContent)||'').trim();
+  const date=parseDate(full,dateFb);
+  const deltaTextFull=deltaTxt?(deltaBasis?deltaBasis+' '+deltaTxt:deltaTxt):'비교 자료 없음(기준일만 표시)';
+  const note=((wrap.querySelector('.hp5810Note')?.textContent)||'').trim();
+  const grpEl=tile.closest('.hp607grp');
+  const group=grpEl?(grpEl.dataset.hp607Group||''):'';
+  const d=ensureDialog();
+  d.querySelector('.hp607kicker').textContent=PANEL_TITLE[key]+(group?' · '+group:'');
+  d.querySelector('#hp607DetailTitle').textContent=origLabel;
+  d.querySelector('.hp607full').textContent=full;
+  d.querySelector('.hp607val strong').textContent=value||'—';
+  d.querySelector('.hp607val span').textContent=unit;
+  d.querySelector('[data-hp607-k="date"]').textContent=date;
+  d.querySelector('[data-hp607-k="source"]').textContent=source;
+  d.querySelector('[data-hp607-k="unit"]').textContent=unit||'—';
+  d.querySelector('[data-hp607-k="delta"]').textContent=deltaTextFull;
+  const noteEl=d.querySelector('.hp607note');noteEl.textContent=note;noteEl.hidden=!note;
+  const actions=d.querySelector('.hp607actions');actions.replaceChildren();
+  const addA=(h,label,cls)=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;a.className='hp607act'+(cls?' '+cls:'');actions.append(a);return a};
+  const addBtn=(label,fn,cls)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.className='hp607act'+(cls?' '+cls:'');b.addEventListener('click',fn);actions.append(b);return b};
+  if(href)addA(href,'원문 자료 보기 ↗');
+  if(key==='distribution'){
+    if(/일별 CSV|수집 CSV/.test(full))addBtn('가격 비교 화면 보기 ›',()=>{dlg.close();if(typeof window.v5Jump==='function')window.v5Jump('유통','prices45')});
+    addBtn('유통동향 보기 ›',()=>{dlg.close();const b=wrap.querySelector('.hp5810Header>.hp5810Action');if(b)b.click()},'hp607ghost');
+  }else if(key==='supply'){
+    addBtn('핵심지표 확대 보기 ›',()=>{dlg.close();const b=wrap.querySelector('.hp5810Header>.hp5810Action');if(b)b.click()});
+  }else if(key==='demand'){
+    addBtn('유통동향에서 보기 ›',()=>{dlg.close();const b=wrap.querySelector('.hp5810Header>.hp5810Action');if(b)b.click()},'hp607ghost');
+  }
+  addBtn('닫기',()=>dlg.close(),'hp607ghost');
+  if(typeof d.showModal==='function'){if(!d.open)d.showModal()}else d.setAttribute('open','');
+}
+DASH.addEventListener('click',e=>{
+  const t=e.target;
+  if(!t||!t.closest)return;
+  const tile=t.closest('.hp563stat');
+  if(!tile)return;
+  const wrap=tile.closest('.hp5813Wrap');
+  const key=wrap?wrap.dataset.hp5813Key:'';
+  if(!['distribution','supply','demand'].includes(key))return;
+  e.preventDefault();e.stopPropagation();
+  try{openDetail(tile,key)}catch(err){console.warn('hp607 detail',err)}
+},true);
+}catch(e){console.warn('hp607',e)}
+})();
+</script>
 </body></html>
