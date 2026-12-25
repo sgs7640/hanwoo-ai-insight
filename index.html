@@ -4445,10 +4445,11 @@ body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="소비자
 #hp600HomeCard .hp600go{align-self:center!important}
 </style>
 <style id="hp607lightThumb">
-/* ==== HP607: 밝은 흰색 톤(v3) 썸네일이 흰 배경에 묻히지 않게 연민트 테두리 + 옅은 초록 그림자 + 초록 ▶ 재생 버튼 ==== */
-.hp600Card .hp600thumb,#hp600Soon .hp600soonThumb{position:relative!important;box-shadow:0 4px 12px rgba(22,91,58,.14)!important}
-.hp600Card .hp600thumb::after,#hp600Soon .hp600soonThumb::after{content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;box-shadow:inset 0 0 0 1.5px #bfe0ce!important;pointer-events:none!important}
-.hp600Card .hp600play{width:26px!important;height:26px!important;background:#165B3A!important;color:#fff!important;font-size:11px!important;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 3px 10px rgba(22,91,58,.28)!important}
+/* ==== HP607: 밝은 흰색 톤(v3) 썸네일이 흰 배경에 묻히지 않게 민트그린 테두리 + 초록 그림자 + 진녹색 ▶ 재생 버튼 ==== */
+.hp600Card .hp600thumb img,#hp600Soon .hp600soonThumb img{filter:contrast(1.08) saturate(1.18) brightness(.95)!important}
+.hp600Card .hp600thumb,#hp600Soon .hp600soonThumb{position:relative!important;box-shadow:0 5px 14px rgba(22,91,58,.22)!important}
+.hp600Card .hp600thumb::after,#hp600Soon .hp600soonThumb::after{content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;box-shadow:inset 0 0 0 1.5px #8dc4a5!important;pointer-events:none!important}
+.hp600Card .hp600play{width:26px!important;height:26px!important;background:#125033!important;color:#fff!important;font-size:11px!important;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 3px 10px rgba(22,91,58,.32)!important}
 </style>
 <dialog id="hp600Soon" aria-labelledby="hp600SoonTitle">
 <span class="hp600soonThumb"><img alt="" width="640" height="360" decoding="async"></span>
