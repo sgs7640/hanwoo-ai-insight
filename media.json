@@ -18,7 +18,7 @@
       }
     ],
     "educationVideos": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "note": "영상은 공식·교육용 출처만 연결했습니다.",
       "items": [
         {
@@ -71,6 +71,22 @@
           "artLine2": "온라인 경매",
           "artGlyph": "경매",
           "verified": "2026-12-25 YouTube oEmbed(제목·채널) + 재생 페이지 12분 45초"
+        },
+        {
+          "id": "rda-calf-disease",
+          "source": "농촌진흥청 농사로TV",
+          "badge": "10:16",
+          "durationSeconds": 616,
+          "title": "송아지 설사·호흡기 질병, 어떻게 막을까?",
+          "officialTitle": "17. 한우 송아지 설사 및 호흡기 질병 예방치료",
+          "line": "초유·백신·청결 세 가지 예방 수칙과 조기 치료",
+          "url": "https://www.youtube.com/watch?v=IHmXV8nATe0",
+          "channelUrl": "https://www.youtube.com/@nongsaroTV",
+          "art": "peach",
+          "artLine1": "송아지 설사",
+          "artLine2": "호흡기 예방",
+          "artGlyph": "예방",
+          "verified": "2026-12-26 YouTube oEmbed HTTP 200(제목·채널) + YouTube 검색 결과 길이 10:16"
         }
       ]
     }
