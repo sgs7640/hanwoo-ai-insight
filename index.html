@@ -4803,6 +4803,11 @@ body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="소비자
 /* ==== HP618: 썸네일 캡슐 배지 안 3글자 출처(시돈시·축과원·축평원·농진청) 글씨만 한 톤 부드럽게 — 연회색빛 세이지 #7C8B84, font-weight 500. 연코랄 유튜브 아이콘(#E06C6C)과 배지 크기·위치(bottom:5px; right:5px)는 그대로 ==== */
 .hp600thumb .hp617tag,.hp611thumb .hp617tag,.hp617tagTxt{font-weight:500!important;color:#7C8B84!important}
 </style>
+<style id="hp619translucentTag">
+/* ==== HP619: 캡슐 배지 배경·3글자 살짝 더 반투명 — 배경 rgba(255,255,255,.76) + backdrop blur 2px, 3글자 opacity .78 ==== */
+.hp600thumb .hp617tag,.hp611thumb .hp617tag{background:rgba(255,255,255,.76)!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.hp617tagTxt{opacity:.78!important}
+</style>
 <dialog id="hp600Soon" aria-labelledby="hp600SoonTitle">
 <span class="hp600soonThumb"><img alt="" width="640" height="360" decoding="async"></span>
 <h2 id="hp600SoonTitle">유튜브에서 지금 보실 수 있어요!</h2>
