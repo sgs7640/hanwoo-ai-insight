@@ -4749,6 +4749,13 @@ body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="소비자
 #hp600HomeCard:not(.hp600Live) .hp611dur,
 #hp600EduCard:not(.hp600Live) .hp611dur{padding:4px 6px!important;gap:3px!important}
 </style>
+<style id="hp614softYtMark">
+/* ==== HP614: 영상 카드 5장 우하단 유튜브 마크 배지 색감 완화(1안) — 연한 반투명 흰 배경 + 은은한 테두리/그림자, 유튜브 아이콘 연코랄(#E06C6C), 안쪽 ▶ 흰색 유지. 비라이브 '공개 예정' fallback은 기존 어두운 배지 그대로 ==== */
+.hp611dur{background:rgba(255,255,255,.88)!important;border:1px solid rgba(22,91,58,.12)!important;box-shadow:0 1px 4px rgba(0,0,0,.08)!important}
+.hp612yt rect{fill:#E06C6C!important}
+#hp600HomeCard:not(.hp600Live) .hp611dur,
+#hp600EduCard:not(.hp600Live) .hp611dur{background:rgba(7,36,28,.80)!important;border:0!important;box-shadow:none!important}
+</style>
 <dialog id="hp600Soon" aria-labelledby="hp600SoonTitle">
 <span class="hp600soonThumb"><img alt="" width="640" height="360" decoding="async"></span>
 <h2 id="hp600SoonTitle">유튜브에서 지금 보실 수 있어요!</h2>
@@ -4770,7 +4777,7 @@ const CARDS=[];
 function buildCard(id){
   const b=document.createElement('button');
   b.type='button';b.className='hp600Card';if(id)b.id=id;
-  b.innerHTML='<span class="hp600thumb"><img alt="" width="640" height="360" decoding="async"><span class="hp600play" aria-hidden="true">▶</span><i class="hp611dur"><svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#f00"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span></i></span>'+
+  b.innerHTML='<span class="hp600thumb"><img alt="" width="640" height="360" decoding="async"><span class="hp600play" aria-hidden="true">▶</span><i class="hp611dur"><svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span></i></span>'+
     '<span class="hp600copy"><span class="hp600badge"></span><strong class="hp600title"></strong><span class="hp600sub"></span></span>'+
     '<span class="hp600go" aria-hidden="true">›</span>';
   b.addEventListener('click',()=>{ if(isLive()){ const u=safeHttp(state.videoUrl); if(u){ window.open(u,'_blank','noopener,noreferrer'); return; } } openSoon(); });
@@ -4824,7 +4831,7 @@ const eduStr=v=>typeof v==='string'?v.trim():'';
 function buildEduSoonCard(){
   const b=document.createElement('button');
   b.type='button';b.className='hp611card hp611soon';b.id='hp600EduCard';
-  b.innerHTML='<span class="hp611thumb"><img alt="" width="640" height="360" decoding="async"><span class="hp611play" aria-hidden="true">▶</span><i class="hp611dur"><svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#f00"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span></i></span>'+
+  b.innerHTML='<span class="hp611thumb"><img alt="" width="640" height="360" decoding="async"><span class="hp611play" aria-hidden="true">▶</span><i class="hp611dur"><svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span></i></span>'+
     '<span class="hp611copy"><small class="hp611src">시돈시</small><strong class="hp600title"></strong><span class="hp600sub"></span></span>';
   b.addEventListener('click',()=>{ if(isLive()){ const u=safeHttp(state.videoUrl); if(u){ window.open(u,'_blank','noopener,noreferrer'); return; } } openSoon(); });
   const im=b.querySelector('img');
@@ -4846,7 +4853,7 @@ function buildEduVideoCard(v){
   const play=document.createElement('span'); play.className='hp611play'; play.setAttribute('aria-hidden','true'); play.textContent='▶';
   art.append(word,glyph,play);
   const badge=eduStr(v.badge);
-  if(badge){ const dur=document.createElement('i'); dur.className='hp611dur'; dur.innerHTML='<svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#f00"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span>'; dur.querySelector('.hp612durTxt').textContent=badge; art.append(dur); }
+  if(badge){ const dur=document.createElement('i'); dur.className='hp611dur'; dur.innerHTML='<svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span>'; dur.querySelector('.hp612durTxt').textContent=badge; art.append(dur); }
   th.appendChild(art);
   const copy=document.createElement('span'); copy.className='hp611copy';
   const src=document.createElement('small'); src.className='hp611src'; src.textContent=eduStr(v.source);
