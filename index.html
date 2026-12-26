@@ -7594,7 +7594,7 @@ if(sec){
   let pw=0,rev=0; for(const r of rows){ const w=+r.weight||0; if(r.price!==''&&r.price!=null&&Number.isFinite(+r.price)){pw+=w;rev+=w*(+r.price)} }
   const myP=pw>0?rev/pw:NaN;
   const gs=gradeStats(grades,sexKey);
-  let h='<h4 style="display:none">전국 · 지역별 비교</h4>';
+  let h='<h4>전국 · 지역별 비교</h4>';
   const sexLabel=sexKey==='전체'?'전체 성별':sexKey==='암'?'암소':'거세';
   if(Number.isFinite(myP)&&mp.arr.length){
    h+='<p class="hpSLAnaSub">내 평균 단가 '+fmtN(myP)+'원/kg vs 권역별 월 평균 ('+esc(mp.month.slice(0,7))+' · '+esc(sexLabel)+' · 전체 등급)</p>';
@@ -7628,7 +7628,7 @@ if(sec){
   const dlist=[...dates.keys()].sort().reverse().slice(0,3);
   if(!dlist.length){ if(note)note.textContent='출하일이 있는 실적이 없어 순위를 계산할 수 없어요.'; return; }
   const idx=await loadIndex();
-  let h='';
+  let h='<h4>출하일별 순위</h4>';
   for(const d of dlist){
    const rs=dates.get(d);
    // majority sex/grade of the day
