@@ -6712,4 +6712,219 @@ body[data-hp-page="검색"] main{padding-top:2px}
 #hp550body details summary{font-weight:700;color:#123f31}
 #hp550body details p{font-size:12px;line-height:1.5;color:#3f5c50;margin:4px 0 0}
 </style>
+<style id="hp626homeThumbRotator">
+/* ==== HP626: 홈 영상 썸네일 2개 로테이션 — 1/2 시돈시(제작기) ↔ 2/2 공식 영상(축평원 AI 등급판정) = 6.5초 간격 · 0.25s 페이드 · 터치/호버 일시정지 · 우측 › 아래 1/2 · 2/2 카운터 ==== */
+/* 2번 레이어: 기존 시돈시 썸네일(img) 위에 겹쳐 opacity 0.25s 크로스페이드. 레이아웃·크기(#hp606 16:9)는 그대로 */
+#hp600HomeCard .hp600thumb img.hp626layer{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0;transition:opacity .25s ease;pointer-events:none!important;z-index:1}
+#hp600HomeCard.hp626s2 .hp600thumb img.hp626layer{opacity:1}
+/* 카운터는 › 바로 아래에 절대 위치 — 카드 높이·여백·제목 폭·하단 의견함 바에 영향 0 */
+#hp600HomeCard .hp600go{position:relative!important}
+#hp600HomeCard .hp626count{position:absolute;left:50%;top:calc(100% - 1px);transform:translateX(-50%);margin:0!important;font-size:8px!important;font-weight:650!important;line-height:1!important;letter-spacing:-.02em!important;color:#9DB5AA!important;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+/* 2번(공식 영상)은 연코랄 유튜브 마크(#E06C6C/opacity .85) — 1번 시돈시의 레드(#D93B3B/1·hp621)는 그대로 */
+#hp600HomeCard.hp626s2 .hp617yt rect{fill:#E06C6C!important}
+#hp600HomeCard.hp626s2 .hp617yt{opacity:.85!important}
+/* 전환 시 제목·출처 글자 0.25s 페이드 인 */
+@keyframes hp626In{from{opacity:0}to{opacity:1}}
+#hp600HomeCard.hp626anim .hp600title,#hp600HomeCard.hp626anim .hp617tagTxt{animation:hp626In .25s ease both}
+@media (prefers-reduced-motion:reduce){#hp600HomeCard .hp600thumb img.hp626layer{transition:none!important}#hp600HomeCard.hp626anim .hp600title,#hp600HomeCard.hp626anim .hp617tagTxt{animation:none!important}}
+</style>
+<script id="hp626homeThumbRotator">
+(()=>{
+'use strict';
+try{
+  const card=document.getElementById('hp600HomeCard');
+  if(!card||card.dataset.hp626==='1')return;
+  const thumb=card.querySelector('.hp600thumb'),imgA=thumb&&thumb.querySelector('img');
+  const titleEl=card.querySelector('.hp600title'),tagTxt=card.querySelector('.hp617tagTxt'),goEl=card.querySelector('.hp600go');
+  if(!thumb||!imgA||!titleEl||!tagTxt||!goEl)return;
+  card.dataset.hp626='1';
+  const INTERVAL=6500;
+  const OFFICIAL_ID='kape-ai-grade',OFFICIAL_VIDEO='I5xlah6oME0';
+  const FALLBACK={source:'축산물품질평가원',title:'AI는 소고기 등급을 어떻게 볼까?',url:'https://www.youtube.com/watch?v=I5xlah6oME0'};
+  const SHORT={'축산물품질평가원':'축평원','국립축산과학원':'축과원','농촌진흥청 농사로TV':'농진청','농촌진흥청':'농진청'};
+  /* 2번 데이터: media.json educationVideos.items(kape-ai-grade) 재사용 — hp600가 읽은 eduItems에서 찾는다 */
+  const official=()=>{
+    const list=(window.hp600&&Array.isArray(window.hp600.eduItems))?window.hp600.eduItems:[];
+    const it=list.find(v=>v&&(v.id===OFFICIAL_ID||String(v.url||'').indexOf(OFFICIAL_VIDEO)>=0));
+    return {source:(it&&it.source)||FALLBACK.source,title:(it&&(it.title||it.officialTitle))||FALLBACK.title,url:(it&&it.url)||FALLBACK.url};
+  };
+  const ytId=u=>{try{const p=new URL(u,location.href);if(/youtu\.be$/i.test(p.hostname))return p.pathname.split('/').filter(Boolean)[0]||'';if(/(^|\.)youtube\.com$/i.test(p.hostname))return p.searchParams.get('v')||''}catch(e){}return ''};
+  const shortSrc=s=>{const k=String(s||'').trim();return SHORT[k]||k.slice(0,3)||'공식';};
+  /* 2번 썸네일 레이어(크로스페이드) — YouTube 실제 16:9 썸네일(maxresdefault → mqdefault 폴백) */
+  const layer=document.createElement('img');
+  layer.className='hp626layer';layer.alt='';layer.width=640;layer.height=360;layer.decoding='async';
+  let srcStep=0,layerOk=false;
+  const bases=()=>{const vid=ytId(official().url)||OFFICIAL_VIDEO;return ['https://i.ytimg.com/vi/'+vid+'/maxresdefault.jpg','https://i.ytimg.com/vi/'+vid+'/mqdefault.jpg']};
+  const setLayerSrc=()=>{const b=bases();layer.src=b[Math.min(srcStep,b.length-1)]};
+  layer.addEventListener('load',()=>{if(layer.naturalWidth>120)layerOk=true});
+  layer.addEventListener('error',()=>{if(srcStep<1){srcStep++;setLayerSrc()}});
+  if(tagTxt.parentNode===thumb)thumb.insertBefore(layer,tagTxt);else thumb.appendChild(layer);
+  setLayerSrc();
+  /* 카운터: › 아래 아주 작고 연한 1/2 · 2/2 (절대 위치라 레이아웃 영향 0) */
+  const count=document.createElement('span');count.className='hp626count';count.textContent='1/2';count.setAttribute('aria-hidden','true');
+  goEl.appendChild(count);
+  const s1={title:titleEl.textContent,tag:tagTxt.textContent,aria:card.getAttribute('aria-label')||''};
+  let idx=0,applying=false;
+  function syncTexts(){
+    applying=true;
+    try{
+      const o=official();
+      const wantTitle=idx===1?(o.title||FALLBACK.title):s1.title;
+      const wantTag=idx===1?shortSrc(o.source):s1.tag;
+      const wantAria=idx===1?[(o.title||FALLBACK.title),(o.source||FALLBACK.source),'유튜브에서 보기'].join(' · '):s1.aria;
+      if(titleEl.textContent!==wantTitle)titleEl.textContent=wantTitle;
+      if(tagTxt.textContent!==wantTag)tagTxt.textContent=wantTag;
+      if(card.getAttribute('aria-label')!==wantAria)card.setAttribute('aria-label',wantAria);
+      const cnt=(idx+1)+'/2';
+      if(count.textContent!==cnt)count.textContent=cnt;
+      if(card.classList.contains('hp626s2')!==(idx===1))card.classList.toggle('hp626s2',idx===1);
+    }finally{applying=false}
+  }
+  /* hp600의 paint(media.json 로드 후)가 1번 값으로 되돌리면 현재 슬라이드로 다시 맞춘다 */
+  if(typeof MutationObserver!=='undefined'){
+    new MutationObserver(()=>{if(!applying)syncTexts()}).observe(card,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label']});
+  }
+  /* 6.5초 타이머 · 호버/터치 일시정지 · 탭 숨김 시 정지 */
+  const hold={};let holds=0,timer=null,due=0,remaining=INTERVAL;
+  function clearT(){if(timer){clearTimeout(timer);timer=null}}
+  function stopT(){if(timer){remaining=Math.max(0,due-Date.now());clearT()}}
+  function armT(ms){clearT();const w=Math.max(0,ms);remaining=w;due=Date.now()+w;timer=setTimeout(fire,w)}
+  function fire(){
+    timer=null;
+    if(!document.hidden&&holds===0){
+      const before=idx;
+      if(idx===0){if(layerOk)idx=1}else{idx=0}
+      syncTexts();
+      if(idx!==before){card.classList.remove('hp626anim');void card.offsetWidth;card.classList.add('hp626anim')}
+    }
+    if(!document.hidden&&holds===0)armT(INTERVAL);
+  }
+  function addHold(k){if(hold[k])return;hold[k]=true;holds++;if(timer)stopT()}
+  function dropHold(k){if(!hold[k])return;hold[k]=false;holds=Math.max(0,holds-1);if(holds===0&&!document.hidden)armT(remaining)}
+  card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')addHold('hover')});
+  card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')dropHold('hover')});
+  card.addEventListener('touchstart',()=>addHold('touch'),{passive:true});
+  card.addEventListener('touchend',()=>{setTimeout(()=>dropHold('touch'),350)},{passive:true});
+  card.addEventListener('touchcancel',()=>dropHold('touch'),{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopT();else if(holds===0)armT(remaining)});
+  /* 클릭: 지금 보이는 영상의 유튜브 링크로 정확히 이동 (hp600 자체 클릭 핸들러보다 먼저 가로챔) */
+  document.addEventListener('click',e=>{
+    const t=e.target;if(!t||!t.closest)return;
+    if(!t.closest('#hp600HomeCard'))return;
+    let url='';
+    if(idx===1){url=official().url||FALLBACK.url}
+    else{const st=window.hp600&&window.hp600.state;if(!st||String(st.status||'').toLowerCase()!=='live'||!st.videoUrl)return;url=st.videoUrl}
+    if(!url)return;
+    e.preventDefault();e.stopPropagation();
+    try{window.open(url,'_blank','noopener,noreferrer')}catch(err){}
+  },true);
+  syncTexts();
+  if(!document.hidden)armT(INTERVAL);
+}catch(e){console.warn('hp626',e)}
+})();
+</script>
+<style id="hp627homeBriefTicker">
+/* ==== HP627: 홈 1줄 시황/핵심 알림 배너 — 영상 썸네일 카드 바로 아래 · 3건 1/3~3/3 · 4.5초 자동 전환(영상 6.5초와 엇박자) · 터치 일시정지 ====
+   실데이터만: [시황] data/prices-steer/monthly.csv 최신 월 거세 전체 평균 경락가 · [뉴스] 한플뉴스 레일 최신 기사 2건. 자료 없으면 hidden(가짜 문구 없음). */
+#hp627Ticker{grid-column:1/-1!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:6px!important;width:100%!important;height:35px!important;min-height:35px!important;max-height:35px!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:10px!important;background:#F3F9F6!important;background-image:none!important;box-shadow:none!important;color:#1F4636!important;text-align:left!important;font:inherit!important;font-weight:700!important;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden!important}
+#hp627Ticker[hidden]{display:none!important}
+#hp627Ticker:active{background:#E7F2EC!important}
+#hp627Ticker:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px}
+#hp627Ticker .hp627-badge{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:30px!important;padding:2px 6px!important;border-radius:5px!important;background:#DCEEE5!important;color:#165B3A!important;font-size:9.5px!important;font-weight:800!important;line-height:1.25!important;letter-spacing:-.03em!important;white-space:nowrap!important}
+#hp627Ticker .hp627-title{flex:1 1 auto!important;min-width:0!important;font-size:11.8px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.025em!important;color:#1F4636!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#hp627Ticker .hp627-count{flex:none!important;margin-left:auto!important;font-size:10px!important;font-weight:700!important;line-height:1!important;letter-spacing:-.02em!important;color:#7FA697!important;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+#hp627Ticker.hp627-anim .hp627-title{animation:hp627In .25s ease both}
+@keyframes hp627In{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#hp627Ticker.hp627-anim .hp627-title{animation:none!important}}
+</style>
+<script id="hp627homeBriefTicker">
+(()=>{
+'use strict';
+try{
+  const cards=document.querySelector('#v5dash .v52cards');
+  if(!cards||document.getElementById('hp627Ticker'))return;
+  const INTERVAL=4500,FIRST=5700;
+  const btn=document.createElement('button');
+  btn.type='button';btn.id='hp627Ticker';btn.className='hp627ticker';btn.hidden=true;
+  const badge=document.createElement('span');badge.className='hp627-badge';
+  const title=document.createElement('span');title.className='hp627-title';
+  const count=document.createElement('span');count.className='hp627-count';
+  btn.append(badge,title,count);
+  /* 영상 썸네일 카드(#hp600HomeCard) 바로 아래 고정 */
+  function place(){
+    const home=document.getElementById('hp600HomeCard');
+    if(!home||home.parentNode!==cards)return;
+    if(btn.parentNode!==cards||btn.previousElementSibling!==home)cards.insertBefore(btn,home.nextSibling);
+  }
+  cards.appendChild(btn);place();
+  if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{try{place()}catch(e){}}).observe(cards,{childList:true});
+
+  let priceItem=null,newsItems=[],items=[],idx=0,sig='';
+  const csv=t=>{let rows=[],r=[],v='',q=false;for(let i=0;i<t.length;i++){let c=t[i];if(c==='"'){if(q&&t[i+1]==='"'){v+='"';i++}else q=!q}else if(!q&&(c===','||c==='\n')){r.push(v);v='';if(c==='\n'){rows.push(r);r=[]}}else if(c!=='\r'||q)v+=c}if(v||r.length){r.push(v);rows.push(r)}let h=rows.shift()||[];if(h.length)h[0]=h[0].replace(/^\uFEFF/,'');return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))};
+
+  /* 1) [시황] data/prices-steer/monthly.csv 최신 월 — 한플뉴스 가격 브리핑과 같은 필터(거세·전체시장·평균·QW) */
+  fetch('./data/prices-steer/monthly.csv',{cache:'no-store'}).then(res=>{if(!res.ok)throw Error('http '+res.status);return res.text()}).then(t=>{
+    const rows=csv(t).filter(r=>r.breed_code==='024001'&&r.sex_code==='025003'&&r.market_code==='CTot'&&r.grade_code==='T'&&r.grade_type==='QW'&&+r.price>0&&+r.count>0&&/^\d{4}-\d{2}-\d{2}$/.test(r.start));
+    const m=new Map();for(const r of rows){const k=r.start.slice(0,7);if(!m.has(k)||r.end>m.get(k).end)m.set(k,r)}
+    const a=[...m.values()].sort((x,y)=>x.start.localeCompare(y.start));if(!a.length)return;
+    const z=a.at(-1),ym=z.start.slice(0,7).replace('-','.'),won=Math.round(+z.price).toLocaleString('ko-KR');
+    priceItem={badge:'시황',text:'거세 평균 '+won+'원/kg ('+ym+' 누적)',go:()=>{if(typeof window.v5Jump==='function')window.v5Jump('유통','prices45')}};
+    rebuild();
+  }).catch(()=>{});
+
+  /* 2) [뉴스] 한플뉴스 레일(#toprail)에 이미 렌더된 최신 기사 2건(가격 브리핑 카드 제외) — 클릭 시 같은 기사 상세 열기 */
+  function syncNews(){
+    const rail=document.getElementById('toprail');
+    const out=[];
+    if(rail){for(const a of rail.querySelectorAll('article')){const sm=a.querySelector('small'),h=a.querySelector('h3');if(!h)continue;if(!/최신뉴스/.test(sm?sm.textContent:''))continue;const raw=h.textContent.trim();const t=raw.replace(/\s+-\s+[^-]+$/,'').trim()||raw;out.push({raw,text:t});if(out.length>=2)break}}
+    newsItems=out.map(n=>({badge:'뉴스',text:n.text,go:()=>{const r=document.getElementById('toprail');const card=r?[...r.querySelectorAll('article')].find(a=>((a.querySelector('h3')||{}).textContent||'').trim()===n.raw):null;if(card){card.click()}else if(typeof window.v5Select==='function'){window.v5Select('한플뉴스')}}}));
+    rebuild();
+  }
+
+  function rebuild(){
+    const next=[];if(priceItem)next.push(priceItem);for(const n of newsItems)next.push(n);
+    const ns=next.map(x=>x.badge+'|'+x.text).join('\n');
+    if(ns===sig&&items.length===next.length)return;
+    sig=ns;items=next;
+    if(idx>=items.length)idx=0;
+    if(!items.length){btn.hidden=true;stopT();return}
+    btn.hidden=false;paint(false);ensure();
+  }
+  function paint(animate){
+    if(!items.length)return;
+    const it=items[idx];
+    badge.textContent=it.badge;
+    if(title.textContent!==it.text)title.textContent=it.text;
+    count.textContent=items.length>1?((idx+1)+'/'+items.length+' ›'):'›';
+    btn.setAttribute('aria-label',(it.badge==='시황'?'한우 시황':'한우 뉴스')+' '+(items.length>1?(idx+1)+'/'+items.length:'')+' · '+it.text+' · 누르면 열기');
+    if(animate){btn.classList.remove('hp627-anim');void btn.offsetWidth;btn.classList.add('hp627-anim')}
+  }
+  /* 4.5초 자동 전환 · 호버/터치 일시정지 · 탭 숨김 정지 */
+  const hold={};let holds=0,timer=null,due=0,remaining=FIRST;
+  function clearT(){if(timer){clearTimeout(timer);timer=null}}
+  function stopT(){if(timer){remaining=Math.max(0,due-Date.now());clearT()}}
+  function armT(ms){clearT();const w=Math.max(0,ms);remaining=w;due=Date.now()+w;timer=setTimeout(fire,w)}
+  function fire(){
+    timer=null;
+    if(!document.hidden&&holds===0&&items.length>1){idx=(idx+1)%items.length;paint(true)}
+    if(!document.hidden&&holds===0&&items.length>1)armT(INTERVAL);
+  }
+  function ensure(){if(timer)return;if(items.length<2||document.hidden||holds>0)return;armT(remaining>0?remaining:INTERVAL)}
+  function addHold(k){if(hold[k])return;hold[k]=true;holds++;if(timer)stopT()}
+  function dropHold(k){if(!hold[k])return;hold[k]=false;holds=Math.max(0,holds-1);ensure()}
+  btn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')addHold('hover')});
+  btn.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')dropHold('hover')});
+  btn.addEventListener('touchstart',()=>addHold('touch'),{passive:true});
+  btn.addEventListener('touchend',()=>{setTimeout(()=>dropHold('touch'),350)},{passive:true});
+  btn.addEventListener('touchcancel',()=>dropHold('touch'),{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopT();else ensure()});
+  btn.addEventListener('click',()=>{const it=items[idx];if(it&&typeof it.go==='function'){try{it.go()}catch(e){}}});
+
+  const rail=document.getElementById('toprail');
+  if(rail&&typeof MutationObserver!=='undefined')new MutationObserver(()=>{try{syncNews()}catch(e){}}).observe(rail,{childList:true});
+  syncNews();
+  window.hp627BriefTicker={get items(){return items.map(x=>({badge:x.badge,text:x.text}))},get index(){return idx}};
+}catch(e){console.warn('hp627',e)}
+})();
+</script>
 </body></html>
