@@ -7824,6 +7824,9 @@ if(sec){
   if(isShip){ root.hidden=false; if(h2)h2.textContent='출하실적 분석'; if(lastSc!=='ship'){ legacy.open=false; renderAna(); } }
   else { root.hidden=true; if(lastSc==='ship'&&!hideLegacy){ legacy.open=true; } }
   if(sc!==lastSc&&lastSc===null&&!hideLegacy)legacy.open=true;
+  // 축산물이력제 자료 불러오기(hp556Trace)는 농가자료(통합 등록·관리/저장·백업)에서만 보여 준다.
+  const tr556=E('hp556Trace');
+  if(tr556)tr556.hidden=!(sc===''||sc==='home'||sc==='backup');
   if(note634)note634.hidden=sc!=='breed';
   lastSc=sc;
  }
@@ -7925,6 +7928,7 @@ st.textContent=`
 .hpSLAnaSaveLink button{min-height:36px;padding:5px 12px;border:1px solid #dbe8e0;border-radius:999px;background:#f5faf7;color:#165b3a;font-size:12px;font-weight:750;cursor:pointer}
 .hp554regMini{display:inline-flex;align-items:center;min-height:32px;padding:3px 4px;border:0;background:transparent;color:#165b3a;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .hp634storenote{margin:8px 0 0}
+#hp556Trace[hidden]{display:none!important}
 
 .hpSLAnaCmpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 0}
 .hpSLAnaCmpGrid>div{min-width:0;padding:7px 9px;border:1px solid #e8f0eb;border-radius:10px;background:#fff}
