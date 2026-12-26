@@ -8516,23 +8516,23 @@ try{const _df=window.drawFarm;if(typeof _df==='function'){window.drawFarm=functi
 </style>
 <style id="hp634feedingStyle">
 #farmbody .hp634feed{margin:2px 0 8px}
-.hp634feedLead{margin:0 0 6px;font-size:12.5px;line-height:1.55;color:#4a5f53;word-break:keep-all}
-.hp634feedStep{display:flex;align-items:center;gap:6px;margin:10px 0 6px;font-size:12.5px;font-weight:800;color:#165b3a}
+.hp634feedLead{margin:0 0 4px;font-size:12px;line-height:1.5;color:#4a5f53;word-break:keep-all}
+.hp634feedStep{display:flex;align-items:center;gap:6px;margin:8px 0 5px;font-size:12.5px;font-weight:800;color:#165b3a}
 .hp634feedStep i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#dcf0e5;color:#0f4a2f;font-size:10.5px;font-weight:800;flex:none}
-.hp634feedChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 7px}
-.hp634feedChip{min-height:36px;padding:6px 11px;border:1px solid #cfe3d6;border-radius:999px;background:#fff;color:#1d5a3f;font-size:12.5px;font-weight:750;cursor:pointer;word-break:keep-all}
+.hp634feedChips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.hp634feedChip{min-height:34px;padding:5px 10px;border:1px solid #cfe3d6;border-radius:999px;background:#fff;color:#1d5a3f;font-size:12px;font-weight:750;cursor:pointer;word-break:keep-all}
 .hp634feedChip[aria-pressed="true"]{background:#165b3a;border-color:#165b3a;color:#fff;font-weight:800}
 .hp634feedInputRow label{display:block;font-size:11.5px;font-weight:750;color:#3d5c4c;margin:0 0 3px}
-#hp634FeedInput{display:block;width:100%;min-height:42px;height:42px;margin:0;padding:8px 10px;border:1px solid #dbe8e0;border-radius:11px;font-size:13px;background:#fff;color:#1c4b38;box-sizing:border-box}
-.hp634feedBase{margin:8px 0 0;padding:10px 11px;border:1px solid #dceae2;border-radius:13px;background:#f5faf7}
+#hp634FeedInput{display:block;width:100%;min-height:40px;height:40px;margin:0;padding:7px 10px;border:1px solid #dbe8e0;border-radius:11px;font-size:13px;background:#fff;color:#1c4b38;box-sizing:border-box}
+.hp634feedBase{margin:6px 0 0;padding:8px 10px;border:1px solid #dceae2;border-radius:13px;background:#f5faf7}
 .hp634feedBase>strong{display:block;font-size:13px;font-weight:800;color:#164f3e;margin:0 0 5px;line-height:1.35;word-break:keep-all}
 .hp634feedBase ul{margin:0;padding:0 0 0 16px}
-.hp634feedBase li{margin:0 0 5px;font-size:12px;line-height:1.5;color:#33513f;word-break:keep-all}
+.hp634feedBase li{margin:0 0 4px;font-size:11.8px;line-height:1.45;color:#33513f;word-break:keep-all}
 .hp634feedBase li:last-child{margin-bottom:0}
 .hp634feedBase .hp634feedWarn{margin:6px 0 0;font-size:10.5px;color:#7b8b82;line-height:1.45;word-break:keep-all}
-.hp634feedAI{margin:10px 0 0;padding:10px 11px;border:1px solid #e2e9f3;border-radius:13px;background:#f7f9fc}
+.hp634feedAI{margin:8px 0 0;padding:9px 10px;border:1px solid #e2e9f3;border-radius:13px;background:#f7f9fc}
 .hp634feedAI>strong{display:block;font-size:13px;font-weight:800;color:#1f3f63;margin:0 0 4px}
-.hp634feedAI p{margin:0 0 7px;font-size:11.5px;line-height:1.5;color:#4a5f6d;word-break:keep-all}
+.hp634feedAI p{margin:0 0 6px;font-size:11.2px;line-height:1.45;color:#4a5f6d;word-break:keep-all}
 #hp634FeedAIMake{display:block;width:100%;min-height:44px;border:0;border-radius:11px;background:#254c7a;color:#fff;font-size:13.5px;font-weight:800;cursor:pointer}
 #hp634FeedPrompt{display:block;width:100%;min-height:110px;margin:8px 0 6px;padding:8px 9px;border:1px solid #d8e4dc;border-radius:10px;font-size:11.5px;line-height:1.45;color:#2b4137;background:#fff;box-sizing:border-box}
 #hp634FeedPrompt[hidden]{display:none}
@@ -8646,7 +8646,7 @@ details.hp634FeedData>summary{min-height:40px;padding:8px 2px;font-size:12.5px;f
  function build(){
   var b=state.b;
   var wrap=document.createElement('div');wrap.className='hp634feed';wrap.id='hp634Feed';
-  var lead=document.createElement('p');lead.className='hp634feedLead';lead.textContent='원하는 사육 스타일을 고르거나 직접 입력하면, 앱이 기본 사양 점검 포인트를 바로 보여 드려요. 더 자세한 점검은 AI 점검 요청서로 받아보세요.';wrap.append(lead);
+  var lead=document.createElement('p');lead.className='hp634feedLead';lead.textContent='사육 스타일을 고르거나 직접 입력하면 기본 사양 점검 포인트를 바로 보여 드려요. 자세한 점검은 AI 점검 요청서로 받아보세요.';wrap.append(lead);
   var s1=document.createElement('div');s1.className='hp634feedStep';s1.innerHTML='<i>1</i>사육 스타일 선택 · 입력';wrap.append(s1);
   var chips=document.createElement('div');chips.className='hp634feedChips';chips.setAttribute('role','group');chips.setAttribute('aria-label','사육 스타일 선택');wrap.append(chips);
   var chipBtns={};
@@ -8663,7 +8663,7 @@ details.hp634FeedData>summary{min-height:40px;padding:8px 2px;font-size:12.5px;f
   var s3=document.createElement('div');s3.className='hp634feedStep';s3.innerHTML='<i>3</i>고급 정보 · AI 점검';wrap.append(s3);
   var ai=document.createElement('div');ai.className='hp634feedAI';
   var at=document.createElement('strong');at.textContent='AI 점검 요청서';ai.append(at);
-  var ap=document.createElement('p');ap.textContent='고른 스타일·입력한 고민·연동된 농가 요약을 담은 요청서를 만들어요. 복사해 ChatGPT·Gemini·Claude에 붙여넣으면 자세한 점검을 받을 수 있고, 객관적인 답변 원칙 4줄이 자동으로 들어가요.';ai.append(ap);
+  var ap=document.createElement('p');ap.textContent='고른 스타일·고민·연동된 농가 요약을 담은 요청서를 만들어요. 복사해 원하는 AI에 붙여넣으면 답변 원칙 4줄이 자동으로 들어간 상세 점검을 받을 수 있어요.';ai.append(ap);
   var mk=document.createElement('button');mk.type='button';mk.id='hp634FeedAIMake';mk.textContent='AI 점검 요청서 만들기 · 복사';ai.append(mk);
   var ta=document.createElement('textarea');ta.id='hp634FeedPrompt';ta.readOnly=true;ta.hidden=true;ta.rows=6;ta.setAttribute('aria-label','AI 점검 요청서');ai.append(ta);
   var links=document.createElement('div');links.className='hp634feedLinks';links.hidden=true;
