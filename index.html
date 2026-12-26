@@ -4784,6 +4784,14 @@ body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="소비자
 #hp541brand .hp542brands a.hp615fbRow strong{font-size:14px}
 }
 </style>
+<style id="hp616cleanThumbs">
+/* ==== HP616: 영상 카드 5장(홈 시돈시·교육 시돈시·공식 교육 영상 4개) 썸네일 위 오버레이 전부 제거(우상단 ▶ 칩·우하단 유튜브 마크 배지) — 글씨 영역 메타/출처 줄에 작은 연코랄(#E06C6C) 유튜브 아이콘 인라인 통일 ==== */
+.hp600Card .hp600thumb .hp600play,.hp611card .hp611thumb .hp611play,.hp611card .hp611dur{display:none!important}
+.hp600Card .hp600sub,#hp600EduCard .hp600sub{display:inline-flex!important;align-items:center;gap:4px;max-width:100%;min-width:0}
+.hp611card .hp611src{display:flex!important;align-items:center;gap:4px;min-width:0;max-width:100%}
+.hp616yt{width:14px!important;height:10.5px!important;flex:none}
+.hp616txt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
 <dialog id="hp600Soon" aria-labelledby="hp600SoonTitle">
 <span class="hp600soonThumb"><img alt="" width="640" height="360" decoding="async"></span>
 <h2 id="hp600SoonTitle">유튜브에서 지금 보실 수 있어요!</h2>
@@ -4805,8 +4813,8 @@ const CARDS=[];
 function buildCard(id){
   const b=document.createElement('button');
   b.type='button';b.className='hp600Card';if(id)b.id=id;
-  b.innerHTML='<span class="hp600thumb"><img alt="" width="640" height="360" decoding="async"><span class="hp600play" aria-hidden="true">▶</span><i class="hp611dur"><svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span></i></span>'+
-    '<span class="hp600copy"><span class="hp600badge"></span><strong class="hp600title"></strong><span class="hp600sub"></span></span>'+
+  b.innerHTML='<span class="hp600thumb"><img alt="" width="640" height="360" decoding="async"></span>'+
+    '<span class="hp600copy"><span class="hp600badge"></span><strong class="hp600title"></strong><span class="hp600sub"><svg class="hp612yt hp616yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp616txt"></span></span></span>'+
     '<span class="hp600go" aria-hidden="true">›</span>';
   b.addEventListener('click',()=>{ if(isLive()){ const u=safeHttp(state.videoUrl); if(u){ window.open(u,'_blank','noopener,noreferrer'); return; } } openSoon(); });
   const im=b.querySelector('img');
@@ -4824,9 +4832,11 @@ function paintCard(c){
   const yt=c.querySelector('.hp612yt'); if(yt) yt.style.display=live?'':'none';
   c.querySelector('.hp600title').textContent=glueLast(state.title||DEFAULTS.title);
   const subEl=c.querySelector('.hp600sub');
+  const subTxt=subEl?subEl.querySelector('.hp616txt'):null;
   let subText=glueLast(state.subtitle||'');
   if(c.classList.contains('hp611soon')) subText=subText.replace(/^시돈시\s*·\s*/,'').replace(/\s*공개\s*예정\s*$/,'');
-  if(subEl)subEl.textContent=subText;
+  if(!live) subText=subText.replace(/\s*·?\s*지금\s*보기\s*$/,'').replace(/^\s*·\s*/,'')+' · 공개 예정';
+  if(subTxt)subTxt.textContent=subText;
   c.classList.toggle('hp600Live',live);
   c.setAttribute('aria-label',(state.title||DEFAULTS.title)+' · '+(live?'유튜브에서 보기':'공개 예정 · 클릭하면 안내'));
 }
@@ -4859,8 +4869,8 @@ const eduStr=v=>typeof v==='string'?v.trim():'';
 function buildEduSoonCard(){
   const b=document.createElement('button');
   b.type='button';b.className='hp611card hp611soon';b.id='hp600EduCard';
-  b.innerHTML='<span class="hp611thumb"><img alt="" width="640" height="360" decoding="async"><span class="hp611play" aria-hidden="true">▶</span><i class="hp611dur"><svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span></i></span>'+
-    '<span class="hp611copy"><small class="hp611src">시돈시</small><strong class="hp600title"></strong><span class="hp600sub"></span></span>';
+  b.innerHTML='<span class="hp611thumb"><img alt="" width="640" height="360" decoding="async"></span>'+
+    '<span class="hp611copy"><small class="hp611src"><svg class="hp612yt hp616yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp616txt">시돈시</span></small><strong class="hp600title"></strong><span class="hp600sub"><span class="hp616txt"></span></span></span>';
   b.addEventListener('click',()=>{ if(isLive()){ const u=safeHttp(state.videoUrl); if(u){ window.open(u,'_blank','noopener,noreferrer'); return; } } openSoon(); });
   const im=b.querySelector('img');
   if(im)im.addEventListener('error',()=>{ if(im.dataset.fb)return; im.dataset.fb='1'; im.setAttribute('src',FALLBACK_THUMB); });
@@ -4878,13 +4888,14 @@ function buildEduVideoCard(v){
   const l2=document.createElement('span'); l2.className='em'; l2.textContent=eduStr(v.artLine2);
   word.append(l1,l2);
   const glyph=document.createElement('span'); glyph.className='hp611glyph'; glyph.setAttribute('aria-hidden','true'); glyph.textContent=eduStr(v.artGlyph)||'▶';
-  const play=document.createElement('span'); play.className='hp611play'; play.setAttribute('aria-hidden','true'); play.textContent='▶';
-  art.append(word,glyph,play);
+  art.append(word,glyph);
   const badge=eduStr(v.badge);
-  if(badge){ const dur=document.createElement('i'); dur.className='hp611dur'; dur.innerHTML='<svg class="hp612yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg><span class="hp612durTxt"></span>'; dur.querySelector('.hp612durTxt').textContent=badge; art.append(dur); }
   th.appendChild(art);
   const copy=document.createElement('span'); copy.className='hp611copy';
-  const src=document.createElement('small'); src.className='hp611src'; src.textContent=eduStr(v.source);
+  const src=document.createElement('small'); src.className='hp611src';
+  src.innerHTML='<svg class="hp612yt hp616yt" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><rect width="16" height="12" rx="3.2" fill="#E06C6C"/><path d="M6.2 3.1v5.8L11.3 6z" fill="#fff"/></svg>';
+  const srcTxt=document.createElement('span'); srcTxt.className='hp616txt'; srcTxt.textContent=eduStr(v.source);
+  src.append(srcTxt);
   const ttl=document.createElement('strong'); ttl.className='hp611title'; ttl.textContent=eduStr(v.title)||eduStr(v.officialTitle)||'한우 교육 영상';
   copy.append(src,ttl);
   a.append(th,copy);
