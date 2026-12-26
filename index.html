@@ -5951,10 +5951,11 @@ function hpAvgPick(sex,grade,market,r){
 }
 function hpAvgShow(open){
  const panel=E('hpSLAvgPanel'),btn=E('hpSLAvgToggle');if(!panel)return;
+ const wasHidden=panel.hidden;
  panel.hidden=!open;
  if(btn)btn.setAttribute('aria-expanded',String(!!open));
  if(open){
-  hpAvgRender();
+  if(wasHidden||!avgState.loaded)hpAvgRender();
   if(!avgState.loaded){
    hpAvgEnsureLoaded().then(()=>{hpAvgBuildSelect();hpAvgRender()}).catch(()=>{avgState.loadError=true;hpAvgRender()});
   }
