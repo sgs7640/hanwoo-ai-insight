@@ -9068,7 +9068,7 @@ async function hp637LoadSummary(){
       const delta=prev?hp637Delta((+m.price)-(+prev.price),+prev.price,'원'):null;
       hp637SetLine(monEl,hp637Mon(m.start)+' 누적('+hp637Dot(m.start)+'~'+hp637Dot(m.end)+') '+hp637Won(m.price)+'원/kg'+(prev?' · '+hp637Mon(prev.start)+'('+hp637Won(prev.price)+'원) 대비 ':' · 전월 비교자료 없음'),delta);
       const bits=[String(m.end)];
-      if(d)bits.push('최근 거래일 '+d.start);
+      if(d)bits.push('최근 거래일 '+hp637Dot(d.start));
       bits.push('거세·전체시장·전 등급 평균');
       bits.push(hp637Won(m.count)+'두');
       hp637SetLine(dateEl,bits.join(' · '));
