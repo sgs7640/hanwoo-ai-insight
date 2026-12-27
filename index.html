@@ -5508,7 +5508,7 @@ DASH.addEventListener('click',e=>{
 .hp610soft *{color:#165B3A!important}
 </style>
 <script id="hp610softGreenScript">(()=>{'use strict';
- const EXCL='.sh-brand,.sh-brand *,.hp542mark,.hp600thumb,.hp600play,.hp600soonThumb,.hp590badge,.hp610soft,.hp614edu';
+ const EXCL='.sh-brand,.sh-brand *,.hp542mark,.hp600thumb,.hp600play,.hp600soonThumb,.hp590badge,.hp610soft,.hp614edu,#hp642HanInstall';
  const CAND='button,a,[role="button"],[role="tab"],[aria-pressed],[aria-selected],[aria-current],.active,.chosen,.hp572ranknum';
  const parse=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!m)return null;const p=m[1].split(',').map(Number);return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}};
  const lum=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)};
