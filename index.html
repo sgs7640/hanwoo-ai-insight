@@ -4003,9 +4003,9 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
 </style>
 <dialog id="hp5810Settings" aria-labelledby="hp5810SettingsTitle">
 <div class="hp5810Header"><h2 id="hp5810SettingsTitle">홈 화면 표시 설정</h2><form method="dialog"><button class="hp5810Action">닫기</button></form></div>
-<p>홈에 표시할 항목만 선택하세요. 표시 선택과 순서는 이 기기에 저장됩니다. 각 행의 ⠿ 핸들을 위아래로 끌거나 ↑↓ 버튼으로 순서를 바꿀 수 있습니다.</p>
-<fieldset><legend>홈 표시 항목 (순서 변경)</legend><div id="hp5811CardChoices"><label><input type="checkbox" data-home-key="price">가격동향그래프</label><label><input type="checkbox" data-home-key="supply">핵심지표</label><label><input type="checkbox" data-home-key="markets">시장가격비교</label><label><input type="checkbox" data-home-key="distribution">유통단계 지표</label><label><input type="checkbox" data-home-key="demand">수급동향</label><label><input type="checkbox" data-home-key="annual">연간통계</label><label><input type="checkbox" data-home-key="farmMarket">시장별 가격비교</label><label><input type="checkbox" data-home-key="retail">소비자가격</label><label><input type="checkbox" data-home-key="guide">한우 구매 가이드</label><label><input type="checkbox" data-home-key="aiConsult">AI 컨설팅</label></div></fieldset>
-<p id="hp5811SaveStatus" role="status"></p>
+<p class="hp638SetHint">켜고 끄기 · ⠿ 끌기·↑↓ 순서 변경 · 바로 홈에 반영, 이 기기에 저장</p>
+<fieldset><legend>홈 카드 · 순서 변경</legend><div id="hp5811CardChoices"><label><input type="checkbox" data-home-key="price">가격동향그래프</label><label><input type="checkbox" data-home-key="supply">핵심지표</label><label><input type="checkbox" data-home-key="markets">시장가격비교</label><label><input type="checkbox" data-home-key="distribution">유통단계 지표</label><label><input type="checkbox" data-home-key="demand">수급동향</label><label><input type="checkbox" data-home-key="annual">연간통계</label><label><input type="checkbox" data-home-key="farmMarket">시장별 가격비교</label><label><input type="checkbox" data-home-key="retail">소비자가격</label><label><input type="checkbox" data-home-key="guide">한우 구매 가이드</label><label><input type="checkbox" data-home-key="aiConsult">AI 컨설팅</label></div></fieldset>
+<fieldset class="hp638SetExtra"><legend>위쪽 고정 · 소식</legend><div id="hp638ExtraChoices"><label><input type="checkbox" data-home-key="video" checked><span>홈 영상</span></label><label><input type="checkbox" data-home-key="ticker" checked><span>시황·뉴스 배너</span></label><label><input type="checkbox" data-home-key="news" checked><span>한플뉴스</span></label></div></fieldset><p id="hp5811SaveStatus" role="status"></p>
 <div class="hp5813SettingsFoot"><button class="hp5810Action" type="button" id="hp5810ResetAll">기본 순서로 복원</button><button class="hp5810Action" type="button" id="hp5810GraphSettings">가격동향 그래프 설정 ›</button></div>
 </dialog>
 <dialog id="hp5810Zoom" aria-labelledby="hp5810ZoomTitle">
@@ -4154,6 +4154,7 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
    const pick=typeof upstream==='boolean'?upstream:typeof r==='boolean'?r:typeof b==='boolean'?b:layouts[fromRole].includes(key);
    return [key,pick];
  }));
+ const extras=['video','ticker','news'];for(const key of extras){prefs[key]=typeof current?.visible?.[key]==='boolean'?current.visible[key]:true}
  function persist(message){
    const status=$('hp5811SaveStatus');
    try{
@@ -4171,7 +4172,7 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
    wrapOf[key]=wrap;
  }
  const choices=$('hp5811CardChoices');
- for(const field of fields){
+ for(const field of fields.filter(f=>f.closest('#hp5811CardChoices'))){
    const key=field.dataset.homeKey,label=field.closest('label'),row=make('div');row.className='hp5813Row';row.dataset.key=key;
    const handle=make('button','⠿');handle.type='button';handle.className='hp5813RowHandle';handle.dataset.swipeIgnore='';handle.setAttribute('aria-label',titles[key]+' 순서 이동 핸들 · 위아래로 끌기');
    const up=make('button','↑');up.type='button';up.className='hp5813Up';up.setAttribute('aria-label',titles[key]+' 위로 이동');
@@ -4221,6 +4222,7 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
  }
  function resetAll(){
    order.splice(0,order.length,...normalizeOrder(standard));
+   for(const key of extras)prefs[key]=true;
    persist('기본 순서로 복원했습니다.');apply();
  }
  const dialogReset=$('hp5810ResetAll');if(dialogReset)dialogReset.onclick=resetAll;
@@ -4255,6 +4257,7 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
    cards.insertBefore(wrap,settingsRow);
   }
   fields.forEach(field=>{field.checked=prefs[field.dataset.homeKey]});
+  document.body.classList.toggle('hp638NoVideo',prefs.video===false);document.body.classList.toggle('hp638NoTicker',prefs.ticker===false);document.body.classList.toggle('hp638NoNews',prefs.news===false);
   const visibleCount=standard.reduce((n,key)=>n+(prefs[key]?1:0),0);
   dash.dataset.homeCount=String(visibleCount);cards.dataset.homeCount=String(visibleCount);
   dash.classList.toggle('hp-home-compact2',visibleCount===2);cards.classList.toggle('hp-home-compact2',visibleCount===2);
@@ -9102,6 +9105,86 @@ function hp637Bind(){
   }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hp637Bind);else hp637Bind();
+})();
+</script>
+
+<style id="hp638sticky">
+/* ==== HP638: 홈 상단 4줄 고정(브랜드 헤더 + 4탭 + 영상 썸네일 + 1줄 배너) + 홈 표시 설정 1페이지 ==== */
+#hp638Top{background:#fff}
+body[data-hp-page="홈"] #hp638Top{position:sticky;top:0;z-index:3;background:#fff;padding:0 0 4px;border-bottom:1px solid rgba(22,91,58,.08);box-shadow:0 3px 10px rgba(22,91,58,.05)}
+body:not([data-hp-page="홈"]) #hp638Top #hp600HomeCard,
+body:not([data-hp-page="홈"]) #hp638Top #hp627Ticker{display:none!important}
+/* ① 브랜드 헤더 슬림 */
+body[data-hp-page="홈"] #hp638Top header.sh-brand{grid-template-columns:40px minmax(0,1fr) auto!important;min-height:0!important;height:auto!important;padding:4px 10px!important;gap:6px!important;border-radius:0!important;border-bottom:0!important;box-shadow:none!important;margin:0!important}
+body[data-hp-page="홈"] #hp638Top header.sh-brand>a img{width:40px!important;height:40px!important;border-radius:10px!important}
+body[data-hp-page="홈"] #hp638Top header.sh-brand h1{font-size:19px!important;line-height:1.1!important;margin:0!important}
+body[data-hp-page="홈"] #hp638Top header.sh-brand small{font-size:9.5px!important;line-height:1.2!important}
+body[data-hp-page="홈"] #hp638Top header.sh-brand .plus-en{font-size:9.5px!important;letter-spacing:.35px!important}
+body[data-hp-page="홈"] #hp638Top header.sh-brand .hp556brandactions{gap:1px!important;min-width:50px!important}
+body[data-hp-page="홈"] #hp638Top header.sh-brand .hp556brandactions .sh-version{font-size:9.5px!important;line-height:12px!important}
+body[data-hp-page="홈"] #hp638Top header.sh-brand .hp556brandactions .plus-mascot{min-height:29px!important;min-width:50px!important;padding:3px 4px!important;font-size:11px!important;line-height:1.1!important}
+/* ② 4탭 슬림 */
+body[data-hp-page="홈"] #hp638Top #v5tabs{margin:2px 16px 0!important;padding:0 9px!important;background:transparent!important;border-radius:12px!important;height:auto!important}
+body[data-hp-page="홈"] #hp638Top #v5tabs>button[data-v5tab]{height:31px!important;min-height:31px!important;padding:1px 2px!important;gap:4px!important;border-radius:11px!important}
+body[data-hp-page="홈"] #hp638Top #v5tabs button[data-v5tab] .v51icon,
+body[data-hp-page="홈"] #hp638Top #v5tabs button[data-v5tab="농가"] .hp542cow{width:18px!important;height:18px!important}
+body[data-hp-page="홈"] #hp638Top #v5tabs button[data-v5tab]>span{font-size:clamp(12.5px,3.8vw,14.5px)!important;line-height:1.1!important}
+/* ③ 홈 영상 썸네일 슬림 */
+body[data-hp-page="홈"] #hp638Top #hp600HomeCard{min-height:0!important;width:calc(100% - 50px)!important;margin:4px 25px 0!important;padding:0 10px 0 0!important;border-radius:11px!important;column-gap:8px!important}
+body[data-hp-page="홈"] #hp638Top #hp600HomeCard .hp600thumb{width:clamp(104px,29vw,116px)!important;align-self:center!important;border-radius:9px!important}
+body[data-hp-page="홈"] #hp638Top #hp600HomeCard .hp600title{font-size:12.6px!important;line-height:1.18!important}
+/* ④ 1줄 배너 슬림 */
+body[data-hp-page="홈"] #hp638Top #hp627Ticker{height:30px!important;min-height:30px!important;max-height:30px!important;margin:4px 25px 0!important;width:calc(100% - 50px)!important;padding:0 9px!important;gap:5px!important;border-radius:9px!important}
+body[data-hp-page="홈"] #hp638Top #hp627Ticker .hp627-badge{min-width:25px!important;padding:1px 5px!important;font-size:9px!important}
+body[data-hp-page="홈"] #hp638Top #hp627Ticker .hp627-title{font-size:11.8px!important}
+body[data-hp-page="홈"] #hp638Top #hp627Ticker .hp627-count{font-size:9.5px!important}
+/* 홈 표시 설정에서 끈 항목 */
+body.hp638NoVideo #hp638Top #hp600HomeCard{display:none!important}
+body.hp638NoTicker #hp638Top #hp627Ticker{display:none!important}
+body[data-hp-page="홈"].hp638NoNews main>#topnews{display:none!important}
+/* 홈 표시 설정 다이얼로그 — 1페이지 컴팩트 */
+#hp5810Settings{padding:11px 12px 10px!important;max-height:88vh!important}
+#hp5810Settings .hp5810Header{margin:0 0 3px!important}
+#hp5810Settings .hp5810Header h2{font-size:17px!important}
+#hp5810Settings .hp5810Header .hp5810Action{min-height:30px!important;padding:2px 9px!important;font-size:12px!important}
+#hp5810Settings>.hp638SetHint{margin:2px 0 4px!important;font-size:10.5px!important;line-height:1.35!important;color:#4e6659!important}
+#hp5810Settings fieldset{margin:4px 0!important;padding:3px 7px 4px!important;border-radius:9px!important;border:1px solid #dae7de!important}
+#hp5810Settings legend{font-size:11.5px!important;font-weight:750!important;color:#14543d!important;padding:0 4px!important}
+#hp5810Settings .hp5813Row{grid-template-columns:30px minmax(0,1fr) 30px 30px!important;min-height:33px!important;gap:3px!important;border-bottom:1px solid #eef3ef!important}
+#hp5810Settings .hp5813Row:last-child{border-bottom:0!important}
+#hp5810Settings .hp5813Row>label{min-height:31px!important;gap:6px!important;font-size:12.5px!important;line-height:1.2!important}
+#hp5810Settings .hp5813Row>label input[type="checkbox"]{width:17px!important;height:17px!important}
+#hp5810Settings .hp5813Row>button{width:30px!important;min-width:30px!important;height:29px!important;min-height:29px!important;max-height:29px!important;padding:0!important;font-size:12px!important;border-radius:7px!important}
+#hp5810Settings .hp5813Row>button.hp5813RowHandle{font-size:15px!important;background:#eef5f0!important;border-color:#d3e2d8!important}
+#hp638ExtraChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#hp638ExtraChoices label{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:32px!important;margin:0!important;padding:2px 2px!important;border:1px solid #dbe7df!important;border-radius:8px!important;background:#f7faf8!important;font-size:11px!important;font-weight:700!important;line-height:1.15!important;color:#1d5240!important;text-align:center!important;word-break:keep-all}
+#hp638ExtraChoices label:has(input:checked){background:#e8f2ec!important;border-color:#bcd7c7!important}
+#hp638ExtraChoices label input[type="checkbox"]{flex:none!important;width:15px!important;height:15px!important;margin:0!important}
+#hp5810Settings .hp5813SettingsFoot{gap:4px!important;margin-top:5px!important}
+#hp5810Settings .hp5813SettingsFoot .hp5810Action{min-height:32px!important;padding:3px 6px!important;font-size:11.5px!important}
+#hp5810Settings #hp5811SaveStatus{margin:3px 0 0!important;font-size:10.5px!important}
+</style>
+<script id="hp638sticky">
+(()=>{'use strict';
+try{
+  const $=id=>document.getElementById(id);
+  const header=document.querySelector('body > header.sh-brand');
+  const tabs=$('v5tabs');
+  const cards=document.querySelector('#v5dash .v52cards');
+  if(!header||!tabs||!cards)return;
+  const hold={hp600HomeCard:1,hp627Ticker:1};
+  /* hp600·hp627 스크립트가 영상 카드·1줄 배너를 .v52cards 안으로 되돌리지 못하게 막는다 */
+  const origInsert=cards.insertBefore.bind(cards),origAppend=cards.appendChild.bind(cards);
+  cards.insertBefore=function(node,ref){if(node&&hold[node.id])return node;return origInsert(node,ref)};
+  cards.appendChild=function(node){if(node&&hold[node.id])return node;return origAppend(node)};
+  const wrap=document.createElement('div');wrap.id='hp638Top';
+  header.parentNode.insertBefore(wrap,header);
+  wrap.appendChild(header);
+  wrap.appendChild(tabs);
+  const home=$('hp600HomeCard'),ticker=$('hp627Ticker');
+  if(home)wrap.appendChild(home);
+  if(ticker)wrap.appendChild(ticker);
+}catch(e){console.warn('hp638',e)}
 })();
 </script>
 </body></html>
