@@ -9161,7 +9161,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <style id="hp638sticky">
-/* ==== HP638: 홈 상단 4줄 고정(브랜드 헤더 + 4탭 + 영상 썸네일 + 1줄 배너) + 홈 표시 설정 1페이지 ==== */
+/* ==== HP638: 홈 상단 4줄 고정(브랜드 헤더 + 4탭 + 1줄 뉴스 배너 + 영상 썸네일) + 홈 표시 설정 1페이지 ==== */
 #hp638Top{background:#fff}
 body[data-hp-page="홈"] #hp638Top{position:sticky;top:0;z-index:3;background:#fff;padding:0 0 4px;border-bottom:1px solid rgba(22,91,58,.08);box-shadow:0 3px 10px rgba(22,91,58,.05)}
 body:not([data-hp-page="홈"]) #hp638Top #hp600HomeCard,
@@ -9181,12 +9181,12 @@ body[data-hp-page="홈"] #hp638Top #v5tabs>button[data-v5tab]{height:31px!import
 body[data-hp-page="홈"] #hp638Top #v5tabs button[data-v5tab] .v51icon,
 body[data-hp-page="홈"] #hp638Top #v5tabs button[data-v5tab="농가"] .hp542cow{width:18px!important;height:18px!important}
 body[data-hp-page="홈"] #hp638Top #v5tabs button[data-v5tab]>span{font-size:clamp(12.5px,3.8vw,14.5px)!important;line-height:1.1!important}
-/* ③ 홈 영상 썸네일 슬림 */
-body[data-hp-page="홈"] #hp638Top #hp600HomeCard{min-height:0!important;width:calc(100% - 50px)!important;margin:4px 25px 0!important;padding:0 10px 0 0!important;border-radius:11px!important;column-gap:8px!important}
-body[data-hp-page="홈"] #hp638Top #hp600HomeCard .hp600thumb{width:clamp(104px,29vw,116px)!important;align-self:center!important;border-radius:9px!important}
-body[data-hp-page="홈"] #hp638Top #hp600HomeCard .hp600title{font-size:12.6px!important;line-height:1.18!important}
-/* ④ 1줄 배너 슬림 */
+/* ③ 1줄 뉴스 배너 (머플과 통일: 4탭 → 뉴스 → 영상) */
 body[data-hp-page="홈"] #hp638Top #hp627Ticker{height:30px!important;min-height:30px!important;max-height:30px!important;margin:4px 25px 0!important;width:calc(100% - 50px)!important;padding:0 9px!important;gap:5px!important;border-radius:9px!important}
+/* ④ 홈 영상 썸네일 — 16:9 유지하며 높이 ~80px@390(360에서는 ~75px), 뉴스 배너와 4px 여백 */
+body[data-hp-page="홈"] #hp638Top #hp600HomeCard{min-height:0!important;width:calc(100% - 50px)!important;margin:4px 25px 0!important;padding:0 10px 0 0!important;border-radius:11px!important;column-gap:9px!important}
+body[data-hp-page="홈"] #hp638Top #hp600HomeCard .hp600thumb{width:clamp(134px,36.5vw,146px)!important;align-self:center!important;border-radius:10px!important}
+body[data-hp-page="홈"] #hp638Top #hp600HomeCard .hp600title{font-size:13px!important;line-height:1.2!important}
 body[data-hp-page="홈"] #hp638Top #hp627Ticker .hp627-badge{min-width:25px!important;padding:1px 5px!important;font-size:9px!important}
 body[data-hp-page="홈"] #hp638Top #hp627Ticker .hp627-title{font-size:11.8px!important}
 body[data-hp-page="홈"] #hp638Top #hp627Ticker .hp627-count{font-size:9.5px!important}
@@ -9234,8 +9234,9 @@ try{
   wrap.appendChild(header);
   wrap.appendChild(tabs);
   const home=$('hp600HomeCard'),ticker=$('hp627Ticker');
-  if(home)wrap.appendChild(home);
+  /* 머플과 통일: 헤더 → 4탭 → 1줄 뉴스 배너 → 영상 썸네일 */
   if(ticker)wrap.appendChild(ticker);
+  if(home)wrap.appendChild(home);
 }catch(e){console.warn('hp638',e)}
 })();
 </script>
