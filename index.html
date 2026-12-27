@@ -9347,4 +9347,289 @@ html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pil
   setTimeout(fit,300);setTimeout(fit,1200);
 })();
 </script>
+
+<style id="hp644flush">
+/* ==== HP644: 유통·농가 탭 — 인사이트를 머플 뉴스라인 스타일 슬림 1줄 자동 순환 배너로 메뉴 위로 이동
+   + 8메뉴(유통 2×4)·4메뉴(농가 2×2) 간격 0·풀폭·무테두리·모서리 0·그림자 0·한 화면 꽉 차게(스크롤 0)
+   + 머플보다 한 단계 진한 소프트 파스텔 방사형 그라데이션(hp643 AI 컨설팅 허브와 같은 톤) ==== */
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]){padding-bottom:0!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) footer{display:none!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) main{padding:0!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #topnews{display:none!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp589sectorNav{margin:4px 16px 6px!important}
+
+/* ── 인사이트 슬림 1줄 자동 순환 배너 (메뉴 위) ── */
+#hp644Bar{display:none}
+#hp644Bar[hidden]{display:none!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar{
+  display:flex!important;align-items:center!important;gap:4px!important;
+  width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;
+  margin:0!important;padding:0 8px 0 12px!important;box-sizing:border-box!important;
+  background:#F1F8F4!important;background-image:none!important;
+  box-shadow:inset 3px 0 0 0 #165B3A!important;
+  color:#172b4d!important;overflow:hidden!important}
+#hp644Bar .hp644-main{
+  flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:5px!important;
+  height:100%!important;margin:0!important;padding:0 0 0 3px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#172b4d!important;font:inherit!important;
+  text-align:left!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hp644Bar .hp644-main:focus-visible{outline:2px solid #165B3A;outline-offset:-2px}
+#hp644Bar .hp644-chip{
+  flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:19px!important;padding:0 6px!important;border-radius:6px!important;font-size:10.5px!important;font-weight:800!important;
+  line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important;background:#E6EFFA!important;color:#2F63AD!important}
+#hp644Bar .hp644-chip[data-area="유통"]{background:#E6EFFA!important;color:#2F63AD!important}
+#hp644Bar .hp644-chip[data-area="농가"]{background:#F6EBDA!important;color:#89541F!important}
+#hp644Bar .hp644-chip[data-area="계절"]{background:#E6F2EE!important;color:#1D6E51!important}
+#hp644Bar .hp644-chip[data-area="교육·공지"]{background:#E6EFFA!important;color:#2F63AD!important}
+#hp644Bar .hp644-date{flex:none!important;font-size:10.5px!important;font-weight:700!important;line-height:1.2!important;color:#6F8579!important;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+#hp644Bar .hp644-date[hidden]{display:none!important}
+#hp644Bar .hp644-title{
+  flex:1 1 auto!important;min-width:0!important;font-size:13px!important;font-weight:750!important;line-height:1.3!important;
+  letter-spacing:-.025em!important;color:#172b4d!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#hp644Bar .hp644-title.hp644-anim{animation:hp644In .25s ease both}
+@keyframes hp644In{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#hp644Bar .hp644-title.hp644-anim{animation:none!important}}
+#hp644Bar .hp644-count{
+  flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:30px!important;min-width:34px!important;padding:0 5px!important;margin:0!important;border:0!important;border-radius:8px!important;
+  background:transparent!important;box-shadow:none!important;color:#4E8A72!important;font-size:10.5px!important;font-weight:800!important;
+  line-height:1!important;letter-spacing:-.02em!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hp644Bar .hp644-count:active{background:#E1F0E8!important}
+#hp644Bar .hp644-count:focus-visible{outline:2px solid #165B3A;outline-offset:-2px}
+#hp644Bar .hp644-all{
+  flex:none!important;height:30px!important;min-height:0!important;padding:0 9px!important;margin:0!important;
+  border:1px solid #DCEAE2!important;border-radius:999px!important;background:#FFFFFF!important;box-shadow:none!important;
+  color:#1D5240!important;font-size:11.5px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.01em!important;
+  white-space:nowrap!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hp644Bar .hp644-all:active{background:#EAF3EE!important}
+#hp644Bar .hp644-all:focus-visible{outline:2px solid #165B3A;outline-offset:-2px}
+
+/* ── 메뉴 섹션: 흰 카드 해체 → 풀폭·간격 0 ── */
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #v5dash{
+  display:block!important;width:100%!important;max-width:none!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#FFFFFF!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #v5menutitle{display:none!important}
+
+/* ── 유통 8메뉴: 2×4 풀폭 그리드 (4행이 남은 높이를 꽉 채움) ── */
+html body[data-hp-page="유통"] #v5dash #v5menu{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;gap:0!important;row-gap:0!important;column-gap:0!important;
+  width:100%!important;height:calc(var(--hp644-avail,calc(100dvh - 134px)) - 88px)!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:10px 8px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background-color:#FFFFFF!important;background-image:none!important;background-repeat:no-repeat!important;
+  text-align:center!important;line-height:1.25!important;color:#2B5CA3!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body[data-hp-page="유통"] #v5dash #v5menu > button:active{filter:brightness(.985)}
+html body[data-hp-page="유통"] #v5dash #v5menu > button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+html body[data-hp-page="유통"] #v5dash #v5menu > button .v51icon{
+  width:52px!important;height:52px!important;padding:12px!important;margin:0!important;border-radius:15px!important;box-sizing:border-box!important;
+  display:block!important;flex:none!important;stroke-width:1.7!important;background:rgba(47,99,173,.16)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button > span{
+  display:block!important;font-size:clamp(15px,4.4vw,18px)!important;font-weight:800!important;letter-spacing:-.4px!important;
+  line-height:1.25!important;color:inherit!important;white-space:nowrap!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button > small.hp547desc{
+  display:block!important;font-size:clamp(10.5px,2.95vw,12.5px)!important;font-weight:600!important;line-height:1.3!important;
+  letter-spacing:-.2px!important;color:inherit!important;opacity:1!important;text-align:center!important;word-break:keep-all!important}
+/* 유통 6메뉴: 블루·슬레이트·틸 미세 체커보드 교차 톤 (인접 칸 구분) */
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="prices45"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(47,99,173,.128) 0%,rgba(47,99,173,.100) 55%,rgba(47,99,173,.080) 100%)!important;color:#2B5CA3!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="prices45"] .v51icon{color:#2B5CA3!important;background:rgba(47,99,173,.17)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="prices45"] small.hp547desc{color:#4E6D9B!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="distribution"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(32,114,122,.124) 0%,rgba(32,114,122,.097) 55%,rgba(32,114,122,.078) 100%)!important;color:#1D6770!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="distribution"] .v51icon{color:#1D6770!important;background:rgba(32,114,122,.16)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="distribution"] small.hp547desc{color:#46767C!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41compare"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(88,100,122,.122) 0%,rgba(88,100,122,.096) 55%,rgba(88,100,122,.077) 100%)!important;color:#42536B!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41compare"] .v51icon{color:#42536B!important;background:rgba(88,100,122,.16)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41compare"] small.hp547desc{color:#5D6C80!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(47,99,173,.128) 0%,rgba(47,99,173,.100) 55%,rgba(47,99,173,.080) 100%)!important;color:#2B5CA3!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41"] .v51icon{color:#2B5CA3!important;background:rgba(47,99,173,.17)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41"] small.hp547desc{color:#4E6D9B!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(32,114,122,.124) 0%,rgba(32,114,122,.097) 55%,rgba(32,114,122,.078) 100%)!important;color:#1D6770!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market"] .v51icon{color:#1D6770!important;background:rgba(32,114,122,.16)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market"] small.hp547desc{color:#46767C!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp563distNews"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(88,100,122,.122) 0%,rgba(88,100,122,.096) 55%,rgba(88,100,122,.077) 100%)!important;color:#42536B!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp563distNews"] .v51icon{color:#42536B!important;background:rgba(88,100,122,.16)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp563distNews"] small.hp547desc{color:#5D6C80!important}
+/* AI 전망 — 소프트 라벤더 (99,84,168) */
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp567forecast"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(99,84,168,.128) 0%,rgba(99,84,168,.100) 55%,rgba(99,84,168,.080) 100%)!important;color:#5B4BA1!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp567forecast"] .v51icon{color:#5B4BA1!important;background:rgba(99,84,168,.17)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp567forecast"] small.hp547desc{color:#6B6395!important}
+/* AI 컨설팅 — 소프트 그린 (22,110,70) */
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="v5trade"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(22,110,70,.128) 0%,rgba(22,110,70,.100) 55%,rgba(22,110,70,.080) 100%)!important;color:#165B3A!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="v5trade"] .v51icon{color:#165B3A!important;background:rgba(22,110,70,.16)!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="v5trade"] small.hp547desc{color:#5A6A63!important}
+
+/* AI 타일(기존 강조 규칙 L4867 box-shadow/배경)까지 무테두리·그림자 0·순백 바탕으로 정리 */
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target]{box-shadow:none!important;background-color:#FFFFFF!important;border:0!important;border-radius:0!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar[hidden]{display:none!important}
+/* 라벨 글자색: 기존 강조 타일 규칙(L4868)보다 우선하도록 명시 */
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="prices45"] > span{color:#2B5CA3!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="distribution"] > span{color:#1D6770!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41compare"] > span{color:#42536B!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41"] > span{color:#2B5CA3!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market"] > span{color:#1D6770!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp563distNews"] > span{color:#42536B!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp567forecast"] > span{color:#5B4BA1!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="v5trade"] > span{color:#165B3A!important}
+/* ── 농가 4메뉴: 2×2 풀폭 그리드 + 더보기 바 ── */
+html body[data-hp-page="농가"] #hpFarmHome{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+html body[data-hp-page="농가"] .hpFarmTiles{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;gap:0!important;row-gap:0!important;column-gap:0!important;
+  width:100%!important;height:calc(var(--hp644-avail,calc(100dvh - 134px)) - 134px)!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body[data-hp-page="농가"] .hpFarmTile{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:14px 8px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background-color:#FFFFFF!important;background-image:none!important;background-repeat:no-repeat!important;
+  text-align:center!important;color:#86511A!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body[data-hp-page="농가"] .hpFarmTile:active{filter:brightness(.985)}
+html body[data-hp-page="농가"] .hpFarmTile:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+html body[data-hp-page="농가"] .hpFarmTile svg{
+  width:60px!important;height:60px!important;padding:14px!important;margin:0!important;border-radius:17px!important;box-sizing:border-box!important;
+  display:block!important;flex:none!important;stroke-width:1.7!important;background:rgba(180,108,34,.17)!important}
+html body[data-hp-page="농가"] .hpFarmTile strong{
+  display:block!important;font-size:clamp(17px,4.8vw,20px)!important;font-weight:800!important;letter-spacing:-.4px!important;
+  line-height:1.25!important;white-space:nowrap!important;color:inherit!important}
+html body[data-hp-page="농가"] .hpFarmTile small{
+  display:block!important;font-size:clamp(11px,3vw,13px)!important;font-weight:600!important;letter-spacing:-.2px!important;
+  line-height:1.3!important;color:inherit!important;opacity:1!important;white-space:normal!important;text-align:center!important;word-break:keep-all!important}
+/* 브라운·엠버 체커보드 (앰버 · 브라운 교차) + AI 전문보고서 소프트 그린 */
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="ship"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(180,108,34,.132) 0%,rgba(180,108,34,.104) 55%,rgba(180,108,34,.083) 100%)!important;color:#86511A!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="ship"] svg{color:#86511A!important;background:rgba(180,108,34,.18)!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="ship"] small{color:#8A6A46!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="breed"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(132,86,56,.126) 0%,rgba(132,86,56,.099) 55%,rgba(132,86,56,.079) 100%)!important;color:#6B452B!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="breed"] svg{color:#6B452B!important;background:rgba(132,86,56,.17)!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="breed"] small{color:#7C6553!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="care"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(132,86,56,.126) 0%,rgba(132,86,56,.099) 55%,rgba(132,86,56,.079) 100%)!important;color:#6B452B!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="care"] svg{color:#6B452B!important;background:rgba(132,86,56,.17)!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="care"] small{color:#7C6553!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="report"]{
+  background-image:radial-gradient(ellipse 92% 100% at 50% 46%,rgba(22,110,70,.128) 0%,rgba(22,110,70,.100) 55%,rgba(22,110,70,.080) 100%)!important;color:#165B3A!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="report"] svg{color:#165B3A!important;background:rgba(22,110,70,.16)!important}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="report"] small{color:#52705F!important}
+/* 더보기 (설정 · 참고 자료) — 아주 연한 웜슬레이트 풀폭 바, 펼침/접힘 그대로 */
+html body[data-hp-page="농가"] #hpFarmMore{
+  display:block!important;width:100%!important;height:46px!important;min-height:46px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:#F4F4F0!important;overflow:hidden!important;box-sizing:border-box!important}
+html body[data-hp-page="농가"] #hpFarmMore[open]{height:auto!important;overflow:visible!important}
+html body[data-hp-page="농가"] #hpFarmMore > summary{
+  display:flex!important;align-items:center!important;gap:6px!important;height:46px!important;min-height:46px!important;
+  margin:0!important;padding:0 16px!important;box-sizing:border-box!important;
+  font-size:13px!important;font-weight:750!important;letter-spacing:-.01em!important;color:#4C5A55!important;
+  background:#F4F4F0!important;list-style:none!important;cursor:pointer}
+html body[data-hp-page="농가"] #hpFarmMore > summary::-webkit-details-marker{display:none!important}
+html body[data-hp-page="농가"] #hpFarmMore > summary::before{content:"▸";font-size:12px;color:#7A8780;flex:none}
+html body[data-hp-page="농가"] #hpFarmMore[open] > summary::before{content:"▾"}
+html body[data-hp-page="농가"] #hpFarmMore > summary:focus-visible{outline:2px solid #165b41;outline-offset:-2px}
+html body[data-hp-page="농가"] .hpFarmMoreBody{padding:10px 16px 14px!important;border-top:1px solid #ECEEEA!important;background:#FFFFFF!important}
+</style>
+<script id="hp644flushJs">
+(()=>{'use strict';
+try{
+  const body=document.body, E=id=>document.getElementById(id);
+  const isPage=()=>body.dataset.hpPage==='유통'||body.dataset.hpPage==='농가';
+  const main=document.querySelector('main'), secnav=E('hp589sectorNav');
+  if(!main||!secnav)return;
+  /* ── 1) 인사이트 1줄 배너 DOM (메뉴 바로 위, 분야 탭 바로 아래) ── */
+  let bar=E('hp644Bar');
+  if(!bar){
+    bar=document.createElement('div');bar.id='hp644Bar';bar.setAttribute('role','group');bar.setAttribute('aria-label','인사이트');
+    bar.innerHTML='<button type="button" class="hp644-main" id="hp644Main"><span class="hp644-chip" id="hp644Chip"></span><span class="hp644-date" id="hp644Date"></span><span class="hp644-title" id="hp644Title"></span></button><button type="button" class="hp644-count" id="hp644Count" aria-label="다음 인사이트">1/1</button><button type="button" class="hp644-all" id="hp644All">전체보기 ›</button>';
+    secnav.insertAdjacentElement('afterend',bar);
+  }
+  const elMain=E('hp644Main'),elChip=E('hp644Chip'),elDate=E('hp644Date'),elTitle=E('hp644Title'),elCount=E('hp644Count'),elAll=E('hp644All');
+  /* ── 2) 한 화면 높이 실측 (헤더 아래 ~ 하단 내비 위) → CSS 변수 ── */
+  function fit(){
+    if(!isPage())return;
+    const hd=document.querySelector('header.sh-brand'),nv=document.querySelector('nav.bottom');
+    if(!hd||!nv)return;
+    const avail=Math.round(nv.getBoundingClientRect().top-hd.getBoundingClientRect().bottom);
+    if(avail>300)document.documentElement.style.setProperty('--hp644-avail',avail+'px');
+  }
+  window.hp644Fit=fit;
+  /* ── 3) 인사이트 항목: #toprail 에 이미 렌더된 행(칩·날짜·제목·클릭 동작)을 그대로 읽어 1줄로 표시 ── */
+  const rail=E('toprail');
+  let items=[],idx=0,sig='';
+  const INTERVAL=5000;
+  let timer=null,due=0,remaining=INTERVAL,holds={},holdCount=0;
+  function clearT(){if(timer){clearTimeout(timer);timer=null}}
+  function stopT(){if(timer){remaining=Math.max(0,due-Date.now());clearT()}}
+  function armT(ms){clearT();const w=Math.max(0,ms);remaining=w;due=Date.now()+w;timer=setTimeout(fire,w)}
+  function fire(){timer=null;if(!document.hidden&&holdCount===0&&isPage()&&items.length>1){idx=(idx+1)%items.length;paint(true)}armT(INTERVAL)}
+  function ensure(){if(timer)return;if(items.length<2||document.hidden||holdCount>0||!isPage())return;armT(remaining>0?remaining:INTERVAL)}
+  function addHold(k){if(holds[k])return;holds[k]=true;holdCount++;if(timer)stopT()}
+  function dropHold(k){if(!holds[k])return;holds[k]=false;holdCount=Math.max(0,holdCount-1);ensure()}
+  function collect(){
+    if(!rail)return [];
+    return [...rail.querySelectorAll('article.hp635Row')].map(row=>{
+      const chip=row.querySelector('.hp635Chip');
+      const meta=((row.querySelector('.hp635MetaText')||{}).textContent||'').trim();
+      const parts=meta.split('·').map(x=>x.trim()).filter(Boolean);
+      const date=parts.length?parts[parts.length-1]:'';
+      const title=((row.querySelector('.hp635Title')||row.querySelector('h3')||{}).textContent||'').trim();
+      return {area:chip?(chip.dataset.area||chip.textContent.trim()):'',chip:chip?chip.textContent.trim():'',date:date,title:title,row:row};
+    }).filter(x=>x.title);
+  }
+  function paint(animate){
+    if(!items.length)return;
+    const it=items[idx];
+    elChip.textContent=it.chip;elChip.dataset.area=it.area||it.chip;elChip.hidden=!it.chip;
+    elDate.textContent=it.date||'';elDate.hidden=!it.date;
+    if(elTitle.textContent!==it.title)elTitle.textContent=it.title;
+    elCount.textContent=(items.length>1?((idx+1)+'/'+items.length):'1/1');
+    elMain.setAttribute('aria-label',(it.chip?it.chip+' ':'')+it.title+(items.length>1?' · '+(idx+1)+'/'+items.length+' · 자동 전환':'')+' · 누르면 열기');
+    elCount.setAttribute('aria-label',items.length>1?((idx+1)+'/'+items.length+' · 누르면 다음 인사이트'):'1/1');
+    if(animate){elTitle.classList.remove('hp644-anim');void elTitle.offsetWidth;elTitle.classList.add('hp644-anim')}
+  }
+  function sync(){
+    if(!isPage()){items=[];sig='';stopT();return}
+    const next=collect();
+    const ns=next.map(x=>x.chip+'|'+x.date+'|'+x.title).join('\n');
+    if(ns===sig&&next.length===items.length)return;
+    sig=ns;items=next;idx=0;
+    if(!items.length){bar.hidden=true;stopT();return}
+    bar.hidden=false;paint(false);armT(INTERVAL);
+  }
+  window.hp644Insight={get items(){return items.map(x=>({area:x.area,chip:x.chip,date:x.date,title:x.title}))},get index(){return idx},get pages(){return items.length},next:()=>{if(items.length>1){idx=(idx+1)%items.length;paint(true);armT(INTERVAL)}}};
+  /* ── 4) 클릭: 본문=현재 인사이트 열기(기사/계절 모달/교육 이동), 1/N=다음, 전체보기=한플뉴스 ── */
+  elMain.addEventListener('click',()=>{const it=items[idx];if(it&&it.row){try{it.row.click()}catch(e){}}});
+  elCount.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(items.length>1){idx=(idx+1)%items.length;paint(true);armT(INTERVAL)}});
+  elAll.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(typeof window.v5Select==='function')window.v5Select('한플뉴스')});
+  bar.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')addHold('hover')});
+  bar.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')dropHold('hover')});
+  bar.addEventListener('touchstart',()=>addHold('touch'),{passive:true});
+  bar.addEventListener('touchend',()=>{setTimeout(()=>dropHold('touch'),600)},{passive:true});
+  bar.addEventListener('touchcancel',()=>dropHold('touch'),{passive:true});
+  bar.addEventListener('pointercancel',()=>dropHold('touch'),{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopT();else ensure()});
+  /* ── 5) 행이 다시 렌더되거나(v5Select·뉴스 갱신) 탭이 바뀌면 동기화 ── */
+  if(rail&&typeof MutationObserver!=='undefined'){
+    let q=0;
+    new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{sync()}catch(e){}},0)}).observe(rail,{childList:true});
+  }
+  try{new MutationObserver(()=>{try{fit()}catch(e){};try{sync()}catch(e){}}).observe(body,{attributes:true,attributeFilter:['data-hp-page']})}catch(e){}
+  addEventListener('resize',fit);addEventListener('orientationchange',fit);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{fit();sync()});else{fit();sync()}
+  setTimeout(()=>{fit();sync()},300);setTimeout(()=>{fit();sync()},1200);
+}catch(e){console.warn('hp644',e)}
+})();
+</script>
 </body></html>
