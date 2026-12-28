@@ -378,7 +378,7 @@ header.sh-brand>a img{border:1px solid #E5EBE7!important;border-radius:12px!impo
 <button type="button" class="hpFarmTile" data-hp-farm="breed" onclick="hpFarmGo('breed')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V11 M12 15C3 15 3 5 3 5c8 0 9 6 9 10 M12 11c0-6 5-9 9-9 0 7-3 10-9 10"/></svg><strong>개량·교배(KPN)</strong><small>우량암소 · 정액추천</small></button>
 <button type="button" class="hpFarmTile" data-hp-farm="care" onclick="hpFarmGo('care')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5z M8 6h8 M8 11h1 M15 11h1 M8 16h1 M15 16h1"/></svg><strong>사양·번식관리</strong><small>맞춤 사양 · 번식현황</small></button>
 <button type="button" class="hpFarmTile hpFarmTile-report" data-hp-farm="report" onclick="hpFarmGo('report')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5"/></svg><strong>AI 전문보고서</strong><small>육질·육량 개선 상담</small></button>
-<button type="button" class="hpFarmTile hpFarmTile-consult" data-hp-farm="consult" onclick="hpFarmGo('consult')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-7l-4 3.5V16H4z M8.5 10.5h7"/></svg><strong>농가 AI 컨설팅</strong><small>출하·번식·사양관리 / 생산비·농장 경영</small></button>
+<button type="button" class="hpFarmTile hpFarmTile-consult" data-hp-farm="consult" onclick="hpFarmGo('consult')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-7l-4 3.5V16H4z M8.5 10.5h7"/></svg><strong>농가 AI 컨설팅</strong><small>출하·번식·사양 · 생산비·경영</small></button>
 </div>
 <details id="hpFarmMore" class="hpFarmMore">
 <summary>더보기 (설정 · 참고 자료)</summary>
@@ -668,11 +668,11 @@ new MutationObserver(()=>{if(section.hidden){for(let id of ['dateDialog','gradeD
 </details><details id="hp554ImportPanel" class="hp554import"><summary>자료 올리기</summary><p class="hpSLnotice">이곳에서 엑셀/파일을 올린 뒤, 아래 '지금 저장' 버튼을 눌러 주세요.</p><label>자료 종류<select id="kind"><option value="farm">출하실적</option><option value="benchmark">전국·지역 비교자료</option><option value="animals">암소·번식</option><option value="bulls">씨수소 육종가</option><option value="pedigree">혈통자료 (5대 이상)</option><option value="inventory">정액 재고·구매 조건</option><option value="offspring">자손 출하성적</option><option value="performance">암소 번식·경제 실적</option><option value="heifers">후대 번식축 후보</option><option value="twin">농가 경영 시뮬레이션</option><option value="feeding">성장·사료 실적</option><option value="shipage">출하월령 경제성</option><option value="pairs">교배별 근교계수</option></select></label><div class="hpSLuploadRow"><label class="hpSLfileBtn">파일 올리기<input accept=".csv,.xlsx" id="upload" type="file"/></label><button class="hpSLsoftBtn" type="button" onclick="template()">양식 받기</button></div><p class="hpSLfileName" id="hpSLfileName" role="status"></p><details class="hpSLdemo"><summary>예시 자료로 체험해 보기</summary><div class="hpSLdemoBtns"><button class="hpSLsoftBtn" type="button" id="hp554SelectedDemo">선택 자료 예시 불러오기</button><button class="hpSLsoftBtn" type="button" onclick="sample()">전체 예시 불러오기</button></div></details><div id="hp554DirectForm"></div><button type="button" id="hp554BackToStorage" class="hpSLsoftBtn hpSLbackTo">내 폰·PC에 저장하기로 이동 ›</button></details><p id="importstatus" role="status"></p><details id="hp578SavePanel" class="hp554import"><summary>내 폰·PC에 저장하기</summary><p class="hpSLnotice hpSLwarn">공용 PC에서는 저장하지 마세요. (체험용 예시 자료는 저장되지 않아요.)</p><label>농가 이름<input id="farm40" maxlength="80" placeholder="농가 이름"/></label><div class="hpSLsaveGrid"><button class="primary" id="save40" type="button">지금 저장</button><button class="primary" id="load40" type="button">저장한 자료 열기</button><button class="primary" id="export40" type="button">파일로 백업</button><label class="hpSLfileBtn hpSLsoftBtn">백업 파일 불러오기<input accept=".json" id="restore40" type="file"/></label></div><p class="hpSLfileName" id="hpSLrestoreName" role="status"></p><button class="primary hpSLdanger" id="delete40" type="button">자료 지우기</button><p id="status40" role="status"></p><details class="hpSLcloud" id="hpSLcloud"><summary>클라우드 저장 (준비 중 — 추후 지원 예정)</summary><p class="hpSLnotice">클라우드 저장은 아직 준비 중이에요. 지금은 이 기기 저장과 파일로 백업을 이용해 주세요.</p><label>이메일<input id="email40" type="email"/></label><label>비밀번호<input autocomplete="current-password" id="pass40" type="password"/></label><div class="hpSLcloudBtns"><button class="primary" id="signup40" type="button">가입</button><button class="primary" id="login40" type="button">로그인</button><button class="primary" id="logout40" type="button">로그아웃</button><button class="primary" id="cloudsave40" type="button">클라우드 저장</button><button class="primary" id="cloudload40" type="button">클라우드 불러오기</button></div><p id="auth40" role="status"></p></details></details><button type="button" id="hp554StorageBack" class="hp578bottom">농가 메뉴</button></section><section id="v5legacy14"><h2>공식 데이터 연동 현황</h2><div class="links" id="sources40"></div><p>실시간 연동 전에는 공식 수치를 임의 표시하지 않습니다.</p><div id="public40"></div></section><section class="sh-media" id="sidon-media"><h2>시돈한시 MEDIA</h2><p>한우 전문 영상 · 카드뉴스 · 산업 분석</p><div class="sh-links"><a href="https://www.youtube.com/@sidonshi" rel="noopener noreferrer" target="_blank">유튜브 · 시돈 브랜드</a><a href="https://www.tiktok.com/@sidonshi" rel="noopener noreferrer" target="_blank">틱톡 · 시돈 브랜드</a></div><div id="sh-cards"><p>카드뉴스 준비 중</p></div><h3>AI 머니플러스</h3><p>생활경제 · 절약 · 투자 · 미래자산</p><div id="sh-money">연결 주소 등록 예정</div><small>영상 채널은 기존 시돈 브랜드 공용 채널입니다.</small></section><section id="official44"><h2>공식 데이터 통합 분석 V4.4</h2><p>수집 대상 시장 기준 · 결함 포함 · 육질·육량 세부등급 거래자료 (등외 제외). 전국 통계가 아닙니다.</p><div id="o44"></div><p><a href="https://www.mtrace.go.kr/" rel="noopener" target="_blank">공식 개체 이력 조회</a> · 비공개 API 조회는 설치 매뉴얼 참조</p></section><section id="hp568consultHub" hidden aria-labelledby="hp568consultTitle">
 <div class="hp568hubhead"><h2 id="hp568consultTitle">AI 컨설팅</h2><button type="button" onclick="window.hanwooBack()||v5Select('홈')" class="hp568back">‹ 이전</button></div>
 <div class="hp568hubgrid">
-<button type="button" class="hp568huboption hp633trade" onclick="v5Jump('유통','v5trade')"><span class="hp633ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h13v12H2z M15 9h4l3 4v4h-7"/><circle cx="6.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/><path d="M6 10l2.5 3 3-4.5 3 2.5"/></svg></span><span class="hp633txt"><span class="hp568hubtitle">유통 AI 컨설팅</span><small>매입·유통·육가공 / 수익·판로·사업 전략</small></span><span class="hp568hubgo hp633go" aria-hidden="true">›</span></button>
-<button type="button" class="hp568huboption hp633farm" onclick="hp645FarmConsult()"><span class="hp633ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/><path d="M12 8.5c0-1.3-1-2.3-2.2-2.3 0 1.4 1 2.3 2.2 2.3 1.2 0 2.2-.9 2.2-2.3-1.2 0-2.2 1-2.2 2.3z"/></svg></span><span class="hp633txt"><span class="hp568hubtitle">농가 AI 컨설팅</span><small>출하·번식·사양관리 / 생산비·농장 경영</small></span><span class="hp568hubgo hp633go" aria-hidden="true">›</span></button>
+<button type="button" class="hp568huboption hp633trade" onclick="v5Jump('유통','v5trade')"><span class="hp633ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h13v12H2z M15 9h4l3 4v4h-7"/><circle cx="6.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/><path d="M6 10l2.5 3 3-4.5 3 2.5"/></svg></span><span class="hp633txt"><span class="hp568hubtitle">유통 AI 컨설팅</span><small>매입·유통·육가공 · 판로·수익</small></span><span class="hp568hubgo hp633go" aria-hidden="true">›</span></button>
+<button type="button" class="hp568huboption hp633farm" onclick="hp645FarmConsult()"><span class="hp633ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/><path d="M12 8.5c0-1.3-1-2.3-2.2-2.3 0 1.4 1 2.3 2.2 2.3 1.2 0 2.2-.9 2.2-2.3-1.2 0-2.2 1-2.2 2.3z"/></svg></span><span class="hp633txt"><span class="hp568hubtitle">농가 AI 컨설팅</span><small>출하·번식·사양 · 생산비·경영</small></span><span class="hp568hubgo hp633go" aria-hidden="true">›</span></button>
 <button type="button" class="hp568huboption hp577smartAI" onclick="hp577OpenSmartAI()"><span class="hp633ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/><circle cx="12" cy="12" r="1.3"/></svg></span><span class="hp633txt"><span class="hp568hubtitle">AI 스마트축산</span><small>정밀급이·번식 / 장비·농장데이터</small></span><span class="hp568hubgo hp633go" aria-hidden="true">›</span></button>
 <button type="button" class="hp568huboption hp587consumer" onclick="v5Jump('AI 컨설팅','hp587consumerAI')"><span class="hp633ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="19" r="1.7"/><circle cx="18" cy="19" r="1.7"/><path d="M9 13.5h9"/></svg></span><span class="hp633txt"><span class="hp568hubtitle">AI 소비자 상담</span><small>가격·구매·품질 / 부위·조리·보관</small></span><span class="hp568hubgo hp633go" aria-hidden="true">›</span></button>
-<button type="button" class="hp568huboption hp637outlook" onclick="hp637OpenOutlook()"><span class="hp633ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 15l5-4 4 2.5 6-7.5"/><path d="M15 6h4v4"/></svg></span><span class="hp633txt"><span class="hp568hubtitle">AI 전망</span><small>시세·수급 흐름 요약 · 시나리오 질문</small></span><span class="hp568hubgo hp633go" aria-hidden="true">›</span></button>
+<button type="button" class="hp568huboption hp637outlook" onclick="hp637OpenOutlook()"><span class="hp633ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 15l5-4 4 2.5 6-7.5"/><path d="M15 6h4v4"/></svg></span><span class="hp633txt"><span class="hp568hubtitle">AI 전망</span><small>시세·수급 · 시나리오 질문</small></span><span class="hp568hubgo hp633go" aria-hidden="true">›</span></button>
 </div>
 <button type="button" class="hp637pilotBtn" onclick="hp637OpenPilotGate()" aria-haspopup="dialog" aria-label="한플 프리미엄 AI · 시범 운영 · 관리자 전용"><span class="hp637pilotIco" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2"/></svg></span><span class="hp637pilotTxt"><span class="hp637pilotTop"><span class="hp637pilotBadge">잠금</span><span class="hp637pilotTitle">한플 프리미엄 AI</span></span><small class="hp637pilotSub">시범 운영 · 관리자 전용</small></span><span class="hp637pilotGo" aria-hidden="true">›</span></button>
 </section><section id="hp587consumerAI" hidden aria-labelledby="hp587consumerTitle">
@@ -10874,4 +10874,446 @@ root.querySelectorAll('.hp655thumb img').forEach(img=>{
  if(img.complete){if(img.naturalWidth>0)ok();else fail()}
 });
 })();</script>
+<style id="hp656tossScreens">
+/* ==== HP656: 유통·농가·AI 컨설팅 3화면 — 홈 토스 스타일(#F2F4F6 + 순백 둥근 카드 18px + 파스텔 38px 아이콘 + [보기]) 통일
+   + 아래 남는 공간을 실데이터·기존 기능 토스 카드로 채움 ==== */
+
+/* 1) 바탕 #F2F4F6 · 본문 좌우 여백(홈과 동일 리듬: main 16px + 카드 9px = 25px) */
+html body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="AI 컨설팅"]){background:#F2F4F6!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="AI 컨설팅"]) main{padding:0 16px 0!important;background:transparent!important}
+
+/* 2) 상단 1줄 인사이트 배너(#hp644Bar) → 홈 티커처럼 순백 둥근 카드(14px) */
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar{
+  display:flex!important;align-items:center!important;gap:4px!important;
+  width:auto!important;height:44px!important;min-height:44px!important;max-height:44px!important;
+  margin:2px 9px 0!important;padding:0 6px 0 12px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-image:none!important;
+  border:0!important;border-radius:14px!important;box-shadow:none!important;overflow:hidden!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-main{padding:0!important;gap:5px!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-chip{height:20px!important;padding:0 6px!important;border-radius:6px!important;font-size:10.5px!important;font-weight:800!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-date{font-size:10.5px!important;font-weight:650!important;color:#8B95A1!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-title{font-size:13.5px!important;font-weight:750!important;letter-spacing:-.03em!important;color:#191F28!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-count{min-width:26px!important;padding:0 3px!important;color:#8B95A1!important;border-radius:8px!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-count:active{background:#F2F4F6!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-all{
+  height:30px!important;padding:0 8px!important;border:0!important;border-radius:9px!important;
+  background:#F2F4F6!important;color:#191F28!important;font-size:11px!important;font-weight:750!important;letter-spacing:-.02em!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-all:active{background:#E5E8EB!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #hp644Bar .hp644-all:focus-visible{outline:2px solid #165B3A!important;outline-offset:2px}
+
+/* 3) 유통·농가 본문 — #v5dash 투명 · 메뉴는 순백 둥근 카드(18px · 패딩 5px 4px · 구분선/테두리/그림자 0) */
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #v5dash{
+  display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;overflow:visible!important}
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #v5dash::before,
+html body:is([data-hp-page="유통"],[data-hp-page="농가"]) #v5dash::after{content:none!important;display:none!important}
+html body[data-hp-page="농가"] #hpFarmHome{display:block!important;width:100%!important;margin:0!important;padding:0!important;background:transparent!important}
+
+html body[data-hp-page="유통"] #v5dash #v5menu,
+html body[data-hp-page="농가"] .hpFarmTiles{
+  display:flex!important;flex-direction:column!important;
+  width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:8px 9px 0!important;padding:5px 4px!important;box-sizing:border-box!important;
+  gap:0!important;row-gap:0!important;column-gap:0!important;
+  border:0!important;border-radius:18px!important;box-shadow:none!important;
+  background:#FFFFFF!important;background-image:none!important;overflow:visible!important}
+
+/* 4) 메뉴 행 — [파스텔 38px 아이콘 12px] | 제목 16px bold + 부제목 12.5px #8B95A1 | [보기 44×30] */
+html body[data-hp-page="유통"] #v5dash #v5menu > button,
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm]{
+  position:relative!important;
+  display:grid!important;grid-template-columns:38px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;
+  align-content:center!important;align-items:center!important;column-gap:11px!important;row-gap:1px!important;
+  width:100%!important;height:58px!important;min-height:58px!important;max-height:none!important;
+  margin:0!important;padding:5px 8px 5px 9px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:14px!important;box-shadow:none!important;
+  background:#FFFFFF!important;background-image:none!important;background-repeat:no-repeat!important;
+  text-align:left!important;line-height:1.2!important;color:#191F28!important;font-weight:400!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body[data-hp-page="유통"] #v5dash #v5menu > button:active,
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm]:active{background:#F7F8FA!important;filter:none!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button:focus-visible,
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm]:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+
+/* 파스텔 사각 아이콘 38px · radius 12px */
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target] > .v51icon,
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm] > svg{
+  grid-column:1!important;grid-row:1 / span 2!important;align-self:center!important;
+  width:38px!important;height:38px!important;padding:9px!important;margin:0!important;box-sizing:border-box!important;
+  display:block!important;flex:none!important;
+  border:0!important;border-radius:12px!important;
+  background-color:var(--hp656-ico-bg,#E3EEFB)!important;
+  color:var(--hp656-ico-fg,#2F63AD)!important;
+  stroke-width:1.9!important;opacity:1!important}
+
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target] > span,
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm] > strong{
+  grid-column:2!important;grid-row:1!important;align-self:end!important;
+  display:block!important;margin:0!important;
+  font-size:16px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.03em!important;
+  color:#191F28!important;text-align:left!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target] > small.hp547desc,
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm] > small{
+  grid-column:2!important;grid-row:2!important;align-self:start!important;
+  display:block!important;margin:0!important;
+  font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em!important;
+  color:#8B95A1!important;opacity:1!important;text-align:left!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+/* [보기] 버튼 (44×30 · #F2F4F6 · radius 9) */
+html body[data-hp-page="유통"] #v5dash #v5menu > button::after,
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm]::after{
+  content:"보기";grid-column:3!important;grid-row:1 / span 2!important;align-self:center!important;justify-self:end!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:30px!important;min-width:44px!important;padding:0 10px!important;margin:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:9px!important;background:#F2F4F6!important;
+  color:#191F28!important;font-size:12px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important;
+  white-space:nowrap!important;opacity:1!important;text-indent:0!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button:active::after,
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm]:active::after{background:#E5E8EB!important}
+
+/* 유통 행 바탕: hp645 행별 파스텔 그라데이션 제거 → 순백 */
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target]{background-color:#FFFFFF!important;background-image:none!important}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target]:active{background-color:#F7F8FA!important}
+
+/* 유통 6행 — 홈과 같은 파스텔 아이콘 팔레트 */
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="prices45"]{--hp656-ico-bg:#E3EEFB;--hp656-ico-fg:#2F63AD}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="distribution"]{--hp656-ico-bg:#DFF1F1;--hp656-ico-fg:#1D6770}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market41"]{--hp656-ico-bg:#E3EEFB;--hp656-ico-fg:#2F63AD}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="market"]{--hp656-ico-bg:#DFF1F1;--hp656-ico-fg:#1D6770}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp563distNews"]{--hp656-ico-bg:#ECEEF3;--hp656-ico-fg:#42536B}
+html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target="hp567forecast"]{--hp656-ico-bg:#ECE9F8;--hp656-ico-fg:#5B4BA1}
+/* 농가 5행 — 앰버·브라운·그린 파스텔 */
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="ship"]{--hp656-ico-bg:#F7EAD8;--hp656-ico-fg:#8B4D18}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="breed"]{--hp656-ico-bg:#F3E7DA;--hp656-ico-fg:#6B452B}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="care"]{--hp656-ico-bg:#F9EFE0;--hp656-ico-fg:#86511A}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="report"]{--hp656-ico-bg:#DCEEE5;--hp656-ico-fg:#165B3A}
+html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="consult"]{--hp656-ico-bg:#DCF0EA;--hp656-ico-fg:#1F6455}
+
+/* 농가 더보기 (설정 · 참고 자료) — 순백 둥근 아코디언 카드 */
+html body[data-hp-page="농가"] #hpFarmMore{
+  display:block!important;width:auto!important;height:auto!important;min-height:0!important;
+  margin:8px 9px 0!important;padding:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:18px!important;box-shadow:none!important;
+  background:#FFFFFF!important;overflow:hidden!important}
+html body[data-hp-page="농가"] #hpFarmMore[open]{overflow:visible!important}
+html body[data-hp-page="농가"] #hpFarmMore > summary{
+  display:flex!important;align-items:center!important;gap:6px!important;
+  height:48px!important;min-height:48px!important;margin:0!important;padding:0 14px 0 16px!important;box-sizing:border-box!important;
+  font-size:13.5px!important;font-weight:750!important;letter-spacing:-.02em!important;color:#4E5968!important;
+  background:#FFFFFF!important;list-style:none!important;cursor:pointer}
+html body[data-hp-page="농가"] #hpFarmMore > summary::-webkit-details-marker{display:none!important}
+html body[data-hp-page="농가"] #hpFarmMore > summary::before{content:"▸";font-size:12px;color:#8B95A1;flex:none}
+html body[data-hp-page="농가"] #hpFarmMore[open] > summary::before{content:"▾"}
+html body[data-hp-page="농가"] #hpFarmMore > summary:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+html body[data-hp-page="농가"] .hpFarmMoreBody{padding:2px 16px 14px!important;border-top:0!important;background:#FFFFFF!important}
+
+/* 5) AI 컨설팅 허브 — 제목 줄 + 6행 순백 둥근 카드(5+1 이어 붙인 한 장) */
+html body[data-hp-page="AI 컨설팅"] footer{display:none!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub:not([hidden]){
+  display:flex!important;flex-direction:column!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;overflow:visible!important;box-sizing:border-box!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568hubhead{
+  flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  height:48px!important;min-height:48px!important;margin:0 9px!important;padding:4px 0 6px!important;box-sizing:border-box!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568hubhead h2{
+  margin:0!important;font-size:22px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#191F28!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568back{
+  flex:none!important;height:36px!important;min-height:36px!important;padding:0 12px!important;margin:0!important;
+  border:0!important;border-radius:10px!important;background:#FFFFFF!important;color:#4E5968!important;box-shadow:none!important;
+  font-size:13px!important;font-weight:700!important;line-height:1!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568back:active{background:#E5E8EB!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568hubgrid{
+  flex:0 0 auto!important;min-height:0!important;width:auto!important;height:auto!important;
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  margin:8px 9px 0!important;padding:5px 4px 0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:18px 18px 0 0!important;background:#FFFFFF!important;box-shadow:none!important;overflow:visible!important}
+
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption,
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn{
+  position:relative!important;
+  display:grid!important;grid-template-columns:38px minmax(0,1fr) auto!important;grid-template-rows:1fr!important;
+  align-items:center!important;align-content:center!important;column-gap:11px!important;row-gap:0!important;
+  height:58px!important;min-height:58px!important;max-height:none!important;box-sizing:border-box!important;
+  border:0!important;box-shadow:none!important;
+  background-color:#FFFFFF!important;background-image:none!important;
+  text-align:left!important;white-space:normal!important;line-height:1.2!important;color:#191F28!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption{width:100%!important;margin:0!important;padding:5px 8px 5px 9px!important;border-radius:14px!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn{flex:0 0 auto!important;width:auto!important;margin:0 9px!important;padding:5px 12px 5px 13px!important;border-radius:0 0 18px 18px!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption:active,
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn:active{background-color:#F7F8FA!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption:focus-visible,
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption .hp633ico,
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotIco{
+  grid-column:1!important;grid-row:1!important;align-self:center!important;
+  width:38px!important;height:38px!important;padding:9px!important;margin:0!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;flex:none!important;
+  border:0!important;border-radius:12px!important;
+  background-color:var(--hp656-ico-bg,#E3EEFB)!important;background-image:none!important;
+  color:var(--hp656-ico-fg,#2F63AD)!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption .hp633ico svg,
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotIco svg{width:20px!important;height:20px!important;display:block!important}
+
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption .hp633txt{
+  grid-column:2!important;grid-row:1!important;align-self:center!important;
+  display:flex!important;flex-direction:column!important;gap:1px!important;min-width:0!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568hubtitle{
+  display:block!important;margin:0!important;font-size:16px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.03em!important;
+  color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption small{
+  display:block!important;margin:0!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em!important;
+  color:#8B95A1!important;opacity:1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp633go,
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotGo{display:none!important}
+
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotTxt{
+  grid-column:2!important;grid-row:1!important;align-self:center!important;
+  display:flex!important;flex-direction:column!important;gap:1px!important;min-width:0!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotTop{gap:0!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBadge{display:none!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotTitle{
+  display:block!important;margin:0!important;font-size:16px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.03em!important;
+  color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotSub{
+  display:block!important;margin:0!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em!important;
+  color:#8B95A1!important;opacity:1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption::after,
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn::after{
+  content:"보기";grid-column:3!important;grid-row:1!important;align-self:center!important;justify-self:end!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:30px!important;min-width:44px!important;padding:0 10px!important;margin:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:9px!important;background:#F2F4F6!important;color:#191F28!important;
+  font-size:12px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;opacity:1!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn::after{content:"잠금";color:#4E5968}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption:active::after,
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn:active::after{background:#E5E8EB!important}
+
+/* AI 6행 파스텔 아이콘 팔레트 */
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp633trade{--hp656-ico-bg:#E3EEFB;--hp656-ico-fg:#2F63AD}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp633farm{--hp656-ico-bg:#F7EAD8;--hp656-ico-fg:#8B4D18}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp577smartAI{--hp656-ico-bg:#DCEEE5;--hp656-ico-fg:#165B3A}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp587consumer{--hp656-ico-bg:#FBE8E2;--hp656-ico-fg:#B4432C}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637outlook{--hp656-ico-bg:#ECE9F8;--hp656-ico-fg:#5B4BA1}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn{--hp656-ico-bg:#ECEEF3;--hp656-ico-fg:#42536B}
+
+/* 6) 아래 남는 공간 활용 — 토스 카드 공통 */
+.hp656card{
+  box-sizing:border-box!important;margin:8px 9px 0!important;padding:13px 14px 13px!important;
+  background:#FFFFFF!important;border:0!important;border-radius:18px!important;box-shadow:none!important;color:#191F28!important}
+html body:not([data-hp-page="유통"]) #hp656DistCard,
+html body:not([data-hp-page="농가"]) #hp656FarmCard,
+html body:not([data-hp-page="AI 컨설팅"]) #hp656AiCard{display:none!important}
+#hp656DistCard *,#hp656FarmCard *,#hp656AiCard *{box-sizing:border-box}
+#hp656DistCard button,#hp656FarmCard button,#hp656AiCard button{font-family:inherit!important;letter-spacing:-.02em!important}
+.hp656head{display:flex!important;align-items:center!important;gap:10px!important;margin:0!important}
+.hp656hicon{flex:none!important;width:38px!important;height:38px!important;border-radius:12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.hp656hicon svg{width:20px!important;height:20px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.95!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.hp656hiconBlue{background:#E3EEFB!important;color:#2F63AD!important}
+.hp656hiconAmber{background:#F7EAD8!important;color:#8B4D18!important}
+.hp656hiconGreen{background:#DCEEE5!important;color:#165B3A!important}
+.hp656headTxt{flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important}
+.hp656title{display:block!important;font-size:16px!important;font-weight:750!important;line-height:1.25!important;letter-spacing:-.03em!important;color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.hp656sub{display:block!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+/* 유통 — 오늘의 핵심 시세 요약 */
+#hp656DistCard .hp656big{display:flex!important;flex-direction:column!important;gap:1px!important;margin:10px 0 0!important;padding:0!important}
+.hp656bigCap{display:block!important;font-size:12px!important;font-weight:650!important;line-height:1.3!important;letter-spacing:-.01em!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.hp656bigRow{display:flex!important;align-items:baseline!important;gap:3px!important;min-width:0!important;white-space:nowrap!important}
+.hp656bigVal{font-size:28px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.035em!important;color:#191F28!important;font-variant-numeric:tabular-nums!important}
+.hp656bigUnit{font-size:13px!important;font-weight:700!important;color:#6B7684!important}
+.hp656bigDelta{margin-left:4px!important;font-size:12px!important;font-weight:750!important;line-height:1.2!important;color:#6B7684!important;font-variant-numeric:tabular-nums!important}
+.hp656bigDelta.up{color:#C8463A!important}
+.hp656bigDelta.down{color:#2F63AD!important}
+.hp656bigMeta{display:block!important;font-size:11.5px!important;font-weight:600!important;line-height:1.3!important;color:#8B95A1!important;margin-top:1px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+.hp656forecast,.hp656tip{
+  display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;
+  margin:10px 0 0!important;padding:9px 10px 9px 12px!important;
+  border:0!important;border-radius:12px!important;background:#F2F4F6!important;box-shadow:none!important;
+  text-align:left!important;font:inherit!important;color:#191F28!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hp656forecast:active,.hp656tip:active{background:#E5E8EB!important}
+.hp656forecast:focus-visible,.hp656tip:focus-visible{outline:2px solid #165B3A!important;outline-offset:2px}
+.hp656forecast[hidden]{display:none!important}
+.hp656fcTxt,.hp656tipTxt{flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important}
+.hp656fcLabel,.hp656tipLabel{display:block!important;font-size:11px!important;font-weight:650!important;line-height:1.3!important;color:#6B7684!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.hp656fcVal{display:block!important;font-size:14px!important;font-weight:750!important;line-height:1.3!important;letter-spacing:-.02em!important;color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.hp656tipText{display:block!important;font-size:14px!important;font-weight:750!important;line-height:1.35!important;letter-spacing:-.02em!important;color:#191F28!important;word-break:keep-all;overflow-wrap:anywhere}
+.hp656fcGo,.hp656tipGo{flex:none!important;font-size:20px!important;font-weight:400!important;line-height:1!important;color:#B0B8C1!important}
+
+.hp656btns{display:flex!important;gap:8px!important;margin:10px 0 0!important}
+.hp656btn{
+  flex:1 1 0!important;min-width:0!important;height:40px!important;padding:0 10px!important;margin:0!important;
+  border:0!important;border-radius:11px!important;background:#F2F4F6!important;color:#191F28!important;
+  font-size:13px!important;font-weight:750!important;line-height:1!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hp656btn:active{background:#E5E8EB!important}
+.hp656btn:focus-visible{outline:2px solid #165B3A!important;outline-offset:2px}
+.hp656btnPrimary{background:#E8F3EE!important;color:#165B3A!important}
+.hp656btnPrimary:active{background:#D9ECE2!important}
+
+/* AI 컨설팅 — AI 질문 원칙 */
+.hp656rules{list-style:none!important;margin:8px 0 0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:0!important}
+.hp656rules li{display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;column-gap:8px!important;align-items:start!important;padding:4px 0!important;margin:0!important}
+.hp656rules li::before{content:attr(data-n);grid-column:1!important;grid-row:1 / span 2!important;width:20px!important;height:20px!important;border-radius:7px!important;background:#E8F3EE!important;color:#165B3A!important;font-size:11px!important;font-weight:800!important;line-height:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:1px 0 0!important}
+.hp656rules b{grid-column:2!important;display:block!important;font-size:13.5px!important;font-weight:750!important;line-height:1.35!important;letter-spacing:-.02em!important;color:#191F28!important}
+.hp656rules span{grid-column:2!important;display:block!important;font-size:12px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:-.01em!important;color:#8B95A1!important;word-break:keep-all}
+
+/* 작은 폰(≤350px) */
+@media(max-width:350px){
+  html body[data-hp-page="유통"] #v5dash #v5menu > button,
+  html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm],
+  html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption,
+  html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn{column-gap:9px!important}
+  html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target] > span,
+  html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm] > strong,
+  html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568hubtitle,
+  html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotTitle{font-size:15px!important}
+  html body[data-hp-page="유통"] #v5dash #v5menu > button[data-target] > small.hp547desc,
+  html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm] > small,
+  html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption small,
+  html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotSub{font-size:11.5px!important}
+  .hp656bigVal{font-size:26px!important}
+}
+
+/* 짧은 화면(≤720px 높이)에서는 스크롤 시 하단 내비에 가리지 않도록 아래 여백 확보 */
+@media(max-height:720px){
+  html body:is([data-hp-page="유통"],[data-hp-page="농가"],[data-hp-page="AI 컨설팅"]) main{padding-bottom:90px!important}
+}
+</style>
+<script id="hp656tossScreensJs">
+(()=>{'use strict';
+try{
+  const E=id=>document.getElementById(id);
+  const body=document.body;
+  const put=(el,txt)=>{if(el&&el.textContent!==txt)el.textContent=txt};
+  const page=()=>body.dataset.hpPage||'';
+  const dash=E('v5dash'), hub=E('hp568consultHub');
+  const openTarget=t=>{const b=document.querySelector('#v5menu > button[data-target="'+t+'"]');if(b){b.click();return true}return false};
+
+  /* ── 1) 유통: 아래 남는 공간 — 오늘의 핵심 시세 요약 토스 카드 (실데이터 미러링) ── */
+  let distCard=null,dVal=null,dUnit=null,dDelta=null,dCap=null,dMeta=null,dFc=null,dFcLabel=null,dFcVal=null;
+  if(dash){
+    distCard=document.createElement('section');
+    distCard.id='hp656DistCard';distCard.className='hp656card';
+    distCard.setAttribute('aria-label','오늘의 핵심 시세 요약');
+    distCard.innerHTML=
+      '<div class="hp656head"><span class="hp656hicon hp656hiconBlue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5 M4 19h16 M7.5 14.5l4-5 3 2.5 4.5-6"/></svg></span>'+
+      '<span class="hp656headTxt"><strong class="hp656title">오늘의 핵심 시세 요약</strong><span class="hp656sub" id="hp656DistCap"></span></span></div>'+
+      '<div class="hp656big"><span class="hp656bigRow"><strong class="hp656bigVal" id="hp656DistVal"></strong><small class="hp656bigUnit" id="hp656DistUnit"></small><span class="hp656bigDelta" id="hp656DistDelta"></span></span>'+
+      '<span class="hp656bigMeta" id="hp656DistMeta"></span></div>'+
+      '<button type="button" class="hp656forecast" id="hp656DistForecast"><span class="hp656fcTxt"><span class="hp656fcLabel" id="hp656FcLabel"></span><span class="hp656fcVal" id="hp656FcVal"></span></span><span class="hp656fcGo" aria-hidden="true">›</span></button>'+
+      '<div class="hp656btns"><button type="button" class="hp656btn hp656btnPrimary" id="hp656DistPrice">가격동향 보기</button><button type="button" class="hp656btn" id="hp656DistAnnual">연간통계 보기</button></div>';
+    dash.appendChild(distCard);
+    dVal=E('hp656DistVal');dUnit=E('hp656DistUnit');dDelta=E('hp656DistDelta');dCap=E('hp656DistCap');dMeta=E('hp656DistMeta');dFc=E('hp656DistForecast');dFcLabel=E('hp656FcLabel');dFcVal=E('hp656FcVal');
+    const sumVal=E('hp648SumVal'),sumUnit=E('hp648SumUnit'),sumDelta=E('hp648SumDelta'),sumCap=E('hp648SumCap'),sumMeta=E('hp648SumMeta');
+    const srcPrice=E('v538price'),srcMeta=E('v52meta'),srcLabel=E('v53homeLabel'),srcBeneath=E('hp5810GraphBeneath'),legend=E('hp579CompareLegend');
+    function syncDist(){
+      let val=(sumVal&&sumVal.textContent||'').trim();
+      let unit=(sumUnit&&sumUnit.textContent||'').trim()||'원/kg';
+      let delta=(sumDelta&&sumDelta.textContent||'').trim();
+      let cap=(sumCap&&sumCap.textContent||'').trim();
+      let meta=(sumMeta&&sumMeta.textContent||'').trim();
+      if(!val&&srcPrice){const f=srcPrice.firstChild;val=f&&f.nodeType===3?f.textContent.trim():(srcPrice.textContent||'').trim().split(/\s+/)[0]||'';const s=srcPrice.querySelector('small');if(s&&s.textContent.trim())unit=s.textContent.trim()}
+      if(!cap&&srcLabel)cap=(srcLabel.textContent||'').replace(/\s*·\s*/g,' · ').trim();
+      if(!meta&&srcBeneath)meta=(srcBeneath.textContent||'').trim();
+      put(dVal,val||'—');put(dUnit,val?unit:'');put(dDelta,delta||'');put(dCap,cap||'한우 거세 · 전국 평균 · 월별');put(dMeta,meta||'');
+      const up=/\+/.test(delta),down=/-|▼/.test(delta);
+      if(dDelta&&dDelta.classList){dDelta.classList.toggle('up',!!up);dDelta.classList.toggle('down',!up&&!!down)}
+      /* 한육우 관측 실데이터(#market .hp564summary)에서 거세 경락 전망 1건을 읽어 표시 */
+      const items=[...document.querySelectorAll('#market .hp564summary > div')].map(d=>{const s=[...d.querySelectorAll('small')];const st=d.querySelector('strong');return{cap:s[0]?s[0].textContent.trim():'',val:st?st.textContent.trim():'',note:s[1]?s[1].textContent.trim():''}}).filter(x=>x.cap&&x.val);
+      const h3=document.querySelector('#market h3');
+      const pick=items.find(x=>/거세.*경락/.test(x.cap))||items[0];
+      if(pick&&dFc){dFc.hidden=false;put(dFcLabel,h3?h3.textContent.trim():'한육우 관측');put(dFcVal,pick.cap+' '+pick.val);dFc.setAttribute('aria-label',(h3?h3.textContent.trim()+' · ':'')+pick.cap+' '+pick.val+' · 시황 보기')}
+      else if(dFc){dFc.hidden=true}
+    }
+    window.hp656SyncDist=syncDist;
+    if(distCard){
+      distCard.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+        if(t.closest('#hp656DistPrice')){e.stopPropagation();const b=E('v52open');if(b)b.click();return}
+        if(t.closest('#hp656DistAnnual')){e.stopPropagation();openTarget('market41');return}
+        if(t.closest('#hp656DistForecast')){e.stopPropagation();openTarget('market');return}
+      });
+    }
+    syncDist();
+    if(typeof MutationObserver!=='undefined'){
+      const mo=new MutationObserver(()=>{try{syncDist()}catch(e){}});
+      const opt={childList:true,subtree:true,characterData:true};
+      [sumVal,sumCap,sumDelta,sumMeta,srcPrice,srcMeta,srcBeneath].forEach(n=>n&&mo.observe(n,opt));
+    }
+    let stable=0,tries=0;
+    const poll=setInterval(()=>{try{syncDist()}catch(e){}stable=dVal&&dVal.textContent.trim()&&dVal.textContent.trim()!=='—'?stable+1:0;if(++tries>=60||stable>=4)clearInterval(poll)},500);
+  }
+
+  /* ── 2) 농가: 아래 남는 공간 — 농가 빠른 실행 · 오늘의 한 줄 팁 토스 카드 ── */
+  let farmCard=null,farmTip=null,tipLabel=null,tipText=null;
+  if(dash){
+    farmCard=document.createElement('section');
+    farmCard.id='hp656FarmCard';farmCard.className='hp656card';
+    farmCard.setAttribute('aria-label','농가 빠른 실행 · 오늘의 한 줄 팁');
+    farmCard.innerHTML=
+      '<div class="hp656head"><span class="hp656hicon hp656hiconAmber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v2.5 M12 18.5V21 M3 12h2.5 M18.5 12H21 M5.6 5.6l1.8 1.8 M16.6 16.6l1.8 1.8 M18.4 5.6l-1.8 1.8 M7.4 16.6l-1.8 1.8"/><circle cx="12" cy="12" r="3.7"/></svg></span>'+
+      '<span class="hp656headTxt"><strong class="hp656title">농가 빠른 실행 · 오늘의 한 줄 팁</strong><span class="hp656sub">계절 관리 안내와 바로가기</span></span></div>'+
+      '<button type="button" class="hp656tip" id="hp656FarmTip"><span class="hp656tipTxt"><span class="hp656tipLabel" id="hp656TipLabel">오늘의 한 줄 팁</span><span class="hp656tipText" id="hp656TipText"></span></span><span class="hp656tipGo" aria-hidden="true">›</span></button>'+
+      '<div class="hp656btns"><button type="button" class="hp656btn hp656btnPrimary" id="hp656FarmField">현장 판정 · 정답 비교</button><button type="button" class="hp656btn" id="hp656FarmConsult">농가 AI 컨설팅</button></div>';
+    dash.appendChild(farmCard);
+    farmTip=E('hp656FarmTip');tipLabel=E('hp656TipLabel');tipText=E('hp656TipText');
+    function seasonRow(){
+      const rows=[...document.querySelectorAll('#toprail article.hp635Row')];
+      return rows.find(r=>{const c=r.querySelector('.hp635Chip');return c&&((c.dataset&&c.dataset.area)==='계절'||c.textContent.trim()==='계절')})||rows.find(r=>r.dataset&&r.dataset.hp636Role==='season')||null;
+    }
+    function syncTip(){
+      const row=seasonRow();
+      let title='',meta='';
+      if(row){title=((row.querySelector('.hp635Title')||{}).textContent||'').trim();meta=((row.querySelector('.hp635MetaText')||{}).textContent||'').trim()}
+      if(!title&&typeof window.hp636SeasonInfo==='function'){try{const s=window.hp636SeasonInfo();if(s&&s.title)title=s.title;if(!meta&&s&&s.month)meta='계절 관리 안내 · '+s.month}catch(e){}}
+      put(tipLabel,meta||'계절 관리 안내 · 상시');
+      put(tipText,title||'오늘의 계절 관리 안내를 확인해 보세요.');
+      if(farmTip){farmTip.dataset.hasseason=title?'1':'0';farmTip.setAttribute('aria-label',(meta||'계절 관리 안내')+' · '+(title||'')+' · 보기')}
+    }
+    window.hp656SyncTip=syncTip;
+    farmCard.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+      if(t.closest('#hp656FarmTip')){e.stopPropagation();const row=seasonRow();if(row){try{row.click()}catch(err){}}else if(typeof window.hp636OpenSeason==='function'){try{window.hp636OpenSeason()}catch(err){}}return}
+      if(t.closest('#hp656FarmField')){e.stopPropagation();if(typeof window.hp654Open==='function'){try{window.hp654Open('home')}catch(err){}}return}
+      if(t.closest('#hp656FarmConsult')){e.stopPropagation();if(typeof window.hp645FarmConsult==='function'){try{window.hp645FarmConsult()}catch(err){}}return}
+    });
+    syncTip();
+    const rail=E('toprail');
+    if(rail&&typeof MutationObserver!=='undefined'){let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{syncTip()}catch(e){}},0)}).observe(rail,{childList:true,subtree:true})}
+    setInterval(()=>{try{if(page()==='농가'||!tipText.textContent.trim())syncTip()}catch(e){}},1500);
+  }
+
+  /* ── 3) AI 컨설팅: 아래 남는 공간 — AI 질문 원칙 안내 카드 ── */
+  if(hub){
+    const ai=document.createElement('section');
+    ai.id='hp656AiCard';ai.className='hp656card';ai.setAttribute('aria-label','AI 질문 원칙');
+    ai.innerHTML=
+      '<div class="hp656head"><span class="hp656hicon hp656hiconGreen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.6C7.9 19.3 5 15.4 5 11V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.5"/></svg></span>'+
+      '<span class="hp656headTxt"><strong class="hp656title">AI 질문 원칙</strong><span class="hp656sub">한플 AI 요청서에 자동으로 붙는 원칙</span></span></div>'+
+      '<ul class="hp656rules">'+
+      '<li data-n="1"><b>객관적 데이터 우선</b><span>칭찬·과장·단정 없이 중립적으로 답변</span></li>'+
+      '<li data-n="2"><b>장점·단점·리스크 균형</b><span>주의사항과 한계도 함께 안내</span></li>'+
+      '<li data-n="3"><b>사실과 추정 구분</b><span>불확실한 정보는 ‘확인 필요’로 표시</span></li>'+
+      '<li data-n="4"><b>최종 판단은 농가·사용자</b><span>현실적인 대안 2~3가지와 기준 제시</span></li>'+
+      '</ul>';
+    hub.appendChild(ai);
+  }
+
+  /* 탭 전환 시 데이터 재동기화 */
+  try{new MutationObserver(()=>{const p=page();if(p==='유통'){try{if(window.hp656SyncDist)window.hp656SyncDist()}catch(e){}}else if(p==='농가'){try{if(window.hp656SyncTip)window.hp656SyncTip()}catch(e){}}}).observe(body,{attributes:true,attributeFilter:['data-hp-page']})}catch(e){}
+  setTimeout(()=>{try{if(window.hp656SyncDist)window.hp656SyncDist();if(window.hp656SyncTip)window.hp656SyncTip()}catch(e){}},400);
+  setTimeout(()=>{try{if(window.hp656SyncDist)window.hp656SyncDist();if(window.hp656SyncTip)window.hp656SyncTip()}catch(e){}},1500);
+}catch(e){console.warn('hp656',e)}
+})();
+</script>
+
 </body></html>
