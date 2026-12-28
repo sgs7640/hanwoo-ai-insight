@@ -11527,7 +11527,8 @@ html body #hp5810Settings .hp666mrow .hp647sw{justify-self:end}
 
 /* 3) HP669 하단 내비 [홈·유통·AI·농가·소비] — 가운데 AI 원형 강조 + 헤더 교육 아이콘 */
 html body nav.bottom button.hp669ai{flex:1 1 0!important;min-width:0!important;width:auto!important;height:50px!important;min-height:50px!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;border:0!important;border-radius:15px!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:#165B3A!important;font-size:11px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html body nav.bottom button.hp669ai>span.hp669aiOrb{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;min-width:42px!important;border-radius:50%!important;background:#165B3A!important;color:#FFFFFF!important;font-size:15px!important;font-weight:900!important;letter-spacing:-.02em!important;line-height:1!important;box-shadow:0 3px 8px rgba(22,91,58,.24)!important;transition:background-color .16s ease,box-shadow .16s ease,transform .16s ease}
+html body nav.bottom button.hp669ai>svg{display:none!important}
+html body nav.bottom button.hp669ai>span.hp669aiOrb{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;border-radius:50%!important;background:#165B3A!important;color:#FFFFFF!important;font-size:15px!important;font-weight:900!important;letter-spacing:-.02em!important;line-height:1!important;box-shadow:0 3px 8px rgba(22,91,58,.24)!important;transition:background-color .16s ease,box-shadow .16s ease,transform .16s ease}
 html body nav.bottom button.hp669ai.active{background:transparent!important;color:#165B3A!important}
 html body nav.bottom button.hp669ai.active>span.hp669aiOrb{background:#0E4A30!important;box-shadow:0 0 0 3px #DCEEE5,0 3px 8px rgba(22,91,58,.24)!important;transform:translateY(-1px)}
 html body nav.bottom button.hp669ai:active>span.hp669aiOrb{transform:scale(.96)}
@@ -11568,7 +11569,7 @@ window.hp667TickerHook=function(raw){
    out=tt+'등급도 데이터로? 새 분석실 생겼다';
   }
   if(!out&&/(검사|확인검사|DNA|진위|한우로\s*확인|한우\s*확인)/i.test(clean)&&/(한우|쇠고기|소고기)/.test(clean)&&/(모두|전부|적합|진짜|확인|결과)/.test(clean)){
-   out=/검사|DNA|진위/i.test(clean)?(numText?'한우 '+numText+' 검사, 결과는?':'한우 진위 검사, 결과는?'):(numText?'쇠고기 '+numText+' 한우 확인':'쇠고기, 한우 맞을까?');
+   out=/검사|DNA|진위/i.test(clean)?(numText?'한우 '+numText+' 검사, 결과는?':'한우 진위 검사, 결과는?'):(numText?'쇠고기 '+numText+', 한우 맞을까?':'쇠고기, 한우 맞을까?');
   }
   if(!out&&/(경락|시세|가격)/.test(clean)){
    if(/(상승|하락|오름|내림|급등|급락|변화|움직|올랐|내렸)/.test(clean)) out='한우 시세 움직였다… 지금 확인할 점';
