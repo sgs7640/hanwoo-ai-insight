@@ -5707,13 +5707,15 @@ DASH.addEventListener('click',e=>{
 #hp654field .fg-sumMain span{font-size:15px;font-weight:800;color:#176147}
 #hp654field .fg-sumsmall{margin:4px 0 0;font-size:12px;line-height:1.45;color:#6B7684}
 #hp654field .fg-cmp{background:#fff;border-radius:18px;padding:5px 16px 12px;margin:0 0 10px}
-#hp654field .fg-crow{display:grid;grid-template-columns:1.2fr .82fr .82fr 1.06fr;gap:4px;align-items:center;padding:11px 0;font-size:13px;color:#191F28}
-#hp654field .fg-chead{padding:9px 0 3px;font-size:10.5px;font-weight:700;color:#8B95A1}
+#hp654field .fg-crow{display:grid;grid-template-columns:1.2fr .82fr .82fr 1.06fr;gap:4px;align-items:center;padding:9px 0;font-size:13px;color:#191F28}
+#hp654field .fg-chead{padding:8px 0 2px;font-size:10.5px;font-weight:700;color:#8B95A1}
 #hp654field .fg-cname{font-weight:800;color:#333D4B}
 #hp654field .fg-r{text-align:right}
 #hp654field .fg-ok{color:#0B8A5B;font-weight:800}
 #hp654field .fg-no{color:#E8590C;font-weight:800}
-#hp654field .fg-foot-note{margin:0 4px 10px;font-size:11px;line-height:1.45;color:#8B95A1}
+#hp654field .fg-foot-note{margin:0 4px 8px;font-size:11px;line-height:1.45;color:#8B95A1}
+#hp654field .fg-sum{padding:14px 16px}
+#hp654field .fg-sumstats .fg-metrics{margin-top:2px}
 #hp654field .fg-csvbox textarea{width:100%;border:0;border-radius:12px;background:#F2F4F6;padding:10px;font-size:11.5px;font-family:inherit;color:#333D4B;resize:vertical}
 #hp654field .fg-toast{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);max-width:calc(100% - 32px);background:#191F28;color:#fff;font-size:12.5px;font-weight:700;line-height:1.35;padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:9;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hp654field .fg-toast.on{opacity:1;transform:translate(-50%,0)}
@@ -5870,6 +5872,9 @@ function renderResult(){
  for(const x of rows){let res;if(x.it.type==='choice'){res=x.match?'<span class="fg-ok">일치</span>':'<span class="fg-no">불일치</span>'}else{res=x.match?'<span class="fg-ok">✅ 일치</span>':'<span class="fg-no">'+esc(x.diffTxt)+'</span>'}
   h+='<div class="fg-crow" data-crow="'+x.it.k+'"><span class="fg-cname">'+labelOf(x.it)+'</span><span>'+esc(fmtVal(x.it,x.mine))+'</span><span>'+esc(fmtVal(x.it,x.ans))+'</span><span class="fg-r">'+res+'</span></div>'}
  h+='</section><p class="fg-foot-note">오차 = 정답 − 내 판정 (＋면 정답이 더 큼) · 결함 판정은 일치·불일치로 표시</p>';
+ const all=allResults();const tot=summarize(all);const allRecN=new Set(all.map(x=>x.rec.id)).size;
+ const totRate=tot.n?numStr(tot.rate)+'<small>%</small>':'—';const totAvg=tot.avg==null?'—':numStr(tot.avg);
+ h+='<section class="fg-card fg-stats fg-sumstats"><p class="fg-sec fg-sec-row"><span>누적 통계</span><span class="fg-count">'+(tot.n?('비교 '+allRecN+'기록'):'비교 전')+'</span></p><div class="fg-metrics"><div class="fg-metric"><b>'+tot.n+'</b><span>총 비교 건수</span></div><div class="fg-metric"><b>'+totRate+'</b><span>일치율</span></div><div class="fg-metric"><b>'+totAvg+'</b><span>평균 오차 (절대값)</span></div></div></section>';
  if(confirmDetail)h+='<div class="fg-card fg-confirmcard"><span>이 기록을 삭제할까요?</span><div class="fg-confirmbtns"><button type="button" class="fg-cbtn" data-act="cancel">취소</button><button type="button" class="fg-cbtn fg-cbtn-del" data-act="delok" data-id="'+r.id+'">삭제</button></div></div>';
  body.innerHTML=h;body.scrollTop=0;
  foot.innerHTML=confirmDetail?'':'<div class="fg-two"><button type="button" class="fg-secondary" data-act="backhome">목록으로</button><button type="button" class="fg-ghost2" data-act="delask">기록 삭제</button></div>';
@@ -6001,7 +6006,7 @@ window.hp654Open=function(scope){
 .hp610soft *{color:#165B3A!important}
 </style>
 <script id="hp610softGreenScript">(()=>{'use strict';
- const EXCL='.sh-brand,.sh-brand *,.hp542mark,.hp600thumb,.hp600play,.hp600soonThumb,.hp590badge,.hp610soft,.hp614edu,#hp642HanInstall,#hp5810Settings,#hp5810Settings *';
+ const EXCL='.sh-brand,.sh-brand *,.hp542mark,.hp600thumb,.hp600play,.hp600soonThumb,.hp590badge,.hp610soft,.hp614edu,#hp642HanInstall,#hp5810Settings,#hp5810Settings *,#hp654field,#hp654field *,#hp654OpenAll,#hp654OpenAll *';
  const CAND='button,a,[role="button"],[role="tab"],[aria-pressed],[aria-selected],[aria-current],.active,.chosen,.hp572ranknum';
  const parse=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!m)return null;const p=m[1].split(',').map(Number);return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}};
  const lum=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)};
