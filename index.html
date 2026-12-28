@@ -10246,7 +10246,9 @@ try{
       const s=srcPrice.querySelector('small');if(s&&s.textContent.trim())unit=s.textContent.trim();
     }
     put(sumVal,num);put(sumUnit,unit);
-    put(sumCap,srcLabel?srcLabel.textContent.trim().replace('전체 평균','평균'):'');
+    const capRaw=srcLabel?srcLabel.textContent.trim():'';
+    const capParts=capRaw.split('·').map(s=>s.trim()).filter(Boolean);
+    put(sumCap,capParts.length===5?capParts[0]+' '+capParts[1]+' · '+capParts[2]+' '+capParts[3].replace('전체 ','')+' · '+capParts[4]:capRaw);
     put(sumMeta,srcBeneath?srcBeneath.textContent.trim():'');
     const mt=srcMeta?srcMeta.textContent:'';
     const mm=mt.match(/전월\s*대비\s*(-?\d+(?:\.\d+)?)\s*%/),ym=mt.match(/전년\s*동월\s*대비\s*(-?\d+(?:\.\d+)?)\s*%/);
