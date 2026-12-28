@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko" class="hp-boot"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=10, user-scalable=yes, viewport-fit=cover" name="viewport"/><meta content="#063d25" name="theme-color"/><style id="hp653boot">
 /* ==== HP653: 첫 로딩 FOUC 제거 — 첫 프레임부터 #F2F4F6 + 한우플러스 스플래시, 이전 홈(상단 4탭·옛 카드) 사전 숨김 ==== */
-html{background:#F2F4F6}
 #v5tabs,#hp589sectorNav{display:none!important}
 html.hp-boot{overflow:hidden!important;background:#F2F4F6!important}
 html.hp-boot body{background:#F2F4F6!important}
@@ -563,7 +562,7 @@ new MutationObserver(()=>{if(section.hidden){for(let id of ['dateDialog','gradeD
 <div class="links hp615officialLinks"><a href="https://www.ekape.or.kr/">축산물 등급판정 공식 정보 →</a><a href="https://www.nias.go.kr/">한우 사양관리 연구자료 →</a></div><details class="hp571official"><summary>공식 기관 자료실</summary><div class="hp542tabs"><a href="https://www.nias.go.kr/" target="_blank" rel="noopener">국립축산과학원</a><a href="https://www.ekape.or.kr/" target="_blank" rel="noopener">축산물품질평가원</a><a href="https://www.nongsaro.go.kr/" target="_blank" rel="noopener">농사로</a><a href="https://www.law.go.kr/" target="_blank" rel="noopener">법령정보</a></div></details>
 <dialog id="hp571AI"><div class="hp571dialoghead"><h3>AI 자료 상담</h3><button id="hp571Close" type="button">닫기</button></div><p id="hp571AITitle"></p><label for="hp571Prompt">AI 요청서</label><div class="hp515RequestBrand"><span><b>한우</b>플러스</span><small lang="en">AI HANWOO PLUS</small></div><textarea id="hp571Prompt" rows="5" readonly></textarea><button id="hp571Copy" class="hp571primary" type="button">요청서 복사</button><div class="hp571providers"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></div><p id="hp571AIStatus" aria-live="polite" class="hp571note">복사한 요청서를 선택한 AI에 붙여넣으세요.</p></dialog>
 </section>
-<section id="education"><h2 class="hp615title">교육</h2><button class="hp615expert" id="hp615Expert" type="button" onclick="document.getElementById('hp588expertEdu').showModal()"><span class="hp615expertIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6q6 5 12 0v-6"/><path d="M22 8v8"/></svg></span><span class="hp615expertBody"><strong>축산전문가 교육</strong><small>5단계 AI 코스 · 품질평가 가상체험</small></span><span class="hp615expertGo" aria-hidden="true">›</span></button><div id="hp600EduHost"></div><div class="links hp615memberRow"></div></section><dialog id="hp588expertEdu" aria-labelledby="hp588expertTitle"><div class="hp588head"><div><h2 id="hp588expertTitle">축산전문가 교육</h2><p class="hp588sub">축산전문가 AI 코스 · 품질평가 가상체험</p></div><button type="button" class="hp588close" onclick="this.closest('dialog').close()">닫기</button></div><nav class="hp588submenu" role="tablist" aria-label="전문가 교육 서브메뉴"><button type="button" role="tab" id="hp588tabCourse" aria-controls="hp588courseView" aria-selected="true" data-hp588view="course">축산전문가 AI 코스 (5단계)</button><button type="button" role="tab" id="hp588tabQuality" aria-controls="hp588qualityView" aria-selected="false" data-hp588view="quality">품질평가 가상체험</button></nav><div id="hp588courseView" role="tabpanel" aria-labelledby="hp588tabCourse"><div class="hp588progress"><span id="hp588ProgressText">학습 완료 0 / 5단계</span><div class="hp588bar"><div id="hp588Bar"></div></div></div><div id="hp588stageTabs" class="hp588stages" role="tablist" aria-label="축산전문가 교육 단계 선택"></div><section id="hp588stagePanel" role="tabpanel" aria-live="polite"></section><div id="hp588aiPanel" class="hp569request" hidden><div class="hp569requesthead"><label for="hp588aiPrompt">AI 질문 요청서</label><button type="button" id="hp588aiCopy">요청서 복사</button></div><div class="hp515RequestBrand"><span><b>한우</b>플러스</span><small lang="en">AI HANWOO PLUS</small></div><textarea id="hp588aiPrompt" rows="5" readonly aria-label="축산전문가 교육 AI 질문 요청서"></textarea><div class="hp569providers" aria-label="AI 서비스 열기"><a class="h558link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">GPT ↗</a><a class="h558link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">제미나이 ↗</a><a class="h558link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">클로드 ↗</a></div><p id="hp588aiStatus" class="hp569status" role="status" aria-live="polite"></p></div></div><div id="hp588qualityView" role="tabpanel" aria-labelledby="hp588tabQuality" hidden><h3>품질평가 가상체험</h3><p>개발용 실습 · 로그인 없이 이용</p><div class="hp588qgrid"><button type="button" onclick="hp552Open('등지방두께')">등지방두께</button><button type="button" onclick="hp552Open('배최장근단면적')">등심단면적</button><button type="button" onclick="hp552Open('근내지방도')">근내지방도</button><button type="button" onclick="hp552Open('육색')">육색</button><button type="button" onclick="hp552Open('지방색')">지방색</button><button type="button" onclick="hp552Open('성숙도')">성숙도</button><button type="button" onclick="hp552Open('결함')">결함 판정</button><button type="button" onclick="hp552Open('근내지방도',true)">문제은행 등록</button></div><p>반복 횟수와 출제 범위는 실습 화면에서 설정합니다. 종합평가 및 개인 이력 저장은 추후 지원합니다.</p></div></dialog><script id="hp588expertScript">(()=>{'use strict';const dlg=document.getElementById('hp588expertEdu');if(!dlg)return;const STORE='hp588-expert-edu-done-v1';const stages=[{no:1,title:'한우 개량·KPN 해석 기초',points:['유전능력(EBV)·정확도·근교계수를 KPN 평가표에서 읽는 기준을 정리합니다.','후대검정·도축성적(도체중, 등심단면적, 근내지방도)이 유전능력 추정에 어떻게 연결되는지 봅니다.','내 농가 우량암소의 개량 목표와 정액 후보를 균형 있게 비교합니다.'],question:'우리 농가 KPN 자료에서 도체중·근내지방도 유전능력 상위 암소 5두를 고르고, 정액 후보 3종과의 예상 개량 효과·근교계수 위험을 함께 비교해 주세요.'},{no:2,title:'사양관리·번식·비육 핵심 점검',points:['출하월령·도체중·육질·육량 지표를 실제 출하 성적과 연결해 읽습니다.','번식 간격·생시체중·이력 기록이 비육 성적에 미치는 영향을 점검합니다.','월령별 기대 성장과 우리 농가 실제 성적의 차이를 기록합니다.'],question:'최근 출하 개체의 출하월령·도체중·등심단면적·근내지방도를 같은 시기 전국 평균과 비교해, 우리 농가 사양·번식에서 먼저 점검할 항목 3가지를 알려 주세요.'},{no:3,title:'도축·등급판정 데이터로 농가 약점 찾기',points:['등급판정 결과(육질·육량등급, 근내지방도, 등심단면적, 등지방두께)를 해석합니다.','같은 기간·같은 성별·거세 기준으로 전국·시장 평균과 비교합니다.','소수 개체의 우연과 반복되는 약점을 표본 수로 구분합니다.'],question:'최근 6개월 우리 농가 거세우 등급판정 자료를 같은 기간 전국 평균과 비교해 등급 분포·도체중·근내지방도에서 반복되는 약점 3가지를 찾아 주세요.'},{no:4,title:'유통·경매 시황 읽기와 출하 전략',points:['도매시장 경락가격·등급별 가격 차이·계절 변동을 읽는 법을 정리합니다.','출하 체중·등급에 따른 원/kg 가격과 두당 수익 구조를 계산합니다.','시세는 단정하지 않고 시나리오별로 비교합니다.'],question:'다음 2개월 안에 출하할 개체를 등급·도체중별로 나눠, 지금 출하와 한 달 뒤 출하의 예상 수익을 시나리오 3가지로 비교해 주세요. 확인이 필요한 가격과 출처도 함께 적어 주세요.'},{no:5,title:'AI 활용 농가 컨설팅 리포트 실습',points:['확인된 수치와 출처를 구분해 AI 요청서에 담습니다.','AI 답변을 사실·추정·제안으로 나눠 검증하고 내 농가 자료로 다시 확인합니다.','강점·약점·실행 우선순위를 담은 1페이지 진단 리포트로 정리합니다.'],question:'앞 단계에서 정리한 우리 농가 개량·사양·등급·시세 자료를 바탕으로 강점 3, 약점 3, 실행 우선순위 3을 담은 1페이지 농가 컨설팅 리포트 초안을 작성해 주세요.'}];const el=id=>document.getElementById(id);const tabsEl=el('hp588stageTabs'),panel=el('hp588stagePanel'),aiPanel=el('hp588aiPanel'),promptEl=el('hp588aiPrompt'),aiStatus=el('hp588aiStatus'),progText=el('hp588ProgressText'),bar=el('hp588Bar');let done=new Set();try{const a=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(a))done=new Set(a.map(Number).filter(n=>n>=1&&n<=stages.length))}catch{}let cur=1;function buildPrompt(s){const raw=['한우플러스 축산전문가 교육 · '+s.no+'단계 '+s.title,'아래 교육 단계의 내용을 한우 농가가 바로 이해하고 실행할 수 있도록 도와 주세요.','','[핵심 학습 포인트]',...s.points.map(x=>'- '+x),'','[실전 체크 질문]',s.question,'','[답변 형식]','1. 핵심 개념을 쉬운 말로 3~5줄 정리','2. 우리 농가 자료에서 확인할 지표와 계산 예시','3. 흔히 하는 실수와 주의사항','4. 다음 단계로 가기 전 점검 질문 2개'].join('\n');return typeof hp515BrandRequest==='function'?hp515BrandRequest(raw):raw}function save(){try{localStorage.setItem(STORE,JSON.stringify([...done].sort()))}catch{}}async function copyPrompt(){try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error();await navigator.clipboard.writeText(promptEl.value);aiStatus.textContent='질문 요청서를 복사했습니다. 선택한 AI에 붙여넣으세요.'}catch(e){promptEl.focus();promptEl.select();try{if(document.execCommand('copy')){aiStatus.textContent='질문 요청서를 복사했습니다. 선택한 AI에 붙여넣으세요.';return}}catch(_){}aiStatus.textContent='자동 복사가 제한됩니다. 아래 요청서를 직접 복사하세요.'}}function render(){tabsEl.replaceChildren();for(const s of stages){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.stage=String(s.no);b.setAttribute('aria-selected',String(s.no===cur));b.setAttribute('aria-label',s.no+'단계 '+s.title+(done.has(s.no)?' (학습 완료)':''));b.textContent=s.no+'단계';if(done.has(s.no)){const t=document.createElement('span');t.className='hp588tick';t.setAttribute('aria-hidden','true');t.textContent='✓';b.append(t)}b.onclick=()=>{cur=s.no;render()};tabsEl.append(b)}const s=stages.find(x=>x.no===cur);panel.replaceChildren();const h=document.createElement('h3');const badge=document.createElement('b');badge.textContent=s.no+'단계';h.append(badge,document.createTextNode(s.title));panel.append(h);const lp=document.createElement('p');lp.className='hp588label';lp.textContent='핵심 학습 포인트';panel.append(lp);const ul=document.createElement('ul');ul.className='hp588points';for(const pt of s.points){const li=document.createElement('li');li.textContent=pt;ul.append(li)}panel.append(ul);const lq=document.createElement('p');lq.className='hp588label';lq.textContent='실전 체크 질문';panel.append(lq);const q=document.createElement('p');q.className='hp588question';q.textContent=s.question;panel.append(q);const acts=document.createElement('div');acts.className='hp588acts';const dbtn=document.createElement('button');dbtn.type='button';dbtn.id='hp588done';const isDone=done.has(s.no);dbtn.setAttribute('aria-pressed',String(isDone));dbtn.textContent=isDone?'✓ 학습 완료':'학습 완료로 표시';const abtn=document.createElement('button');abtn.type='button';abtn.id='hp588ask';abtn.textContent='AI에게 질문하기';acts.append(dbtn,abtn);panel.append(acts);const st=document.createElement('p');st.id='hp588stageStatus';st.className='hp588note';st.setAttribute('role','status');st.setAttribute('aria-live','polite');panel.append(st);aiPanel.hidden=true;promptEl.value='';aiStatus.textContent='';dbtn.onclick=()=>{if(done.has(s.no)){done.delete(s.no);st.textContent=s.no+'단계 학습 완료를 해제했습니다. (이 기기에 저장)'}else{done.add(s.no);st.textContent=s.no+'단계를 학습 완료로 표시했습니다. (이 기기에 저장)'}save();render();const ns=document.getElementById('hp588stageStatus');if(ns)ns.textContent=st.textContent};abtn.onclick=()=>{aiStatus.textContent='';promptEl.value=buildPrompt(s);aiPanel.hidden=false;copyPrompt();promptEl.scrollIntoView({block:'nearest'})};const n=done.size;progText.textContent='학습 완료 '+n+' / '+stages.length+'단계';bar.style.width=(n/stages.length*100)+'%'}el('hp588aiCopy').onclick=copyPrompt;dlg.addEventListener('close',()=>{aiPanel.hidden=true});render()})();</script><section id="news"><h2 id="heading">오늘의 한우정보 뉴스</h2><p id="status" role="status"></p><div id="articles"></div><p><button onclick="v5Select('검색')" type="button">지난 뉴스 검색</button></p><input aria-label="기존 기사 검색" hidden="" id="search"/></section><section id="calculator" class="hpSL"><h2>한우 출하수익 기록장</h2>
+<section id="education"><h2 class="hp615title">교육</h2><button class="hp615expert" id="hp615Expert" type="button" onclick="document.getElementById('hp588expertEdu').showModal()"><span class="hp615expertIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6q6 5 12 0v-6"/><path d="M22 8v8"/></svg></span><span class="hp615expertBody"><strong>축산전문가 교육</strong><small>5단계 AI 코스 · 품질평가 가상체험</small></span><span class="hp615expertGo" aria-hidden="true">›</span></button><div id="hp600EduHost"></div><div class="links hp615memberRow"></div></section><dialog id="hp588expertEdu" aria-labelledby="hp588expertTitle"><div class="hp588head"><div><h2 id="hp588expertTitle">축산전문가 교육</h2><p class="hp588sub">축산전문가 AI 코스 · 품질평가 가상체험</p></div><button type="button" class="hp588close" onclick="this.closest('dialog').close()">닫기</button></div><nav class="hp588submenu" role="tablist" aria-label="전문가 교육 서브메뉴"><button type="button" role="tab" id="hp588tabCourse" aria-controls="hp588courseView" aria-selected="true" data-hp588view="course">축산전문가 AI 코스 (5단계)</button><button type="button" role="tab" id="hp588tabQuality" aria-controls="hp588qualityView" aria-selected="false" data-hp588view="quality">품질평가 가상체험</button></nav><div id="hp588courseView" role="tabpanel" aria-labelledby="hp588tabCourse"><div class="hp588progress"><span id="hp588ProgressText">학습 완료 0 / 5단계</span><div class="hp588bar"><div id="hp588Bar"></div></div></div><div id="hp588stageTabs" class="hp588stages" role="tablist" aria-label="축산전문가 교육 단계 선택"></div><section id="hp588stagePanel" role="tabpanel" aria-live="polite"></section><div id="hp588aiPanel" class="hp569request" hidden><div class="hp569requesthead"><label for="hp588aiPrompt">AI 질문 요청서</label><button type="button" id="hp588aiCopy">요청서 복사</button></div><div class="hp515RequestBrand"><span><b>한우</b>플러스</span><small lang="en">AI HANWOO PLUS</small></div><textarea id="hp588aiPrompt" rows="5" readonly aria-label="축산전문가 교육 AI 질문 요청서"></textarea><div class="hp569providers" aria-label="AI 서비스 열기"><a class="h558link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">GPT ↗</a><a class="h558link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">제미나이 ↗</a><a class="h558link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">클로드 ↗</a></div><p id="hp588aiStatus" class="hp569status" role="status" aria-live="polite"></p></div></div><div id="hp588qualityView" role="tabpanel" aria-labelledby="hp588tabQuality" hidden><h3>품질평가 가상체험</h3><p>개발용 실습 · 로그인 없이 이용</p><div class="hp588qgrid"><button type="button" onclick="hp552Open('등지방두께')">등지방두께</button><button type="button" onclick="hp552Open('배최장근단면적')">등심단면적</button><button type="button" onclick="hp552Open('근내지방도')">근내지방도</button><button type="button" onclick="hp552Open('육색')">육색</button><button type="button" onclick="hp552Open('지방색')">지방색</button><button type="button" onclick="hp552Open('성숙도')">성숙도</button><button type="button" onclick="hp552Open('결함')">결함 판정</button><button type="button" onclick="hp552Open('근내지방도',true)">문제은행 등록</button></div><div class="hp654entry"><button type="button" id="hp654OpenAll" onclick="hp654Open('home')"><span>현장 판정 · 정답 비교</span><small>내 판정 입력 → 정답 입력 → 바로 비교</small></button><div class="hp654minilabel">항목 하나만 현장 입력</div><div class="hp654mini"><button type="button" onclick="hp654Open('등지방두께')">등지방두께</button><button type="button" onclick="hp654Open('등심단면적')">등심단면적</button><button type="button" onclick="hp654Open('근내지방도')">근내지방도</button><button type="button" onclick="hp654Open('육색')">육색</button><button type="button" onclick="hp654Open('지방색')">지방색</button><button type="button" onclick="hp654Open('조직감')">조직감</button><button type="button" onclick="hp654Open('성숙도')">성숙도</button><button type="button" onclick="hp654Open('결함')">결함 판정</button></div></div><p>반복 횟수와 출제 범위는 실습 화면에서 설정합니다. 종합평가 및 개인 이력 저장은 추후 지원합니다.</p></div></dialog><script id="hp588expertScript">(()=>{'use strict';const dlg=document.getElementById('hp588expertEdu');if(!dlg)return;const STORE='hp588-expert-edu-done-v1';const stages=[{no:1,title:'한우 개량·KPN 해석 기초',points:['유전능력(EBV)·정확도·근교계수를 KPN 평가표에서 읽는 기준을 정리합니다.','후대검정·도축성적(도체중, 등심단면적, 근내지방도)이 유전능력 추정에 어떻게 연결되는지 봅니다.','내 농가 우량암소의 개량 목표와 정액 후보를 균형 있게 비교합니다.'],question:'우리 농가 KPN 자료에서 도체중·근내지방도 유전능력 상위 암소 5두를 고르고, 정액 후보 3종과의 예상 개량 효과·근교계수 위험을 함께 비교해 주세요.'},{no:2,title:'사양관리·번식·비육 핵심 점검',points:['출하월령·도체중·육질·육량 지표를 실제 출하 성적과 연결해 읽습니다.','번식 간격·생시체중·이력 기록이 비육 성적에 미치는 영향을 점검합니다.','월령별 기대 성장과 우리 농가 실제 성적의 차이를 기록합니다.'],question:'최근 출하 개체의 출하월령·도체중·등심단면적·근내지방도를 같은 시기 전국 평균과 비교해, 우리 농가 사양·번식에서 먼저 점검할 항목 3가지를 알려 주세요.'},{no:3,title:'도축·등급판정 데이터로 농가 약점 찾기',points:['등급판정 결과(육질·육량등급, 근내지방도, 등심단면적, 등지방두께)를 해석합니다.','같은 기간·같은 성별·거세 기준으로 전국·시장 평균과 비교합니다.','소수 개체의 우연과 반복되는 약점을 표본 수로 구분합니다.'],question:'최근 6개월 우리 농가 거세우 등급판정 자료를 같은 기간 전국 평균과 비교해 등급 분포·도체중·근내지방도에서 반복되는 약점 3가지를 찾아 주세요.'},{no:4,title:'유통·경매 시황 읽기와 출하 전략',points:['도매시장 경락가격·등급별 가격 차이·계절 변동을 읽는 법을 정리합니다.','출하 체중·등급에 따른 원/kg 가격과 두당 수익 구조를 계산합니다.','시세는 단정하지 않고 시나리오별로 비교합니다.'],question:'다음 2개월 안에 출하할 개체를 등급·도체중별로 나눠, 지금 출하와 한 달 뒤 출하의 예상 수익을 시나리오 3가지로 비교해 주세요. 확인이 필요한 가격과 출처도 함께 적어 주세요.'},{no:5,title:'AI 활용 농가 컨설팅 리포트 실습',points:['확인된 수치와 출처를 구분해 AI 요청서에 담습니다.','AI 답변을 사실·추정·제안으로 나눠 검증하고 내 농가 자료로 다시 확인합니다.','강점·약점·실행 우선순위를 담은 1페이지 진단 리포트로 정리합니다.'],question:'앞 단계에서 정리한 우리 농가 개량·사양·등급·시세 자료를 바탕으로 강점 3, 약점 3, 실행 우선순위 3을 담은 1페이지 농가 컨설팅 리포트 초안을 작성해 주세요.'}];const el=id=>document.getElementById(id);const tabsEl=el('hp588stageTabs'),panel=el('hp588stagePanel'),aiPanel=el('hp588aiPanel'),promptEl=el('hp588aiPrompt'),aiStatus=el('hp588aiStatus'),progText=el('hp588ProgressText'),bar=el('hp588Bar');let done=new Set();try{const a=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(a))done=new Set(a.map(Number).filter(n=>n>=1&&n<=stages.length))}catch{}let cur=1;function buildPrompt(s){const raw=['한우플러스 축산전문가 교육 · '+s.no+'단계 '+s.title,'아래 교육 단계의 내용을 한우 농가가 바로 이해하고 실행할 수 있도록 도와 주세요.','','[핵심 학습 포인트]',...s.points.map(x=>'- '+x),'','[실전 체크 질문]',s.question,'','[답변 형식]','1. 핵심 개념을 쉬운 말로 3~5줄 정리','2. 우리 농가 자료에서 확인할 지표와 계산 예시','3. 흔히 하는 실수와 주의사항','4. 다음 단계로 가기 전 점검 질문 2개'].join('\n');return typeof hp515BrandRequest==='function'?hp515BrandRequest(raw):raw}function save(){try{localStorage.setItem(STORE,JSON.stringify([...done].sort()))}catch{}}async function copyPrompt(){try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error();await navigator.clipboard.writeText(promptEl.value);aiStatus.textContent='질문 요청서를 복사했습니다. 선택한 AI에 붙여넣으세요.'}catch(e){promptEl.focus();promptEl.select();try{if(document.execCommand('copy')){aiStatus.textContent='질문 요청서를 복사했습니다. 선택한 AI에 붙여넣으세요.';return}}catch(_){}aiStatus.textContent='자동 복사가 제한됩니다. 아래 요청서를 직접 복사하세요.'}}function render(){tabsEl.replaceChildren();for(const s of stages){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.stage=String(s.no);b.setAttribute('aria-selected',String(s.no===cur));b.setAttribute('aria-label',s.no+'단계 '+s.title+(done.has(s.no)?' (학습 완료)':''));b.textContent=s.no+'단계';if(done.has(s.no)){const t=document.createElement('span');t.className='hp588tick';t.setAttribute('aria-hidden','true');t.textContent='✓';b.append(t)}b.onclick=()=>{cur=s.no;render()};tabsEl.append(b)}const s=stages.find(x=>x.no===cur);panel.replaceChildren();const h=document.createElement('h3');const badge=document.createElement('b');badge.textContent=s.no+'단계';h.append(badge,document.createTextNode(s.title));panel.append(h);const lp=document.createElement('p');lp.className='hp588label';lp.textContent='핵심 학습 포인트';panel.append(lp);const ul=document.createElement('ul');ul.className='hp588points';for(const pt of s.points){const li=document.createElement('li');li.textContent=pt;ul.append(li)}panel.append(ul);const lq=document.createElement('p');lq.className='hp588label';lq.textContent='실전 체크 질문';panel.append(lq);const q=document.createElement('p');q.className='hp588question';q.textContent=s.question;panel.append(q);const acts=document.createElement('div');acts.className='hp588acts';const dbtn=document.createElement('button');dbtn.type='button';dbtn.id='hp588done';const isDone=done.has(s.no);dbtn.setAttribute('aria-pressed',String(isDone));dbtn.textContent=isDone?'✓ 학습 완료':'학습 완료로 표시';const abtn=document.createElement('button');abtn.type='button';abtn.id='hp588ask';abtn.textContent='AI에게 질문하기';acts.append(dbtn,abtn);panel.append(acts);const st=document.createElement('p');st.id='hp588stageStatus';st.className='hp588note';st.setAttribute('role','status');st.setAttribute('aria-live','polite');panel.append(st);aiPanel.hidden=true;promptEl.value='';aiStatus.textContent='';dbtn.onclick=()=>{if(done.has(s.no)){done.delete(s.no);st.textContent=s.no+'단계 학습 완료를 해제했습니다. (이 기기에 저장)'}else{done.add(s.no);st.textContent=s.no+'단계를 학습 완료로 표시했습니다. (이 기기에 저장)'}save();render();const ns=document.getElementById('hp588stageStatus');if(ns)ns.textContent=st.textContent};abtn.onclick=()=>{aiStatus.textContent='';promptEl.value=buildPrompt(s);aiPanel.hidden=false;copyPrompt();promptEl.scrollIntoView({block:'nearest'})};const n=done.size;progText.textContent='학습 완료 '+n+' / '+stages.length+'단계';bar.style.width=(n/stages.length*100)+'%'}el('hp588aiCopy').onclick=copyPrompt;dlg.addEventListener('close',()=>{aiPanel.hidden=true});render()})();</script><section id="news"><h2 id="heading">오늘의 한우정보 뉴스</h2><p id="status" role="status"></p><div id="articles"></div><p><button onclick="v5Select('검색')" type="button">지난 뉴스 검색</button></p><input aria-label="기존 기사 검색" hidden="" id="search"/></section><section id="calculator" class="hpSL"><h2>한우 출하수익 기록장</h2>
 <details class="hpSLimp" id="hpSLFarmImport" open>
 <summary>이력제 불러오기 <small>(이력번호 · 엑셀·CSV)</small></summary>
 <p class="hpSLnotice">이력번호를 조회하거나 축산물품질평가원 출하·경락 파일을 올리면 출하 기록으로 채워 드려요. 저장 버튼을 누르기 전에는 기존 기록을 바꾸지 않아요.</p>
@@ -5587,6 +5586,391 @@ DASH.addEventListener('click',e=>{
 #hp588expertEdu .hp588qgrid button{min-height:44px;padding:12px 6px;border:1px solid #c5d8ca;border-radius:10px;background:#e5f1e9;color:#17583e;font-size:13px;font-weight:700}
 </style>
 <script id="hp609expertSubmenuScript">(()=>{'use strict';const dlg=document.getElementById('hp588expertEdu');if(!dlg)return;const tabs=[...dlg.querySelectorAll('[data-hp588view]')],views={course:document.getElementById('hp588courseView'),quality:document.getElementById('hp588qualityView')};function show(v){if(!views[v])v='course';for(const k in views)views[k].hidden=k!==v;tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.hp588view===v)))}tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.hp588view)));dlg.addEventListener('close',()=>show('course'));})();</script>
+<style id="hp654fieldGrade">
+/* ==== HP654: 현장 판정 · 정답 비교 (토스형 #F2F4F6 바탕 + #FFFFFF 18px 카드, 구분선 0) ==== */
+#hp588expertEdu .hp654entry{margin:10px 0 2px}
+#hp588expertEdu #hp654OpenAll{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:54px;padding:8px 10px;border:0;border-radius:12px;background:#176147;color:#fff;font-size:15px;font-weight:800;line-height:1.25}
+#hp588expertEdu #hp654OpenAll small{font-size:11px;font-weight:600;color:#ffffffcc;line-height:1.2}
+#hp588expertEdu .hp654minilabel{margin:10px 0 5px;font-size:11.5px;font-weight:700;color:#5b6d64}
+#hp588expertEdu .hp654mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#hp588expertEdu .hp654mini button{min-width:0;min-height:36px;padding:4px 2px;border:1px solid #cfddd4;border-radius:9px;background:#fff;color:#17583e;font-size:11.5px;font-weight:700;line-height:1.15;white-space:normal;word-break:keep-all}
+#hp654field{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:#F2F4F6;color:#191F28;overflow:hidden;z-index:2147483000;word-break:keep-all}
+#hp654field[open]{display:flex;flex-direction:column}
+#hp654field::backdrop{background:#152a2273}
+#hp654field *{box-sizing:border-box}
+#hp654field [hidden]{display:none!important}
+#hp654field button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;letter-spacing:-.01em}
+#hp654field .fg-head{flex:none;display:flex;align-items:center;gap:4px;padding:10px 12px 6px;min-height:52px}
+#hp654field .fg-back{flex:none;width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#191F28;font-size:26px;line-height:1;padding:0 0 3px;display:flex;align-items:center;justify-content:center}
+#hp654field .fg-title{flex:1;min-width:0;margin:0;font-size:18px;font-weight:800;color:#191F28;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;padding:0;background:none}
+#hp654field .fg-x{flex:none;height:36px;padding:0 12px;border:0;border-radius:12px;background:#E5E8EB;color:#4E5968;font-size:13px;font-weight:700}
+#hp654field .fg-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 16px 18px}
+#hp654field .fg-foot{flex:none;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#F2F4F6}
+#hp654field .fg-card{background:#fff;border-radius:18px;padding:16px;margin:0 0 10px;border:0;box-shadow:none}
+#hp654field .fg-sec{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:13px;font-weight:800;color:#4E5968;line-height:1.3}
+#hp654field .fg-sec small{font-size:11px;font-weight:600;color:#8B95A1}
+#hp654field .fg-sec-row{justify-content:space-between}
+#hp654field .fg-count{font-size:12px;font-weight:600;color:#8B95A1;white-space:nowrap}
+#hp654field .fg-desc{margin:0 0 10px;font-size:12.5px;line-height:1.45;color:#6B7684}
+#hp654field .fg-nomargin{margin-bottom:8px}
+#hp654field .fg-mini-label{margin:10px 0 6px;font-size:11.5px;font-weight:700;color:#8B95A1}
+#hp654field .fg-hint{font-size:11.5px;font-weight:600;color:#8B95A1;text-align:right;white-space:nowrap}
+#hp654field .fg-prefwrap{display:flex;flex-wrap:wrap;gap:6px}
+#hp654field .fg-pref{height:36px;padding:0 12px;border:0;border-radius:18px;background:#F2F4F6;color:#6B7684;font-size:12.5px;font-weight:700;white-space:nowrap}
+#hp654field .fg-pref[aria-pressed="true"]{background:#E5F1E9;color:#176147;font-weight:800}
+#hp654field .fg-pref[aria-pressed="true"]::before{content:"✓ "}
+#hp654field .fg-prefall[aria-pressed="true"]{background:#176147;color:#fff}
+#hp654field .fg-prefnote{margin:10px 0 0;font-size:11px;line-height:1.4;color:#8B95A1}
+#hp654field .fg-chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+#hp654field .fg-chips::-webkit-scrollbar{display:none}
+#hp654field .fg-chip{flex:none;height:34px;padding:0 12px;border:0;border-radius:17px;background:#F2F4F6;color:#6B7684;font-size:12.5px;font-weight:700;white-space:nowrap}
+#hp654field .fg-chip[aria-pressed="true"]{background:#176147;color:#fff}
+#hp654field .fg-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+#hp654field .fg-metric{background:#F2F4F6;border-radius:14px;padding:11px 4px 10px;text-align:center;min-width:0}
+#hp654field .fg-metric b{display:block;font-size:19px;font-weight:800;color:#191F28;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hp654field .fg-metric b small{font-size:12px;font-weight:700;margin-left:1px}
+#hp654field .fg-metric span{display:block;margin-top:3px;font-size:10.5px;font-weight:600;color:#6B7684;line-height:1.25}
+#hp654field .fg-brow{display:grid;grid-template-columns:1.15fr .5fr .62fr .95fr;gap:4px;align-items:center;width:100%;padding:9px 0;border:0;background:transparent;font-size:12px;color:#333D4B;text-align:left}
+#hp654field .fg-brow span:nth-child(n+2){text-align:right;white-space:nowrap}
+#hp654field .fg-bhead{font-size:10.5px;font-weight:700;color:#8B95A1;padding:4px 0 2px}
+#hp654field .fg-browbtn{cursor:pointer;border-radius:8px;font-family:inherit}
+#hp654field .fg-browbtn:active{background:#F2F4F6}
+#hp654field .fg-primary{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:#176147;color:#fff;font-size:16px;font-weight:800;padding:10px 14px;line-height:1.25}
+#hp654field .fg-primary:active{background:#124d39}
+#hp654field .fg-secondary{display:block;width:100%;min-height:48px;border:0;border-radius:16px;background:#E5F1E9;color:#176147;font-size:14.5px;font-weight:800;padding:8px 10px}
+#hp654field .fg-ghost2{display:block;width:100%;min-height:48px;border:0;border-radius:16px;background:#E5E8EB;color:#4E5968;font-size:14.5px;font-weight:800;padding:8px 10px}
+#hp654field .fg-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hp654field .fg-scopes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#hp654field .fg-scope{min-height:42px;border:0;border-radius:12px;background:#F2F4F6;color:#333D4B;font-size:12.5px;font-weight:700;padding:4px 2px;line-height:1.2}
+#hp654field .fg-scope:active{background:#E5E8EB}
+#hp654field .fg-rec{display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;margin:0 0 8px;padding:4px 14px 4px 16px;min-height:64px}
+#hp654field .fg-recMain{flex:1;min-width:0;display:block;border:0;background:transparent;padding:10px 0;text-align:left;color:inherit;font-family:inherit}
+#hp654field .fg-rectop{display:flex;align-items:center;gap:6px;min-width:0}
+#hp654field .fg-rectop b{font-size:15px;font-weight:800;color:#191F28;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#hp654field .fg-recmeta{display:block;margin-top:3px;font-size:11.5px;color:#6B7684;line-height:1.4}
+#hp654field .fg-recstat{display:block;margin-top:1px;font-size:11.5px;font-weight:700;color:#176147}
+#hp654field .fg-pill{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:10.5px;font-weight:800;white-space:nowrap}
+#hp654field .fg-pill-wait{background:#FFF1D6;color:#A45C00}
+#hp654field .fg-pill-done{background:#E5F1E9;color:#176147}
+#hp654field .fg-chev{flex:none;font-size:20px;color:#B0B8C1;font-weight:400;padding:0 2px}
+#hp654field .fg-del{flex:none;height:36px;padding:0 12px;border:0;border-radius:12px;background:#FFE8E8;color:#D92D2D;font-size:12.5px;font-weight:800}
+#hp654field .fg-recconf{padding:14px 16px;justify-content:space-between;gap:8px}
+#hp654field .fg-conft{font-size:13px;font-weight:700;color:#333D4B}
+#hp654field .fg-confirmbtns{display:flex;gap:6px;flex:none}
+#hp654field .fg-cbtn{height:36px;padding:0 12px;border:0;border-radius:12px;background:#E5E8EB;color:#4E5968;font-size:12.5px;font-weight:800}
+#hp654field .fg-cbtn-del{background:#D92D2D;color:#fff}
+#hp654field .fg-confirmcard{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+#hp654field .fg-confirmcard>span{font-size:13px;font-weight:700;color:#333D4B}
+#hp654field .fg-empty{font-size:13px;line-height:1.5;color:#6B7684;text-align:center;padding:22px 16px}
+#hp654field .fg-delhint{margin:0 2px 8px;font-size:11.5px;color:#D92D2D;font-weight:700}
+#hp654field .fg-step{display:flex;align-items:center;gap:5px;margin:2px 2px 10px;font-size:11.5px;font-weight:700;color:#8B95A1}
+#hp654field .fg-step b{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#E5F1E9;color:#176147;font-size:10px;font-weight:800}
+#hp654field .fg-step span{color:#C5CCD3}
+#hp654field .fg-fieldrow{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:8px;margin-top:10px}
+#hp654field .fg-flabel{font-size:12.5px;font-weight:700;color:#6B7684}
+#hp654field .fg-chipwrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#hp654field .fg-minichip{height:40px;border:0;border-radius:12px;background:#F2F4F6;color:#333D4B;font-size:13px;font-weight:700;padding:0}
+#hp654field .fg-minichip[aria-pressed="true"]{background:#176147;color:#fff}
+#hp654field .fg-num{display:flex;align-items:center;gap:6px;height:54px;border-radius:14px;background:#F2F4F6;padding:0 14px}
+#hp654field .fg-num:focus-within{box-shadow:inset 0 0 0 2px #176147}
+#hp654field .fg-num input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;font-family:inherit;font-size:22px;font-weight:800;color:#191F28;padding:0;text-align:left;appearance:textfield;-moz-appearance:textfield}
+#hp654field .fg-num input::-webkit-inner-spin-button,#hp654field .fg-num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#hp654field .fg-num input::placeholder{color:#B0B8C1;font-weight:700;font-size:16px}
+#hp654field .fg-num span{flex:none;font-size:14px;font-weight:800;color:#8B95A1}
+#hp654field .fg-num-sm{height:40px;border-radius:12px;padding:0 12px}
+#hp654field .fg-num-sm input{font-size:15px;font-weight:700}
+#hp654field .fg-num-sm input::placeholder{font-size:13px;font-weight:600}
+#hp654field .fg-memo{width:100%;height:40px;border:0;border-radius:12px;background:#F2F4F6;padding:0 12px;font-family:inherit;font-size:14px;font-weight:600;color:#191F28;outline:none}
+#hp654field .fg-memo:focus{box-shadow:inset 0 0 0 2px #176147}
+#hp654field .fg-memo::placeholder{color:#B0B8C1;font-weight:500}
+#hp654field .fg-infotxt{margin:-2px 0 10px;font-size:12.5px;font-weight:700;color:#176147}
+#hp654field .fg-item{background:#fff;border-radius:18px;padding:16px;margin:0 0 10px}
+#hp654field .fg-item.is-bad{box-shadow:inset 0 0 0 1.5px #F04452}
+#hp654field .fg-itemhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+#hp654field .fg-itemhead b{font-size:16px;font-weight:800;color:#191F28}
+#hp654field .fg-mine{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:#F2F4F6;font-size:12.5px;font-weight:700;color:#6B7684}
+#hp654field .fg-mine b{font-size:14px;font-weight:800;color:#191F28}
+#hp654field .fg-tabs{display:grid;gap:6px}
+#hp654field .fg-tab{height:46px;border:0;border-radius:12px;background:#F2F4F6;color:#333D4B;font-size:16px;font-weight:800;padding:0}
+#hp654field .fg-tab[aria-pressed="true"]{background:#176147;color:#fff}
+#hp654field .fg-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#hp654field .fg-opt{height:44px;border:0;border-radius:12px;background:#F2F4F6;color:#333D4B;font-size:13px;font-weight:700;padding:0 2px}
+#hp654field .fg-opt[aria-pressed="true"]{background:#176147;color:#fff}
+#hp654field .fg-ierr{margin:8px 2px 0;font-size:11.5px;font-weight:700;color:#F04452}
+#hp654field .fg-ierr:empty{display:none}
+#hp654field .fg-err{margin:0 0 6px;font-size:12px;font-weight:700;color:#F04452;text-align:center}
+#hp654field .fg-err:empty{display:none}
+#hp654field .fg-toggle{height:38px;padding:0 14px;border:0;border-radius:12px;background:#E5F1E9;color:#176147;font-size:12.5px;font-weight:800}
+#hp654field .fg-toggle[aria-pressed="true"]{background:#E5E8EB;color:#4E5968}
+#hp654field .fg-sumMain{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
+#hp654field .fg-sumMain b{font-size:26px;font-weight:800;color:#191F28;line-height:1.2;letter-spacing:-.02em}
+#hp654field .fg-sumMain span{font-size:15px;font-weight:800;color:#176147}
+#hp654field .fg-sumsmall{margin:4px 0 0;font-size:12px;line-height:1.45;color:#6B7684}
+#hp654field .fg-cmp{background:#fff;border-radius:18px;padding:5px 16px 12px;margin:0 0 10px}
+#hp654field .fg-crow{display:grid;grid-template-columns:1.2fr .82fr .82fr 1.06fr;gap:4px;align-items:center;padding:11px 0;font-size:13px;color:#191F28}
+#hp654field .fg-chead{padding:9px 0 3px;font-size:10.5px;font-weight:700;color:#8B95A1}
+#hp654field .fg-cname{font-weight:800;color:#333D4B}
+#hp654field .fg-r{text-align:right}
+#hp654field .fg-ok{color:#0B8A5B;font-weight:800}
+#hp654field .fg-no{color:#E8590C;font-weight:800}
+#hp654field .fg-foot-note{margin:0 4px 10px;font-size:11px;line-height:1.45;color:#8B95A1}
+#hp654field .fg-csvbox textarea{width:100%;border:0;border-radius:12px;background:#F2F4F6;padding:10px;font-size:11.5px;font-family:inherit;color:#333D4B;resize:vertical}
+#hp654field .fg-toast{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);max-width:calc(100% - 32px);background:#191F28;color:#fff;font-size:12.5px;font-weight:700;line-height:1.35;padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:9;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hp654field .fg-toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<dialog id="hp654field" aria-label="현장 판정 · 정답 비교">
+<div class="fg-head"><button type="button" class="fg-back" id="fgBack" aria-label="뒤로">‹</button><h2 class="fg-title" id="fgTitle">현장 판정 · 정답 비교</h2><button type="button" class="fg-x" id="fgClose">닫기</button></div>
+<div class="fg-body" id="fgBody"></div>
+<div class="fg-foot" id="fgFoot"></div>
+<div class="fg-toast" id="fgToast" role="status" aria-live="polite"></div>
+</dialog>
+<script id="hp654fieldGradeScript">(()=>{'use strict';
+const dlg=document.getElementById('hp654field');if(!dlg)return;
+const KEY='hp654fieldGradeV1';
+const ITEMS=[
+ {k:'등지방두께',type:'num',unit:'mm',min:1,max:40,dec:0,hint:'mm · 1~40'},
+ {k:'등심단면적',type:'num',unit:'cm²',min:40,max:160,dec:1,hint:'cm² · 40~160'},
+ {k:'근내지방도',type:'grade',min:1,max:9,cols:5,prefix:'No.',hint:'No.1~9'},
+ {k:'육색',type:'grade',min:1,max:7,cols:4,prefix:'No.',hint:'No.1~7'},
+ {k:'지방색',type:'grade',min:1,max:7,cols:4,prefix:'No.',hint:'No.1~7'},
+ {k:'조직감',type:'grade',min:1,max:3,cols:3,prefix:'',hint:'1~3'},
+ {k:'성숙도',type:'grade',min:1,max:9,cols:5,prefix:'',hint:'1~9'},
+ {k:'결함',label:'결함 판정',type:'choice',opts:['없음','수종','근염','외상','황달','기생충','기타'],hint:'하나 선택'}
+];
+const MAP={};ITEMS.forEach(it=>{MAP[it.k]=it});
+const ALLKEYS=ITEMS.map(it=>it.k);
+const BREEDS=['한우','육우','젖소'];
+const SEXES=['거세','암소','수소'];
+const body=document.getElementById('fgBody'),foot=document.getElementById('fgFoot'),titleEl=document.getElementById('fgTitle'),toastEl=document.getElementById('fgToast'),bkBtn=document.getElementById('fgBack');
+let data={records:[],seq:0,prefs:ALLKEYS.slice()};
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&typeof raw==='object'){if(Array.isArray(raw.records))data.records=raw.records.filter(r=>r&&typeof r==='object'&&r.id&&r.items);data.seq=Number(raw.seq)||data.records.length;if(Array.isArray(raw.prefs)){const p=ALLKEYS.filter(k=>raw.prefs.indexOf(k)>=0);data.prefs=p.length?p:ALLKEYS.slice()}}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+const hasPref=k=>data.prefs.indexOf(k)>=0;
+function enabledItems(){const a=ITEMS.filter(it=>hasPref(it.k));return a.length?a:ITEMS.slice()}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labelOf=it=>it.label||it.k;
+const pad2=n=>String(n).padStart(2,'0');
+function fmtTime(ts){const d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate()+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())}
+function fmtDateTime(ts){const d=new Date(ts);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())}
+function round(n,d){const p=Math.pow(10,d);return Math.round(n*p)/p}
+function numStr(n){return String(round(Number(n),2))}
+function fmtVal(it,v){if(v==null||v==='')return '—';if(it.type==='num')return v+it.unit;if(it.type==='grade')return (it.prefix||'')+v;return String(v)}
+function cmpItem(it,mine,ans){if(it.type==='choice'){const m=mine===ans;return {match:m,diff:null,diffTxt:m?'':'불일치'}}const d=round(Number(ans)-Number(mine),2);const m=d===0;return {match:m,diff:d,diffTxt:m?'':(d>0?'+':'-')+numStr(Math.abs(d))+(it.unit||'')}}
+function recKeys(r){return ALLKEYS.filter(k=>Object.prototype.hasOwnProperty.call(r.items,k))}
+function recLabel(r){return r.memo?r.memo:('도체 기록 '+r.no)}
+function scopeLabel(r){const ks=recKeys(r);if(ks.length===ALLKEYS.length&&ALLKEYS.every(k=>ks.indexOf(k)>=0))return ALLKEYS.length+'항목 전체';return ks.length===1?labelOf(MAP[ks[0]]):ks.length+'개 항목'}
+function infoText(r){const a=[];if(r.breed)a.push(r.breed);if(r.sex)a.push(r.sex);if(r.weight!=null&&r.weight!=='')a.push(r.weight+'kg');return a.join(' · ')}
+function byId(id){return data.records.find(r=>r.id===id)}
+function recResults(r){return recKeys(r).map(k=>{const it=MAP[k];const mine=r.items[k],ans=r.answer?r.answer[k]:undefined;const c=cmpItem(it,mine,ans);return {it,mine,ans,match:c.match,diff:c.diff,diffTxt:c.diffTxt}})}
+function summarize(rows){const n=rows.length,m=rows.filter(x=>x.match).length;const nums=rows.filter(x=>x.it.type!=='choice');const avg=nums.length?round(nums.reduce((s,x)=>s+Math.abs(Number(x.ans)-Number(x.mine)),0)/nums.length,2):null;return {n,m,rate:n?round(m/n*100,1):null,avg}}
+function allResults(){const out=[];for(const r of data.records){if(r.status!=='done'||!r.answer)continue;for(const k of recKeys(r)){if(r.answer[k]==null)continue;const it=MAP[k];const c=cmpItem(it,r.items[k],r.answer[k]);out.push({rec:r,it,mine:r.items[k],ans:r.answer[k],match:c.match,diff:c.diff,diffTxt:c.diffTxt})}}return out}
+let view='home',scopeKey='all',draft={},draftInfo={breed:'',sex:'',weight:'',memo:''},answerVals={},maskMine=true,filter='all',activeId=null,deleting=false,confirmId=null,confirmDetail=false,toastT=null;
+function setTitle(t,back){titleEl.textContent=t;bkBtn.style.visibility=back?'visible':'hidden'}
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+
+function checkItem(it,raw){
+ if(it.type==='num'){const s=(raw==null?'':String(raw)).trim();if(s==='')return {err:'값을 입력하세요.'};if(!/^-?\d+(\.\d+)?$/.test(s))return {err:'숫자를 입력하세요.'};const n=Number(s);if(!(n>=it.min&&n<=it.max))return {err:it.min+'~'+it.max+' 사이로 입력하세요.'};if(!it.dec&&!Number.isInteger(n))return {err:'정수로 입력하세요 (1mm 단위).'};return {v:it.dec?round(n,1):n}}
+ if(it.type==='grade'){if(raw==null||raw==='')return {err:'값을 선택하세요.'};const n=Number(raw);if(!(n>=it.min&&n<=it.max))return {err:'값을 다시 선택하세요.'};return {v:n}}
+ if(raw==null||raw==='')return {err:'판정을 선택하세요.'};if(it.opts.indexOf(raw)<0)return {err:'판정을 다시 선택하세요.'};return {v:raw};
+}
+function collectAndCheck(items,vals){const out={};let firstBad=null;for(const it of items){const card=body.querySelector('.fg-item[data-item="'+it.k+'"]');if(card){card.classList.remove('is-bad');const e=card.querySelector('.fg-ierr');if(e)e.textContent=''}const r=checkItem(it,vals[it.k]);if(r.err){if(card){card.classList.add('is-bad');const e=card.querySelector('.fg-ierr');if(e)e.textContent=r.err}if(!firstBad)firstBad=card}else out[it.k]=r.v}return {out,firstBad}}
+
+function statsHTML(){
+ const all=allResults();const rows=filter==='all'?all:all.filter(x=>x.it.k===filter);
+ const recN=new Set(rows.map(x=>x.rec.id)).size;const s=summarize(rows);
+ let avgTxt='—';if(s.avg!=null){const it=filter==='all'?null:MAP[filter];avgTxt=numStr(s.avg)+(it&&it.unit?it.unit:'')}
+ const rateTxt=s.n?numStr(s.rate)+'<small>%</small>':'—';
+ let br='';
+ if(filter==='all'){
+  br+='<p class="fg-mini-label">항목별 내역 · 눌러서 필터</p><div class="fg-brow fg-bhead"><span>항목</span><span>건수</span><span>일치율</span><span>평균 오차</span></div>';
+  for(const it of ITEMS){const ir=all.filter(x=>x.it.k===it.k);const is=summarize(ir);br+='<button type="button" class="fg-brow fg-browbtn" data-filter="'+it.k+'"><span>'+labelOf(it)+'</span><span>'+is.n+'건</span><span>'+(is.n?numStr(is.rate)+'%':'—')+'</span><span>'+(is.n&&is.avg!=null?numStr(is.avg)+(it.unit||''):'—')+'</span></button>'}
+  br+='<p class="fg-foot-note">평균 오차는 숫자 항목의 절대값 평균입니다. 전체는 단위(mm·cm²·점수)를 뺀 평균입니다.</p>';
+ } else {
+  const it=MAP[filter];
+  br+='<p class="fg-foot-note">'+(it?labelOf(it)+' 항목만 집계 · 기록 '+recN+'건':'')+(filter==='결함'?' · 결함 판정은 일치·불일치로만 집계합니다.':'')+'</p>';
+ }
+ return '<section class="fg-card fg-stats"><p class="fg-sec fg-sec-row"><span>누적 통계</span><span class="fg-count">'+(s.n?('비교 '+recN+'기록'):'비교 전')+'</span></p>'+
+  '<div class="fg-chips" role="group" aria-label="항목 필터"><button type="button" class="fg-chip" data-filter="all" aria-pressed="'+(filter==='all')+'">전체</button>'+ITEMS.map(it=>'<button type="button" class="fg-chip" data-filter="'+it.k+'" aria-pressed="'+(filter===it.k)+'">'+labelOf(it)+'</button>').join('')+'</div>'+
+  '<div class="fg-metrics"><div class="fg-metric"><b>'+s.n+'</b><span>총 비교 건수</span></div><div class="fg-metric"><b>'+rateTxt+'</b><span>일치율</span></div><div class="fg-metric"><b>'+avgTxt+'</b><span>평균 오차 (절대값)</span></div></div>'+br+'</section>';
+}
+function prefsHTML(){
+ const allOn=ALLKEYS.every(hasPref);
+ return '<section class="fg-card fg-prefs"><p class="fg-sec fg-sec-row"><span>입력 항목 선택</span><span class="fg-count">'+data.prefs.length+' / '+ALLKEYS.length+'</span></p><div class="fg-prefwrap"><button type="button" class="fg-pref fg-prefall" data-pref="all" aria-pressed="'+allOn+'">전체</button>'+ITEMS.map(it=>'<button type="button" class="fg-pref" data-pref="'+it.k+'" aria-pressed="'+hasPref(it.k)+'">'+labelOf(it)+'</button>').join('')+'</div><p class="fg-prefnote">켠 항목만 내 판정 입력·정답 비교 화면에 표시됩니다. 선택 상태는 이 기기에 저장됩니다.</p></section>';
+}
+function recCardHTML(r){
+ if(confirmId===r.id){return '<div class="fg-rec fg-recconf" data-rec="'+r.id+'"><span class="fg-conft">이 기록을 삭제할까요?</span><div class="fg-confirmbtns"><button type="button" class="fg-cbtn" data-act="cancel">취소</button><button type="button" class="fg-cbtn fg-cbtn-del" data-act="delok" data-id="'+r.id+'">삭제</button></div></div>'}
+ const done=r.status==='done';let meta2='';
+ if(done){const s=summarize(recResults(r));meta2='<span class="fg-recstat">일치 '+s.m+'/'+s.n+(s.avg!=null?' · 평균 오차 '+numStr(s.avg):'')+'</span>'}
+ const info=infoText(r);
+ return '<div class="fg-rec" data-rec="'+r.id+'"><button type="button" class="fg-recMain" data-open="'+r.id+'"><span class="fg-rectop"><b>'+esc(recLabel(r))+'</b><span class="fg-pill '+(done?'fg-pill-done':'fg-pill-wait')+'">'+(done?'비교 완료':'정답 대기')+'</span></span><span class="fg-recmeta">'+fmtTime(r.ts)+(info?' · '+esc(info):'')+' · '+esc(scopeLabel(r))+'</span>'+meta2+'</button>'+(deleting?'<button type="button" class="fg-del" data-del="'+r.id+'" aria-label="기록 삭제">삭제</button>':'<span class="fg-chev" aria-hidden="true">›</span>')+'</div>';
+}
+function renderHome(){
+ setTitle('현장 판정 · 정답 비교',false);
+ const recs=data.records;
+ const pending=recs.filter(r=>r.status==='pending').sort((a,b)=>b.ts-a.ts);
+ const done=recs.filter(r=>r.status==='done').sort((a,b)=>b.ts-a.ts);
+ const en=enabledItems();
+ let h=prefsHTML()+statsHTML();
+ h+='<section class="fg-card fg-new"><p class="fg-sec">새 판정 입력</p><p class="fg-desc">현장에서 먼저 내 판정을 저장하고, 정답을 입력하면 항목별로 바로 비교합니다.</p><button type="button" class="fg-primary" data-act="new" data-scope="all">'+en.length+'항목 전체 · 내 판정 입력</button><p class="fg-mini-label">항목 하나만 입력</p><div class="fg-scopes">'+en.map(it=>'<button type="button" class="fg-scope" data-act="new" data-scope="'+it.k+'">'+labelOf(it)+'</button>').join('')+'</div></section>';
+ h+='<div id="fgRecs"><p class="fg-sec fg-sec-row"><span>기록</span><span class="fg-count">'+recs.length+'건 · 정답 대기 '+pending.length+'</span></p>';
+ if(deleting)h+='<p class="fg-delhint">삭제할 기록의 [삭제]를 누르세요. 한 건씩 확인합니다.</p>';
+ if(!recs.length)h+='<div class="fg-card fg-empty">아직 저장한 판정이 없습니다.<br>위에서 내 판정을 입력해 보세요.</div>';
+ for(const r of pending.concat(done))h+=recCardHTML(r);
+ h+='</div>';
+ body.innerHTML=h;body.scrollTop=0;
+ foot.innerHTML='<div class="fg-two"><button type="button" class="fg-secondary" data-act="csv">CSV 복사</button><button type="button" class="'+(deleting?'fg-secondary':'fg-ghost2')+'" data-act="delmode">'+(deleting?'삭제 끝내기':'기록 삭제')+'</button></div>';
+}
+function infoFormHTML(){
+ const i=draftInfo;
+ let h='<section class="fg-card fg-info"><p class="fg-sec">개체 정보 <small>선택 입력</small></p>';
+ h+='<div class="fg-fieldrow"><span class="fg-flabel">품종</span><div class="fg-chipwrap">'+BREEDS.map(b=>'<button type="button" class="fg-minichip" data-info="breed" data-v="'+b+'" aria-pressed="'+(i.breed===b)+'">'+b+'</button>').join('')+'</div></div>';
+ h+='<div class="fg-fieldrow"><span class="fg-flabel">성별</span><div class="fg-chipwrap">'+SEXES.map(s=>'<button type="button" class="fg-minichip" data-info="sex" data-v="'+s+'" aria-pressed="'+(i.sex===s)+'">'+s+'</button>').join('')+'</div></div>';
+ h+='<div class="fg-fieldrow"><span class="fg-flabel">도체중</span><div class="fg-num fg-num-sm"><input type="number" inputmode="decimal" step="1" min="1" data-infok="weight" value="'+esc(i.weight)+'" placeholder="예: 430" aria-label="도체중 kg"><span>kg</span></div></div>';
+ h+='<div class="fg-fieldrow"><span class="fg-flabel">도체/메모</span><input type="text" class="fg-memo" id="fgMemo" maxlength="30" value="'+esc(i.memo)+'" placeholder="예: 12번, 개체번호 뒷자리" autocomplete="off" aria-label="도체/메모"></div>';
+ h+='<p class="fg-ierr" id="fgInfoErr" role="alert"></p></section>';
+ return h;
+}
+function itemCardHTML(it,val,mineTxt){
+ const k=it.k,lab=labelOf(it);let ctrl='';
+ if(it.type==='num'){ctrl='<div class="fg-num"><input type="number" inputmode="'+(it.dec?'decimal':'numeric')+'" step="'+(it.dec?0.1:1)+'" min="'+it.min+'" max="'+it.max+'" data-k="'+k+'" value="'+(val==null?'':esc(val))+'" placeholder="'+it.min+'~'+it.max+'" aria-label="'+lab+' 값"><span>'+it.unit+'</span></div>'}
+ else if(it.type==='grade'){let b='';for(let n=it.min;n<=it.max;n++){b+='<button type="button" class="fg-tab" data-tab="'+k+'" data-v="'+n+'" aria-pressed="'+(val===n)+'">'+n+'</button>'}ctrl='<div class="fg-tabs" style="grid-template-columns:repeat('+it.cols+',minmax(0,1fr))">'+b+'</div>'}
+ else{ctrl='<div class="fg-opts">'+it.opts.map(o=>'<button type="button" class="fg-opt" data-tab="'+k+'" data-v="'+esc(o)+'" aria-pressed="'+(val===o)+'">'+esc(o)+'</button>').join('')+'</div>'}
+ const mineRow=(mineTxt==null)?'':'<p class="fg-mine">내 판정 <b data-full="'+esc(mineTxt)+'">'+((view==='answer'&&maskMine)?'•••':esc(mineTxt))+'</b></p>';
+ return '<section class="fg-item" data-item="'+k+'"><div class="fg-itemhead"><b>'+lab+'</b><span class="fg-hint">'+esc(it.hint||'')+'</span></div>'+mineRow+ctrl+'<p class="fg-ierr" role="alert"></p></section>';
+}
+function renderEntry(){
+ setTitle('내 판정 입력',true);
+ const items=scopeKey==='all'?enabledItems():[MAP[scopeKey]].filter(Boolean);
+ let h='<p class="fg-step"><b>1</b> 내 판정 입력 <span>→</span> <b>2</b> 정답 입력 <span>→</span> <b>3</b> 비교</p>'+infoFormHTML();
+ if(scopeKey==='all')h+=prefsHTML();
+ h+='<p class="fg-sec fg-sec-row"><span>'+(scopeKey==='all'?items.length+'항목 전체':'항목 1개 · '+labelOf(items[0]))+'</span><span class="fg-count">1차 · 현장 판정</span></p>';
+ for(const it of items)h+=itemCardHTML(it,draft[it.k],null);
+ body.innerHTML=h;body.scrollTop=0;
+ foot.innerHTML='<p class="fg-err" id="fgErr" role="alert"></p><button type="button" class="fg-primary" data-act="saveentry">내 판정 저장</button>';
+}
+function renderAnswer(){
+ const r=byId(activeId);if(!r||r.status!=='pending'){view='home';return render()}
+ setTitle('정답 입력',true);
+ const items=recKeys(r).map(k=>MAP[k]);
+ let h='<p class="fg-step"><b>1</b> 내 판정 입력 <span>→</span> <b>2</b> 정답 입력 <span>→</span> <b>3</b> 비교</p>';
+ h+='<section class="fg-card fg-tiny"><p class="fg-sec fg-sec-row"><span>'+esc(recLabel(r))+' · '+esc(scopeLabel(r))+'</span><span class="fg-pill fg-pill-wait">정답 대기</span></p>'+(infoText(r)?'<p class="fg-infotxt">'+esc(infoText(r))+'</p>':'')+'<p class="fg-desc fg-nomargin">내 판정은 가려 두었습니다. 정답을 입력하고 비교해 보세요.</p><button type="button" class="fg-toggle" id="fgMaskToggle" aria-pressed="'+(maskMine?'false':'true')+'">'+(maskMine?'내 판정 보기':'내 판정 가리기')+'</button></section>';
+ h+='<p class="fg-sec fg-sec-row"><span>정답 입력</span><span class="fg-count">'+items.length+'항목 · 내 판정 입력 항목</span></p>';
+ for(const it of items)h+=itemCardHTML(it,answerVals[it.k],fmtVal(it,r.items[it.k]));
+ body.innerHTML=h;body.scrollTop=0;
+ foot.innerHTML='<p class="fg-err" id="fgErr" role="alert"></p><button type="button" class="fg-primary" data-act="saveanswer">정답 저장 · 비교</button>';
+}
+function renderResult(){
+ const r=byId(activeId);if(!r||r.status!=='done'||!r.answer){view='home';return render()}
+ setTitle('비교 결과',true);
+ const rows=recResults(r);const s=summarize(rows);
+ const units=[...new Set(rows.filter(x=>x.it.type==='num').map(x=>x.it.unit||''))];
+ const avgTxt=s.avg==null?'':(' · 평균 오차 '+numStr(s.avg)+(units.length===1?units[0]:''));
+ let h='<section class="fg-card fg-sum"><p class="fg-sec fg-sec-row"><span>'+esc(recLabel(r))+'</span><span class="fg-pill fg-pill-done">비교 완료</span></p>'+(infoText(r)?'<p class="fg-infotxt">'+esc(infoText(r))+'</p>':'')+'<div class="fg-sumMain"><b>'+s.m+' / '+s.n+' 일치</b><span>'+numStr(s.rate)+'%</span></div><p class="fg-sumsmall">일치 '+s.m+' · 불일치 '+(s.n-s.m)+avgTxt+'</p><p class="fg-sumsmall">'+esc(scopeLabel(r))+' · 내 판정 '+fmtTime(r.ts)+' · 비교 '+fmtTime(r.cmpTs)+'</p></section>';
+ h+='<section class="fg-cmp"><div class="fg-crow fg-chead"><span>항목</span><span>내 판정</span><span>정답</span><span class="fg-r">결과</span></div>';
+ for(const x of rows){let res;if(x.it.type==='choice'){res=x.match?'<span class="fg-ok">일치</span>':'<span class="fg-no">불일치</span>'}else{res=x.match?'<span class="fg-ok">✅ 일치</span>':'<span class="fg-no">'+esc(x.diffTxt)+'</span>'}
+  h+='<div class="fg-crow" data-crow="'+x.it.k+'"><span class="fg-cname">'+labelOf(x.it)+'</span><span>'+esc(fmtVal(x.it,x.mine))+'</span><span>'+esc(fmtVal(x.it,x.ans))+'</span><span class="fg-r">'+res+'</span></div>'}
+ h+='</section><p class="fg-foot-note">오차 = 정답 − 내 판정 (＋면 정답이 더 큼) · 결함 판정은 일치·불일치로 표시</p>';
+ if(confirmDetail)h+='<div class="fg-card fg-confirmcard"><span>이 기록을 삭제할까요?</span><div class="fg-confirmbtns"><button type="button" class="fg-cbtn" data-act="cancel">취소</button><button type="button" class="fg-cbtn fg-cbtn-del" data-act="delok" data-id="'+r.id+'">삭제</button></div></div>';
+ body.innerHTML=h;body.scrollTop=0;
+ foot.innerHTML=confirmDetail?'':'<div class="fg-two"><button type="button" class="fg-secondary" data-act="backhome">목록으로</button><button type="button" class="fg-ghost2" data-act="delask">기록 삭제</button></div>';
+}
+function render(){
+ if(view==='entry')renderEntry();else if(view==='answer')renderAnswer();else if(view==='result')renderResult();else{view='home';renderHome()}
+}
+function setFilter(k){filter=k;const st=body.scrollTop;renderHome();body.scrollTop=st}
+function refreshPrefs(){if(view==='entry'){const st=body.scrollTop;renderEntry();body.scrollTop=st}else renderHome()}
+function togglePref(k){
+ if(k==='all'){const allOn=ALLKEYS.every(hasPref);if(allOn){toast('모든 항목이 이미 켜져 있습니다');return}data.prefs=ALLKEYS.slice();persist();refreshPrefs();return}
+ let p=data.prefs.slice();
+ if(p.indexOf(k)>=0){if(p.length<=1){toast('최소 1개 항목은 켜 두세요');return}p=p.filter(x=>x!==k)}
+ else p=ALLKEYS.filter(x=>p.indexOf(x)>=0||x===k);
+ data.prefs=p;persist();refreshPrefs();
+}
+function startEntry(scope){scopeKey=(scope&&scope!=='all'&&MAP[scope])?scope:'all';draft={};draftInfo={breed:'',sex:'',weight:'',memo:''};view='entry';render()}
+function openRecord(id){const r=byId(id);if(!r)return;activeId=id;confirmDetail=false;if(r.status==='pending'){answerVals={};maskMine=true;view='answer';render()}else{view='result';render()}}
+function saveEntry(){
+ const items=scopeKey==='all'?enabledItems():[MAP[scopeKey]].filter(Boolean);
+ const infoErr=document.getElementById('fgInfoErr');if(infoErr)infoErr.textContent='';
+ const wtStr=String(draftInfo.weight==null?'':draftInfo.weight).trim();
+ if(wtStr!==''&&!(Number(wtStr)>0&&Number(wtStr)<=1500)){if(infoErr)infoErr.textContent='도체중은 kg 단위 숫자로 입력하세요 (예: 430).';const wi=body.querySelector('[data-infok="weight"]');if(wi)wi.focus();return}
+ const {out,firstBad}=collectAndCheck(items,draft);
+ if(firstBad){if(firstBad.scrollIntoView)firstBad.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const rec={id:'fg'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),no:(data.seq=(Number(data.seq)||0)+1),memo:String(draftInfo.memo||'').trim().slice(0,30),breed:draftInfo.breed||'',sex:draftInfo.sex||'',weight:wtStr===''?'':round(Number(wtStr),1),ts:Date.now(),items:out,status:'pending'};
+ data.records.push(rec);persist();
+ draft={};draftInfo={breed:'',sex:'',weight:'',memo:''};scopeKey='all';view='home';render();
+ toast('내 판정을 저장했습니다 · 정답 대기');
+ setTimeout(()=>{const el=body.querySelector('[data-rec="'+rec.id+'"]');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'})},40);
+}
+function saveAnswer(){
+ const r=byId(activeId);if(!r||r.status!=='pending'){toast('이미 비교를 마친 기록입니다');return}
+ const items=recKeys(r).map(k=>MAP[k]);
+ const {out,firstBad}=collectAndCheck(items,answerVals);
+ if(firstBad){if(firstBad.scrollIntoView)firstBad.scrollIntoView({block:'center',behavior:'smooth'});return}
+ r.answer=out;r.status='done';r.cmpTs=Date.now();persist();
+ answerVals={};maskMine=true;view='result';render();
+ toast('정답을 저장하고 비교했습니다');
+}
+function toggleMask(){maskMine=!maskMine;const t=document.getElementById('fgMaskToggle');if(t){t.textContent=maskMine?'내 판정 보기':'내 판정 가리기';t.setAttribute('aria-pressed',String(!maskMine))}body.querySelectorAll('.fg-mine b').forEach(b=>{b.textContent=maskMine?'•••':(b.dataset.full||'')})}
+function csvText(){
+ const rows=[['기록','도체/메모','품종','성별','도체중(kg)','항목','내 판정','정답','결과','오차(정답-내판정)','내 판정 시각','비교 시각']];
+ const done=data.records.filter(r=>r.status==='done'&&r.answer).sort((a,b)=>a.ts-b.ts);
+ for(const r of done){for(const x of recResults(r)){const diff=x.it.type==='choice'?'':(x.match?'0':x.diffTxt);rows.push([String(r.no),r.memo||('도체 '+r.no),r.breed||'',r.sex||'',r.weight==null?'':String(r.weight),labelOf(x.it),fmtVal(x.it,x.mine),fmtVal(x.it,x.ans),x.match?'일치':'불일치',diff,fmtDateTime(r.ts),fmtDateTime(r.cmpTs)])}}
+ return rows.map(row=>row.map(c=>{const s=String(c==null?'':c);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\n');
+}
+async function copyCSV(){
+ const done=data.records.filter(r=>r.status==='done'&&r.answer);
+ if(!done.length){toast('복사할 비교 기록이 없습니다');return}
+ const text=csvText();let ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+ if(!ok){try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';dlg.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
+ if(ok){toast('CSV '+(text.split('\n').length-1)+'줄을 복사했습니다 · 시트에 붙여넣으세요')}
+ else{let box=document.getElementById('fgCsvBox');if(!box){box=document.createElement('div');box.id='fgCsvBox';box.className='fg-card fg-csvbox';box.innerHTML='<p class="fg-sec">CSV 복사용 텍스트</p><textarea readonly rows="6" aria-label="CSV 텍스트"></textarea>';body.insertBefore(box,body.firstChild)}const ta=box.querySelector('textarea');ta.value=text;ta.focus();ta.select();try{document.execCommand('copy')}catch(e){}if(box.scrollIntoView)box.scrollIntoView({block:'start'});toast('자동 복사가 제한됩니다 · 아래 텍스트를 길게 눌러 복사하세요')}
+}
+function goBack(){if(view==='home')return;view='home';confirmId=null;confirmDetail=false;render()}
+function handleAct(el){
+ const act=el.dataset?el.dataset.act:'';if(!act)return;
+ if(act==='new'){startEntry(el.dataset.scope);return}
+ if(act==='csv'){copyCSV();return}
+ if(act==='delmode'){deleting=!deleting;confirmId=null;renderHome();return}
+ if(act==='cancel'){confirmId=null;confirmDetail=false;render();return}
+ if(act==='delok'){const id=el.dataset.id;data.records=data.records.filter(r=>r.id!==id);persist();confirmId=null;confirmDetail=false;if(activeId===id){activeId=null;view='home'}render();toast('기록을 삭제했습니다');return}
+ if(act==='delask'){confirmDetail=true;render();return}
+ if(act==='backhome'){view='home';render();return}
+ if(act==='saveentry'){saveEntry();return}
+ if(act==='saveanswer'){saveAnswer();return}
+}
+body.addEventListener('click',e=>{
+ const t=e.target;if(!t||!t.closest)return;
+ if(t.closest('#fgMaskToggle')){toggleMask();return}
+ const tab=t.closest('[data-tab]');
+ if(tab){const k=tab.dataset.tab;const it=MAP[k];const raw=tab.dataset.v;const v=it.type==='grade'?Number(raw):raw;const cur=(view==='answer')?answerVals:draft;cur[k]=v;const card=tab.closest('.fg-item');if(card){card.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===tab)));card.classList.remove('is-bad');const er=card.querySelector('.fg-ierr');if(er)er.textContent=''}return}
+ const chip=t.closest('[data-info]');
+ if(chip){const f=chip.dataset.info,v=chip.dataset.v;draftInfo[f]=(draftInfo[f]===v)?'':v;chip.parentElement.querySelectorAll('[data-info]').forEach(x=>x.setAttribute('aria-pressed',String(draftInfo[f]!==''&&draftInfo[f]===x.dataset.v)));return}
+ const fchip=t.closest('[data-pref]');if(fchip){togglePref(fchip.dataset.pref);return}
+ const fl=t.closest('[data-filter]');if(fl){setFilter(fl.dataset.filter);return}
+ const op=t.closest('[data-open]');if(op){openRecord(op.dataset.open);return}
+ const del=t.closest('[data-del]');if(del){confirmId=del.dataset.del;renderHome();return}
+ const act=t.closest('[data-act]');if(act){handleAct(act);return}
+});
+body.addEventListener('input',e=>{
+ const t=e.target;if(!t)return;
+ if(t.id==='fgMemo'){draftInfo.memo=t.value;return}
+ if(t.dataset&&t.dataset.infok){draftInfo[t.dataset.infok]=t.value;return}
+ if(t.dataset&&t.dataset.k){const k=t.dataset.k;const cur=(view==='answer')?answerVals:draft;cur[k]=t.value;const card=t.closest('.fg-item');if(card){card.classList.remove('is-bad');const er=card.querySelector('.fg-ierr');if(er)er.textContent=''}}
+});
+foot.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;const act=t.closest('[data-act]');if(act)handleAct(act)});
+bkBtn.addEventListener('click',goBack);
+document.getElementById('fgClose').addEventListener('click',()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}});
+dlg.addEventListener('close',()=>{view='home';confirmId=null;confirmDetail=false;deleting=false;answerVals={};draft={};maskMine=true;toastEl.classList.remove('on')});
+window.hp654Open=function(scope){
+ try{
+  if(!dlg.open){if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','')}
+  filter='all';deleting=false;confirmId=null;confirmDetail=false;activeId=null;answerVals={};maskMine=true;draft={};draftInfo={breed:'',sex:'',weight:'',memo:''};
+  if(scope&&scope!=='home'&&scope!=='all'&&MAP[scope]){startEntry(scope)}else{view='home';render()}
+ }catch(e){console.warn('hp654',e)}
+};
+})();</script>
+
 
 <style id="hp610consumerPolish">
 /* ==== HP610: 구매가격 비교 — 빈 공간·구분선 최소화 + 진녹색 버튼 연녹색(#DCEEE5/#165B3A) 통일 ==== */
