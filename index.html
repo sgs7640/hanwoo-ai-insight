@@ -4263,7 +4263,7 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
  selectAiTab(savedAiTab,false);
  const nodes={price:$('v52price'),supply,markets:market,distribution,demand,annual,farmMarket,retail,guide,aiConsult};
  const standard=Object.keys(nodes),fields=[...settings.querySelectorAll('[data-home-key]')];
- const layouts={basic:['price','supply'],trade:['price','supply'],farm:['farmMarket','distribution'],consumer:['retail','guide']};
+ const layouts={basic:[],trade:[],farm:['farmMarket','distribution'],consumer:['retail','guide']};
  const has=(table,key)=>Object.prototype.hasOwnProperty.call(table,key);
  const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
  const newKey='hanwoo5813HomeCards',orderKey='hp-home-card-order-v1';
@@ -4287,6 +4287,9 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
    return [key,pick];
  }));
  const extras=['video','ticker','news'];for(const key of extras){prefs[key]=typeof current?.visible?.[key]==='boolean'?current.visible[key]:true}
+ /* HP650: '핵심지표' 9칸 상세 카드는 홈 기본 숨김 — 기본값 OFF(layouts) + 기존 저장 기기도 1회만 OFF로 전환(이후 사용자가 홈 표시 설정에서 다시 켜면 그대로 유지) */
+ const supplyOffKey='hp650SupplyOffV1';
+ try{if(!localStorage.getItem(supplyOffKey)){let ch=false;for(const k of ['price','supply']){if(prefs[k]){prefs[k]=false;ch=true}}if(ch)localStorage.setItem(newKey,JSON.stringify({order:[...order],visible:prefs}));localStorage.setItem(supplyOffKey,'1')}}catch{}
  function persist(message){
    const status=$('hp5811SaveStatus');
    try{
@@ -10218,12 +10221,12 @@ html body[data-hp-page="홈"] #hp648Summary{display:grid!important;grid-template
 #hp648Summary .hp648btn{flex:none;height:34px;padding:0 12px;margin:0;border:0;border-radius:10px;background:#F2F4F6;color:#191F28;font-size:12.5px;font-weight:750;line-height:1;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #hp648Summary .hp648btn:active{background:#E5E8EB}
 #hp648Summary .hp648btn:focus-visible{outline:2px solid #165B3A;outline-offset:2px}
-/* 4) 카드 2 — 6개 메뉴 1열 토스 리스트 (행 50px · 구분선 0) */
+/* 4) 카드 2 — 5개 메뉴 1열 토스 리스트 (행 57px · 구분선 0) */
 html body[data-hp-page="홈"] #hp648Launch{display:flex!important;flex-direction:column;padding:5px 4px!important}
-.hp648row{display:flex!important;align-items:center;gap:10px;width:100%;min-height:50px;height:auto;margin:0!important;padding:4px 7px 4px 8px!important;border:0!important;border-radius:14px!important;background:transparent!important;color:#191F28;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hp648row{display:flex!important;align-items:center;gap:11px;width:100%;min-height:57px;height:auto;margin:0!important;padding:5px 7px 5px 8px!important;border:0!important;border-radius:14px!important;background:transparent!important;color:#191F28;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hp648row:active{background:#F7F8FA!important}
 .hp648row:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px}
-.hp648row .hp648rowIco{flex:none;width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:#E3EEFB;color:#2F63AD}
+.hp648row .hp648rowIco{flex:none;width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:#E3EEFB;color:#2F63AD}
 .hp648row[data-key="supply"] .hp648rowIco{background:#DCEEE5;color:#165B3A}
 .hp648row[data-key="markets"] .hp648rowIco{background:#DFF1F1;color:#1D6770}
 .hp648row[data-key="distribution"] .hp648rowIco{background:#DFF1F1;color:#1D6770}
@@ -10233,11 +10236,11 @@ html body[data-hp-page="홈"] #hp648Launch{display:flex!important;flex-direction
 .hp648row[data-key="retail"] .hp648rowIco{background:#FBE8E2;color:#B4432C}
 .hp648row[data-key="guide"] .hp648rowIco{background:#ECE9F8;color:#5B4BA1}
 .hp648row[data-key="aiConsult"] .hp648rowIco{background:#DCEEE5;color:#165B3A}
-.hp648row .hp648rowIco svg{width:19px;height:19px;display:block;fill:none!important;stroke:currentColor!important;stroke-width:1.95!important;stroke-linecap:round;stroke-linejoin:round}
+.hp648row .hp648rowIco svg{width:20px;height:20px;display:block;fill:none!important;stroke:currentColor!important;stroke-width:1.95!important;stroke-linecap:round;stroke-linejoin:round}
 .hp648row .hp648rowTxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.hp648row .hp648rowName{display:block;font-size:15px;font-weight:750;line-height:1.22;letter-spacing:-.025em;color:#191F28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp648row .hp648rowName{display:block;font-size:15.5px;font-weight:750;line-height:1.22;letter-spacing:-.025em;color:#191F28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hp648row .hp648rowSub{display:block;font-size:11.5px;font-weight:600;line-height:1.25;letter-spacing:-.015em;color:#8B95A1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hp648row .hp648rowGo{flex:none;display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:44px;padding:0 10px;border-radius:9px;background:#F2F4F6;color:#191F28;font-size:12px;font-weight:750;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.hp648row .hp648rowGo{flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:44px;padding:0 10px;border-radius:9px;background:#F2F4F6;color:#191F28;font-size:12px;font-weight:750;line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .hp648row:active .hp648rowGo{background:#E5E8EB}
 /* 5) 리스트 아래 — 설정에서 켠 기존 상세 카드(가격동향 그래프·핵심지표 등)도 순백 둥근 카드로 */
 html body[data-hp-page="홈"] #v5dash .v52cards>.hp5813Wrap>.hp5810Panel,
@@ -10273,11 +10276,11 @@ html body[data-hp-page="홈"] main>#hp5812SettingsRow .hp5810Action:active{backg
   #hp648Summary .hp648sumVal{font-size:20px}
   #hp648Summary .hp648sumDelta{display:none}
   #hp648Summary .hp648btn{padding:0 9px;font-size:11.5px;height:32px}
-  .hp648row{min-height:46px;gap:8px}
-  .hp648row .hp648rowIco{width:32px;height:32px;border-radius:10px}
-  .hp648row .hp648rowName{font-size:14px}
+  .hp648row{min-height:52px;gap:9px}
+  .hp648row .hp648rowIco{width:34px;height:34px;border-radius:11px}
+  .hp648row .hp648rowName{font-size:14.5px}
   .hp648row .hp648rowSub{font-size:10.5px}
-  .hp648row .hp648rowGo{height:28px;min-width:40px;padding:0 8px;font-size:11px}
+  .hp648row .hp648rowGo{height:30px;min-width:40px;padding:0 8px;font-size:11px}
 }
 </style>
 <script id="hp648tossHome">
@@ -10375,7 +10378,7 @@ try{
   }
   /* 홈 런처에는 가격동향그래프·핵심지표·시장가격비교·유통단계 지표·시장별 가격비교·수급동향 6개만.
      소비자가격·한우 구매 가이드·연간통계·AI 컨설팅은 이 리스트에서만 제외(하단 소비 탭·유통>연간통계·헤더 AI·카드 기능은 그대로) */
-  const KEEP=['price','supply','markets','distribution','farmMarket','demand'];
+  const KEEP=['supply','markets','distribution','farmMarket','demand'];
   function renderList(){
     const rows=[...document.querySelectorAll('#hp5811CardChoices .hp5813Row')].filter(r=>KEEP.includes(r.dataset.key));
     if(!rows.length)return;
