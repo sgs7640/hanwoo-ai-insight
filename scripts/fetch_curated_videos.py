@@ -30,6 +30,8 @@ import xml.etree.ElementTree as ET
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "curated-videos.json"
+# GitHub Pages 배포 산출물(public/)에도 같은 사본을 둔다 — 배포 워크플로가 data/curated-videos.json 을 따로 복사하지 않아도 서비스된다.
+OUT_PUBLIC = ROOT / "public" / "data" / "curated-videos.json"
 UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
@@ -512,6 +514,11 @@ def main() -> int:
         return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(new_text, encoding="utf-8")
+    try:
+        OUT_PUBLIC.parent.mkdir(parents=True, exist_ok=True)
+        OUT_PUBLIC.write_text(new_text, encoding="utf-8")
+    except Exception as e:
+        log(f"[warn] public 사본 쓰기 실패: {e}")
     log(f"SUCCESS: {total} videos → {OUT}")
     for tab_key, tab in tabs_out.items():
         for it in tab["items"]:

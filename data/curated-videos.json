@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T15:13:57+09:00",
+  "updatedAt": "2026-12-29T15:24:42+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
   "rule": "카테고리 키워드 통과 · 금지어(품질평가·축산물품질평가원·축평원 등 기관명/약칭) 제외 · 한국어 영상만",
   "count": 24,
@@ -60,7 +60,7 @@
           "ch": "오종열 축산TV",
           "url": "https://www.youtube.com/watch?v=U3BitCu2S_U",
           "thumb": "https://i.ytimg.com/vi/U3BitCu2S_U/hqdefault.jpg",
-          "published": "2026-04-03"
+          "published": "2026-03-22"
         },
         {
           "id": "ZwlW2VDbkUU",
@@ -96,7 +96,7 @@
           "ch": "금송목장",
           "url": "https://www.youtube.com/watch?v=aIwZGhweObs",
           "thumb": "https://i.ytimg.com/vi/aIwZGhweObs/hqdefault.jpg",
-          "published": "2025-07-04"
+          "published": "2025-12-29"
         },
         {
           "id": "8lr1Wx7f874",
@@ -114,16 +114,7 @@
           "ch": "카우프리 (무인 자동급이기)",
           "url": "https://www.youtube.com/watch?v=_cwLyDo6jSw",
           "thumb": "https://i.ytimg.com/vi/_cwLyDo6jSw/hqdefault.jpg",
-          "published": "2026-11-29"
-        },
-        {
-          "id": "ZlGDbN14Lg0",
-          "cat": "smart",
-          "title": "[황소농기계] 물관리 이제 스마트하게 하세요! 완벽 항온 시스템 황소 스마트 항온급수기",
-          "ch": "황소농기계TV",
-          "url": "https://www.youtube.com/watch?v=ZlGDbN14Lg0",
-          "thumb": "https://i.ytimg.com/vi/ZlGDbN14Lg0/hqdefault.jpg",
-          "published": "2026-11-29"
+          "published": "2026-11-23"
         },
         {
           "id": "EO_vJ7aKBqU",
@@ -133,6 +124,15 @@
           "url": "https://www.youtube.com/watch?v=EO_vJ7aKBqU",
           "thumb": "https://i.ytimg.com/vi/EO_vJ7aKBqU/hqdefault.jpg",
           "published": "2026-08-31"
+        },
+        {
+          "id": "vQDh_QstkLE",
+          "cat": "smart",
+          "title": "A.I가 한우 자가배합을 얼마나 알까? 축산까지 영역을 넓힐 수 있을까? 2편",
+          "ch": "thankscow",
+          "url": "https://www.youtube.com/watch?v=vQDh_QstkLE",
+          "thumb": "https://i.ytimg.com/vi/vQDh_QstkLE/hqdefault.jpg",
+          "published": "2025-09-19"
         }
       ]
     },
@@ -194,6 +194,15 @@
           "published": "2026-03-04"
         },
         {
+          "id": "jxIyEUKGQtE",
+          "cat": "cook",
+          "title": "수육 먹을 때 무김치에 참기름 넣지 마세요",
+          "ch": "로빈의밥상",
+          "url": "https://www.youtube.com/watch?v=jxIyEUKGQtE",
+          "thumb": "https://i.ytimg.com/vi/jxIyEUKGQtE/hqdefault.jpg",
+          "published": "2026-12-24"
+        },
+        {
           "id": "bIkSXRpoqtw",
           "cat": "cook",
           "title": "고기깡패 셰프가 스테이크 굽는법",
@@ -221,15 +230,6 @@
           "published": "2026-11-29"
         },
         {
-          "id": "VhfDdwQ44X0",
-          "cat": "cook",
-          "title": "한우 채끝을 프라이팬으로 구워도 숯불구이 보다 맛있습니다.",
-          "ch": "마시소스",
-          "url": "https://www.youtube.com/watch?v=VhfDdwQ44X0",
-          "thumb": "https://i.ytimg.com/vi/VhfDdwQ44X0/hqdefault.jpg",
-          "published": "2025-12-29"
-        },
-        {
           "id": "utHOakCkeOM",
           "cat": "value",
           "title": "국거리 고르는 꿀팁 이것만 피했을 뿐인데 국물이 10배 깊어졌습니다",
@@ -237,6 +237,15 @@
           "url": "https://www.youtube.com/watch?v=utHOakCkeOM",
           "thumb": "https://i.ytimg.com/vi/utHOakCkeOM/hqdefault.jpg",
           "published": "2026-10-30"
+        },
+        {
+          "id": "cCbpmDbm2xk",
+          "cat": "value",
+          "title": "음성댁 한우 vs 마트 한우, 가격 차이가 정확히 이 정도입니다",
+          "ch": "가성비 소고기는 음성댁에서",
+          "url": "https://www.youtube.com/watch?v=cCbpmDbm2xk",
+          "thumb": "https://i.ytimg.com/vi/cCbpmDbm2xk/hqdefault.jpg",
+          "published": "2026-09-30"
         },
         {
           "id": "kltGsR6im00",
@@ -255,15 +264,6 @@
           "url": "https://www.youtube.com/watch?v=rewpBMl1aGU",
           "thumb": "https://i.ytimg.com/vi/rewpBMl1aGU/hqdefault.jpg",
           "published": "2026-03-04"
-        },
-        {
-          "id": "vTSaeCmGNmg",
-          "cat": "value",
-          "title": "좋은 한우 등심을 같은 값으로 살 수 있는 꿀팁을 알려 드립니다. 초보자도 잘 고를 수 있어요.",
-          "ch": "마시소스",
-          "url": "https://www.youtube.com/watch?v=vTSaeCmGNmg",
-          "thumb": "https://i.ytimg.com/vi/vTSaeCmGNmg/hqdefault.jpg",
-          "published": "2024-12-29"
         }
       ]
     }
