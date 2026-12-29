@@ -104,6 +104,10 @@ OFF_FOOD = re.compile(
     r"야키니쿠|훠궈|호텔|리조트|공항|면세점",
     re.I,
 )
+EXTRA_BLOCK = re.compile(
+    r"세무사\s*고르는|좋은\s*세무사|세무사\s*시험|부정행위|합격\s*전략|수석\s*점수|합격\s*수기",
+    re.I,
+)
 MARKET_LIKE = re.compile(r"값|시세|가격|전망|수입|수익|매출|소득|세금", re.I)
 BREED_STRONG = re.compile(
     r"번식|개량|사양|수정|수태|분만|발정|사료|정액|교배|난산|포육|입식|초음파|구충|호흡기|이유기|이유 전|젖\s?떼", re.I
@@ -128,45 +132,36 @@ POOLS = {
         ("소앤소", "UCcs7DIFpID9RNDRcKiOcAmg"),
         ("늘찬목장", "UCiQsnYW3WaasLXnBpiSCylg"),
         ("오종열 축산TV", "UCmiM_JX2mTX0J6G7Ocr1zDQ"),
-        ("삼은목장의 한우이야기", "UCpL8SZFqAaWGQC619_AYlLQ"),
     ],
     "market": [
         ("늘찬목장", "UCiQsnYW3WaasLXnBpiSCylg"),
-        ("thankscow", "UC47A5CbeKEQYQD9Bi5g0ajA"),
         ("세무사 전영혁", "UC7bfaCm1LEFzqFXcBTZebDw"),
+        ("thankscow", "UC47A5CbeKEQYQD9Bi5g0ajA"),
         ("금송목장", "UCexUzTCJwhHI_n5ek2KbCXg"),
     ],
     "smart": [
         ("늘찬목장", "UCiQsnYW3WaasLXnBpiSCylg"),
-        ("해용PD[축산TV]", "UCr94g08I_sgKboE9ypvZOvA"),
         ("thankscow", "UC47A5CbeKEQYQD9Bi5g0ajA"),
+        ("해용PD[축산TV]", "UCr94g08I_sgKboE9ypvZOvA"),
         ("카우프리 (무인 자동급이기)", "UCeF6FhopQZhgANJI4FhI5Xg"),
-        ("황소농기계TV", "UCVbXjpjdHqGcpXQj2Z_Om4g"),
-        ("지식농장 짓다", "UCyzQwr8WBV40p80kp1yDPjA"),
     ],
     "cut": [
         ("정육왕 MeatCreator", "UC1oXmhvYHVI2bApphh3IzuQ"),
-        ("마시소스", "UCZLwPgi4UbwWXe28VcX9rCw"),
-        ("고기 해체 분석기", "UClF_l3Gdw_nS2fai-4-eylg"),
         ("고기수저", "UC4JBHfPymNE6zSsJwX0ceLw"),
-        ("엄마네한우", "UC83fPUUm-Hx-xYHeTvGWlkA"),
-        ("음성댁의 정직한 한우", "UCaK4enwPxQPxnOdit4w4lJg"),
+        ("고기 해체 분석기", "UClF_l3Gdw_nS2fai-4-eylg"),
+        ("마시소스", "UCZLwPgi4UbwWXe28VcX9rCw"),
     ],
     "cook": [
         ("정육왕 MeatCreator", "UC1oXmhvYHVI2bApphh3IzuQ"),
         ("로빈의밥상", "UCMSz_yah88yZMC6js2p149A"),
-        ("고기수저", "UC4JBHfPymNE6zSsJwX0ceLw"),
-        ("마시소스", "UCZLwPgi4UbwWXe28VcX9rCw"),
         ("육식 너구리", "UC_2k6QOhViwSlB9uNuvrpKA"),
-        ("엄마네한우", "UC83fPUUm-Hx-xYHeTvGWlkA"),
+        ("고기수저", "UC4JBHfPymNE6zSsJwX0ceLw"),
     ],
     "value": [
         ("정육왕 MeatCreator", "UC1oXmhvYHVI2bApphh3IzuQ"),
-        ("엄마네한우", "UC83fPUUm-Hx-xYHeTvGWlkA"),
-        ("음성댁의 정직한 한우", "UCaK4enwPxQPxnOdit4w4lJg"),
-        ("고기 해체 분석기", "UClF_l3Gdw_nS2fai-4-eylg"),
         ("고기수저", "UC4JBHfPymNE6zSsJwX0ceLw"),
-        ("마시소스", "UCZLwPgi4UbwWXe28VcX9rCw"),
+        ("고기 해체 분석기", "UClF_l3Gdw_nS2fai-4-eylg"),
+        ("음성댁의 정직한 한우", "UCaK4enwPxQPxnOdit4w4lJg"),
     ],
 }
 
@@ -335,7 +330,7 @@ def acceptable(cat: str, title: str, author: str = "", description: str = "") ->
     blob = " ".join([title, author or "", description or ""])
     if BANNED.search(blob):
         return False
-    if JUNK.search(title):
+    if JUNK.search(title) or EXTRA_BLOCK.search(title):
         return False
     tab = CAT_TAB[cat]
     if tab == "farm":
@@ -373,10 +368,13 @@ def load_existing() -> dict:
 def main() -> int:
     existing = load_existing()
     old_by_cat: dict[str, list[dict]] = {}
+    old_by_ch: dict[str, list[dict]] = {}
     for tab_key, tab in (existing.get("tabs") or {}).items():
         for it in (tab.get("items") or []):
             if isinstance(it, dict) and it.get("cat") and it.get("id") and it.get("url"):
                 old_by_cat.setdefault(str(it["cat"]), []).append(it)
+                if it.get("chId"):
+                    old_by_ch.setdefault(str(it["chId"]), []).append(it)
 
     channel_cache: dict[str, list[dict] | None] = {}
     channel_errors: dict[str, str] = {}
@@ -386,18 +384,21 @@ def main() -> int:
             return channel_cache[channel_id]
         vids: list[dict] | None = None
         errs: list[str] = []
-        try:
-            vids = fetch_atom(channel_id)
-        except Exception as e:
-            errs.append(f"atom {type(e).__name__}: {e}")
-        if not vids:
+        for attempt in range(2):
             try:
-                time.sleep(0.3)
-                vids = fetch_channel_page(channel_id)
+                vids = fetch_atom(channel_id)
+                break
             except Exception as e:
-                errs.append(f"page {type(e).__name__}: {e}")
+                errs.append(f"atom {type(e).__name__}: {e}")
+                try:
+                    time.sleep(0.6 + attempt)
+                    vids = fetch_channel_page(channel_id)
+                    break
+                except Exception as e2:
+                    errs.append(f"page {type(e2).__name__}: {e2}")
+                    time.sleep(0.6 + attempt)
         if not vids:
-            channel_errors[channel_id] = "; ".join(errs)[:200]
+            channel_errors[channel_id] = "; ".join(errs)[-200:]
             vids = None
         channel_cache[channel_id] = vids
         return vids
@@ -415,51 +416,69 @@ def main() -> int:
             seen_titles: set[str] = set()
             for ch_name, ch_id in pool:
                 vids = videos_for(ch_id)
-                if not vids:
-                    continue
-                vids_sorted = sorted(
-                    vids,
-                    key=lambda v: (v.get("age") is None, v.get("age") if v.get("age") is not None else 9e9),
-                )
-                for v in vids_sorted[:CANDIDATES]:
-                    vid = v.get("id")
-                    if not vid or vid in seen_ids or vid in used:
-                        continue
-                    if not acceptable(cat, v.get("title", "")):
-                        continue
-                    oe = oembed(vid)
-                    if not oe:
-                        continue
-                    real_title = unicodedata.normalize("NFC", str(oe.get("title") or v.get("title") or "")).strip()
-                    author = str(oe.get("author_name") or ch_name or "").strip()
-                    if not acceptable(cat, real_title, author):
-                        continue
-                    if not thumbnail_ok(vid):
-                        continue
-                    if real_title in seen_titles:
-                        continue
-                    age = v.get("age")
-                    published = (
-                        (now - dt.timedelta(hours=float(age))).date().isoformat()
-                        if age is not None
-                        else now.date().isoformat()
+                found = False
+                if vids:
+                    vids_sorted = sorted(
+                        vids,
+                        key=lambda v: (v.get("age") is None, v.get("age") if v.get("age") is not None else 9e9),
                     )
-                    picked.append(
-                        {
-                            "id": vid,
-                            "cat": cat,
-                            "title": real_title,
-                            "ch": author or ch_name,
-                            "url": "https://www.youtube.com/watch?v=" + vid,
-                            "thumb": "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg",
-                            "published": published,
-                            "age": age,
-                        }
-                    )
-                    seen_ids.add(vid)
-                    seen_titles.add(real_title)
-                    break  # 채널당 최신 통과 영상 1개
-                time.sleep(0.2)
+                    for v in vids_sorted[:CANDIDATES]:
+                        vid = v.get("id")
+                        if not vid or vid in seen_ids or vid in used:
+                            continue
+                        if not acceptable(cat, v.get("title", "")):
+                            continue
+                        oe = oembed(vid)
+                        if not oe:
+                            continue
+                        real_title = unicodedata.normalize("NFC", str(oe.get("title") or v.get("title") or "")).strip()
+                        author = str(oe.get("author_name") or ch_name or "").strip()
+                        if not acceptable(cat, real_title, author):
+                            continue
+                        if not thumbnail_ok(vid):
+                            continue
+                        if real_title in seen_titles:
+                            continue
+                        age = v.get("age")
+                        published = (
+                            (now - dt.timedelta(hours=float(age))).date().isoformat()
+                            if age is not None
+                            else now.date().isoformat()
+                        )
+                        picked.append(
+                            {
+                                "id": vid,
+                                "cat": cat,
+                                "chId": ch_id,
+                                "title": real_title,
+                                "ch": author or ch_name,
+                                "url": "https://www.youtube.com/watch?v=" + vid,
+                                "thumb": "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg",
+                                "published": published,
+                                "age": age,
+                            }
+                        )
+                        seen_ids.add(vid)
+                        seen_titles.add(real_title)
+                        found = True
+                        break  # 채널당 최신 통과 영상 1개
+                    time.sleep(0.2)
+                if not found:
+                    # 피드 일시 오류·새 통과 영상 없음 → 이 채널이 지난번에 내보낸 항목을 그대로 유지
+                    prev = [x for x in old_by_ch.get(ch_id, []) if x.get("cat") == cat and x.get("id") not in used and x.get("id") not in seen_ids]
+                    if prev:
+                        keep = dict(prev[0])
+                        keep["cat"] = cat
+                        keep["chId"] = ch_id
+                        pd = str(keep.get("published") or "")
+                        try:
+                            when = dt.datetime.strptime(pd, "%Y-%m-%d").replace(tzinfo=KST)
+                            keep["age"] = max(0.0, (now - when).total_seconds() / 3600.0)
+                        except Exception:
+                            keep["age"] = None
+                        picked.append(keep)
+                        seen_ids.add(keep.get("id"))
+                        seen_titles.add(keep.get("title", ""))
             picked.sort(key=lambda x: (x.get("age") is None, x.get("age") if x.get("age") is not None else 9e9))
             items = picked[:MAX_PER_CAT]
             if len(items) < MIN_PER_CAT:
@@ -541,8 +560,8 @@ def _same_items(old_text: str, payload: dict) -> bool:
     if set(ot.keys()) != set(nt.keys()):
         return False
     for k in nt:
-        oi = [(x.get("id"), x.get("cat"), x.get("title"), x.get("ch")) for x in (ot[k].get("items") or [])]
-        ni = [(x.get("id"), x.get("cat"), x.get("title"), x.get("ch")) for x in (nt[k].get("items") or [])]
+        oi = [(x.get("id"), x.get("cat"), x.get("title"), x.get("ch"), x.get("chId")) for x in (ot[k].get("items") or [])]
+        ni = [(x.get("id"), x.get("cat"), x.get("title"), x.get("ch"), x.get("chId")) for x in (nt[k].get("items") or [])]
         if oi != ni:
             return False
         if (ot[k].get("categories") or []) != (nt[k].get("categories") or []):
