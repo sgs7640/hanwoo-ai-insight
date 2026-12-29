@@ -15366,7 +15366,7 @@ function renderGrade(){
   });
   const meta = $('hp676GradeMeta');
   if (meta){
-    let t = '축산물품질평가원 월별 등급판정·경락가격 자료 · ' + (GR.period || '—') + ' · ' + marketL + ' · ' + sexL;
+    let t = '공개 등급판정·경락가격 자료(월별) · ' + (GR.period || '—') + ' · ' + marketL + ' · ' + sexL;
     if (missing.length === GRADE_ROWS.length) t += ' · 이 조건은 수집된 자료가 없어 모두 미수집입니다.';
     else if (missing.length) t += ' · 미수집: ' + missing.join(', ');
     meta.textContent = t;
@@ -15435,7 +15435,7 @@ function buildReportModel(){
   }
   const made = todayYmd();
   const footLines = [
-    '자료 기준일: ' + (last ? last.end : '미수집') + ' · 출처: 축산물품질평가원 월 누적 경락가격(한우플러스 공개 수집본)',
+    '자료 기준일: ' + (last ? last.end : '미수집') + ' · 출처: 한우플러스 공개 수집 경락가격 자료(월 누적)',
     '미수집 항목: ' + (missing.length ? missing.join(', ') : '없음'),
     '입력값에 따른 참고 계산입니다. 재고·폐기·실제 수율에 따라 손익이 달라집니다.',
     '이 리포트는 공개 경락가 자료를 정리한 참고용이며, 가격 예측이나 투자·출하 권유가 아닙니다.'
