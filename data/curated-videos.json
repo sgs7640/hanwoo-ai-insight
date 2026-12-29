@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T15:48:58+09:00",
+  "updatedAt": "2026-12-30T05:46:57+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
   "rule": "탭별 일 5편 노출 · 누적 DB(data/video-archive.json) 순차 로테이션 · 금지어(품질평가·축산물품질평가원·축평원·축평 등 기관명/약칭) 제외 · 한국어 영상만",
   "dailyPerTab": 5,
@@ -18,53 +18,53 @@
       ],
       "items": [
         {
-          "id": "nLDi0flzCEM",
-          "cat": "dist",
-          "chId": "UCBsRC2BjY5V7_tP9U5FXrxA",
-          "title": "[한우 리테일팩] 한우윗등심살 1·2번, 이렇게 손질하세요 | 미트박스 한우MD",
-          "ch": "미트박스TV - All about Meat",
-          "url": "https://www.youtube.com/watch?v=nLDi0flzCEM",
-          "thumb": "https://i.ytimg.com/vi/nLDi0flzCEM/hqdefault.jpg",
-          "published": "2026-09-30"
-        },
-        {
-          "id": "hhPKPuZzX3A",
+          "id": "UQYePrqxf3U",
           "cat": "dist",
           "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
-          "title": "마장동 축산물시장에서 서비스 많이 주는 집으로 유명한 곳",
+          "title": "갈비 발골  #한우 #마장동 #마장동한우",
           "ch": "마장동 한우 소오는 날",
-          "url": "https://www.youtube.com/watch?v=hhPKPuZzX3A",
-          "thumb": "https://i.ytimg.com/vi/hhPKPuZzX3A/hqdefault.jpg",
-          "published": "2026-09-30"
+          "url": "https://www.youtube.com/watch?v=UQYePrqxf3U",
+          "thumb": "https://i.ytimg.com/vi/UQYePrqxf3U/hqdefault.jpg",
+          "published": "2026-09-01"
         },
         {
-          "id": "C1xOUAqIAxk",
+          "id": "nfPD4smQOrM",
           "cat": "dist",
           "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
-          "title": "마장동 축산물시장 한우 추천 이 건 꼭 맛 보세요  / 마장동 경력의 20년 추천",
+          "title": "천만원 넘는 한우에서 제일 비싸고 맛있는 부위는????",
           "ch": "마장동 한우 소오는 날",
-          "url": "https://www.youtube.com/watch?v=C1xOUAqIAxk",
-          "thumb": "https://i.ytimg.com/vi/C1xOUAqIAxk/hqdefault.jpg",
-          "published": "2026-09-30"
-        },
-        {
-          "id": "_CrqU7-QlhI",
-          "cat": "dist",
-          "chId": "UCBsRC2BjY5V7_tP9U5FXrxA",
-          "title": "[한우 리테일팩] 한우아랫등심살 5·6번, 이렇게 손질하세요 | 임성근 셰프",
-          "ch": "미트박스TV - All about Meat",
-          "url": "https://www.youtube.com/watch?v=_CrqU7-QlhI",
-          "thumb": "https://i.ytimg.com/vi/_CrqU7-QlhI/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=nfPD4smQOrM",
+          "thumb": "https://i.ytimg.com/vi/nfPD4smQOrM/hqdefault.jpg",
           "published": "2026-08-31"
         },
         {
-          "id": "eIkiTcra3ss",
+          "id": "nBvXjzc86dQ",
           "cat": "dist",
-          "chId": "UCBsRC2BjY5V7_tP9U5FXrxA",
-          "title": "[한우 리테일팩] 한우꽃등심살 3·4번, 이렇게 손질하세요 | 임성근 셰프",
-          "ch": "미트박스TV - All about Meat",
-          "url": "https://www.youtube.com/watch?v=eIkiTcra3ss",
-          "thumb": "https://i.ytimg.com/vi/eIkiTcra3ss/hqdefault.jpg",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "추석 한우선물세트 실패 없이 고르는 4가지 기준｜마장동 10년 차 정육점 사장의 꿀팁",
+          "ch": "마장동 한우 소오는 날",
+          "url": "https://www.youtube.com/watch?v=nBvXjzc86dQ",
+          "thumb": "https://i.ytimg.com/vi/nBvXjzc86dQ/hqdefault.jpg",
+          "published": "2026-08-31"
+        },
+        {
+          "id": "TSmBbOAdb8A",
+          "cat": "dist",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "소 한 마리에서 딱 1kg! 토시살과 제비추리, 직접 비교해 봤습니다",
+          "ch": "마장동 한우 소오는 날",
+          "url": "https://www.youtube.com/watch?v=TSmBbOAdb8A",
+          "thumb": "https://i.ytimg.com/vi/TSmBbOAdb8A/hqdefault.jpg",
+          "published": "2026-08-31"
+        },
+        {
+          "id": "F7SCSDCk9PM",
+          "cat": "dist",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "한우 추석 선물세트 15만 원, 실제 구성과 포장 과정 공개",
+          "ch": "마장동 한우 소오는 날",
+          "url": "https://www.youtube.com/watch?v=F7SCSDCk9PM",
+          "thumb": "https://i.ytimg.com/vi/F7SCSDCk9PM/hqdefault.jpg",
           "published": "2026-08-31"
         }
       ]
@@ -91,54 +91,54 @@
       ],
       "items": [
         {
-          "id": "ZwlW2VDbkUU",
+          "id": "sRqQH5RTKPw",
+          "cat": "breed",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "한우 사료 늘릴 때, 한 포 통째로 붓지 마세요 #한우 #사료",
+          "ch": "늘찬목장",
+          "url": "https://www.youtube.com/watch?v=sRqQH5RTKPw",
+          "thumb": "https://i.ytimg.com/vi/sRqQH5RTKPw/hqdefault.jpg",
+          "published": "2026-12-29"
+        },
+        {
+          "id": "Rs9w_lVceok",
           "cat": "market",
           "chId": "UCiQsnYW3WaasLXnBpiSCylg",
-          "title": "한우·와규·미국 소 키우는 농가 1년 수입, 송아지값에 내 인건비까지 뺐더니",
+          "title": "세금 없는 축산 농가가, 세무조사를 받게 되는 이유 #한우 #세무조사",
           "ch": "늘찬목장",
-          "url": "https://www.youtube.com/watch?v=ZwlW2VDbkUU",
-          "thumb": "https://i.ytimg.com/vi/ZwlW2VDbkUU/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=Rs9w_lVceok",
+          "thumb": "https://i.ytimg.com/vi/Rs9w_lVceok/hqdefault.jpg",
+          "published": "2026-12-28"
+        },
+        {
+          "id": "rCjZBwDw9-Q",
+          "cat": "breed",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "우시장에서 한우 송아지 사오는 법 #한우 #소키우기",
+          "ch": "늘찬목장",
+          "url": "https://www.youtube.com/watch?v=rCjZBwDw9-Q",
+          "thumb": "https://i.ytimg.com/vi/rCjZBwDw9-Q/hqdefault.jpg",
+          "published": "2026-12-27"
+        },
+        {
+          "id": "IjTKSB2otYU",
+          "cat": "market",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "축사 팔고 다시 한우 키우면, 세금 폭탄 맞는 이유 #한우 #양도세",
+          "ch": "늘찬목장",
+          "url": "https://www.youtube.com/watch?v=IjTKSB2otYU",
+          "thumb": "https://i.ytimg.com/vi/IjTKSB2otYU/hqdefault.jpg",
           "published": "2026-12-26"
         },
         {
-          "id": "Rui5A7yGcYs",
+          "id": "WzECFAzhh_c",
           "cat": "breed",
-          "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
-          "title": "한우 번식우의 인공수정 언제 해야 하나?",
-          "ch": "슬기로운 한우생활",
-          "url": "https://www.youtube.com/watch?v=Rui5A7yGcYs",
-          "thumb": "https://i.ytimg.com/vi/Rui5A7yGcYs/hqdefault.jpg",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "한우 조사료만 하루 줬더니 pH가 회복된 이유 #한우 #과산증",
+          "ch": "늘찬목장",
+          "url": "https://www.youtube.com/watch?v=WzECFAzhh_c",
+          "thumb": "https://i.ytimg.com/vi/WzECFAzhh_c/hqdefault.jpg",
           "published": "2026-12-25"
-        },
-        {
-          "id": "Zk68xvNzZJ0",
-          "cat": "market",
-          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
-          "title": "[농업 시리즈] 농지 물려줄 때 증여세 100% 감면, 경작 증명 못 하면 세금폭탄 | 농업 전문 세무사",
-          "ch": "세무사 전영혁",
-          "url": "https://www.youtube.com/watch?v=Zk68xvNzZJ0",
-          "thumb": "https://i.ytimg.com/vi/Zk68xvNzZJ0/hqdefault.jpg",
-          "published": "2026-12-25"
-        },
-        {
-          "id": "AAGPwMxf_tE",
-          "cat": "breed",
-          "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
-          "title": "재발정, 21일만 보고 계신가요?",
-          "ch": "소앤소",
-          "url": "https://www.youtube.com/watch?v=AAGPwMxf_tE",
-          "thumb": "https://i.ytimg.com/vi/AAGPwMxf_tE/hqdefault.jpg",
-          "published": "2026-12-23"
-        },
-        {
-          "id": "o19XCk7-Wag",
-          "cat": "market",
-          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
-          "title": "축산업 세금 영상 합산 조회수 1만 회 돌파, 축산 농가분들이 가장 많이 물어본 질문은?",
-          "ch": "세무사 전영혁",
-          "url": "https://www.youtube.com/watch?v=o19XCk7-Wag",
-          "thumb": "https://i.ytimg.com/vi/o19XCk7-Wag/hqdefault.jpg",
-          "published": "2026-12-19"
         }
       ]
     },
@@ -164,54 +164,54 @@
       ],
       "items": [
         {
-          "id": "jxIyEUKGQtE",
+          "id": "k6mWbhUl4Cw",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "연말엔 육회 필수👍 #육회 #육회비빔밥 #한우 #연말 #홈파티",
+          "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "url": "https://www.youtube.com/watch?v=k6mWbhUl4Cw",
+          "thumb": "https://i.ytimg.com/vi/k6mWbhUl4Cw/hqdefault.jpg",
+          "published": "2026-12-29"
+        },
+        {
+          "id": "8KWcppip6jg",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "한우 오마카세 딱 하나만 고른다면? 쫀득파? 사르르파? #한우 #연말 #연말홈파티 #홈파티요리",
+          "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "url": "https://www.youtube.com/watch?v=8KWcppip6jg",
+          "thumb": "https://i.ytimg.com/vi/8KWcppip6jg/hqdefault.jpg",
+          "published": "2026-12-29"
+        },
+        {
+          "id": "Ldmkz460gkc",
           "cat": "cook",
           "chId": "UCMSz_yah88yZMC6js2p149A",
-          "title": "수육 먹을 때 무김치에 참기름 넣지 마세요",
+          "title": "생강구이 팬 바닥 안 긁으면 깊은 맛 다 놓쳐요",
           "ch": "로빈의밥상",
-          "url": "https://www.youtube.com/watch?v=jxIyEUKGQtE",
-          "thumb": "https://i.ytimg.com/vi/jxIyEUKGQtE/hqdefault.jpg",
-          "published": "2026-12-24"
-        },
-        {
-          "id": "bIkSXRpoqtw",
-          "cat": "cook",
-          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
-          "title": "고기깡패 셰프가 스테이크 굽는법",
-          "ch": "정육왕 MeatCreator",
-          "url": "https://www.youtube.com/watch?v=bIkSXRpoqtw",
-          "thumb": "https://i.ytimg.com/vi/bIkSXRpoqtw/hqdefault.jpg",
-          "published": "2026-12-24"
-        },
-        {
-          "id": "hcaNrFAYC14",
-          "cat": "cook",
-          "chId": "UC_2k6QOhViwSlB9uNuvrpKA",
-          "title": "세상에서 가장 쉬운 수육 레시피ㅣ뻑뻑하지 않고 부드럽게 삶는 법",
-          "ch": "육식 너구리",
-          "url": "https://www.youtube.com/watch?v=hcaNrFAYC14",
-          "thumb": "https://i.ytimg.com/vi/hcaNrFAYC14/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=Ldmkz460gkc",
+          "thumb": "https://i.ytimg.com/vi/Ldmkz460gkc/hqdefault.jpg",
           "published": "2026-12-23"
         },
         {
-          "id": "uZ5DyDwMsaQ",
-          "cat": "cook",
-          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
-          "title": "미슐랭 1스타 셰프가 스테이크 굽는법",
-          "ch": "정육왕 MeatCreator",
-          "url": "https://www.youtube.com/watch?v=uZ5DyDwMsaQ",
-          "thumb": "https://i.ytimg.com/vi/uZ5DyDwMsaQ/hqdefault.jpg",
-          "published": "2026-12-15"
-        },
-        {
-          "id": "3ZrpolXETEk",
+          "id": "L6Zes3jtD6o",
           "cat": "cook",
           "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
-          "title": "앞다리살로 스테이크를? 먹어보면 생각이 달라집니다 ㅣ 육향 폭팔 앞다리살 스테이크 굽는법",
+          "title": "스테이크 끝판왕... 크리스마스,연말 스테이크는 이걸로 끝!  #소고기 #스테이크 #크리스마스 #홈파티요리 #홈파티",
           "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
-          "url": "https://www.youtube.com/watch?v=3ZrpolXETEk",
-          "thumb": "https://i.ytimg.com/vi/3ZrpolXETEk/hqdefault.jpg",
-          "published": "2026-11-29"
+          "url": "https://www.youtube.com/watch?v=L6Zes3jtD6o",
+          "thumb": "https://i.ytimg.com/vi/L6Zes3jtD6o/hqdefault.jpg",
+          "published": "2026-12-21"
+        },
+        {
+          "id": "MWkbTy1CYOs",
+          "cat": "cook",
+          "chId": "UCMSz_yah88yZMC6js2p149A",
+          "title": "생강구이 고기 약불에 굽지 마세요",
+          "ch": "로빈의밥상",
+          "url": "https://www.youtube.com/watch?v=MWkbTy1CYOs",
+          "thumb": "https://i.ytimg.com/vi/MWkbTy1CYOs/hqdefault.jpg",
+          "published": "2026-12-19"
         }
       ]
     }

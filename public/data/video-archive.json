@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T15:50:12+09:00",
+  "updatedAt": "2026-12-30T05:46:57+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
   "rule": "카테고리 키워드 통과 · 금지어(품질평가·축산물품질평가원·축평원·축평 등 기관명/약칭) 제외 · 한국어 영상만 · 탭별 누적 DB · 일 5편 순차 로테이션",
   "dailyPerTab": 5,
-  "lastSelectedDate": "2026-12-29",
+  "lastSelectedDate": "2026-12-30",
   "today": {
     "dist": [
-      "nLDi0flzCEM",
-      "hhPKPuZzX3A",
-      "C1xOUAqIAxk",
-      "_CrqU7-QlhI",
-      "eIkiTcra3ss"
+      "UQYePrqxf3U",
+      "nfPD4smQOrM",
+      "nBvXjzc86dQ",
+      "TSmBbOAdb8A",
+      "F7SCSDCk9PM"
     ],
     "farm": [
-      "ZwlW2VDbkUU",
-      "Rui5A7yGcYs",
-      "Zk68xvNzZJ0",
-      "AAGPwMxf_tE",
-      "o19XCk7-Wag"
+      "sRqQH5RTKPw",
+      "Rs9w_lVceok",
+      "rCjZBwDw9-Q",
+      "IjTKSB2otYU",
+      "WzECFAzhh_c"
     ],
     "consume": [
-      "jxIyEUKGQtE",
-      "bIkSXRpoqtw",
-      "hcaNrFAYC14",
-      "uZ5DyDwMsaQ",
-      "3ZrpolXETEk"
+      "k6mWbhUl4Cw",
+      "8KWcppip6jg",
+      "Ldmkz460gkc",
+      "L6Zes3jtD6o",
+      "MWkbTy1CYOs"
     ]
   },
   "tabs": {
@@ -80,6 +80,19 @@
           "showCount": 1
         },
         {
+          "videoId": "UQYePrqxf3U",
+          "cat": "dist",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "갈비 발골  #한우 #마장동 #마장동한우",
+          "channel": "마장동 한우 소오는 날",
+          "publishedAt": "2026-09-01",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/UQYePrqxf3U/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=UQYePrqxf3U",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
           "videoId": "nfPD4smQOrM",
           "cat": "dist",
           "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
@@ -89,8 +102,8 @@
           "addedAt": "2026-12-29T15:50:12+09:00",
           "thumb": "https://i.ytimg.com/vi/nfPD4smQOrM/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=nfPD4smQOrM",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
         },
         {
           "videoId": "nBvXjzc86dQ",
@@ -102,8 +115,8 @@
           "addedAt": "2026-12-29T15:50:12+09:00",
           "thumb": "https://i.ytimg.com/vi/nBvXjzc86dQ/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=nBvXjzc86dQ",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
         },
         {
           "videoId": "eIkiTcra3ss",
@@ -167,8 +180,8 @@
           "addedAt": "2026-12-29T15:50:12+09:00",
           "thumb": "https://i.ytimg.com/vi/TSmBbOAdb8A/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=TSmBbOAdb8A",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
         },
         {
           "videoId": "F7SCSDCk9PM",
@@ -180,6 +193,45 @@
           "addedAt": "2026-12-29T15:50:12+09:00",
           "thumb": "https://i.ytimg.com/vi/F7SCSDCk9PM/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=F7SCSDCk9PM",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
+          "videoId": "wvlVgfAe1Mw",
+          "cat": "dist",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "추석한우선물세트 주문할때 팁  #한우",
+          "channel": "마장동 한우 소오는 날",
+          "publishedAt": "2026-08-21",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/wvlVgfAe1Mw/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=wvlVgfAe1Mw",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "mF_ub94HARo",
+          "cat": "dist",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "15만원 한우선물세트는 어떨까? #한우",
+          "channel": "마장동 한우 소오는 날",
+          "publishedAt": "2026-08-20",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/mF_ub94HARo/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=mF_ub94HARo",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "YDgma9BROsc",
+          "cat": "dist",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "명절선물 #한우 #마장동",
+          "channel": "마장동 한우 소오는 날",
+          "publishedAt": "2026-08-19",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/YDgma9BROsc/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=YDgma9BROsc",
           "lastShownDate": null,
           "showCount": 0
         },
@@ -206,6 +258,19 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/HaPQXRFwpL4/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=HaPQXRFwpL4",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "r_FO2t0mLSo",
+          "cat": "dist",
+          "chId": "UC_gKQWaaFfqb0t_WsZrenug",
+          "title": "축산물 업자들 납품 어떻게 하는지 궁금하시죠?",
+          "channel": "육자재",
+          "publishedAt": "2026-04-24",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/r_FO2t0mLSo/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=r_FO2t0mLSo",
           "lastShownDate": null,
           "showCount": 0
         },
@@ -375,6 +440,58 @@
           "addedAt": "2026-12-29T15:50:12+09:00",
           "thumb": "https://i.ytimg.com/vi/6_FSBDhOAjs/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=6_FSBDhOAjs",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "WXRFm8d5JGI",
+          "cat": "dist",
+          "chId": "UCn_3Gi4FmwKyrBdP0aOMyLA",
+          "title": "한우 도가니살 육회 작업(합본)",
+          "channel": "정형왕 Meat Maestro",
+          "publishedAt": "2025-06-15",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/WXRFm8d5JGI/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=WXRFm8d5JGI",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "6xe7jzZmGyg",
+          "cat": "dist",
+          "chId": "UCn_3Gi4FmwKyrBdP0aOMyLA",
+          "title": "한우 살치살+진갈비살 전체 정형 작업",
+          "channel": "정형왕 Meat Maestro",
+          "publishedAt": "2025-06-07",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/6xe7jzZmGyg/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=6xe7jzZmGyg",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "Me1CJRfH604",
+          "cat": "dist",
+          "chId": "UCn_3Gi4FmwKyrBdP0aOMyLA",
+          "title": "한우 안심(부분육) 정형 작업",
+          "channel": "정형왕 Meat Maestro",
+          "publishedAt": "2025-06-01",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/Me1CJRfH604/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=Me1CJRfH604",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "e6O1fd3SAlU",
+          "cat": "dist",
+          "chId": "UCn_3Gi4FmwKyrBdP0aOMyLA",
+          "title": "살살 녹네 살치살",
+          "channel": "정형왕 Meat Maestro",
+          "publishedAt": "2025-05-24",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/e6O1fd3SAlU/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=e6O1fd3SAlU",
           "lastShownDate": null,
           "showCount": 0
         },
@@ -587,6 +704,58 @@
           "showCount": 0
         },
         {
+          "videoId": "aR7LNEbiri4",
+          "cat": "dist",
+          "chId": "UC7-HCK3Z4ZcmDmIRgs_8xPg",
+          "title": "한우 발골 6강 ( 1/2 ) - 전각 앞사태 발골",
+          "channel": "키다리 아저씨",
+          "publishedAt": "2022-07-10",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/aR7LNEbiri4/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=aR7LNEbiri4",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "FmF2bqg07as",
+          "cat": "dist",
+          "chId": "UC7-HCK3Z4ZcmDmIRgs_8xPg",
+          "title": "한우 발골 5강 ( 2 /2 ) - 설도 사골 발골",
+          "channel": "키다리 아저씨",
+          "publishedAt": "2022-07-07",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/FmF2bqg07as/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=FmF2bqg07as",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "YVNoQPdJhCM",
+          "cat": "dist",
+          "chId": "UC7-HCK3Z4ZcmDmIRgs_8xPg",
+          "title": "한우 발골 5강( 1 / 2 ) - 뒷다리 발골",
+          "channel": "키다리 아저씨",
+          "publishedAt": "2022-07-05",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/YVNoQPdJhCM/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=YVNoQPdJhCM",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "8YPx0NOAJSc",
+          "cat": "dist",
+          "chId": "UC7-HCK3Z4ZcmDmIRgs_8xPg",
+          "title": "한우 발골 4강 - 채끝 / 안심",
+          "channel": "키다리 아저씨",
+          "publishedAt": "2022-07-04",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/8YPx0NOAJSc/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=8YPx0NOAJSc",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "HwztnbaKstI",
           "cat": "dist",
           "chId": "UCBsRC2BjY5V7_tP9U5FXrxA",
@@ -636,6 +805,45 @@
       ],
       "items": [
         {
+          "videoId": "sRqQH5RTKPw",
+          "cat": "breed",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "한우 사료 늘릴 때, 한 포 통째로 붓지 마세요 #한우 #사료",
+          "channel": "늘찬목장",
+          "publishedAt": "2026-12-29",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/sRqQH5RTKPw/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=sRqQH5RTKPw",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
+          "videoId": "Rs9w_lVceok",
+          "cat": "market",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "세금 없는 축산 농가가, 세무조사를 받게 되는 이유 #한우 #세무조사",
+          "channel": "늘찬목장",
+          "publishedAt": "2026-12-28",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/Rs9w_lVceok/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=Rs9w_lVceok",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
+          "videoId": "rCjZBwDw9-Q",
+          "cat": "breed",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "우시장에서 한우 송아지 사오는 법 #한우 #소키우기",
+          "channel": "늘찬목장",
+          "publishedAt": "2026-12-27",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/rCjZBwDw9-Q/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=rCjZBwDw9-Q",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
           "videoId": "ZwlW2VDbkUU",
           "cat": "market",
           "chId": "UCiQsnYW3WaasLXnBpiSCylg",
@@ -646,6 +854,19 @@
           "thumb": "https://i.ytimg.com/vi/ZwlW2VDbkUU/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=ZwlW2VDbkUU",
           "lastShownDate": "2026-12-29",
+          "showCount": 1
+        },
+        {
+          "videoId": "IjTKSB2otYU",
+          "cat": "market",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "축사 팔고 다시 한우 키우면, 세금 폭탄 맞는 이유 #한우 #양도세",
+          "channel": "늘찬목장",
+          "publishedAt": "2026-12-26",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/IjTKSB2otYU/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=IjTKSB2otYU",
+          "lastShownDate": "2026-12-30",
           "showCount": 1
         },
         {
@@ -662,6 +883,19 @@
           "showCount": 1
         },
         {
+          "videoId": "WzECFAzhh_c",
+          "cat": "breed",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "한우 조사료만 하루 줬더니 pH가 회복된 이유 #한우 #과산증",
+          "channel": "늘찬목장",
+          "publishedAt": "2026-12-25",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/WzECFAzhh_c/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=WzECFAzhh_c",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
           "videoId": "Rui5A7yGcYs",
           "cat": "breed",
           "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
@@ -675,6 +909,32 @@
           "showCount": 1
         },
         {
+          "videoId": "7Cl3k-pPb_U",
+          "cat": "breed",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "한우 발정 한 번 놓치면, 얼마나 손해일까? #한우 #발정",
+          "channel": "늘찬목장",
+          "publishedAt": "2026-12-24",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/7Cl3k-pPb_U/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=7Cl3k-pPb_U",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "hN32eY501NQ",
+          "cat": "market",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "한우 축사 100% 감면인데, 세금 1억이 나온 이유 #한우 #양도세",
+          "channel": "늘찬목장",
+          "publishedAt": "2026-12-23",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/hN32eY501NQ/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=hN32eY501NQ",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "AAGPwMxf_tE",
           "cat": "breed",
           "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
@@ -686,6 +946,71 @@
           "url": "https://www.youtube.com/watch?v=AAGPwMxf_tE",
           "lastShownDate": "2026-12-29",
           "showCount": 1
+        },
+        {
+          "videoId": "--N3sgL8VKE",
+          "cat": "market",
+          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
+          "title": "세무법인 하온 전영혁 세무사, 유튜브를 시작한 이유는?",
+          "channel": "세무사 전영혁",
+          "publishedAt": "2026-12-22",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/--N3sgL8VKE/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=--N3sgL8VKE",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "zprBZwwgFRQ",
+          "cat": "market",
+          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
+          "title": "부가세 환급·자금출처가 걱정이라면, 축산업을 아는 세무사와 상담",
+          "channel": "세무사 전영혁",
+          "publishedAt": "2026-12-21",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/zprBZwwgFRQ/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=zprBZwwgFRQ",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "IQTaYL9Z23s",
+          "cat": "market",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "소 키우는 집 아들이, 포르쉐 샀다가 생긴 일 #한우 #세무조사",
+          "channel": "늘찬목장",
+          "publishedAt": "2026-12-21",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/IQTaYL9Z23s/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=IQTaYL9Z23s",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "hUoujplbIS8",
+          "cat": "market",
+          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
+          "title": "세무사가 축사에 온 이유, 아버지도 축산업을 하십니다",
+          "channel": "세무사 전영혁",
+          "publishedAt": "2026-12-20",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/hUoujplbIS8/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=hUoujplbIS8",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "BbxV_YBSXfI",
+          "cat": "market",
+          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
+          "title": "축산업 사장님들은 아침이 빨라서 세무사가 전날 내려갑니다",
+          "channel": "세무사 전영혁",
+          "publishedAt": "2026-12-20",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/BbxV_YBSXfI/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=BbxV_YBSXfI",
+          "lastShownDate": null,
+          "showCount": 0
         },
         {
           "videoId": "o19XCk7-Wag",
@@ -857,6 +1182,45 @@
           "showCount": 0
         },
         {
+          "videoId": "GE04XGHwdSc",
+          "cat": "breed",
+          "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
+          "title": "초임우 수정 당일 출혈 그냥 지나쳐도 될까요?",
+          "channel": "소앤소",
+          "publishedAt": "2026-12-03",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/GE04XGHwdSc/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=GE04XGHwdSc",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "Zo5Y0BApwms",
+          "cat": "breed",
+          "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
+          "title": "임신우에게 이 사료는 피해야 합니다",
+          "channel": "소앤소",
+          "publishedAt": "2026-12-02",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/Zo5Y0BApwms/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=Zo5Y0BApwms",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "2z954ndiLVs",
+          "cat": "breed",
+          "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
+          "title": "수의사 선생님이 마음이 아프셨던 이유",
+          "channel": "소앤소",
+          "publishedAt": "2026-12-02",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/2z954ndiLVs/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=2z954ndiLVs",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "jAtimJgUg3g",
           "cat": "breed",
           "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
@@ -1022,6 +1386,19 @@
           "addedAt": "2026-12-29T15:50:12+09:00",
           "thumb": "https://i.ytimg.com/vi/Bsn8LPheU_0/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=Bsn8LPheU_0",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "36W-Sg2RZ2U",
+          "cat": "breed",
+          "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
+          "title": "자가 배합 TMR, 무작정 섞으면 안 됩니다",
+          "channel": "소앤소",
+          "publishedAt": "2026-11-17",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/36W-Sg2RZ2U/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=36W-Sg2RZ2U",
           "lastShownDate": null,
           "showCount": 0
         },
@@ -1234,6 +1611,58 @@
           "showCount": 0
         },
         {
+          "videoId": "CDJjrB5gAjA",
+          "cat": "breed",
+          "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
+          "title": "여름철 한우비육 성적에 무엇이 나쁜 영향을 줄까? (ft. 흡혈파리)",
+          "channel": "슬기로운 한우생활",
+          "publishedAt": "2026-06-15",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/CDJjrB5gAjA/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=CDJjrB5gAjA",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "OsJmbdA-QTY",
+          "cat": "breed",
+          "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
+          "title": "호르몬주사를 놓아도 한우번식우 수태율이 개선되지 않는 이유는?",
+          "channel": "슬기로운 한우생활",
+          "publishedAt": "2026-05-31",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/OsJmbdA-QTY/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=OsJmbdA-QTY",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "NpqqFznzfFk",
+          "cat": "breed",
+          "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
+          "title": "과연 한우송아지 질병 분말초유보다 중요한 것은?",
+          "channel": "슬기로운 한우생활",
+          "publishedAt": "2026-04-30",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/NpqqFznzfFk/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=NpqqFznzfFk",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "NODCivPbTKs",
+          "cat": "breed",
+          "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
+          "title": "고단가를 위한 한우비육우의 미세마블링은 어떻게 만들어지나?",
+          "channel": "슬기로운 한우생활",
+          "publishedAt": "2026-04-22",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/NODCivPbTKs/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=NODCivPbTKs",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "S-l8wgPoNJE",
           "cat": "market",
           "chId": "UC47A5CbeKEQYQD9Bi5g0ajA",
@@ -1416,6 +1845,58 @@
           "showCount": 0
         },
         {
+          "videoId": "Rnr9S5gjSQo",
+          "cat": "smart",
+          "chId": "UCeF6FhopQZhgANJI4FhI5Xg",
+          "title": "순정축협 남상국조합장 방문  #뉴텍무인자동급이시스템 #무인자동급이기 #자동급이기 #K한우 #K축산 #무인자동급이시스템",
+          "channel": "카우프리 (무인 자동급이기)",
+          "publishedAt": "2025-04-11",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/Rnr9S5gjSQo/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=Rnr9S5gjSQo",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "8IUGUmzLCfQ",
+          "cat": "smart",
+          "chId": "UCeF6FhopQZhgANJI4FhI5Xg",
+          "title": "이건, 축산계의 혁명입니다. #뉴텍무인자동급이시스템 #무인자동급이기 #자동급이기 #K한우 #K축산 #무인자동급이시스템",
+          "channel": "카우프리 (무인 자동급이기)",
+          "publishedAt": "2025-03-25",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/8IUGUmzLCfQ/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=8IUGUmzLCfQ",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "yQZVTRu3dGw",
+          "cat": "smart",
+          "chId": "UCeF6FhopQZhgANJI4FhI5Xg",
+          "title": "뉴텍무인사료급이기 #뉴텍 #TMR사료급이기 #사료자동급이기 #무인사료급이기 #농장주에게휴식을 #K_축산 #K_한우 #사료급이기",
+          "channel": "카우프리 (무인 자동급이기)",
+          "publishedAt": "2025-02-01",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/yQZVTRu3dGw/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=yQZVTRu3dGw",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "YC-lPyL3MPY",
+          "cat": "smart",
+          "chId": "UCeF6FhopQZhgANJI4FhI5Xg",
+          "title": "뉴텍무인사료급이기 #뉴텍 #TMR사료급이기 #사료자동급이기 #무인사료급이기 #농장주에게휴식을 #K-축산 #K-한우 #사료급이기",
+          "channel": "카우프리 (무인 자동급이기)",
+          "publishedAt": "2025-02-01",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/YC-lPyL3MPY/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=YC-lPyL3MPY",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "ugBa3fcfmy8",
           "cat": "market",
           "chId": "UCexUzTCJwhHI_n5ek2KbCXg",
@@ -1517,6 +1998,32 @@
       ],
       "items": [
         {
+          "videoId": "k6mWbhUl4Cw",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "연말엔 육회 필수👍 #육회 #육회비빔밥 #한우 #연말 #홈파티",
+          "channel": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "publishedAt": "2026-12-29",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/k6mWbhUl4Cw/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=k6mWbhUl4Cw",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
+          "videoId": "8KWcppip6jg",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "한우 오마카세 딱 하나만 고른다면? 쫀득파? 사르르파? #한우 #연말 #연말홈파티 #홈파티요리",
+          "channel": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "publishedAt": "2026-12-29",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/8KWcppip6jg/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=8KWcppip6jg",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
           "videoId": "jxIyEUKGQtE",
           "cat": "cook",
           "chId": "UCMSz_yah88yZMC6js2p149A",
@@ -1556,6 +2063,84 @@
           "showCount": 1
         },
         {
+          "videoId": "Ldmkz460gkc",
+          "cat": "cook",
+          "chId": "UCMSz_yah88yZMC6js2p149A",
+          "title": "생강구이 팬 바닥 안 긁으면 깊은 맛 다 놓쳐요",
+          "channel": "로빈의밥상",
+          "publishedAt": "2026-12-23",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/Ldmkz460gkc/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=Ldmkz460gkc",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
+          "videoId": "L6Zes3jtD6o",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "스테이크 끝판왕... 크리스마스,연말 스테이크는 이걸로 끝!  #소고기 #스테이크 #크리스마스 #홈파티요리 #홈파티",
+          "channel": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "publishedAt": "2026-12-21",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/L6Zes3jtD6o/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=L6Zes3jtD6o",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
+          "videoId": "MWkbTy1CYOs",
+          "cat": "cook",
+          "chId": "UCMSz_yah88yZMC6js2p149A",
+          "title": "생강구이 고기 약불에 굽지 마세요",
+          "channel": "로빈의밥상",
+          "publishedAt": "2026-12-19",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/MWkbTy1CYOs/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=MWkbTy1CYOs",
+          "lastShownDate": "2026-12-30",
+          "showCount": 1
+        },
+        {
+          "videoId": "iyU1KNXLsfY",
+          "cat": "cook",
+          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
+          "title": "이 스테이크 졸라 맛있다.",
+          "channel": "정육왕 MeatCreator",
+          "publishedAt": "2026-12-17",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/iyU1KNXLsfY/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=iyU1KNXLsfY",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "A8A2LZ1jqCc",
+          "cat": "cook",
+          "chId": "UCMSz_yah88yZMC6js2p149A",
+          "title": "애호박찌개 깊은 맛은 고기 굽는 데서 나요",
+          "channel": "로빈의밥상",
+          "publishedAt": "2026-12-17",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/A8A2LZ1jqCc/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=A8A2LZ1jqCc",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "jk1Ni2xEICM",
+          "cat": "cook",
+          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
+          "title": "특목살 스테이크",
+          "channel": "정육왕 MeatCreator",
+          "publishedAt": "2026-12-16",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/jk1Ni2xEICM/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=jk1Ni2xEICM",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "uZ5DyDwMsaQ",
           "cat": "cook",
           "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
@@ -1569,6 +2154,45 @@
           "showCount": 1
         },
         {
+          "videoId": "WH_VfDOu0DA",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "크리스마스 & 연말 홈파티 필수메뉴! 한우 스테이크 #홈파티요리 #크리스마스홈파티 #연말모임 #스테이크",
+          "channel": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "publishedAt": "2026-12-15",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/WH_VfDOu0DA/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=WH_VfDOu0DA",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "HEll7sBKOO4",
+          "cat": "cut",
+          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
+          "title": "안창살김 스테이크",
+          "channel": "정육왕 MeatCreator",
+          "publishedAt": "2026-12-15",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/HEll7sBKOO4/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=HEll7sBKOO4",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "Ar-A114dk7o",
+          "cat": "cook",
+          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
+          "title": "육즙가두기!!! 스테이크",
+          "channel": "정육왕 MeatCreator",
+          "publishedAt": "2026-12-05",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/Ar-A114dk7o/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=Ar-A114dk7o",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "3ZrpolXETEk",
           "cat": "cook",
           "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
@@ -1580,6 +2204,19 @@
           "url": "https://www.youtube.com/watch?v=3ZrpolXETEk",
           "lastShownDate": "2026-12-29",
           "showCount": 1
+        },
+        {
+          "videoId": "xQAekNN_IKQ",
+          "cat": "cut",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "이거 드셔보셨어요? 육향가득 앞다리살 스테이크",
+          "channel": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "publishedAt": "2026-11-02",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/xQAekNN_IKQ/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=xQAekNN_IKQ",
+          "lastShownDate": null,
+          "showCount": 0
         },
         {
           "videoId": "utHOakCkeOM",
@@ -1725,6 +2362,19 @@
           "showCount": 0
         },
         {
+          "videoId": "W0WlNUI-wew",
+          "cat": "value",
+          "chId": "UCaK4enwPxQPxnOdit4w4lJg",
+          "title": "마트에 없는 한우부위 사라진 게 아닙니다",
+          "channel": "가성비 소고기는 음성댁에서",
+          "publishedAt": "2026-08-15",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/W0WlNUI-wew/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=W0WlNUI-wew",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "4wcBm1yrt4E",
           "cat": "cut",
           "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
@@ -1734,6 +2384,32 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/4wcBm1yrt4E/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=4wcBm1yrt4E",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "HX5dDNZ5R4M",
+          "cat": "value",
+          "chId": "UCaK4enwPxQPxnOdit4w4lJg",
+          "title": "한우 싸게 먹는 법 소분 냉동은 필수입니다 1",
+          "channel": "가성비 소고기는 음성댁에서",
+          "publishedAt": "2026-07-30",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/HX5dDNZ5R4M/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=HX5dDNZ5R4M",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "xVkus0DFVcg",
+          "cat": "value",
+          "chId": "UCaK4enwPxQPxnOdit4w4lJg",
+          "title": "가성비한우는 음성댁에게 #소고기싸게사는법 #소고기가성비부위",
+          "channel": "가성비 소고기는 음성댁에서",
+          "publishedAt": "2026-07-02",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/xVkus0DFVcg/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=xVkus0DFVcg",
           "lastShownDate": null,
           "showCount": 0
         },
@@ -1799,6 +2475,19 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/40X4d9Y0Tpo/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=40X4d9Y0Tpo",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "k4U63FPZjPo",
+          "cat": "value",
+          "chId": "UCaK4enwPxQPxnOdit4w4lJg",
+          "title": "월드컵승리기원 음성댁이쏩니다!! #소고기싸게사는법 #소고기가성비부위",
+          "channel": "가성비 소고기는 음성댁에서",
+          "publishedAt": "2026-06-23",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/k4U63FPZjPo/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=k4U63FPZjPo",
           "lastShownDate": null,
           "showCount": 0
         },
@@ -2202,6 +2891,19 @@
           "addedAt": "2026-12-29T15:50:12+09:00",
           "thumb": "https://i.ytimg.com/vi/r0TplBsDJZU/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=r0TplBsDJZU",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "HozkFOYpn3Y",
+          "cat": "cut",
+          "chId": "UCZLwPgi4UbwWXe28VcX9rCw",
+          "title": "소고기의 왕은 이것 #소고기 #안심",
+          "channel": "마시소스",
+          "publishedAt": "2024-08-08",
+          "addedAt": "2026-12-30T05:46:57+09:00",
+          "thumb": "https://i.ytimg.com/vi/HozkFOYpn3Y/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=HozkFOYpn3Y",
           "lastShownDate": null,
           "showCount": 0
         }
