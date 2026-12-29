@@ -1,10 +1,74 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T15:30:56+09:00",
+  "updatedAt": "2026-12-29T15:48:58+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
-  "rule": "카테고리 키워드 통과 · 금지어(품질평가·축산물품질평가원·축평원 등 기관명/약칭) 제외 · 한국어 영상만",
-  "count": 24,
+  "rule": "탭별 일 5편 노출 · 누적 DB(data/video-archive.json) 순차 로테이션 · 금지어(품질평가·축산물품질평가원·축평원·축평 등 기관명/약칭) 제외 · 한국어 영상만",
+  "dailyPerTab": 5,
+  "count": 15,
   "tabs": {
+    "dist": {
+      "key": "dist",
+      "label": "유통",
+      "categories": [
+        {
+          "key": "dist",
+          "chip": "유통",
+          "label": "시황·경매·부분육·유통"
+        }
+      ],
+      "items": [
+        {
+          "id": "nLDi0flzCEM",
+          "cat": "dist",
+          "chId": "UCBsRC2BjY5V7_tP9U5FXrxA",
+          "title": "[한우 리테일팩] 한우윗등심살 1·2번, 이렇게 손질하세요 | 미트박스 한우MD",
+          "ch": "미트박스TV - All about Meat",
+          "url": "https://www.youtube.com/watch?v=nLDi0flzCEM",
+          "thumb": "https://i.ytimg.com/vi/nLDi0flzCEM/hqdefault.jpg",
+          "published": "2026-09-30"
+        },
+        {
+          "id": "hhPKPuZzX3A",
+          "cat": "dist",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "마장동 축산물시장에서 서비스 많이 주는 집으로 유명한 곳",
+          "ch": "마장동 한우 소오는 날",
+          "url": "https://www.youtube.com/watch?v=hhPKPuZzX3A",
+          "thumb": "https://i.ytimg.com/vi/hhPKPuZzX3A/hqdefault.jpg",
+          "published": "2026-09-30"
+        },
+        {
+          "id": "C1xOUAqIAxk",
+          "cat": "dist",
+          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
+          "title": "마장동 축산물시장 한우 추천 이 건 꼭 맛 보세요  / 마장동 경력의 20년 추천",
+          "ch": "마장동 한우 소오는 날",
+          "url": "https://www.youtube.com/watch?v=C1xOUAqIAxk",
+          "thumb": "https://i.ytimg.com/vi/C1xOUAqIAxk/hqdefault.jpg",
+          "published": "2026-09-30"
+        },
+        {
+          "id": "_CrqU7-QlhI",
+          "cat": "dist",
+          "chId": "UCBsRC2BjY5V7_tP9U5FXrxA",
+          "title": "[한우 리테일팩] 한우아랫등심살 5·6번, 이렇게 손질하세요 | 임성근 셰프",
+          "ch": "미트박스TV - All about Meat",
+          "url": "https://www.youtube.com/watch?v=_CrqU7-QlhI",
+          "thumb": "https://i.ytimg.com/vi/_CrqU7-QlhI/hqdefault.jpg",
+          "published": "2026-08-31"
+        },
+        {
+          "id": "eIkiTcra3ss",
+          "cat": "dist",
+          "chId": "UCBsRC2BjY5V7_tP9U5FXrxA",
+          "title": "[한우 리테일팩] 한우꽃등심살 3·4번, 이렇게 손질하세요 | 임성근 셰프",
+          "ch": "미트박스TV - All about Meat",
+          "url": "https://www.youtube.com/watch?v=eIkiTcra3ss",
+          "thumb": "https://i.ytimg.com/vi/eIkiTcra3ss/hqdefault.jpg",
+          "published": "2026-08-31"
+        }
+      ]
+    },
     "farm": {
       "key": "farm",
       "label": "농가",
@@ -27,6 +91,16 @@
       ],
       "items": [
         {
+          "id": "ZwlW2VDbkUU",
+          "cat": "market",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "한우·와규·미국 소 키우는 농가 1년 수입, 송아지값에 내 인건비까지 뺐더니",
+          "ch": "늘찬목장",
+          "url": "https://www.youtube.com/watch?v=ZwlW2VDbkUU",
+          "thumb": "https://i.ytimg.com/vi/ZwlW2VDbkUU/hqdefault.jpg",
+          "published": "2026-12-26"
+        },
+        {
           "id": "Rui5A7yGcYs",
           "cat": "breed",
           "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
@@ -34,6 +108,16 @@
           "ch": "슬기로운 한우생활",
           "url": "https://www.youtube.com/watch?v=Rui5A7yGcYs",
           "thumb": "https://i.ytimg.com/vi/Rui5A7yGcYs/hqdefault.jpg",
+          "published": "2026-12-25"
+        },
+        {
+          "id": "Zk68xvNzZJ0",
+          "cat": "market",
+          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
+          "title": "[농업 시리즈] 농지 물려줄 때 증여세 100% 감면, 경작 증명 못 하면 세금폭탄 | 농업 전문 세무사",
+          "ch": "세무사 전영혁",
+          "url": "https://www.youtube.com/watch?v=Zk68xvNzZJ0",
+          "thumb": "https://i.ytimg.com/vi/Zk68xvNzZJ0/hqdefault.jpg",
           "published": "2026-12-25"
         },
         {
@@ -47,104 +131,14 @@
           "published": "2026-12-23"
         },
         {
-          "id": "MSbQBgajei8",
-          "cat": "breed",
-          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
-          "title": "즉시 효과 있는 소 구충제 쉽게 뿌리는 법 (럼피스킨용 침파리 구충제는?)",
-          "ch": "늘찬목장",
-          "url": "https://www.youtube.com/watch?v=MSbQBgajei8",
-          "thumb": "https://i.ytimg.com/vi/MSbQBgajei8/hqdefault.jpg",
-          "published": "2026-11-29"
-        },
-        {
-          "id": "U3BitCu2S_U",
-          "cat": "breed",
-          "chId": "UCmiM_JX2mTX0J6G7Ocr1zDQ",
-          "title": "4편-경북대구한우개량동우회 26년1차교육 김점현대표 한우고급육 생산기술교육 4편",
-          "ch": "오종열 축산TV",
-          "url": "https://www.youtube.com/watch?v=U3BitCu2S_U",
-          "thumb": "https://i.ytimg.com/vi/U3BitCu2S_U/hqdefault.jpg",
-          "published": "2026-03-22"
-        },
-        {
-          "id": "ZwlW2VDbkUU",
-          "cat": "market",
-          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
-          "title": "한우·와규·미국 소 키우는 농가 1년 수입, 송아지값에 내 인건비까지 뺐더니",
-          "ch": "늘찬목장",
-          "url": "https://www.youtube.com/watch?v=ZwlW2VDbkUU",
-          "thumb": "https://i.ytimg.com/vi/ZwlW2VDbkUU/hqdefault.jpg",
-          "published": "2026-12-26"
-        },
-        {
-          "id": "Zk68xvNzZJ0",
+          "id": "o19XCk7-Wag",
           "cat": "market",
           "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
-          "title": "[농업 시리즈] 농지 물려줄 때 증여세 100% 감면, 경작 증명 못 하면 세금폭탄 | 농업 전문 세무사",
+          "title": "축산업 세금 영상 합산 조회수 1만 회 돌파, 축산 농가분들이 가장 많이 물어본 질문은?",
           "ch": "세무사 전영혁",
-          "url": "https://www.youtube.com/watch?v=Zk68xvNzZJ0",
-          "thumb": "https://i.ytimg.com/vi/Zk68xvNzZJ0/hqdefault.jpg",
-          "published": "2026-12-25"
-        },
-        {
-          "id": "zxHwDlBj84M",
-          "cat": "market",
-          "chId": "UC47A5CbeKEQYQD9Bi5g0ajA",
-          "title": "지금 송아지 넣어도 될까? 2026 한우시장 중간점검",
-          "ch": "thankscow",
-          "url": "https://www.youtube.com/watch?v=zxHwDlBj84M",
-          "thumb": "https://i.ytimg.com/vi/zxHwDlBj84M/hqdefault.jpg",
-          "published": "2026-12-15"
-        },
-        {
-          "id": "aIwZGhweObs",
-          "cat": "market",
-          "chId": "UCexUzTCJwhHI_n5ek2KbCXg",
-          "title": "한우 가격동향 25년 6월 25일~7월3일",
-          "ch": "금송목장",
-          "url": "https://www.youtube.com/watch?v=aIwZGhweObs",
-          "thumb": "https://i.ytimg.com/vi/aIwZGhweObs/hqdefault.jpg",
-          "published": "2025-12-29"
-        },
-        {
-          "id": "8lr1Wx7f874",
-          "cat": "smart",
-          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
-          "title": "축사 CCTV를 AI 카메라로 바꿨습니다. 몇 달 써보고 내린 솔직한 결론",
-          "ch": "늘찬목장",
-          "url": "https://www.youtube.com/watch?v=8lr1Wx7f874",
-          "thumb": "https://i.ytimg.com/vi/8lr1Wx7f874/hqdefault.jpg",
-          "published": "2026-12-08"
-        },
-        {
-          "id": "_cwLyDo6jSw",
-          "cat": "smart",
-          "chId": "UCeF6FhopQZhgANJI4FhI5Xg",
-          "title": "뉴텍무인자동급이시스템 #완주군 #뉴텍 #무인자동급이기 #뉴텍무인자동급이시스템",
-          "ch": "카우프리 (무인 자동급이기)",
-          "url": "https://www.youtube.com/watch?v=_cwLyDo6jSw",
-          "thumb": "https://i.ytimg.com/vi/_cwLyDo6jSw/hqdefault.jpg",
-          "published": "2026-11-29"
-        },
-        {
-          "id": "EO_vJ7aKBqU",
-          "cat": "smart",
-          "chId": "UCr94g08I_sgKboE9ypvZOvA",
-          "title": "400g 무게의 축사 피드빈 사료 재고 측정 기기(피드체크)",
-          "ch": "해용PD[축산TV]",
-          "url": "https://www.youtube.com/watch?v=EO_vJ7aKBqU",
-          "thumb": "https://i.ytimg.com/vi/EO_vJ7aKBqU/hqdefault.jpg",
-          "published": "2026-08-10"
-        },
-        {
-          "id": "vQDh_QstkLE",
-          "cat": "smart",
-          "chId": "UC47A5CbeKEQYQD9Bi5g0ajA",
-          "title": "A.I가 한우 자가배합을 얼마나 알까? 축산까지 영역을 넓힐 수 있을까? 2편",
-          "ch": "thankscow",
-          "url": "https://www.youtube.com/watch?v=vQDh_QstkLE",
-          "thumb": "https://i.ytimg.com/vi/vQDh_QstkLE/hqdefault.jpg",
-          "published": "2025-12-29"
+          "url": "https://www.youtube.com/watch?v=o19XCk7-Wag",
+          "thumb": "https://i.ytimg.com/vi/o19XCk7-Wag/hqdefault.jpg",
+          "published": "2026-12-19"
         }
       ]
     },
@@ -169,46 +163,6 @@
         }
       ],
       "items": [
-        {
-          "id": "ub1LopZObnQ",
-          "cat": "cut",
-          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
-          "title": "코스트코는 아니지만 \"한우 채끝\" 원육 손질하는법",
-          "ch": "정육왕 MeatCreator",
-          "url": "https://www.youtube.com/watch?v=ub1LopZObnQ",
-          "thumb": "https://i.ytimg.com/vi/ub1LopZObnQ/hqdefault.jpg",
-          "published": "2026-09-30"
-        },
-        {
-          "id": "LO6cfaUTazw",
-          "cat": "cut",
-          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
-          "title": "최고의 등심 고르는 법, 내가 산 소고기 등심이 질긴 이유 ㅣ 보기만 해도 돈 버는 영상",
-          "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
-          "url": "https://www.youtube.com/watch?v=LO6cfaUTazw",
-          "thumb": "https://i.ytimg.com/vi/LO6cfaUTazw/hqdefault.jpg",
-          "published": "2026-08-31"
-        },
-        {
-          "id": "jfsoGOALXog",
-          "cat": "cut",
-          "chId": "UClF_l3Gdw_nS2fai-4-eylg",
-          "title": "소고기 중 최고의 부위입니다. 살치살 해체분석!",
-          "ch": "고기 해체 분석기",
-          "url": "https://www.youtube.com/watch?v=jfsoGOALXog",
-          "thumb": "https://i.ytimg.com/vi/jfsoGOALXog/hqdefault.jpg",
-          "published": "2026-07-02"
-        },
-        {
-          "id": "d3xSR6WmUvI",
-          "cat": "cut",
-          "chId": "UCZLwPgi4UbwWXe28VcX9rCw",
-          "title": "이런 안심이라면 누구나 스테이크 잘 구울 수 있어요",
-          "ch": "마시소스",
-          "url": "https://www.youtube.com/watch?v=d3xSR6WmUvI",
-          "thumb": "https://i.ytimg.com/vi/d3xSR6WmUvI/hqdefault.jpg",
-          "published": "2024-12-29"
-        },
         {
           "id": "jxIyEUKGQtE",
           "cat": "cook",
@@ -240,6 +194,16 @@
           "published": "2026-12-23"
         },
         {
+          "id": "uZ5DyDwMsaQ",
+          "cat": "cook",
+          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
+          "title": "미슐랭 1스타 셰프가 스테이크 굽는법",
+          "ch": "정육왕 MeatCreator",
+          "url": "https://www.youtube.com/watch?v=uZ5DyDwMsaQ",
+          "thumb": "https://i.ytimg.com/vi/uZ5DyDwMsaQ/hqdefault.jpg",
+          "published": "2026-12-15"
+        },
+        {
           "id": "3ZrpolXETEk",
           "cat": "cook",
           "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
@@ -248,46 +212,6 @@
           "url": "https://www.youtube.com/watch?v=3ZrpolXETEk",
           "thumb": "https://i.ytimg.com/vi/3ZrpolXETEk/hqdefault.jpg",
           "published": "2026-11-29"
-        },
-        {
-          "id": "utHOakCkeOM",
-          "cat": "value",
-          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
-          "title": "국거리 고르는 꿀팁 이것만 피했을 뿐인데 국물이 10배 깊어졌습니다",
-          "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
-          "url": "https://www.youtube.com/watch?v=utHOakCkeOM",
-          "thumb": "https://i.ytimg.com/vi/utHOakCkeOM/hqdefault.jpg",
-          "published": "2026-10-30"
-        },
-        {
-          "id": "Xx8HQIeTGjM",
-          "cat": "value",
-          "chId": "UCaK4enwPxQPxnOdit4w4lJg",
-          "title": "한우 선물세트, 다 똑같이 비싸진 거 아닙니다8만원~21만원, 예산별로 준비했어요",
-          "ch": "가성비 소고기는 음성댁에서",
-          "url": "https://www.youtube.com/watch?v=Xx8HQIeTGjM",
-          "thumb": "https://i.ytimg.com/vi/Xx8HQIeTGjM/hqdefault.jpg",
-          "published": "2026-09-14"
-        },
-        {
-          "id": "jmQOLzqFK8k",
-          "cat": "value",
-          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
-          "title": "실패 0% 코스트코 부채살 쉽게 손질하는법",
-          "ch": "정육왕 MeatCreator",
-          "url": "https://www.youtube.com/watch?v=jmQOLzqFK8k",
-          "thumb": "https://i.ytimg.com/vi/jmQOLzqFK8k/hqdefault.jpg",
-          "published": "2026-08-31"
-        },
-        {
-          "id": "kltGsR6im00",
-          "cat": "value",
-          "chId": "UClF_l3Gdw_nS2fai-4-eylg",
-          "title": "온라인에서 사먹는 소고기는 맛있을까? 쿠팡 살치살 구이 4종류 비교",
-          "ch": "고기 해체 분석기",
-          "url": "https://www.youtube.com/watch?v=kltGsR6im00",
-          "thumb": "https://i.ytimg.com/vi/kltGsR6im00/hqdefault.jpg",
-          "published": "2026-07-02"
         }
       ]
     }
