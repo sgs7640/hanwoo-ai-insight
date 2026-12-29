@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29T15:13:57+09:00",
+  "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
+  "rule": "카테고리 키워드 통과 · 금지어(품질평가·축산물품질평가원·축평원 등 기관명/약칭) 제외 · 한국어 영상만",
+  "count": 24,
+  "tabs": {
+    "farm": {
+      "key": "farm",
+      "label": "농가",
+      "categories": [
+        {
+          "key": "breed",
+          "chip": "번식",
+          "label": "번식·개량·사양"
+        },
+        {
+          "key": "market",
+          "chip": "시황",
+          "label": "시황·경영"
+        },
+        {
+          "key": "smart",
+          "chip": "스마트",
+          "label": "스마트축산·AI"
+        }
+      ],
+      "items": [
+        {
+          "id": "Rui5A7yGcYs",
+          "cat": "breed",
+          "title": "한우 번식우의 인공수정 언제 해야 하나?",
+          "ch": "슬기로운 한우생활",
+          "url": "https://www.youtube.com/watch?v=Rui5A7yGcYs",
+          "thumb": "https://i.ytimg.com/vi/Rui5A7yGcYs/hqdefault.jpg",
+          "published": "2026-12-25"
+        },
+        {
+          "id": "AAGPwMxf_tE",
+          "cat": "breed",
+          "title": "재발정, 21일만 보고 계신가요?",
+          "ch": "소앤소",
+          "url": "https://www.youtube.com/watch?v=AAGPwMxf_tE",
+          "thumb": "https://i.ytimg.com/vi/AAGPwMxf_tE/hqdefault.jpg",
+          "published": "2026-12-24"
+        },
+        {
+          "id": "MSbQBgajei8",
+          "cat": "breed",
+          "title": "즉시 효과 있는 소 구충제 쉽게 뿌리는 법 (럼피스킨용 침파리 구충제는?)",
+          "ch": "늘찬목장",
+          "url": "https://www.youtube.com/watch?v=MSbQBgajei8",
+          "thumb": "https://i.ytimg.com/vi/MSbQBgajei8/hqdefault.jpg",
+          "published": "2026-11-29"
+        },
+        {
+          "id": "U3BitCu2S_U",
+          "cat": "breed",
+          "title": "4편-경북대구한우개량동우회 26년1차교육 김점현대표 한우고급육 생산기술교육 4편",
+          "ch": "오종열 축산TV",
+          "url": "https://www.youtube.com/watch?v=U3BitCu2S_U",
+          "thumb": "https://i.ytimg.com/vi/U3BitCu2S_U/hqdefault.jpg",
+          "published": "2026-04-03"
+        },
+        {
+          "id": "ZwlW2VDbkUU",
+          "cat": "market",
+          "title": "한우·와규·미국 소 키우는 농가 1년 수입, 송아지값에 내 인건비까지 뺐더니",
+          "ch": "늘찬목장",
+          "url": "https://www.youtube.com/watch?v=ZwlW2VDbkUU",
+          "thumb": "https://i.ytimg.com/vi/ZwlW2VDbkUU/hqdefault.jpg",
+          "published": "2026-12-26"
+        },
+        {
+          "id": "Zk68xvNzZJ0",
+          "cat": "market",
+          "title": "[농업 시리즈] 농지 물려줄 때 증여세 100% 감면, 경작 증명 못 하면 세금폭탄 | 농업 전문 세무사",
+          "ch": "세무사 전영혁",
+          "url": "https://www.youtube.com/watch?v=Zk68xvNzZJ0",
+          "thumb": "https://i.ytimg.com/vi/Zk68xvNzZJ0/hqdefault.jpg",
+          "published": "2026-12-25"
+        },
+        {
+          "id": "zxHwDlBj84M",
+          "cat": "market",
+          "title": "지금 송아지 넣어도 될까? 2026 한우시장 중간점검",
+          "ch": "thankscow",
+          "url": "https://www.youtube.com/watch?v=zxHwDlBj84M",
+          "thumb": "https://i.ytimg.com/vi/zxHwDlBj84M/hqdefault.jpg",
+          "published": "2026-12-10"
+        },
+        {
+          "id": "aIwZGhweObs",
+          "cat": "market",
+          "title": "한우 가격동향 25년 6월 25일~7월3일",
+          "ch": "금송목장",
+          "url": "https://www.youtube.com/watch?v=aIwZGhweObs",
+          "thumb": "https://i.ytimg.com/vi/aIwZGhweObs/hqdefault.jpg",
+          "published": "2025-07-04"
+        },
+        {
+          "id": "8lr1Wx7f874",
+          "cat": "smart",
+          "title": "축사 CCTV를 AI 카메라로 바꿨습니다. 몇 달 써보고 내린 솔직한 결론",
+          "ch": "늘찬목장",
+          "url": "https://www.youtube.com/watch?v=8lr1Wx7f874",
+          "thumb": "https://i.ytimg.com/vi/8lr1Wx7f874/hqdefault.jpg",
+          "published": "2026-12-08"
+        },
+        {
+          "id": "_cwLyDo6jSw",
+          "cat": "smart",
+          "title": "뉴텍무인자동급이시스템 #완주군 #뉴텍 #무인자동급이기 #뉴텍무인자동급이시스템",
+          "ch": "카우프리 (무인 자동급이기)",
+          "url": "https://www.youtube.com/watch?v=_cwLyDo6jSw",
+          "thumb": "https://i.ytimg.com/vi/_cwLyDo6jSw/hqdefault.jpg",
+          "published": "2026-11-29"
+        },
+        {
+          "id": "ZlGDbN14Lg0",
+          "cat": "smart",
+          "title": "[황소농기계] 물관리 이제 스마트하게 하세요! 완벽 항온 시스템 황소 스마트 항온급수기",
+          "ch": "황소농기계TV",
+          "url": "https://www.youtube.com/watch?v=ZlGDbN14Lg0",
+          "thumb": "https://i.ytimg.com/vi/ZlGDbN14Lg0/hqdefault.jpg",
+          "published": "2026-11-29"
+        },
+        {
+          "id": "EO_vJ7aKBqU",
+          "cat": "smart",
+          "title": "400g 무게의 축사 피드빈 사료 재고 측정 기기(피드체크)",
+          "ch": "해용PD[축산TV]",
+          "url": "https://www.youtube.com/watch?v=EO_vJ7aKBqU",
+          "thumb": "https://i.ytimg.com/vi/EO_vJ7aKBqU/hqdefault.jpg",
+          "published": "2026-08-31"
+        }
+      ]
+    },
+    "consume": {
+      "key": "consume",
+      "label": "소비",
+      "categories": [
+        {
+          "key": "cut",
+          "chip": "부위",
+          "label": "부위·등급"
+        },
+        {
+          "key": "cook",
+          "chip": "굽기",
+          "label": "굽기·보관"
+        },
+        {
+          "key": "value",
+          "chip": "가성비",
+          "label": "가성비·구매"
+        }
+      ],
+      "items": [
+        {
+          "id": "HEll7sBKOO4",
+          "cat": "cut",
+          "title": "안창살김 스테이크",
+          "ch": "정육왕 MeatCreator",
+          "url": "https://www.youtube.com/watch?v=HEll7sBKOO4",
+          "thumb": "https://i.ytimg.com/vi/HEll7sBKOO4/hqdefault.jpg",
+          "published": "2026-12-15"
+        },
+        {
+          "id": "LO6cfaUTazw",
+          "cat": "cut",
+          "title": "최고의 등심 고르는 법, 내가 산 소고기 등심이 질긴 이유 ㅣ 보기만 해도 돈 버는 영상",
+          "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "url": "https://www.youtube.com/watch?v=LO6cfaUTazw",
+          "thumb": "https://i.ytimg.com/vi/LO6cfaUTazw/hqdefault.jpg",
+          "published": "2026-08-31"
+        },
+        {
+          "id": "jfsoGOALXog",
+          "cat": "cut",
+          "title": "소고기 중 최고의 부위입니다. 살치살 해체분석!",
+          "ch": "고기 해체 분석기",
+          "url": "https://www.youtube.com/watch?v=jfsoGOALXog",
+          "thumb": "https://i.ytimg.com/vi/jfsoGOALXog/hqdefault.jpg",
+          "published": "2026-07-02"
+        },
+        {
+          "id": "4cU-GJnLWgo",
+          "cat": "cut",
+          "title": "반도체공장 급으로 만든 1++등급 한우 작업공간을 소개합니다",
+          "ch": "엄마네한우",
+          "url": "https://www.youtube.com/watch?v=4cU-GJnLWgo",
+          "thumb": "https://i.ytimg.com/vi/4cU-GJnLWgo/hqdefault.jpg",
+          "published": "2026-03-04"
+        },
+        {
+          "id": "bIkSXRpoqtw",
+          "cat": "cook",
+          "title": "고기깡패 셰프가 스테이크 굽는법",
+          "ch": "정육왕 MeatCreator",
+          "url": "https://www.youtube.com/watch?v=bIkSXRpoqtw",
+          "thumb": "https://i.ytimg.com/vi/bIkSXRpoqtw/hqdefault.jpg",
+          "published": "2026-12-23"
+        },
+        {
+          "id": "hcaNrFAYC14",
+          "cat": "cook",
+          "title": "세상에서 가장 쉬운 수육 레시피ㅣ뻑뻑하지 않고 부드럽게 삶는 법",
+          "ch": "육식 너구리",
+          "url": "https://www.youtube.com/watch?v=hcaNrFAYC14",
+          "thumb": "https://i.ytimg.com/vi/hcaNrFAYC14/hqdefault.jpg",
+          "published": "2026-12-23"
+        },
+        {
+          "id": "3ZrpolXETEk",
+          "cat": "cook",
+          "title": "앞다리살로 스테이크를? 먹어보면 생각이 달라집니다 ㅣ 육향 폭팔 앞다리살 스테이크 굽는법",
+          "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "url": "https://www.youtube.com/watch?v=3ZrpolXETEk",
+          "thumb": "https://i.ytimg.com/vi/3ZrpolXETEk/hqdefault.jpg",
+          "published": "2026-11-29"
+        },
+        {
+          "id": "VhfDdwQ44X0",
+          "cat": "cook",
+          "title": "한우 채끝을 프라이팬으로 구워도 숯불구이 보다 맛있습니다.",
+          "ch": "마시소스",
+          "url": "https://www.youtube.com/watch?v=VhfDdwQ44X0",
+          "thumb": "https://i.ytimg.com/vi/VhfDdwQ44X0/hqdefault.jpg",
+          "published": "2025-12-29"
+        },
+        {
+          "id": "utHOakCkeOM",
+          "cat": "value",
+          "title": "국거리 고르는 꿀팁 이것만 피했을 뿐인데 국물이 10배 깊어졌습니다",
+          "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "url": "https://www.youtube.com/watch?v=utHOakCkeOM",
+          "thumb": "https://i.ytimg.com/vi/utHOakCkeOM/hqdefault.jpg",
+          "published": "2026-10-30"
+        },
+        {
+          "id": "kltGsR6im00",
+          "cat": "value",
+          "title": "온라인에서 사먹는 소고기는 맛있을까? 쿠팡 살치살 구이 4종류 비교",
+          "ch": "고기 해체 분석기",
+          "url": "https://www.youtube.com/watch?v=kltGsR6im00",
+          "thumb": "https://i.ytimg.com/vi/kltGsR6im00/hqdefault.jpg",
+          "published": "2026-07-02"
+        },
+        {
+          "id": "rewpBMl1aGU",
+          "cat": "value",
+          "title": "N사에서 명절마다 1등하는 한우선물세트는 어디서 만들어질까",
+          "ch": "엄마네한우",
+          "url": "https://www.youtube.com/watch?v=rewpBMl1aGU",
+          "thumb": "https://i.ytimg.com/vi/rewpBMl1aGU/hqdefault.jpg",
+          "published": "2026-03-04"
+        },
+        {
+          "id": "vTSaeCmGNmg",
+          "cat": "value",
+          "title": "좋은 한우 등심을 같은 값으로 살 수 있는 꿀팁을 알려 드립니다. 초보자도 잘 고를 수 있어요.",
+          "ch": "마시소스",
+          "url": "https://www.youtube.com/watch?v=vTSaeCmGNmg",
+          "thumb": "https://i.ytimg.com/vi/vTSaeCmGNmg/hqdefault.jpg",
+          "published": "2024-12-29"
+        }
+      ]
+    }
+  }
+}
