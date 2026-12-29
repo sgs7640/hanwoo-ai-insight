@@ -15832,7 +15832,7 @@ function makeCard(cfg){
  const anchor=document.getElementById(cfg.anchorId);
  if(!anchor||!anchor.parentNode||document.getElementById(cfg.id))return null;
  const sec=document.createElement('section');
- sec.id=cfg.id;sec.className='hp679Card';sec.setAttribute('aria-label',cfg.heading+' · 오늘의 추천 유튜브 영상');
+ sec.id=cfg.id;sec.className='hp679Card';sec.setAttribute('aria-label',cfg.heading+' · 오늘의 추천 유튜브 영상');sec.dataset.swipeIgnore='';
  sec.innerHTML='<a class="hp679Slide" target="_blank" rel="noopener noreferrer">'+
    '<span class="hp679Thumb"><img alt="" width="136" height="76" decoding="async" hidden><span class="hp679Play" aria-hidden="true">▶</span></span>'+
    '<span class="hp679Copy"><strong class="hp679Title"></strong></span>'+
@@ -15883,23 +15883,40 @@ function makeCard(cfg){
  sec.addEventListener('focusin',()=>{focused=sec.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');schedule()});
  sec.addEventListener('focusout',()=>setTimeout(()=>{focused=sec.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');schedule()},0));
  sec.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}});
- slide.addEventListener('touchstart',e=>{touch=true;startX=e.touches[0].clientX;startY=e.touches[0].clientY;schedule()},{passive:true});
- slide.addEventListener('touchend',e=>{touch=false;const p=e.changedTouches[0],dx=p.clientX-startX,dy=p.clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){advance(dx<0?1:-1);suppressClickUntil=Date.now()+400}schedule()},{passive:true});
- slide.addEventListener('touchcancel',()=>{touch=false;schedule()},{passive:true});
- slide.addEventListener('click',e=>{if(Date.now()<suppressClickUntil)e.preventDefault()});
+ slide.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation()}});
  document.addEventListener('visibilitychange',schedule);
  try{new MutationObserver(()=>requestAnimationFrame(()=>{if(active()){paint();schedule()}else{clearTimeout(timer);timer=null}})).observe(document.body,{attributes:true,attributeFilter:['data-hp-page']})}catch(e){}
 
  function refresh(){paint();schedule()}
  pauseLabel();paint();schedule();
- return {refresh:refresh,sec:sec};
+ return {refresh:refresh,sec:sec,swipe:function(d){advance(d);suppressClickUntil=Date.now()+400},setTouch:function(v){touch=v;schedule()}};
+}
+
+/* 좌우 스와이프: 카드에 data-swipe-ignore 를 두어 탭 전환 스와이프(hp589/hp610)와 분리하고,
+   캡처 단계 window 리스너로 처리한다(탭 전환 스와이프가 touchend 전파를 막아도 같은 window 리스너는 실행됨). */
+const liveCards=new Map();let hp679Swipe=null;
+function bindSwipe(){
+ addEventListener('touchstart',e=>{
+  const t=e.target,card=t&&t.closest?t.closest('.hp679Card'):null,api=card&&liveCards.get(card);
+  if(!api||e.touches.length!==1){hp679Swipe=null;return}
+  hp679Swipe={api:api,x:e.touches[0].clientX,y:e.touches[0].clientY};
+  api.setTouch(true);
+ },{capture:true,passive:true});
+ addEventListener('touchcancel',()=>{if(hp679Swipe){hp679Swipe.api.setTouch(false);hp679Swipe=null}},{capture:true,passive:true});
+ addEventListener('touchend',e=>{
+  if(!hp679Swipe)return;
+  const s=hp679Swipe;hp679Swipe=null;s.api.setTouch(false);
+  const p=e.changedTouches&&e.changedTouches[0];if(!p)return;
+  const dx=p.clientX-s.x,dy=p.clientY-s.y;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))s.api.swipe(dx<0?1:-1);
+ },{capture:true,passive:true});
 }
 
 function init(){
  const dist=makeCard({key:'dist',id:'hp679DistVideos',heading:'유통 추천 영상',page:'유통',anchorId:'hp658DistVideos'});
  const farm=makeCard({key:'farm',id:'hp677FarmVideos',heading:'농가 추천 영상',page:'농가',anchorId:'hp657FarmVideos'});
  const consume=makeCard({key:'consume',id:'hp677ConsumeVideos',heading:'소비 추천 영상',page:'소비자',anchorId:'hp658ConsumerVideos'});
- if(dist)cards.push(dist);if(farm)cards.push(farm);if(consume)cards.push(consume);
+ if(dist){cards.push(dist);liveCards.set(dist.sec,dist)}if(farm){cards.push(farm);liveCards.set(farm.sec,farm)}if(consume){cards.push(consume);liveCards.set(consume.sec,consume)}bindSwipe();
  /* 기존 단일 캐러셀(기관명·금지어 잔재 포함)은 새 초슬림 카드로 완전 대체 — DOM에서 제거 */
  ['hp658DistVideos','hp657FarmVideos','hp658ConsumerVideos'].forEach(id=>{const e=document.getElementById(id);if(e&&e.parentNode)e.parentNode.removeChild(e)});
  if(!cards.length)return;
