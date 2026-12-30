@@ -11,6 +11,9 @@
   피드가 막히면(503 등) 채널 '동영상' 페이지의 공개 데이터(ytInitialData)로 대체한다.
 - 제목 키워드(카테고리 허용어)로 거르고, 금지어(품질평가·축산물품질평가원·축평원·축평 등 기관명/약칭)가
   제목·채널·설명(oEmbed) 어디에라도 있으면 제외한다. 한국어 제목만 허용.
+- 소비(consume) 탭은 제목에 소고기 단서(한우·소고기·등심·갈비·스테이크 등)가 없으면 제외하고,
+  돼지·닭 영상(삼겹살·돼지·돈육·제육·치킨·닭 등)도 제외한다(정육왕처럼 돼지·치킨 영상이 섞인 채널 대비).
+- 사용자가 직접 추가를 확정한 채널(한우자조금 @lovehanwoo)은 작성자명이 금지어와 겹쳐도 허용한다.
 - oEmbed(HTTP 200)로 실제 공개 영상임을 확인하고 공식 썸네일(i.ytimg.com, HTTP 200)도 확인한다.
 - 검증을 통과한 영상은 data/video-archive.json(탭별 누적 DB, 삭제하지 않음)에 upsert한다.
 - 오늘 노출 5편 선정(순차 로테이션):
@@ -59,6 +62,8 @@ BANNED = re.compile(
     r"축산물품질|등급판정사|평가사",
     re.I,
 )
+# 사용자가 직접 추가를 확정한 채널 — 작성자명이 금지어(한우자조금)와 겹쳐도 이 채널 영상은 허용한다.
+TRUSTED_AUTHORS = re.compile(r"^(한우자조금)$")
 
 # 카테고리별 제목 허용어 (제목에 이 중 하나라도 있어야 한다)
 ALLOW = {
@@ -110,7 +115,11 @@ ALLOW = {
 }
 
 # 소·한우 외 품목(돼지·닭·염소·낙농 등)과 잡음(노래·뮤직·해외 맛집 등) 제외
-NON_CATTLE = re.compile(r"돼지|삼겹살|한돈|닭|양계|계란|염소|흑염소|양고기|오리|젖소|낙농|우유", re.I)
+NON_CATTLE = re.compile(
+    r"돼지|삼겹|오겹살|한돈|돈육|제육|보쌈|족발|돈까스|베이컨|소시지|프랑크|닭|양계|계란|치킨|통닭|가라아게|"
+    r"염소|흑염소|양고기|오리|젖소|낙농|우유",
+    re.I,
+)
 CATTLE = re.compile(r"한우|소고기|쇠고기|비육우|거세우|암소|송아지|번식우", re.I)
 BEEFISH = re.compile(
     r"한우|소고기|쇠고기|소\s?고기|등심|채끝|안심|설도|설깃|우둔|양지|사태|갈비|부채살|살치살|제비추리|"
@@ -143,6 +152,14 @@ BEEF_CUTS = re.compile(
     r"양지머리|육회|수육|국거리|곰탕|불고기|육전|곱창|대창|등급|마블링",
     re.I,
 )
+# 소비(consume) 탭 필수 소고기 단서 — '고기·구이' 같은 범용 단어만으로는 통과하지 못한다.
+# 수육·등급처럼 돼지고기에도 쓰는 모호한 단어는 빼고, 한우·소고기·부위·스테이크처럼 소고기 확실한 단서만 둔다.
+BEEF_CUE = re.compile(
+    r"한우|소고기|쇠고기|소\s?고기|비육우|거세우|등심|채끝|안심|설도|설깃|우둔|양지|사태|갈비|부채살|살치살|제비추리|"
+    r"토시살|치마살|업진살|앞다리|뒷다리|특수부위|원육|안창살|꽃등심|홍두깨|보섭|갈비살|차돌|양지머리|"
+    r"스테이크|육회|국거리|곰탕|불고기|육전|곱창|대창|마블링",
+    re.I,
+)
 PLANT = re.compile(r"무\s?스테이크|두부|버섯|양배추|연어|참치|콩|채소|샐러드|감자|고구마", re.I)
 
 # 카테고리별 채널 풀: (표시 이름, channel_id) — 공익기관·방송사 채널은 넣지 않는다.
@@ -152,6 +169,8 @@ POOLS = {
         ("소앤소", "UCcs7DIFpID9RNDRcKiOcAmg"),
         ("늘찬목장", "UCiQsnYW3WaasLXnBpiSCylg"),
         ("오종열 축산TV", "UCmiM_JX2mTX0J6G7Ocr1zDQ"),
+        ("한우자조금", "UC7J5_YX7A-cm_kQYPlKRLvA"),
+        ("한우티비", "UC6YR7raKD-6fNvjxKJPR8EA"),
     ],
     "market": [
         ("늘찬목장", "UCiQsnYW3WaasLXnBpiSCylg"),
@@ -182,6 +201,7 @@ POOLS = {
         ("고기수저", "UC4JBHfPymNE6zSsJwX0ceLw"),
         ("고기 해체 분석기", "UClF_l3Gdw_nS2fai-4-eylg"),
         ("음성댁의 정직한 한우", "UCaK4enwPxQPxnOdit4w4lJg"),
+        ("한우자조금", "UC7J5_YX7A-cm_kQYPlKRLvA"),
     ],
 }
 
@@ -371,8 +391,10 @@ def has_hangul(text: str) -> bool:
 def acceptable(cat: str, title: str, author: str = "", description: str = "") -> bool:
     if not title or not has_hangul(title):
         return False
-    blob = " ".join([title, author or "", description or ""])
+    blob = " ".join([title, description or ""])
     if BANNED.search(blob):
+        return False
+    if author and not TRUSTED_AUTHORS.search(author.strip()) and BANNED.search(author):
         return False
     if JUNK.search(title) or EXTRA_BLOCK.search(title):
         return False
@@ -395,11 +417,10 @@ def acceptable(cat: str, title: str, author: str = "", description: str = "") ->
             return False
         if NON_CATTLE.search(title):
             return False
+        # 소비 탭은 제목에 소고기 단서가 있어야 통과 — 돼지고기·치킨 영상이 섞이지 않게 한다
+        if not BEEF_CUE.search(title):
+            return False
         if cat == "cut" and not BEEF_CUTS.search(title):
-            return False
-        if cat == "cook" and not (BEEF_CUTS.search(title) or re.search(r"스테이크|고기|구이", title)):
-            return False
-        if cat == "value" and not (BEEF_CUTS.search(title) or re.search(r"고기|정육", title)):
             return False
     scores = {c: len(ALLOW[c].findall(title)) for c in TAB_CATS[tab]}
     if scores[cat] == 0:
@@ -477,7 +498,7 @@ def seed_archive_from_curated(archive: dict, curated: dict | None, now: dt.datet
                 continue
             if url != "https://www.youtube.com/watch?v=" + vid:
                 continue
-            if BANNED.search(title + " " + ch):
+            if BANNED.search(title) or (not TRUSTED_AUTHORS.search(ch.strip()) and BANNED.search(ch)):
                 continue
             target["items"].append(
                 {
