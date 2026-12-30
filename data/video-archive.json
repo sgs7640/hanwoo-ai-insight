@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T19:40:18+09:00",
+  "updatedAt": "2026-12-31T05:50:12+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
   "rule": "카테고리 키워드 통과 · 금지어(품질평가·축산물품질평가원·축평원·축평 등 기관명/약칭) 제외 · 한국어 영상만 · 탭별 누적 DB · 일 5편 순차 로테이션",
   "dailyPerTab": 5,
-  "lastSelectedDate": "2026-12-30",
+  "lastSelectedDate": "2026-12-31",
   "today": {
     "dist": [
-      "UQYePrqxf3U",
-      "nfPD4smQOrM",
-      "nBvXjzc86dQ",
-      "TSmBbOAdb8A",
-      "F7SCSDCk9PM"
+      "YSp_KEhyf4E",
+      "VU-uwZnBMYA",
+      "wvlVgfAe1Mw",
+      "mF_ub94HARo",
+      "YDgma9BROsc"
     ],
     "farm": [
-      "sRqQH5RTKPw",
-      "Rs9w_lVceok",
-      "rCjZBwDw9-Q",
-      "IjTKSB2otYU",
-      "WzECFAzhh_c"
+      "cm95dez7P48",
+      "jg0qkF9QzjY",
+      "GpyMxB09XXg",
+      "66ea_kn2YAE",
+      "7Cl3k-pPb_U"
     ],
     "consume": [
-      "k6mWbhUl4Cw",
-      "8KWcppip6jg",
-      "Ldmkz460gkc",
-      "L6Zes3jtD6o",
-      "MWkbTy1CYOs"
+      "N3mnPL7lbfA",
+      "iyU1KNXLsfY",
+      "A8A2LZ1jqCc",
+      "jk1Ni2xEICM",
+      "WH_VfDOu0DA"
     ]
   },
   "tabs": {
@@ -154,8 +154,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/YSp_KEhyf4E/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=YSp_KEhyf4E",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "VU-uwZnBMYA",
@@ -167,8 +167,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/VU-uwZnBMYA/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=VU-uwZnBMYA",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "TSmBbOAdb8A",
@@ -206,8 +206,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/wvlVgfAe1Mw/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=wvlVgfAe1Mw",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "mF_ub94HARo",
@@ -219,8 +219,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/mF_ub94HARo/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=mF_ub94HARo",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "YDgma9BROsc",
@@ -232,8 +232,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/YDgma9BROsc/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=YDgma9BROsc",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "M2W9Fd7H8AY",
@@ -909,6 +909,19 @@
       ],
       "items": [
         {
+          "videoId": "cm95dez7P48",
+          "cat": "breed",
+          "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
+          "title": "사양관리 공부 시작은 어려울 수 있습니다",
+          "channel": "소앤소",
+          "publishedAt": "2026-12-31",
+          "addedAt": "2026-12-31T05:50:12+09:00",
+          "thumb": "https://i.ytimg.com/vi/cm95dez7P48/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=cm95dez7P48",
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
+        },
+        {
           "videoId": "jg0qkF9QzjY",
           "cat": "breed",
           "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
@@ -918,8 +931,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/jg0qkF9QzjY/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=jg0qkF9QzjY",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "GpyMxB09XXg",
@@ -931,8 +944,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/GpyMxB09XXg/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=GpyMxB09XXg",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "66ea_kn2YAE",
@@ -944,8 +957,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/66ea_kn2YAE/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=66ea_kn2YAE",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "sRqQH5RTKPw",
@@ -1061,8 +1074,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/7Cl3k-pPb_U/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=7Cl3k-pPb_U",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "hN32eY501NQ",
@@ -2233,6 +2246,58 @@
           "url": "https://www.youtube.com/watch?v=wy9NAKz8Cx0",
           "lastShownDate": null,
           "showCount": 0
+        },
+        {
+          "videoId": "XxLO_y4td24",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "수퍼한우 견학(2) - 합천축협 생축장에 거대한 한우가 있다고 해서 현장견학 후, 사무실에서 세부적인 토론을 하였다.(수정후 재 업로드함)",
+          "channel": "한우티비",
+          "publishedAt": "2021-05-20",
+          "addedAt": "2026-12-31T05:50:12+09:00",
+          "thumb": "https://i.ytimg.com/vi/XxLO_y4td24/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=XxLO_y4td24",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "UTR036Of7tk",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "수퍼한우 견학(1) - 합천축협 생축장에 거대한 한우가 있다고 해서 현장을 방문해서 생산경위와 관리현황 등을 견학하고, 다양한 전문가 토론도 하였습니다.(수정후 재 업로드)",
+          "channel": "한우티비",
+          "publishedAt": "2021-05-20",
+          "addedAt": "2026-12-31T05:50:12+09:00",
+          "thumb": "https://i.ytimg.com/vi/UTR036Of7tk/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=UTR036Of7tk",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "B2B1mzRvdzE",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "한우농가 현장견학 - 경남 진주시 삼솔농장, 전량 자가배합사료 급여, 스팀을 이용해서 가열 후 식혀서 생균제 투입 발효, 자가수정, 일관사육 등 다양한 특성을 가진 대규모 농가임",
+          "channel": "한우티비",
+          "publishedAt": "2020-11-27",
+          "addedAt": "2026-12-31T05:50:12+09:00",
+          "thumb": "https://i.ytimg.com/vi/B2B1mzRvdzE/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=B2B1mzRvdzE",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "xaZkeH1aDY0",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "한우 후계승계 소규모농가 종합컨설팅 - 축사 현장점검 컨설팅, 축사 현장을 둘러보면서 전문가와 축주가 문제를 도출하고 해결방안을 모색합니다.",
+          "channel": "한우티비",
+          "publishedAt": "2020-11-13",
+          "addedAt": "2026-12-31T05:50:12+09:00",
+          "thumb": "https://i.ytimg.com/vi/xaZkeH1aDY0/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=xaZkeH1aDY0",
+          "lastShownDate": null,
+          "showCount": 0
         }
       ]
     },
@@ -2267,8 +2332,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/N3mnPL7lbfA/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=N3mnPL7lbfA",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "k6mWbhUl4Cw",
@@ -2384,8 +2449,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/iyU1KNXLsfY/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=iyU1KNXLsfY",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "A8A2LZ1jqCc",
@@ -2397,8 +2462,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/A8A2LZ1jqCc/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=A8A2LZ1jqCc",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "jk1Ni2xEICM",
@@ -2410,8 +2475,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/jk1Ni2xEICM/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=jk1Ni2xEICM",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "uZ5DyDwMsaQ",
@@ -2436,8 +2501,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/WH_VfDOu0DA/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=WH_VfDOu0DA",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2026-12-31",
+          "showCount": 1
         },
         {
           "videoId": "HEll7sBKOO4",
@@ -2531,6 +2596,19 @@
           "showCount": 0
         },
         {
+          "videoId": "vq_IIakUv3o",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "이거이거… 밥강도인데 보실래요..? #소고기 #한우 #불고기",
+          "channel": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "publishedAt": "2026-11-26",
+          "addedAt": "2026-12-31T05:50:12+09:00",
+          "thumb": "https://i.ytimg.com/vi/vq_IIakUv3o/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=vq_IIakUv3o",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "tBXsBKeDJDU",
           "cat": "value",
           "chId": "UC7J5_YX7A-cm_kQYPlKRLvA",
@@ -2579,6 +2657,19 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/UUR7JC3Oiqo/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=UUR7JC3Oiqo",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "4awUhjyycU8",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "육회랑 뭉티기랑 뭐가 다르냐구요?",
+          "channel": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "publishedAt": "2026-10-27",
+          "addedAt": "2026-12-31T05:50:12+09:00",
+          "thumb": "https://i.ytimg.com/vi/4awUhjyycU8/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=4awUhjyycU8",
           "lastShownDate": null,
           "showCount": 0
         },
