@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "id": "hp683",
+ "version": "V5.8.41",
+ "generatedAt": "2026-12-30T12:56:13+09:00",
+ "generatedAtLabel": "2026-12-30 12:56 KST",
+ "dataDate": "2026-12-29",
+ "signal": {
+  "ready": true,
+  "level": "amber",
+  "emoji": "🟡",
+  "levelLabel": "보합",
+  "price": 24165,
+  "count": 27207,
+  "start": "2026-12-01",
+  "end": "2026-12-29",
+  "ym": "2026-12",
+  "prevYm": "2026-11",
+  "prevPrice": 23937,
+  "yoyYm": "2025-12",
+  "yoyPrice": 21294,
+  "deltaAmt": 228,
+  "deltaPct": 0.9525,
+  "yoyPct": 13.4827
+ },
+ "grades": {
+  "period": "2026-12",
+  "sex": "025003",
+  "sexLabel": "한우 거세",
+  "market": "ALL",
+  "marketLabel": "전국",
+  "observedDays": 12,
+  "items": [
+   {
+    "label": "1++(9)",
+    "bms": "9",
+    "price": 27932.6,
+    "count": 4948
+   },
+   {
+    "label": "1++(8)",
+    "bms": "8",
+    "price": 25736.09,
+    "count": 3063
+   },
+   {
+    "label": "1++(7)",
+    "bms": "7",
+    "price": 24892.62,
+    "count": 2107
+   },
+   {
+    "label": "1+",
+    "bms": "",
+    "price": 23084.61,
+    "count": 1779
+   },
+   {
+    "label": "1",
+    "bms": "",
+    "price": 21024.51,
+    "count": 1136
+   },
+   {
+    "label": "2",
+    "bms": "",
+    "price": 18445.34,
+    "count": 437
+   }
+  ]
+ },
+ "season": {
+  "month": 12,
+  "key": "winter",
+  "name": "겨울철",
+  "title": "겨울철(12월) 한우 관리: 송아지 보온·급수 동파·환기 점검",
+  "tip": "초생 송아지는 보온등·깔짚으로 침상을 마르고 따뜻하게 유지(생후 초기 10~15℃)",
+  "points": [
+   "초생 송아지는 보온등·깔짚으로 침상을 마르고 따뜻하게 유지(생후 초기 10~15℃)",
+   "미지근한 물(10~15℃)을 언제든 마실 수 있게 급수관·물통 동파 점검",
+   "축사 바닥 습기·결로를 줄이고 젖은 깔짚은 바로 보충",
+   "낮에 짧게 환기해 암모니아·습도가 과하게 쌓이지 않게 관리(밀폐 과다 주의)",
+   "한파에는 사료 급여를 늘리고 배관 보온재·물탱크·급수 시설 동파 대비"
+  ]
+ },
+ "news": [
+  {
+   "title": "충남도의회, 우량종축 보호시설 지정·방역 강화 논의",
+   "source": "한국농어민신문",
+   "category": "정책·방역",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5GcEViMzdBdm9HTU5rUlpaRWtlb1BzZ3lrTVdEdFJOa18wUFhfNHVMZW93TG4zWnRGRjRUMm5kM0FYQ2E1cXVfTG9IZXE4LWhScUJma2s3eXBsaTE5dHhhaEc1M18tQmNhRmZqdA?oc=5",
+   "published": "Mon, 21 Dec 2026 05:20:45 GMT",
+   "ts": 1797830445000,
+   "dateLabel": "12.21"
+  },
+  {
+   "title": "한우 도매가격 15% 상승…내년에도 소고기 수급 불안 우려",
+   "source": "재경일보",
+   "category": "한우시황",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9IWnNXMFJEbW9JUU1paE9uLVRVbl9wSG1WN1Z3Mk8yU21rdUwwUEZrNjdRT3Uya0JxYUxlSnNvWGhfdFkxN3Z6QXIySQ?oc=5",
+   "published": "Fri, 18 Dec 2026 20:33:00 GMT",
+   "ts": 1797625980000,
+   "dateLabel": "12.19"
+  }
+ ],
+ "newsSource": {
+  "file": "index.html",
+  "updated": "2026-12-22 12:47 KST"
+ },
+ "video": {
+  "id": "sRqQH5RTKPw",
+  "title": "한우 사료 늘릴 때, 한 포 통째로 붓지 마세요 #한우 #사료",
+  "ch": "늘찬목장",
+  "url": "https://www.youtube.com/watch?v=sRqQH5RTKPw",
+  "thumb": "https://i.ytimg.com/vi/sRqQH5RTKPw/hqdefault.jpg",
+  "published": "2026-12-29",
+  "tab": "farm",
+  "tabLabel": "농가",
+  "listUpdatedAt": "2026-12-30T05:46:57+09:00"
+ },
+ "shareText": "🌅 한플 AI 오전 브리핑 · 12월 30일(수)\n🟡 보합 · 한우 거세 전국 24,165원/kg (전월 +0.95%)\n📊 1++(9) 27,933 · 1++(8) 25,736 · 1++(7) 24,893원/kg\n📰 충남도의회, 우량종축 보호시설 지정·방역 강화 논의\n📰 한우 도매가격 15% 상승…내년에도 소고기 수급 불안 우려\n🎬 오늘의 영상 · 한우 사료 늘릴 때, 한 포 통째로 붓지 마세요 #한우 #사료\n🌿 겨울철(12월) 한우 관리: 송아지 보온·급수 동파·환기 점검\n▶ https://sgs7640.github.io/hanwoo-ai-insight/briefing.html"
+}

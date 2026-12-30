@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>한플 AI 오전 브리핑 · 한우플러스 V5.8.41</title>
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#ffffff;color:#17231d}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%;word-break:keep-all}
+button{font-family:inherit}
+.wrap{max-width:480px;margin:0 auto;padding:12px 14px calc(26px + env(safe-area-inset-bottom))}
+.hp683head{padding:4px 2px 12px;border-bottom:1px solid #eef3ef;margin-bottom:12px}
+.hp683brandRow{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#6b7d74;letter-spacing:.01em}
+.hp683brandRow img{width:18px;height:18px;border-radius:6px;display:block}
+.hp683ver{margin-left:auto;font-size:10.5px;font-weight:700;color:#9aaba2}
+.hp683badge{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:5px 12px;border-radius:999px;background:#eaf5ee;border:1px solid #cfe5d8;color:#0f6b52;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.5}
+.hp683date{margin:8px 0 2px;font-size:21px;font-weight:800;letter-spacing:-.03em;color:#14221c;line-height:1.25}
+.hp683date small{font-size:12.5px;font-weight:700;color:#7d8f86;margin-left:3px;letter-spacing:0}
+.hp683meta{margin:0;font-size:11.5px;color:#7d8f86;line-height:1.5;overflow-wrap:anywhere}
+.hp683card{border:1px solid #e1ece5;border-radius:18px;padding:15px 14px;margin:0 0 12px;background:#fff}
+.hp683signal{background:linear-gradient(180deg,#f1f8f4 0%,#ffffff 82%);border-color:#cfe5d8}
+.hp683kicker{font-size:12px;font-weight:800;color:#0f6b52;letter-spacing:.01em}
+.hp683lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 12px}
+.hp683lights span{text-align:center;font-size:12.5px;font-weight:700;color:#93a49b;background:#fff;border:1px solid #e3ece7;border-radius:999px;padding:7px 2px;white-space:nowrap;line-height:1.3}
+.hp683lights span.is-on[data-light="green"]{background:#e7f6ec;border-color:#a9d9b9;color:#13733f;font-weight:800}
+.hp683lights span.is-on[data-light="amber"]{background:#fff4d6;border-color:#efd182;color:#8a5b00;font-weight:800}
+.hp683lights span.is-on[data-light="red"]{background:#fdeaea;border-color:#f0b4b4;color:#a12626;font-weight:800}
+.hp683sigMain{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:#14221c;overflow-wrap:anywhere}
+.hp683sigMain b{font-size:25px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hp683sigLine{margin:4px 0 0;font-size:13.5px;font-weight:700;color:#33473e;line-height:1.5}
+.hp683up{color:#c2410c}
+.hp683down{color:#2557c7}
+.hp683flat{color:#8a5b00}
+.hp683sigWhy{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff;border:1px dashed #d5e6db;font-size:12.5px;line-height:1.6;color:#3d5147;overflow-wrap:anywhere}
+.hp683sigNote{margin:8px 0 0;font-size:10.5px;color:#93a49b;line-height:1.5}
+.hp683h2{display:flex;align-items:baseline;gap:6px;margin:0 0 10px;font-size:15px;font-weight:800;color:#14221c;letter-spacing:-.02em}
+.hp683h2 small{font-size:11px;font-weight:600;color:#8a9a92}
+.hp683hero{background:#f6faf7;border:1px solid #e1eee5;border-radius:14px;padding:12px}
+.hp683heroLabel{font-size:12px;font-weight:800;color:#0f6b52}
+.hp683heroLabel small{display:block;font-size:10.5px;font-weight:600;color:#8a9a92;margin-top:1px}
+.hp683heroValue{display:flex;align-items:baseline;gap:4px;margin-top:3px}
+.hp683heroValue b{font-size:29px;font-weight:800;letter-spacing:-.04em;color:#14221c;font-variant-numeric:tabular-nums;line-height:1.2}
+.hp683heroValue span{font-size:12.5px;font-weight:700;color:#5b6f65}
+.hp683heroSub{margin-top:3px;font-size:12.5px;font-weight:700;color:#33473e}
+.hp683heroSub small{display:block;margin-top:2px;font-weight:600;font-size:11px;color:#7d8f86}
+.hp683heroMeta{margin-top:6px;font-size:10.5px;color:#8a9a92;line-height:1.45}
+.hp683gradeHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 2px;font-size:12px;font-weight:800;color:#33473e}
+.hp683gradeHead small{font-size:10.5px;font-weight:600;color:#8a9a92;text-align:right}
+.hp683grades{list-style:none;margin:0;padding:0}
+.hp683grades li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid #eef3ef;font-size:13px}
+.hp683grades li:last-child{border-bottom:0}
+.hp683grades .g-label{font-weight:800;color:#14221c}
+.hp683grades .g-label small{font-size:10.5px;color:#93a49b;margin-left:4px;font-weight:600}
+.hp683grades .g-count{font-size:11px;color:#8a9a92;text-align:right;font-variant-numeric:tabular-nums;min-width:52px}
+.hp683grades .g-price{font-weight:800;color:#14221c;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.hp683grades .g-price small{font-weight:600;color:#7d8f86;font-size:11px;margin-left:1px}
+.hp683missing{color:#a6b3ac;font-weight:700;font-size:12px}
+.hp683todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.hp683todo>li{display:flex;gap:10px}
+.hp683num{flex:none;width:22px;height:22px;border-radius:50%;background:#eaf5ee;color:#0f6b52;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.hp683todoBody{min-width:0;flex:1}
+.hp683todoLabel{font-size:11px;font-weight:800;color:#0f6b52;letter-spacing:.02em}
+.hp683seasonTitle{font-size:14px;font-weight:800;color:#14221c;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+.hp683seasonTip{margin:3px 0 0;font-size:12.5px;color:#3d5147;line-height:1.6;overflow-wrap:anywhere}
+.hp683seasonMore{margin-top:6px}
+.hp683seasonMore summary{font-size:11.5px;font-weight:700;color:#0f6b52;cursor:pointer;list-style-position:inside}
+.hp683seasonMore ul{margin:6px 0 0;padding-left:17px;font-size:12px;color:#3d5147;line-height:1.6}
+.hp683seasonMore li{margin:2px 0}
+.hp683news{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.hp683news a{display:block;text-decoration:none;color:inherit;border:1px solid #e6efe9;border-radius:12px;padding:10px 11px;background:#fff}
+.hp683news a:active{background:#f4faf6}
+.hp683news b{display:block;font-size:13.5px;font-weight:700;color:#14221c;line-height:1.45;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hp683news small{display:block;margin-top:3px;font-size:11px;color:#8a9a92;font-weight:600}
+.hp683video{display:flex;gap:10px;align-items:center;margin-top:6px;border:1px solid #e6efe9;border-radius:12px;padding:8px;text-decoration:none;color:inherit;background:#fff}
+.hp683video:active{background:#f4faf6}
+.hp683video img{width:112px;height:63px;border-radius:8px;object-fit:cover;flex:none;background:#eef4f0;display:block}
+.hp683video .v-txt{min-width:0;flex:1}
+.hp683video b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;font-weight:700;line-height:1.4;color:#14221c;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hp683video small{display:block;margin-top:3px;font-size:11px;color:#8a9a92;font-weight:600}
+.hp683actions{display:flex;flex-direction:column;gap:8px;margin:14px 0 0}
+.hp683btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;cursor:pointer;padding:0 12px;text-align:center}
+.hp683btnPrimary{background:#0f6b52;color:#fff;border:1px solid #0f6b52}
+.hp683btnPrimary:active{background:#0c5a45}
+.hp683btnGhost{background:#fff;color:#0f6b52;border:1px solid #cfe3d8}
+.hp683btnGhost:active{background:#f2f9f5}
+.hp683sharePrev{margin-top:2px;border:1px solid #e6efe9;border-radius:12px;padding:8px 11px;background:#fbfdfc}
+.hp683sharePrev summary{font-size:11.5px;font-weight:700;color:#0f6b52;cursor:pointer;list-style-position:inside}
+.hp683sharePrev pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.6;color:#33473e;font-family:inherit}
+.hp683foot{margin:14px 0 0;font-size:10.5px;color:#8a9a92;line-height:1.6;text-align:center}
+.hp683toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:calc(100% - 32px);background:#17231d;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:20;opacity:0;pointer-events:none;transition:opacity .18s;text-align:center}
+.hp683toast.show{opacity:1}
+@media(max-width:360px){
+  .wrap{padding:10px 12px calc(24px + env(safe-area-inset-bottom))}
+  .hp683date{font-size:19.5px}
+  .hp683sigMain b{font-size:23px}
+  .hp683heroValue b{font-size:26px}
+  .hp683video img{width:96px;height:54px}
+  .hp683card{padding:14px 12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hp683head">
+    <div class="hp683brandRow"><img src="./icon-192.png" alt="" width="18" height="18"><span>한우플러스</span><span class="hp683ver">V5.8.41</span></div>
+    <h1 class="hp683badge">🌅 한플 AI 오전 브리핑</h1>
+    <p class="hp683date" id="hp683Today">오늘 <small>KST</small></p>
+    <p class="hp683meta" id="hp683Meta">데이터 기준 확인 중…</p>
+  </header>
+
+  <main>
+    <section class="hp683card hp683signal" aria-label="오늘의 한우 신호등">
+      <div class="hp683kicker">오늘의 한우 신호등 · 한 줄 결론</div>
+      <div class="hp683lights" id="hp683Lights" role="group" aria-label="한우 신호등 3단계">
+        <span data-light="green">🟢 상승</span><span data-light="amber">🟡 보합</span><span data-light="red">🔴 하락</span>
+      </div>
+      <div class="hp683sigMain" id="hp683SigMain">한우 거세 전국 경락가 자료 불러오는 중…</div>
+      <p class="hp683sigLine" id="hp683SigLine"></p>
+      <p class="hp683sigWhy" id="hp683SigWhy" hidden></p>
+      <p class="hp683sigNote">기준: 전월 대비 +1.5% 이상 🟢 상승 · −1.5% 이하 🔴 하락 · 그 사이 🟡 보합 (한우플러스 유통 신호등과 같은 기준)</p>
+    </section>
+
+    <section class="hp683card" aria-label="핵심 시세 요약">
+      <h2 class="hp683h2">핵심 시세 요약</h2>
+      <div class="hp683hero">
+        <div class="hp683heroLabel">전국 거세 평균<small>한우 거세 · 전국 공판장 · 월 누적 평균</small></div>
+        <div class="hp683heroValue"><b id="hp683Steer">—</b><span>원/kg</span></div>
+        <div class="hp683heroSub" id="hp683SteerSub">—</div>
+        <div class="hp683heroMeta" id="hp683SteerMeta"></div>
+      </div>
+      <div class="hp683gradeHead"><span>등급별 평균</span><small id="hp683GradeMeta">—</small></div>
+      <ul class="hp683grades" id="hp683Grades"></ul>
+    </section>
+
+    <section class="hp683card" aria-label="오늘 확인하면 좋은 사항 3가지">
+      <h2 class="hp683h2">오늘 확인하면 좋은 사항 <small>3가지</small></h2>
+      <ol class="hp683todo">
+        <li>
+          <span class="hp683num" aria-hidden="true">1</span>
+          <div class="hp683todoBody">
+            <div class="hp683todoLabel">계절 관리 · 방역 체크</div>
+            <div class="hp683seasonTitle" id="hp683SeasonTitle">이번 달 계절 관리 안내 불러오는 중…</div>
+            <p class="hp683seasonTip" id="hp683SeasonTip"></p>
+            <details class="hp683seasonMore" id="hp683SeasonMore" hidden><summary id="hp683SeasonSummary">이번 달 관리 항목 보기</summary><ul id="hp683SeasonList"></ul></details>
+          </div>
+        </li>
+        <li>
+          <span class="hp683num" aria-hidden="true">2</span>
+          <div class="hp683todoBody">
+            <div class="hp683todoLabel">한플뉴스 핵심 헤드라인</div>
+            <div class="hp683news" id="hp683News"><p class="hp683missing">최신 뉴스 불러오는 중…</p></div>
+          </div>
+        </li>
+        <li>
+          <span class="hp683num" aria-hidden="true">3</span>
+          <div class="hp683todoBody">
+            <div class="hp683todoLabel" id="hp683VideoLabel">오늘의 추천 영상</div>
+            <a class="hp683video" id="hp683Video" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              <img id="hp683VideoThumb" alt="" width="112" height="63" loading="lazy">
+              <span class="v-txt"><b id="hp683VideoTitle"></b><small id="hp683VideoMeta"></small></span>
+            </a>
+            <p class="hp683missing" id="hp683VideoMissing">추천 영상 불러오는 중…</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="hp683actions">
+      <button type="button" class="hp683btn hp683btnPrimary" id="hp683Share">오늘의 브리핑 카톡 공유</button>
+      <a class="hp683btn hp683btnGhost" id="hp683Home" href="./">한우플러스 홈으로 가기</a>
+      <details class="hp683sharePrev" id="hp683SharePrev"><summary>공유 문구 미리보기</summary><pre id="hp683ShareText"></pre></details>
+    </div>
+
+    <p class="hp683foot">공공데이터·언론 RSS 기반 참고 요약이며 출하·투자 판단의 책임은 이용자에게 있습니다.</p>
+  </main>
+</div>
+<div class="hp683toast" id="hp683Toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ===== 한플 AI 오전 브리핑 (hp683 · V5.8.41) — 매일 자동 갱신되는 고정 URL 리포트 ===== */
+var $=function(id){return document.getElementById(id)};
+var BRIEF_URL='https://sgs7640.github.io/hanwoo-ai-insight/briefing.html';
+var WD=['일','월','화','수','목','금','토'];
+/* 금지어(기관명·약칭)는 코드에 글자로 두지 않고 유니코드 이스케이프로만 판별한다 */
+var BAD=new RegExp('\\uD488\\uC9C8\\uD3C9\\uAC00|\\uCD95\\uD3C9');
+var GENERIC={};
+('한우 축산 축산물 소고기 쇠고기 농가 농민 시장 가격 수급 정책 방역 지원 교육 사업 추진 확대 강화 논의 모색 검토 개최 발표 실시 운영 마련 필요 중요 우선 방안 대책 영향 조성 관광 정부 지역 전국 농협 축협 현장 기술 생산 소비 출하 사료 번식 사양 관리 질병 예방 농촌 위한 대한 관련 통해 따라 이번 내년 올해 지난 가장 모든 다시 먼저 확산 데이터 온라인 사례 공유 주목 속도 활용 민간 체결 업무 협약 개편 점검 대응 기준 문제 우려 기대 계획 공개 시행 소식 종합 유통 혁신 전문가 등급판정 신년사 기자 뉴스 속보 단독 종합 대비 상황 현황').split(' ').forEach(function(w){GENERIC[w]=1});
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function clear(e){while(e&&e.firstChild)e.removeChild(e.firstChild)}
+function fmtInt(n){return Number.isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'—'}
+function fmtPct(x,d){if(!Number.isFinite(x))return '—';var s=x>0?'+':'';return s+x.toFixed(d==null?2:d)+'%'}
+function kstDate(t){var d=t?new Date(t):new Date();var k=new Date(d.getTime()+9*3600*1000);return {y:k.getUTCFullYear(),m:k.getUTCMonth()+1,d:k.getUTCDate(),wd:k.getUTCDay(),hh:k.getUTCHours(),mm:k.getUTCMinutes()}}
+function pad2(n){return (n<10?'0':'')+n}
+function isoKst(t){var k=kstDate(t);return k.y+'-'+pad2(k.m)+'-'+pad2(k.d)}
+function stampKst(t){var k=kstDate(t);return k.y+'-'+pad2(k.m)+'-'+pad2(k.d)+' '+pad2(k.hh)+':'+pad2(k.mm)+' KST'}
+function shortDate(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||''));return m?(+m[2])+'.'+(+m[3]):''}
+function mdLabel(t){var k=kstDate(t);return k.m+'월 '+k.d+'일('+WD[k.wd]+')'}
+
+/* ---------- CSV ---------- */
+function parseCsv(text){
+  text=String(text||'').replace(/^\uFEFF/,'');
+  var rows=[],row=[],v='',q=false,i,c;
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){v+='"';i++} else q=false } else v+=c; }
+    else if(c==='"'){ q=true }
+    else if(c===','){ row.push(v); v='' }
+    else if(c==='\n'){ row.push(v); rows.push(row); row=[]; v='' }
+    else if(c!=='\r'){ v+=c }
+  }
+  if(v.length||row.length){ row.push(v); rows.push(row) }
+  var head=(rows.shift()||[]).map(function(h){return h.replace(/^\uFEFF/,'').trim()});
+  var out=[];
+  for(i=0;i<rows.length;i++){
+    var r=rows[i]; if(r.length!==head.length) continue;
+    var o={}; for(var j=0;j<head.length;j++) o[head[j]]=String(r[j]==null?'':r[j]).trim();
+    out.push(o);
+  }
+  return out;
+}
+
+/* ---------- 신호등 (index.html 유통 신호등과 같은 계산) ---------- */
+function buildSignal(rows){
+  var byYm={},i,r,price,count,ym;
+  for(i=0;i<rows.length;i++){
+    r=rows[i];
+    if(r.breed_code!=='024001'||r.grade_type!=='QW'||r.sex_code!=='025003'||r.market_code!=='CTot'||r.grade_code!=='T') continue;
+    price=Number(r.price); count=Number(r.count);
+    if(!(price>0)||!(count>0)) continue;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(r.start)||!/^\d{4}-\d{2}-\d{2}$/.test(r.end)) continue;
+    ym=r.end.slice(0,7);
+    if(!byYm[ym]||r.end>byYm[ym].end) byYm[ym]={ym:ym,start:r.start,end:r.end,price:price,count:count};
+  }
+  var yms=Object.keys(byYm).sort();
+  if(!yms.length) return {ready:false,level:'amber',emoji:'🟡',levelLabel:'보합'};
+  var last=byYm[yms[yms.length-1]], prev=yms.length>1?byYm[yms[yms.length-2]]:null;
+  var py=(Number(last.ym.slice(0,4))-1)+last.ym.slice(4);
+  var yoy=byYm[py]||null;
+  var delta=prev?(last.price-prev.price)/prev.price*100:null;
+  var yoyDelta=yoy?(last.price-yoy.price)/yoy.price*100:null;
+  var level=delta==null?'amber':(delta>=1.5?'green':(delta<=-1.5?'red':'amber'));
+  return {ready:true,price:last.price,count:last.count,start:last.start,end:last.end,ym:last.ym,
+    prevYm:prev?prev.ym:'',prevPrice:prev?prev.price:null,
+    yoyYm:yoy?yoy.ym:'',yoyPrice:yoy?yoy.price:null,
+    deltaAmt:prev?last.price-prev.price:null,deltaPct:delta,yoyPct:yoyDelta,level:level};
+}
+
+/* ---------- 등급별 평균 (index.html 등급 비교와 같은 조회) ---------- */
+var GRADE_DEFS=[
+  {label:'1++(9)',bms:'9',kind:'bms',grade:'1++'},
+  {label:'1++(8)',bms:'8',kind:'bms',grade:'1++'},
+  {label:'1++(7)',bms:'7',kind:'bms',grade:'1++'},
+  {label:'1+',bms:'',kind:'grade',grade:'1+'},
+  {label:'1',bms:'',kind:'grade',grade:'1'},
+  {label:'2',bms:'',kind:'grade',grade:'2'}
+];
+function buildGrades(rows,sex,market){
+  sex=sex||'025003'; market=market||'ALL';
+  var periods={},i,g;
+  for(i=0;i<rows.length;i++){ g=rows[i]; if(g.sex===sex&&g.market===market&&g.period) periods[g.period]=1 }
+  var list=Object.keys(periods).sort().reverse();
+  if(!list.length) return {period:'',items:[]};
+  var period=list[0],items=[],days=null;
+  for(var k=0;k<GRADE_DEFS.length;k++){
+    var d=GRADE_DEFS[k],hit=null;
+    for(i=0;i<rows.length;i++){
+      g=rows[i];
+      if(g.period!==period||g.sex!==sex||g.market!==market) continue;
+      if(d.kind==='bms'){ if(g.kind==='bms'&&g.grade==='1++'&&g.bms===d.bms){hit=g;break} }
+      else if(g.kind==='grade'&&g.grade===d.grade&&g.grade_family==='quality'){hit=g;break}
+    }
+    if(hit){
+      if(days==null) days=Number(hit.observed_days)||null;
+      items.push({label:d.label,bms:d.bms,price:Number(hit.avg_price)||null,count:Number(hit.count)||null});
+    } else items.push({label:d.label,bms:d.bms,price:null,count:null});
+  }
+  return {period:period,sex:sex,market:market,observedDays:days,items:items};
+}
+
+/* ---------- 계절 관리 (index.html 계절 안내와 같은 문구) ---------- */
+function seasonInfo(month){
+  var m=Number(month); if(!(m>=1&&m<=12)) m=kstDate().m;
+  if(m===12||m<=2) return {month:m,key:'winter',name:'겨울철',title:'겨울철('+m+'월) 한우 관리: 송아지 보온·급수 동파·환기 점검',
+    points:['초생 송아지는 보온등·깔짚으로 침상을 마르고 따뜻하게 유지(생후 초기 10~15℃)','미지근한 물(10~15℃)을 언제든 마실 수 있게 급수관·물통 동파 점검','축사 바닥 습기·결로를 줄이고 젖은 깔짚은 바로 보충','낮에 짧게 환기해 암모니아·습도가 과하게 쌓이지 않게 관리(밀폐 과다 주의)','한파에는 사료 급여를 늘리고 배관 보온재·물탱크·급수 시설 동파 대비']};
+  if(m<=5) return {month:m,key:'spring',name:'봄철',title:'봄철 환절기: 일교차·설사 예방·백신·구충 점검',
+    points:['일교차가 큰 환절기에는 축사 밤 보온·낮 환기로 실내 온도를 고르게 유지','어린 송아지 설사·호흡기 증상을 관찰하고 물·사료 급여 위생 점검','백신·구충 접종 시기와 축사 소독·방역 계획 점검','봄철 해충·설치류와 축사 주변 위생 관리']};
+  if(m<=8) return {month:m,key:'summer',name:'여름철',title:'여름철 혹서기: 열스트레스·환기/송풍·음수·사료 변질 관리',
+    points:['환기팬·송풍기·차광·안개 분무를 점검해 열스트레스를 줄임','시원하고 깨끗한 물을 언제든 충분히 마실 수 있게 급수 점검','사료·조사료 변질(곰팡이)을 막고 남은 사료는 수시로 치움','가장 더운 시간대 작업·이동을 줄이고 그늘 쉼터 확인']};
+  return {month:m,key:'autumn',name:'가을철',title:'가을철 월동 준비: 조사료 확보·보온 시설·출하 점검',
+    points:['겨울철 조사료(볏짚·사일리지)를 미리 확보하고 저장 상태 점검','축사 보온 시설·환기구·급수 배관 정비','출하 예정 개체의 체중·등급·출하 시기를 점검','환절기 호흡기 질병 예방과 백신·소독 계획 점검']};
+}
+
+/* ---------- 뉴스 선별 ---------- */
+function cleanTitle(x){
+  var raw=String((x&&x.title)||'').replace(/\s+/g,' ').trim(),t=raw,src=String((x&&x.source)||'').trim();
+  try{
+    if(src){ var esc=src.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); t=t.replace(new RegExp('\\s*[-–—|·:]\\s*'+esc+'\\s*$','i'),'').trim() }
+    t=t.replace(/\s+[-–—|]\s+[^-–—|]{1,18}$/,'').trim();
+  }catch(e){}
+  return t||raw;
+}
+function nTokens(title){
+  var s=String(title||'').toLowerCase().replace(/[“”"'‘’「」『』·…•|｜\/\\:;,!?~\-–—.,%()\[\]〈〉]/g,' ').replace(/\d+\.?\d*%/g,' ');
+  var raw=s.split(/\s+/),out={},n=0;
+  for(var i=0;i<raw.length;i++){ var w=raw[i].replace(/[^0-9a-z\uac00-\ud7a3]/g,''); if(w.length<2) continue; if(GENERIC[w]) continue; if(!out[w]){out[w]=1;n++} }
+  return {set:out,n:n};
+}
+function parsePub(x){ var t=Date.parse(x&&x.published); return Number.isFinite(t)?t:NaN }
+function pickNews(items,now){
+  now=now||Date.now();
+  var cands=[],i,x,title,src,ts,age;
+  for(i=0;i<items.length;i++){
+    x=items[i]; if(!x) continue;
+    title=cleanTitle(x); src=String(x.source||'');
+    if(!title||BAD.test(title)||BAD.test(src)||BAD.test(String(x.summary||''))) continue;
+    ts=parsePub(x); if(!Number.isFinite(ts)) continue;
+    age=now-ts; if(age<-3600000) continue;
+    cands.push({x:x,title:title,source:src,cat:String(x.category||''),ts:ts,age:age,tok:nTokens(title)});
+  }
+  cands.sort(function(a,b){return b.ts-a.ts});
+  var out=[],clusters=[],pick=[];
+  var limits=[14*86400000,30*86400000,120*86400000];
+  function taken(c){ for(var k=0;k<clusters.length;k++){ for(var w in c.tok.set){ if(clusters[k][w]) return true } } return false }
+  for(var li=0;li<limits.length&&pick.length<2;li++){
+    for(var pass=0;pass<2&&pick.length<2;pass++){
+      for(i=0;i<cands.length&&pick.length<2;i++){
+        var c=cands[i]; if(c.used||c.age>limits[li]) continue;
+        if(pass===0){ var sameCat=false; for(var q=0;q<pick.length;q++){ if(pick[q].cat===c.cat){sameCat=true;break} } if(sameCat) continue; }
+        if(taken(c)){ c.used=true; continue; }
+        c.used=true; clusters.push(c.tok.set); pick.push(c);
+      }
+    }
+  }
+  for(i=0;i<pick.length;i++){
+    var p=pick[i];
+    out.push({title:p.title,source:p.source,category:String(p.x.category||''),url:String(p.x.url||''),published:String(p.x.published||''),ts:p.ts,dateLabel:shortDate(isoKst(p.ts))});
+  }
+  return out;
+}
+
+/* ---------- 추천 영상 ---------- */
+function pickVideo(j){
+  if(!j||!j.tabs) return null;
+  var tabs=j.tabs,order=['farm','dist'];
+  for(var k=0;k<order.length;k++){
+    var t=tabs[order[k]]; if(!t||!t.items||!t.items.length) continue;
+    for(var i=0;i<t.items.length;i++){
+      var it=t.items[i]; if(!it||!it.url) continue;
+      var title=String(it.title||''),ch=String(it.ch||'');
+      if(BAD.test(title)||BAD.test(ch)) continue;
+      return {id:String(it.id||''),title:title,ch:ch,url:String(it.url),thumb:String(it.thumb||''),published:String(it.published||''),tab:order[k],tabLabel:String(t.label||order[k]),listUpdatedAt:String(j.updatedAt||'')};
+    }
+  }
+  return null;
+}
+
+/* ---------- 불러오기 ---------- */
+function fetchText(url){ return fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text() }) }
+function fetchJson(url){ return fetchText(url).then(function(t){ return JSON.parse(t.replace(/^\uFEFF/,'')) }) }
+function parseNewsFromHtml(txt){
+  var i=txt.indexOf('window.HANWOO_DATA=');
+  if(i<0) throw new Error('news not found');
+  var j=txt.indexOf(';<\/script>',i);
+  var body=txt.slice(i+'window.HANWOO_DATA='.length,j<0?undefined:j);
+  var d=JSON.parse(body);
+  if(!d||!Array.isArray(d.items)) throw new Error('news invalid');
+  return d;
+}
+/* index.html의 HANWOO_DATA(뉴스)만 읽고 스트림을 끊어 전송량을 줄인다 */
+function fetchNews(){
+  var url=new URL('./index.html',location.href).href;
+  return fetch(url,{cache:'no-store'}).then(function(res){
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    if(!res.body||!res.body.getReader||typeof TextDecoder==='undefined') return res.text().then(parseNewsFromHtml);
+    var reader=res.body.getReader(),dec=new TextDecoder('utf-8'),buf='',limit=1600000;
+    return new Promise(function(resolve,reject){
+      function step(){
+        reader.read().then(function(chunk){
+          if(chunk.done){ try{ resolve(parseNewsFromHtml(buf)) }catch(e){ reject(e) } return }
+          buf+=dec.decode(chunk.value,{stream:true});
+          var i=buf.indexOf('window.HANWOO_DATA=');
+          if(i>=0){
+            var j=buf.indexOf(';<\/script>',i);
+            if(j>=0){ try{ reader.cancel() }catch(e){} try{ resolve(parseNewsFromHtml(buf.slice(i,j+10))) }catch(e){ reject(e) } return }
+          }
+          if(buf.length>limit){ try{ reader.cancel() }catch(e){} reject(new Error('news too large')); return }
+          step();
+        },function(e){ reject(e) });
+      }
+      step();
+    });
+  });
+}
+function loadSnapshot(){
+  return fetchJson('./data/daily-briefing.json').then(function(j){
+    if(!j||j.schemaVersion!==1||!j.signal) throw new Error('snapshot invalid');
+    return j;
+  }).catch(function(){ return null });
+}
+function loadLive(){
+  var pSteer=fetchText('./data/prices-steer/monthly.csv').then(parseCsv).catch(function(){return null});
+  var pGrades=fetchText('./data/grades/monthly.csv').then(parseCsv).catch(function(){return null});
+  var pVid=fetchJson('./data/curated-videos.json').catch(function(){return null});
+  var pNews=fetchNews().catch(function(){return null});
+  return Promise.all([pSteer,pGrades,pVid,pNews]).then(function(a){
+    var out={};
+    if(a[0]&&a[0].length){ var s=buildSignal(a[0]); if(s.ready) out.signal=s }
+    if(a[1]&&a[1].length){ var g=buildGrades(a[1]); if(g.items&&g.items.some(function(x){return x.price!=null})) out.grades=g }
+    if(a[2]){ var v=pickVideo(a[2]); if(v) out.video=v }
+    if(a[3]&&a[3].items){ var n=pickNews(a[3].items,Date.now()); if(n.length) out.news=n }
+    return out;
+  });
+}
+
+/* ---------- 모델 ---------- */
+function emptyModel(){
+  return {signal:{ready:false,level:'amber'},grades:{period:'',items:[]},season:seasonInfo(kstDate().m),news:[],video:null,snapshotAt:'',dataDate:'',liveUsed:false};
+}
+function modelFromSnapshot(j){
+  var m=emptyModel();
+  m.snapshotAt=String(j.generatedAt||'');
+  if(j.signal&&j.signal.ready){ m.signal=normalizeSignal(j.signal) }
+  if(j.grades&&j.grades.items&&j.grades.items.length) m.grades={period:j.grades.period||'',sex:j.grades.sex||'025003',market:j.grades.market||'ALL',observedDays:j.grades.observedDays||null,items:j.grades.items};
+  if(Array.isArray(j.news)) m.news=j.news.slice(0,2).map(function(n){return {title:String(n.title||''),source:String(n.source||''),category:String(n.category||''),url:String(n.url||''),published:String(n.published||''),ts:parsePub(n),dateLabel:String(n.dateLabel||'')}});
+  if(j.video&&j.video.url){ m.video=Object.assign({listUpdatedAt:''},j.video) }
+  m.season=seasonInfo(kstDate().m);
+  m.dataDate=(j.signal&&j.signal.end)||j.dataDate||'';
+  return m;
+}
+function normalizeSignal(s){
+  return {ready:true,price:Number(s.price),count:Number(s.count)||0,start:String(s.start||''),end:String(s.end||''),ym:String(s.ym||''),
+    prevYm:String(s.prevYm||''),prevPrice:s.prevPrice==null?null:Number(s.prevPrice),yoyYm:String(s.yoyYm||''),yoyPrice:s.yoyPrice==null?null:Number(s.yoyPrice),
+    deltaAmt:s.deltaAmt==null?null:Number(s.deltaAmt),deltaPct:s.deltaPct==null?null:Number(s.deltaPct),yoyPct:s.yoyPct==null?null:Number(s.yoyPct),level:String(s.level||'amber')};
+}
+function mergeLive(m,live,now){
+  var changed=false;
+  if(live.signal){ if(!m.signal.ready||String(live.signal.end)>=String(m.signal.end||'')){ m.signal=live.signal; changed=true } }
+  if(live.grades&&live.grades.items.length){ if(!m.grades.items.length||String(live.grades.period)>=String(m.grades.period||'')){ m.grades=live.grades; changed=true } }
+  if(live.video){ if(!m.video||String(live.video.listUpdatedAt||'')>=String(m.video.listUpdatedAt||'')){ m.video=live.video; changed=true } }
+  if(live.news&&live.news.length){
+    var a=live.news[0].ts||0, b=(m.news[0]&&m.news[0].ts)||0;
+    if(!m.news.length||a>=b){ m.news=live.news; changed=true }
+  }
+  if(changed) m.liveUsed=true;
+  m.dataDate=(m.signal&&m.signal.end)||m.dataDate;
+  return m;
+}
+
+/* ---------- 렌더 ---------- */
+var EMOJI={green:'🟢',amber:'🟡',red:'🔴'},LEVEL_TXT={green:'상승',amber:'보합',red:'하락'};
+
+function renderHeader(m){
+  var k=kstDate();
+  $('hp683Today').innerHTML=esc(k.y+'년 '+k.m+'월 '+k.d+'일 '+WD[k.wd]+'요일')+' <small>KST</small>';
+  var bits=[];
+  if(m.signal&&m.signal.ready&&m.signal.end) bits.push('데이터 기준 '+m.signal.end);
+  else bits.push('데이터 기준 미수집');
+  var up='';
+  if(m.liveUsed) up='업데이트 '+stampKst(Date.now())+' (라이브)';
+  else if(m.snapshotAt) up='업데이트 '+stampKst(m.snapshotAt)+' (스냅샷)';
+  else up='업데이트 '+stampKst(Date.now());
+  bits.push(up);
+  $('hp683Meta').textContent=bits.join(' · ');
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+function renderSignal(m){
+  var s=m.signal||{ready:false,level:'amber'};
+  var lv=s.ready?s.level:'amber';
+  var lights=$('hp683Lights').querySelectorAll('[data-light]');
+  for(var i=0;i<lights.length;i++) lights[i].classList.toggle('is-on',!!s.ready&&lights[i].getAttribute('data-light')===lv);
+  var main=$('hp683SigMain'),line=$('hp683SigLine'),why=$('hp683SigWhy');
+  clear(main);
+  if(!s.ready){
+    main.textContent='한우 거세 전국 경락가 자료 미수집';
+    line.textContent=''; why.hidden=true;
+    return;
+  }
+  main.appendChild(document.createTextNode('한우 거세 전국 '));
+  var b=document.createElement('b'); b.textContent=fmtInt(s.price); main.appendChild(b);
+  main.appendChild(document.createTextNode('원/kg'));
+  clear(line);
+  line.appendChild(document.createTextNode('전월 대비 '));
+  var dclass=!Number.isFinite(s.deltaPct)?'hp683flat':(s.deltaPct>0?'hp683up':(s.deltaPct<0?'hp683down':'hp683flat'));
+  var dl=document.createElement('span'); dl.className=dclass;
+  dl.textContent=Number.isFinite(s.deltaPct)?fmtPct(s.deltaPct)+(Number.isFinite(s.deltaAmt)?' ('+(s.deltaAmt>0?'+':s.deltaAmt<0?'-':'')+fmtInt(Math.abs(s.deltaAmt))+'원)':''):'미수집';
+  line.appendChild(dl);
+  line.appendChild(document.createTextNode(' · '+EMOJI[lv]+' '+LEVEL_TXT[lv]));
+  var parts=[];
+  if(Number.isFinite(s.deltaPct)&&s.prevPrice!=null){
+    parts.push('전월('+fmtInt(s.prevPrice)+'원/kg)보다 '+Math.abs(s.deltaPct).toFixed(2)+'% '+(s.deltaPct>0?'올라':s.deltaPct<0?'내려':'같아')+' '+LEVEL_TXT[lv]+' 구간입니다.');
+  } else parts.push('전월 자료가 없어 보합으로 표시합니다.');
+  if(Number.isFinite(s.yoyPct)&&s.yoyPrice!=null){
+    parts.push('전년 동월('+fmtInt(s.yoyPrice)+'원/kg)보다 '+(s.yoyPct>=0?'':'−')+Math.abs(s.yoyPct).toFixed(1)+'% '+(s.yoyPct>=0?'높습니다.':'낮습니다.'));
+  } else parts.push('전년 동월 자료는 미수집입니다.');
+  why.textContent=parts.join(' '); why.hidden=false;
+}
+
+function renderPrices(m){
+  var s=m.signal||{ready:false};
+  var steer=$('hp683Steer'),sub=$('hp683SteerSub'),meta=$('hp683SteerMeta');
+  if(s.ready){
+    steer.textContent=fmtInt(s.price);
+    clear(sub);
+    if(Number.isFinite(s.deltaPct)){
+      var sp=document.createElement('span'); sp.className=s.deltaPct>0?'hp683up':(s.deltaPct<0?'hp683down':'hp683flat');
+      sp.textContent=fmtPct(s.deltaPct)+' ('+(s.deltaAmt>0?'+':s.deltaAmt<0?'-':'')+fmtInt(Math.abs(s.deltaAmt))+'원)';
+      sub.appendChild(document.createTextNode('전월 대비 ')); sub.appendChild(sp);
+      var sm=document.createElement('small');
+      sm.textContent='전월'+(s.prevYm?'('+s.prevYm+')':'')+' '+fmtInt(s.prevPrice)+'원/kg';
+      sub.appendChild(sm);
+    } else { sub.textContent='전월 대비 미수집'; }
+    meta.textContent=(s.start&&s.end?s.start+' ~ '+s.end:'')+(s.count?' · '+fmtInt(s.count)+'두 누적':'');
+  } else {
+    steer.textContent='미수집'; sub.textContent='전월 대비 미수집'; meta.textContent='';
+  }
+  var g=m.grades||{items:[]};
+  var gmeta=$('hp683GradeMeta');
+  if(g.items&&g.items.length&&g.items.some(function(x){return x.price!=null})){
+    gmeta.textContent='한우 거세 · 전국 · '+(g.period||'')+(g.observedDays?' · 관측 '+g.observedDays+'일':'');
+  } else gmeta.textContent='한우 거세 · 전국 · 자료 미수집';
+  var ul=$('hp683Grades'); clear(ul);
+  var items=(g.items&&g.items.length)?g.items:GRADE_DEFS.map(function(d){return {label:d.label,bms:d.bms,price:null,count:null}});
+  items.forEach(function(it){
+    var li=document.createElement('li');
+    var lab=document.createElement('span'); lab.className='g-label'; lab.textContent=it.label;
+    if(it.bms){ var bs=document.createElement('small'); bs.textContent='근내지방도 '+it.bms; lab.appendChild(bs) }
+    var cnt=document.createElement('span'); cnt.className='g-count';
+    var pr=document.createElement('span'); pr.className='g-price';
+    if(it.price!=null){ pr.textContent=fmtInt(it.price)+'원/kg'; cnt.textContent=it.count!=null?fmtInt(it.count)+'두':''; }
+    else { pr.textContent='미수집'; pr.className='g-price hp683missing'; cnt.textContent='—'; }
+    li.appendChild(lab); li.appendChild(cnt); li.appendChild(pr);
+    ul.appendChild(li);
+  });
+}
+
+function renderSeason(m){
+  var s=m.season;
+  $('hp683SeasonTitle').textContent=s.title;
+  $('hp683SeasonTip').textContent=s.points&&s.points.length?('✔ '+s.points[0]):'';
+  var more=$('hp683SeasonMore'),ul=$('hp683SeasonList');
+  clear(ul);
+  (s.points||[]).forEach(function(p){ ul.appendChild(el('li','',p)) });
+  if(s.points&&s.points.length>1){ more.hidden=false; $('hp683SeasonSummary').textContent=s.name+' 관리 '+s.points.length+'가지 보기' }
+  else more.hidden=true;
+}
+
+function renderNews(m){
+  var host=$('hp683News'); clear(host);
+  var list=(m.news||[]).filter(function(n){return n&&n.title&&/^https?:\/\//i.test(n.url)&&!BAD.test(n.title)});
+  if(!list.length){ host.appendChild(el('p','hp683missing','최신 헤드라인을 불러오지 못했어요.')); return }
+  list.slice(0,2).forEach(function(n){
+    var a=document.createElement('a'); a.href=n.url; a.target='_blank'; a.rel='noopener noreferrer';
+    a.appendChild(el('b','',n.title));
+    var bits=[]; if(n.category) bits.push(n.category); if(n.source) bits.push(n.source); var dl=n.dateLabel||shortDate(n.published); if(dl) bits.push(dl);
+    a.appendChild(el('small','',bits.join(' · ')));
+    host.appendChild(a);
+  });
+}
+
+function renderVideo(m){
+  var v=m.video;
+  var a=$('hp683Video'),miss=$('hp683VideoMissing'),lbl=$('hp683VideoLabel');
+  if(v&&v.url&&!BAD.test(v.title)){
+    lbl.textContent='오늘의 추천 영상'+(v.tabLabel?' · '+v.tabLabel:'');
+    a.hidden=false; miss.hidden=true;
+    a.href=v.url;
+    $('hp683VideoTitle').textContent=v.title;
+    var bits=[]; if(v.ch) bits.push(v.ch); if(v.published) bits.push(v.published); if(v.tabLabel) bits.push(v.tabLabel);
+    $('hp683VideoMeta').textContent=bits.join(' · ');
+    var img=$('hp683VideoThumb');
+    if(v.thumb){ img.src=v.thumb; img.alt=''; img.style.visibility='visible' } else { img.removeAttribute('src'); img.style.visibility='hidden' }
+  } else {
+    lbl.textContent='오늘의 추천 영상';
+    a.hidden=true; miss.hidden=false; miss.textContent='추천 영상 자료 미수집';
+  }
+}
+
+function shareLine(s){ return (s||'').replace(/\s+/g,' ').trim() }
+function buildShareText(m){
+  var now=new Date(),lines=[];
+  lines.push('🌅 한플 AI 오전 브리핑 · '+mdLabel(now));
+  var s=m.signal||{};
+  if(s.ready){
+    lines.push(EMOJI[s.level]+' '+LEVEL_TXT[s.level]+' · 한우 거세 전국 '+fmtInt(s.price)+'원/kg'+(Number.isFinite(s.deltaPct)?' (전월 '+fmtPct(s.deltaPct)+')':''));
+  } else {
+    lines.push('🟡 보합 · 한우 거세 전국 경락가 자료 미수집');
+  }
+  var g=(m.grades&&m.grades.items||[]).filter(function(x){return x.price!=null}).slice(0,3);
+  if(g.length) lines.push('📊 '+g.map(function(x){return x.label+' '+fmtInt(x.price)}).join(' · ')+'원/kg');
+  (m.news||[]).slice(0,2).forEach(function(n){ var t=shareLine(n.title); if(t.length>46) t=t.slice(0,45)+'…'; lines.push('📰 '+t) });
+  if(m.video&&m.video.title){ var vt=shareLine(m.video.title); if(vt.length>40) vt=vt.slice(0,39)+'…'; lines.push('🎬 오늘의 영상 · '+vt) }
+  if(m.season&&m.season.title) lines.push('🌿 '+m.season.title);
+  lines.push('▶ '+BRIEF_URL);
+  return lines.join('\n');
+}
+
+var MODEL=emptyModel();
+var toastTimer=null;
+function toast(msg){
+  var t=$('hp683Toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show') },2600);
+}
+function renderAll(){
+  renderHeader(MODEL); renderSignal(MODEL); renderPrices(MODEL); renderSeason(MODEL); renderNews(MODEL); renderVideo(MODEL);
+  $('hp683ShareText').textContent=buildShareText(MODEL);
+  document.documentElement.setAttribute('data-hp683-state',MODEL.liveUsed?'live':(MODEL.snapshotAt?'snapshot':'loading'));
+}
+
+/* ---------- 공유 ---------- */
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){return true},function(){return legacyCopy(text)});
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try{
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
+    var ok=document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  }catch(e){ return false }
+}
+function onShare(){
+  var text=buildShareText(MODEL),title='한플 AI 오전 브리핑 · '+mdLabel(new Date());
+  if(navigator.share){
+    try{
+      navigator.share({title:title,text:text}).then(function(){ toast('공유 창을 열었어요') }).catch(function(err){
+        if(err&&err.name==='AbortError') return;
+        copyText(text).then(function(ok){ toast(ok?'브리핑 문구를 복사했어요. 카톡에 붙여넣어 보내세요.':'공유할 수 없어요. 문구 미리보기를 길게 눌러 복사해 주세요.') });
+      });
+      return;
+    }catch(e){}
+  }
+  copyText(text).then(function(ok){ toast(ok?'브리핑 문구를 복사했어요. 카톡에 붙여넣어 보내세요.':'공유할 수 없어요. 문구 미리보기를 길게 눌러 복사해 주세요.') });
+}
+
+/* ---------- 시작 ---------- */
+function boot(){
+  document.documentElement.setAttribute('data-hp683-state','loading');
+  renderHeader(MODEL); renderSeason(MODEL);
+  $('hp683Share').addEventListener('click',onShare);
+  var loadSnap=loadSnapshot().then(function(j){
+    if(j){ MODEL=modelFromSnapshot(j); renderAll() }
+    return j;
+  });
+  var loadLv=loadLive();
+  Promise.all([loadSnap,loadLv]).then(function(r){
+    var live=r[1]||{};
+    MODEL=mergeLive(MODEL,live,Date.now());
+    renderAll();
+  }).catch(function(){ renderAll() });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+window.hp683=function(){ return {model:MODEL,shareText:buildShareText(MODEL)} };
+})();
+</script>
+</body>
+</html>
