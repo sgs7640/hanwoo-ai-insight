@@ -380,5 +380,6 @@
    "ym": "2026-10",
    "price": 555
   }
- ]
+ ],
+ "mirror": "data/prices/feed-prices.json — GitHub Pages 배포 스테이징이 data/prices 폴더를 복사하므로 같은 내용의 사본을 함께 둡니다."
 }

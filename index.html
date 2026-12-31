@@ -17315,7 +17315,7 @@ try {
  };
  loadInputs(); calc();
 /* ==== V5.8.62: ① 배합사료 공식 가격 추이 — data/feed-prices.json 실데이터(다봄) 그래프·표 ==== */
-const FP_SRC=['./data/feed-prices.json','https://sgs7640.github.io/hanwoo-ai-insight/data/feed-prices.json'];
+const FP_SRC=['./data/prices/feed-prices.json','./data/feed-prices.json','https://sgs7640.github.io/hanwoo-ai-insight/data/prices/feed-prices.json'];
 const FP={rows:null,range:'12',limit:6,loading:false,failed:false};
 const fpEl=id=>document.getElementById(id);
 const fpOrd=ym=>{const p=String(ym).split('-');return Number(p[0])*12+(Number(p[1])-1);};
