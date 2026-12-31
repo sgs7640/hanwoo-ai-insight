@@ -1,4 +1,4 @@
-/* HanwooPlus V5.8.54 · 기본 등심사진 7장 및 반복 실습 보관함 */
+/* HanwooPlus V5.8.55 · 투명 등심단면적 측정자 및 반복 실습 보관함 */
 (()=>{
 'use strict';
 const D=document, $=s=>D.getElementById(s), field=$('hp654field'), bar=$('hp670ProfBar');
@@ -12,7 +12,7 @@ const dlg=D.createElement('dialog');dlg.id='hp691Measure';dlg.dataset.swipeIgnor
 '<p id="hp691Status" class="hp691status" role="status">기본 실습 사진 7장 또는 직접 촬영한 사진을 선택하세요. 실제 길이 기준으로 축척을 보정한 뒤 측정하세요.</p>'+
 '<div class="hp691row"><button type="button" id="hp691Cal">축척 보정</button><label class="hp691small">기준 길이 <input id="hp691Mm" type="number" min="1" max="1000" value="100" style="width:76px" inputmode="decimal"> mm</label><button type="button" id="hp691Move" aria-pressed="true">장비 이동</button><button type="button" id="hp691Mark" aria-pressed="false">격자 선택</button></div>'+
 '<div class="hp691stage" id="hp691Stage"><svg id="hp691Svg" role="img" aria-label="측정 사진 및 디지털 장비" viewBox="0 0 220 220" preserveAspectRatio="xMidYMid meet"><rect id="hp691Bg" fill="#e9eee9" width="220" height="220"/><image id="hp691Photo" visibility="hidden" x="0" y="0"/><g id="hp691Tool" class="hp691tool"></g><g id="hp691Points" pointer-events="none"></g></svg></div>'+
-'<div class="hp691ctrl"><label class="hp691slide">회전<input id="hp691Angle" type="range" min="-180" max="180" value="0"><output id="hp691AngleOut">0°</output></label><label class="hp691slide">투명도<input id="hp691Opacity" type="range" min="20" max="100" value="85"><output id="hp691OpacityOut">85%</output></label></div>'+
+'<div class="hp691ctrl"><label class="hp691slide">회전<input id="hp691Angle" type="range" min="-180" max="180" value="0"><output id="hp691AngleOut">0°</output></label><label class="hp691slide">장비 진하기<input id="hp691Opacity" type="range" min="10" max="100" value="55"><output id="hp691OpacityOut">55%</output></label></div>'+
 '<div class="hp691row"><button type="button" id="hp691ZoomOut">− 축소</button><button type="button" id="hp691ZoomIn">＋ 확대</button><button type="button" id="hp691Reset">장비 원위치</button><button type="button" id="hp691Clear">선택 지우기</button></div>'+
 '<div class="hp691result"><span id="hp691Label">선택 면적</span><strong id="hp691Value">—</strong><label class="hp691small">판정값 <input id="hp691Manual" type="number" min="1" max="999" placeholder="직접 입력" style="width:90px" inputmode="numeric"></label></div>'+
 '<div class="hp691row"><label>기록표 <select id="hp691Row" aria-label="기록표 두수"></select></label><button type="button" id="hp691Apply" class="hp691primary" disabled>저장 + 기록표 반영</button><button type="button" id="hp691Save" disabled>별도 저장</button><p id="hp691ApplyMsg" role="status"></p></div><div class="hp691row"><label class="hp691fill">실습 메모 <input id="hp691Memo" type="text" maxlength="100" placeholder="예: 1차 실습" style="width:100%"></label></div>'+
@@ -21,7 +21,7 @@ D.body.append(dlg);
 const launch=D.createElement('button');launch.id='hp691Launch';launch.type='button';launch.textContent='사진 측정';launch.style.background='#fff3cc';launch.style.color='#765407';bar.append(launch);
 const svg=$('hp691Svg'), tool=$('hp691Tool'), points=$('hp691Points'), photo=$('hp691Photo'), bg=$('hp691Bg'), status=$('hp691Status'), NS='http://www.w3.org/2000/svg';
 const rowSel=$('hp691Row');const noRow=D.createElement('option');noRow.value='';noRow.textContent='미연결';rowSel.append(noRow);for(let i=0;i<20;i++){const op=D.createElement('option');op.value=i;op.textContent=(i+1)+'두';rowSel.append(op)}
-const S={blob:null,fileName:'',sampleId:'',savedId:null,kind:'area',mode:'move',photo:false,w:220,h:220,pxmm:1,cal:false,x:110,y:110,angle:0,opacity:.85,zoom:1,viewX:0,viewY:0,cells:new Set(),marks:[],calPoints:[],url:null,drag:null};
+const S={blob:null,fileName:'',sampleId:'',savedId:null,kind:'area',mode:'move',photo:false,w:220,h:220,pxmm:1,cal:false,x:110,y:110,angle:0,opacity:.55,zoom:1,viewX:0,viewY:0,cells:new Set(),marks:[],calPoints:[],url:null,drag:null};
 const samples=['0457','0464','0460','0463','0462','0461','0458'].map((id,i)=>({id,label:'실습 '+String(i+1).padStart(2,'0')+' · '+id,file:'assets/practice/20240904-'+id+'.webp'}));
 const sampleSel=$('hp691Sample');
 for(const item of samples){const op=D.createElement('option');op.value=item.id;op.textContent=item.label;sampleSel.append(op)}
@@ -32,15 +32,17 @@ const el=(name,attrs,parent=tool)=>{const n=D.createElementNS(NS,name);Object.en
 const line=(x1,y1,x2,y2,width=.18,stroke='#17252a',parent=tool)=>el('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'square'},parent);
 const txt=(x,y,t,size=4,fill='#17252a',parent=tool)=>{const n=el('text',{x,y,'font-size':size,fill,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Georgia, serif'},parent);n.textContent=t;return n};
 function areaShape(){
-  // Real reference: 0–12 cm scale at top; 12x16 grid, 10x15 bold interior; clipped lower corners.
-  el('path',{d:'M-3 -2 H123 V161 L110 173 H10 L-3 161 Z',fill:'#dce8e9','fill-opacity':'.17',stroke:'#a3b9bd','stroke-width':'.35'});
-  for(let i=0;i<=12;i++){const x=i*10;line(x,10,x,(i===0||i===12)?160:170,.2)}
-  for(let j=0;j<=16;j++){const y=10+j*10;line(j===16?10:0,y,j===16?110:120,y,.2)}
-  line(0,160,10,170,.2);line(120,160,110,170,.2);
-  line(10,10,10,160,.5);line(80,10,80,160,.55);line(110,10,110,160,.5);
-  line(100,60,100,160,.5);line(10,10,110,10,.55);line(10,160,110,160,.55);
-  for(let j=1;j<=5;j++)line(10,10+j*10,110,10+j*10,.48);
-  for(let i=0;i<=120;i++){line(i,0,i,i%10===0?6.0:i%5===0?4.7:3.1,.15);if(i%10===0)txt(i,8.2,i/10,2.6)}
+  // Clear acrylic: retain the actual ruler shape and orientation, with thin black hairlines.
+  const aLine=(x1,y1,x2,y2,major=false)=>el('line',{x1,y1,x2,y2,stroke:'#000','stroke-width':major?.95:.62,'vector-effect':'non-scaling-stroke','stroke-linecap':'square'});
+  const aText=(x,y,t,size=4)=>{const n=txt(x,y,t,size,'#000');n.setAttribute('stroke','none');n.setAttribute('stroke-width','0');return n};
+  el('path',{d:'M-3 -2 H123 V161 L110 173 H10 L-3 161 Z',fill:'transparent',stroke:'#000','stroke-width':'.65','vector-effect':'non-scaling-stroke'});
+  for(let i=0;i<=12;i++){const x=i*10;aLine(x,10,x,(i===0||i===12)?160:170)}
+  for(let j=0;j<=16;j++){const y=10+j*10;aLine(j===16?10:0,y,j===16?110:120,y)}
+  aLine(0,160,10,170);aLine(120,160,110,170);
+  aLine(10,10,10,160,true);aLine(80,10,80,160,true);aLine(110,10,110,160,true);
+  aLine(100,60,100,160,true);aLine(10,10,110,10,true);aLine(10,160,110,160,true);
+  for(let j=1;j<=5;j++)aLine(10,10+j*10,110,10+j*10,true);
+  for(let i=0;i<=120;i++){aLine(i,0,i,i%10===0?6.0:i%5===0?4.7:3.1);if(i%10===0)aText(i,8.2,i/10,2.6)}
   for(let r=0;r<16;r++)for(let c=0;c<12;c++){
     if(r===15&&(c===0||c>=8))continue;
     const k=r*12+c,x=5+c*10,y=15+r*10;let label='';
@@ -51,11 +53,12 @@ function areaShape(){
     else if(r===5&&c===8)label='80';
     else if(r===5&&c===9)label='90';
     if(S.cells.has(k))el('rect',{x:x-4.7,y:y-4.7,width:9.4,height:9.4,fill:'#10a963','fill-opacity':'.48',stroke:'#06703f','stroke-width':'.3','pointer-events':'none'});
-    if(label)txt(x,y,label,4.5);
-    else el('circle',{cx:x,cy:y,r:.25,fill:'#17252a'});
-    el('rect',{x:x-5,y:y-5,width:10,height:10,fill:'transparent','data-cell':k});
+    if(label)aText(x,y,label,4.2);
+    else el('circle',{cx:x,cy:y,r:.20,fill:'#000',stroke:'none'});
+    // Transparent hit target must never inherit the app's general SVG outline.
+    el('rect',{x:x-5,y:y-5,width:10,height:10,fill:'transparent',stroke:'none','stroke-width':'0','data-cell':k});
   }
-  txt(94.5,165,'축산물품질평가원',3.4);
+  aText(94.5,165,'축산물품질평가원',3.4);
 }
 function fatShape(){
   el('path',{d:'M0 0 H175 Q182 0 182 7.5 Q182 15 175 15 H0 Z',fill:'#b8cbd7','fill-opacity':'.85',stroke:'#556978','stroke-width':'.28'});
@@ -107,8 +110,8 @@ function draw(){
  drawMarks();refresh();
 }
 function resetTool(){
- S.x=S.w/2;S.y=S.h/2;S.angle=0;S.opacity=.85;
- $('hp691Angle').value=0;$('hp691Opacity').value=85;
+ S.x=S.w/2;S.y=S.h/2;S.angle=0;S.opacity=S.kind==='area'?.55:.85;
+ $('hp691Angle').value=0;$('hp691Opacity').value=Math.round(S.opacity*100);
  S.zoom=1;S.viewX=0;S.viewY=0;
 }
 function message(t){status.textContent=t}
