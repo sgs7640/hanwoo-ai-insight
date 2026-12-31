@@ -219,7 +219,7 @@
   ],
   "last_refresh": "2026-12-31",
   "api_usage": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "calls": 50
   },
   "deferred": {
@@ -827,6 +827,31 @@
       "reason": "missing_price",
       "attempts": 5,
       "last_retry": "2026-12-31"
+    },
+    "daily/20261227_20261227": {
+      "reason": "XML PARSE FAILURE",
+      "attempts": 5,
+      "last_retry": "2027-01-01"
+    },
+    "weekly/20261221_20261227": {
+      "reason": "XML PARSE FAILURE",
+      "attempts": 5,
+      "last_retry": "2027-01-01"
+    },
+    "daily/20260916_20260916": {
+      "reason": "XML PARSE FAILURE",
+      "attempts": 5,
+      "last_retry": "2027-01-01"
+    },
+    "daily/20260915_20260915": {
+      "reason": "XML PARSE FAILURE",
+      "attempts": 5,
+      "last_retry": "2027-01-01"
+    },
+    "daily/20260914_20260914": {
+      "reason": "XML PARSE FAILURE",
+      "attempts": 5,
+      "last_retry": "2027-01-01"
     }
   },
   "pending": {
@@ -910,70 +935,45 @@
       "attempts": 1,
       "last_retry": "2026-12-15"
     },
-    "daily/20261227_20261227": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-31"
-    },
-    "weekly/20261221_20261227": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-31"
-    },
-    "daily/20260916_20260916": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-31"
-    },
-    "daily/20260915_20260915": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-31"
-    },
-    "daily/20260914_20260914": {
-      "reason": "missing_price",
-      "attempts": 4,
-      "last_retry": "2026-12-31"
-    },
     "daily/20261228_20261228": {
-      "reason": "missing_price",
-      "attempts": 3,
-      "last_retry": "2026-12-31"
+      "reason": "XML PARSE FAILURE",
+      "attempts": 4,
+      "last_retry": "2027-01-01"
     },
     "daily/20260913_20260913": {
-      "reason": "missing_price",
-      "attempts": 3,
-      "last_retry": "2026-12-31"
+      "reason": "XML PARSE FAILURE",
+      "attempts": 4,
+      "last_retry": "2027-01-01"
     },
     "daily/20261229_20261229": {
-      "reason": "missing_price",
-      "attempts": 2,
-      "last_retry": "2026-12-31"
+      "reason": "XML PARSE FAILURE",
+      "attempts": 3,
+      "last_retry": "2027-01-01"
     },
     "daily/20260912_20260912": {
-      "reason": "missing_price",
-      "attempts": 2,
-      "last_retry": "2026-12-31"
+      "reason": "XML PARSE FAILURE",
+      "attempts": 3,
+      "last_retry": "2027-01-01"
     },
     "daily/20260910_20260910": {
-      "reason": "missing_price",
-      "attempts": 2,
-      "last_retry": "2026-12-31"
+      "reason": "XML PARSE FAILURE",
+      "attempts": 3,
+      "last_retry": "2027-01-01"
     },
     "daily/20260909_20260909": {
-      "reason": "missing_price",
-      "attempts": 2,
-      "last_retry": "2026-12-31"
+      "reason": "XML PARSE FAILURE",
+      "attempts": 3,
+      "last_retry": "2027-01-01"
     },
     "daily/20260908_20260908": {
-      "reason": "missing_price",
-      "attempts": 2,
-      "last_retry": "2026-12-31"
+      "reason": "XML PARSE FAILURE",
+      "attempts": 3,
+      "last_retry": "2027-01-01"
     },
     "daily/20261230_20261230": {
-      "reason": "missing_price",
-      "attempts": 1,
-      "last_retry": "2026-12-31"
+      "reason": "XML PARSE FAILURE",
+      "attempts": 2,
+      "last_retry": "2027-01-01"
     },
     "daily/20260907_20260907": {
       "reason": "missing_price",
@@ -1054,6 +1054,21 @@
       "reason": "missing_price",
       "attempts": 1,
       "last_retry": "2026-12-31"
+    },
+    "monthly/20261201_20261231": {
+      "reason": "XML PARSE FAILURE",
+      "attempts": 1,
+      "last_retry": "2027-01-01"
+    },
+    "yearly/20260101_20261231": {
+      "reason": "XML PARSE FAILURE",
+      "attempts": 1,
+      "last_retry": "2027-01-01"
+    },
+    "daily/20261231_20261231": {
+      "reason": "XML PARSE FAILURE",
+      "attempts": 1,
+      "last_retry": "2027-01-01"
     }
   }
 }
