@@ -1,4 +1,4 @@
-/* HanwooPlus V5.8.55 · 투명 등심단면적 측정자 및 반복 실습 보관함 */
+/* HanwooPlus V5.8.56 · 사진별 모의 격자 90–110칸 및 실제 축척 보정 */
 (()=>{
 'use strict';
 const D=document, $=s=>D.getElementById(s), field=$('hp654field'), bar=$('hp670ProfBar');
@@ -22,7 +22,11 @@ const launch=D.createElement('button');launch.id='hp691Launch';launch.type='butt
 const svg=$('hp691Svg'), tool=$('hp691Tool'), points=$('hp691Points'), photo=$('hp691Photo'), bg=$('hp691Bg'), status=$('hp691Status'), NS='http://www.w3.org/2000/svg';
 const rowSel=$('hp691Row');const noRow=D.createElement('option');noRow.value='';noRow.textContent='미연결';rowSel.append(noRow);for(let i=0;i<20;i++){const op=D.createElement('option');op.value=i;op.textContent=(i+1)+'두';rowSel.append(op)}
 const S={blob:null,fileName:'',sampleId:'',savedId:null,kind:'area',mode:'move',photo:false,w:220,h:220,pxmm:1,cal:false,x:110,y:110,angle:0,opacity:.55,zoom:1,viewX:0,viewY:0,cells:new Set(),marks:[],calPoints:[],url:null,drag:null};
+// Initial visual practice geometry in the 1536×1536 supplied samples; not a physical calibration or grading answer.
+const sampleGeometry={"0457":[828,683,7.76],"0464":[740,768,8.17],"0460":[781,610,7.54],"0463":[756,842,8.18],"0462":[816,748,7.47],"0461":[851,837,6.68],"0458":[780,724,7.95]};
 const samples=['0457','0464','0460','0463','0462','0461','0458'].map((id,i)=>({id,label:'실습 '+String(i+1).padStart(2,'0')+' · '+id,file:'assets/practice/20240904-'+id+'.webp'}));
+function isPreview(){return S.photo&&!S.cal&&S.kind==='area'&&Object.prototype.hasOwnProperty.call(sampleGeometry,S.sampleId)}
+function sampleInstruction(){const item=samples.find(i=>i.id===S.sampleId);return (item?item.label+' · ':'사진 선택 완료 · ')+(isPreview()?'모의 격자 약 90~110칸 규모 · 격자 선택으로 연습하세요. 실제 ㎠는 축척 보정 후 표시됩니다.':'실제 기준 길이로 축척 보정 후 측정하세요. 공식 판정 정답은 미등록 상태입니다.');}
 const sampleSel=$('hp691Sample');
 for(const item of samples){const op=D.createElement('option');op.value=item.id;op.textContent=item.label;sampleSel.append(op)}
 let loadRequest=0;
@@ -79,8 +83,8 @@ function value(){
 }
 function refresh(){
  const v=value(),manual=$('hp691Manual'),n=manual.value===''?NaN:Number(manual.value),max=S.kind==='area'?999:99;
- $('hp691Value').textContent=v===null?'—':v+(S.kind==='area'?' ㎠':' mm');
- $('hp691Label').textContent=S.kind==='area'?'선택 면적':'두 점 거리';
+ $('hp691Value').textContent=isPreview()?(count()?count()+' 칸 (모의)':'—'):(v===null?'—':v+(S.kind==='area'?' ㎠':' mm'));
+ $('hp691Label').textContent=isPreview()?'모의 격자 수':S.kind==='area'?'선택 면적':'두 점 거리';
  $('hp691Manual').max=max;
  $('hp691Save').disabled=!S.photo||!S.blob; $('hp691Apply').disabled=rowSel.value===''||!S.photo||!S.cal||!(Number.isInteger(n)&&n>=1&&n<=max||manual.value===''&&Number.isInteger(v)&&v>=1&&v<=max);
  $('hp691Mark').textContent=S.kind==='area'?'격자 선택':'두 점 측정';
@@ -111,11 +115,15 @@ function draw(){
 }
 function resetTool(){
  S.x=S.w/2;S.y=S.h/2;S.angle=0;S.opacity=S.kind==='area'?.55:.85;
+ if(S.photo&&!S.cal){
+  if(isPreview()){const [cx,cy,scale]=sampleGeometry[S.sampleId];S.x=cx*S.w/1536;S.y=cy*S.h/1536;S.pxmm=scale*Math.min(S.w,S.h)/1536}
+  else S.pxmm=Math.min(S.w,S.h)/200;
+ }
  $('hp691Angle').value=0;$('hp691Opacity').value=Math.round(S.opacity*100);
  S.zoom=1;S.viewX=0;S.viewY=0;
 }
 function message(t){status.textContent=t}
-function switchTool(kind){S.kind=kind;S.mode='move';S.cells.clear();S.marks=[];S.calPoints=[];S.drag=null;$('hp691Manual').value='';$('hp691ApplyMsg').textContent='';resetTool();draw()}
+function switchTool(kind){S.kind=kind;S.mode='move';S.cells.clear();S.marks=[];S.calPoints=[];S.drag=null;$('hp691Manual').value='';$('hp691ApplyMsg').textContent='';resetTool();if(S.photo&&S.sampleId&&!S.cal)message(sampleInstruction());draw()}
 function photoPoint(e){const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
 function onPhoto(p){return p&&p.x>=0&&p.x<=S.w&&p.y>=0&&p.y<=S.h}
 function hasPracticeChanges(){return S.photo&&(S.cal||S.cells.size||S.marks.length||$('hp691Manual').value||$('hp691Memo').value)}
@@ -130,8 +138,7 @@ function loadPhoto(blob,name,sampleId,request){
   sampleSel.value=S.sampleId;
   photo.setAttribute('href',url);photo.setAttribute('visibility','visible');photo.setAttribute('width',S.w);photo.setAttribute('height',S.h);
   switchTool(S.kind);
-  const sample=samples.find(i=>i.id===sampleId);
-  message((sample?sample.label+' · ':'사진 선택 완료 · ')+'실제 기준 길이로 축척 보정 후 측정하세요. 공식 판정 정답은 미등록 상태입니다.');
+  message(sampleInstruction());
   resolve(true);
  };
  im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('사진을 열 수 없습니다.'))};
@@ -165,10 +172,10 @@ $('hp691File').addEventListener('change',async()=>{
 });
 $('hp691Cal').onclick=()=>{if(!S.photo){message('먼저 등심 사진을 선택하세요.');return}const mm=Number($('hp691Mm').value);if(!(mm>0&&mm<=1000)){message('실제 기준 길이(mm)를 올바르게 입력하세요.');return}
  S.cal=false;S.mode='cal';S.calPoints=[];S.cells.clear();S.marks=[];$('hp691Manual').value='';message('사진에서 실제 '+mm+'mm 떨어진 기준점 2개를 차례로 누르세요.');draw()};
-$('hp691Mm').oninput=()=>{if(S.photo&&(S.cal||S.mode==='cal')){S.cal=false;S.calPoints=[];S.mode='move';S.cells.clear();S.marks=[];$('hp691Manual').value='';message('기준 길이가 변경되었습니다. 다시 축척 보정하세요.');draw()}};
+$('hp691Mm').oninput=()=>{if(S.photo&&(S.cal||S.mode==='cal')){S.cal=false;S.calPoints=[];S.mode='move';S.cells.clear();S.marks=[];$('hp691Manual').value='';resetTool();message('기준 길이가 변경되었습니다. 실제 측정은 다시 축척 보정하세요.');draw()}};
 $('hp691Area').onclick=()=>switchTool('area');$('hp691Fat').onclick=()=>switchTool('fat');
 $('hp691Move').onclick=()=>{S.mode='move';S.calPoints=[];draw()};
-$('hp691Mark').onclick=()=>{if(!S.photo||!S.cal){message('사진을 선택하고 축척 보정을 먼저 완료하세요.');return}S.mode='mark';S.calPoints=[];message(S.kind==='area'?'등심 내부에 해당하는 격자 중심을 누르세요. 다시 누르면 해제됩니다.':'등지방 측정 시작·끝 지점을 누르세요. 세 번째 점부터 다시 측정합니다.');draw()};
+$('hp691Mark').onclick=()=>{if(!S.photo||(!S.cal&&!isPreview())){message('사진을 선택하고 축척 보정을 먼저 완료하세요.');return}S.mode='mark';S.calPoints=[];message(S.kind==='area'?(isPreview()?'모의 격자 · 등심 내부의 격자 중심을 누르세요. 다시 누르면 해제됩니다. 실측 기록표 반영은 축척 보정 후 가능합니다.':'등심 내부에 해당하는 격자 중심을 누르세요. 다시 누르면 해제됩니다.'):'등지방 측정 시작·끝 지점을 누르세요. 세 번째 점부터 다시 측정합니다.');draw()};
 $('hp691Angle').oninput=e=>{S.angle=Number(e.target.value);S.cells.clear();draw()};
 $('hp691Opacity').oninput=e=>{S.opacity=Number(e.target.value)/100;draw()};
 $('hp691Manual').oninput=refresh;rowSel.onchange=refresh;
@@ -227,7 +234,7 @@ async function dbOp(mode,fn){
 function recordRow(){const raw=rowSel.value;if(raw==='')return {row:null,carcass:''};const i=Number(raw),n=field.querySelector('input[data-row="'+i+'"][data-key="id"]');return {row:i,carcass:n?.value||''}}
 function chosenValue(){const manual=$('hp691Manual').value;if(!S.cal)return null;const v=manual===''?value():Number(manual),max=S.kind==='area'?999:99;return Number.isInteger(v)&&v>=1&&v<=max?v:null}
 function snapshot(applied=false){
- const r=recordRow();return {id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2),time:Date.now(),blob:S.blob,fileName:S.fileName,sampleId:S.sampleId,kind:S.kind,w:S.w,h:S.h,pxmm:S.pxmm,cal:S.cal,x:S.x,y:S.y,angle:S.angle,opacity:S.opacity,zoom:S.zoom,viewX:S.viewX,viewY:S.viewY,cells:[...S.cells],marks:S.marks.map(p=>({x:p.x,y:p.y})),mm:$('hp691Mm').value,manual:$('hp691Manual').value,measure:chosenValue(),memo:$('hp691Memo').value.trim(),row:r.row,carcass:r.carcass,applied};
+ const r=recordRow();return {id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2),time:Date.now(),blob:S.blob,fileName:S.fileName,sampleId:S.sampleId,kind:S.kind,w:S.w,h:S.h,pxmm:S.pxmm,cal:S.cal,x:S.x,y:S.y,angle:S.angle,opacity:S.opacity,zoom:S.zoom,viewX:S.viewX,viewY:S.viewY,cells:[...S.cells],marks:S.marks.map(p=>({x:p.x,y:p.y})),mm:$('hp691Mm').value,manual:$('hp691Manual').value,measure:chosenValue(),practiceCount:isPreview()?count():null,memo:$('hp691Memo').value.trim(),row:r.row,carcass:r.carcass,applied};
 }
 async function saveRecord(applied=false){
  if(busy||!S.photo||!S.blob)return false;
@@ -257,7 +264,7 @@ function restore(r,repeat){
    if(r.carcass){const match=[...field.querySelectorAll('input[data-key="id"]')].find(n=>n.value===r.carcass);if(match)rowSel.value=match.dataset.row}
    else if(field.querySelector('input[data-key="id"][data-row="'+r.row+'"]'))rowSel.value=String(r.row)
  }
- message((repeat?'반복 실습 · 기존 기록은 보존됩니다. ':'저장한 실습을 불러왔습니다. ')+(r.cal?'축척 보정값도 복원되었습니다.':'축척 보정 후 측정하세요.'));
+ message((repeat?'반복 실습 · 기존 기록은 보존됩니다. ':'저장한 실습을 불러왔습니다. ')+(r.cal?'축척 보정값도 복원되었습니다.':isPreview()?'모의 격자 실습 · 실측은 축척 보정 후 가능합니다.':'축척 보정 후 측정하세요.'));
  archive.close();openMeasure();draw();
 }
 async function showArchive(){
@@ -267,7 +274,7 @@ async function showArchive(){
   hint.textContent=all.length?all.length+'건 · 사진·측정값·도체번호와 축척을 기기에 저장합니다.':'저장한 실습이 없습니다. 사진 선택 후 별도 저장을 누르세요.';
   for(const r of all){
     const c=D.createElement('article');c.className='hp691archItem';
-    const h=D.createElement('strong');h.textContent=(r.kind==='area'?'등심단면적':'등지방두께')+' · '+(r.measure==null?'미측정':r.measure+(r.kind==='area'?' ㎠':' mm'))+(r.applied?' · 기록표 반영':'');c.append(h);
+    const h=D.createElement('strong');h.textContent=(r.kind==='area'?'등심단면적':'등지방두께')+' · '+(r.measure==null?(r.practiceCount?'모의 '+r.practiceCount+'칸 · 실측 미보정':'미측정'):r.measure+(r.kind==='area'?' ㎠':' mm'))+(r.applied?' · 기록표 반영':'');c.append(h);
     const detail=D.createElement('p');detail.textContent=new Date(r.time).toLocaleString('ko-KR')+' · '+(r.carcass?'도체 '+r.carcass:r.row==null?'미연결':(r.row+1)+'두')+' · '+(r.memo||r.fileName||'');c.append(detail);
     const controls=D.createElement('div');controls.className='hp691archBtns';
     for(const [label,repeat] of [['다시 보기',false],['다시 측정',true]]){
