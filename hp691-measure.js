@@ -1,4 +1,4 @@
-/* HanwooPlus V5.8.53 · 사진 측정 및 반복 실습 보관함 */
+/* HanwooPlus V5.8.54 · 기본 등심사진 7장 및 반복 실습 보관함 */
 (()=>{
 'use strict';
 const D=document, $=s=>D.getElementById(s), field=$('hp654field'), bar=$('hp670ProfBar');
@@ -8,7 +8,8 @@ const css=D.createElement('style');css.textContent=
 D.head.append(css);
 const dlg=D.createElement('dialog');dlg.id='hp691Measure';dlg.dataset.swipeIgnore='true';dlg.setAttribute('aria-label','사진 측정 실습');dlg.innerHTML='<div class="hp691row hp691head"><h2>사진 측정 실습</h2><button type="button" id="hp691Archive">보관함</button><button type="button" id="hp691Close">닫기</button></div>'+
 '<div class="hp691row"><button type="button" id="hp691Area" aria-pressed="true">등심단면적</button><button type="button" id="hp691Fat" aria-pressed="false">등지방두께</button><label class="hp691fill hp691small">등심 사진<input class="hp691file" id="hp691File" type="file" accept="image/*" aria-label="등심 사진 선택"></label></div>'+
-'<p id="hp691Status" class="hp691status" role="status">등심 사진 준비 중 · 사진을 선택하면 실제 길이 기준으로 축척을 맞출 수 있습니다. 지금은 실물 장비 미리보기입니다.</p>'+
+'<div class="hp691row" id="hp691Samples"><label class="hp691fill hp691small">기본 실습 사진 <select id="hp691Sample" aria-label="기본 실습 사진 7장" style="width:100%"><option value="">사진 선택 (7장)</option></select></label><button type="button" id="hp691Prev" aria-label="이전 실습 사진">‹ 이전</button><button type="button" id="hp691Next" aria-label="다음 실습 사진">다음 ›</button><button type="button" id="hp691Random">무작위</button></div>'+
+'<p id="hp691Status" class="hp691status" role="status">기본 실습 사진 7장 또는 직접 촬영한 사진을 선택하세요. 실제 길이 기준으로 축척을 보정한 뒤 측정하세요.</p>'+
 '<div class="hp691row"><button type="button" id="hp691Cal">축척 보정</button><label class="hp691small">기준 길이 <input id="hp691Mm" type="number" min="1" max="1000" value="100" style="width:76px" inputmode="decimal"> mm</label><button type="button" id="hp691Move" aria-pressed="true">장비 이동</button><button type="button" id="hp691Mark" aria-pressed="false">격자 선택</button></div>'+
 '<div class="hp691stage" id="hp691Stage"><svg id="hp691Svg" role="img" aria-label="측정 사진 및 디지털 장비" viewBox="0 0 220 220" preserveAspectRatio="xMidYMid meet"><rect id="hp691Bg" fill="#e9eee9" width="220" height="220"/><image id="hp691Photo" visibility="hidden" x="0" y="0"/><g id="hp691Tool" class="hp691tool"></g><g id="hp691Points" pointer-events="none"></g></svg></div>'+
 '<div class="hp691ctrl"><label class="hp691slide">회전<input id="hp691Angle" type="range" min="-180" max="180" value="0"><output id="hp691AngleOut">0°</output></label><label class="hp691slide">투명도<input id="hp691Opacity" type="range" min="20" max="100" value="85"><output id="hp691OpacityOut">85%</output></label></div>'+
@@ -20,7 +21,13 @@ D.body.append(dlg);
 const launch=D.createElement('button');launch.id='hp691Launch';launch.type='button';launch.textContent='사진 측정';launch.style.background='#fff3cc';launch.style.color='#765407';bar.append(launch);
 const svg=$('hp691Svg'), tool=$('hp691Tool'), points=$('hp691Points'), photo=$('hp691Photo'), bg=$('hp691Bg'), status=$('hp691Status'), NS='http://www.w3.org/2000/svg';
 const rowSel=$('hp691Row');const noRow=D.createElement('option');noRow.value='';noRow.textContent='미연결';rowSel.append(noRow);for(let i=0;i<20;i++){const op=D.createElement('option');op.value=i;op.textContent=(i+1)+'두';rowSel.append(op)}
-const S={blob:null,fileName:'',savedId:null,kind:'area',mode:'move',photo:false,w:220,h:220,pxmm:1,cal:false,x:110,y:110,angle:0,opacity:.85,zoom:1,viewX:0,viewY:0,cells:new Set(),marks:[],calPoints:[],url:null,drag:null};
+const S={blob:null,fileName:'',sampleId:'',savedId:null,kind:'area',mode:'move',photo:false,w:220,h:220,pxmm:1,cal:false,x:110,y:110,angle:0,opacity:.85,zoom:1,viewX:0,viewY:0,cells:new Set(),marks:[],calPoints:[],url:null,drag:null};
+const samples=['0457','0464','0460','0463','0462','0461','0458'].map((id,i)=>({id,label:'실습 '+String(i+1).padStart(2,'0')+' · '+id,file:'assets/practice/20240904-'+id+'.webp'}));
+const sampleSel=$('hp691Sample');
+for(const item of samples){const op=D.createElement('option');op.value=item.id;op.textContent=item.label;sampleSel.append(op)}
+let loadRequest=0;
+function photoPending(pending){for(const id of ['hp691Sample','hp691Prev','hp691Next','hp691Random','hp691File'])$(id).disabled=pending;}
+function cancelPhotoLoad(){loadRequest++;photoPending(false);sampleSel.value=S.sampleId;}
 const el=(name,attrs,parent=tool)=>{const n=D.createElementNS(NS,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));parent.append(n);return n};
 const line=(x1,y1,x2,y2,width=.18,stroke='#17252a',parent=tool)=>el('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'square'},parent);
 const txt=(x,y,t,size=4,fill='#17252a',parent=tool)=>{const n=el('text',{x,y,'font-size':size,fill,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Georgia, serif'},parent);n.textContent=t;return n};
@@ -108,18 +115,50 @@ function message(t){status.textContent=t}
 function switchTool(kind){S.kind=kind;S.mode='move';S.cells.clear();S.marks=[];S.calPoints=[];S.drag=null;$('hp691Manual').value='';$('hp691ApplyMsg').textContent='';resetTool();draw()}
 function photoPoint(e){const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
 function onPhoto(p){return p&&p.x>=0&&p.x<=S.w&&p.y>=0&&p.y<=S.h}
-$('hp691File').addEventListener('change',()=>{
- const f=$('hp691File').files[0];if(!f)return;
- if(!f.type.startsWith('image/')||f.size>35*1024*1024){message('이미지 파일(35MB 이하)을 선택해 주세요.');return}
- const url=URL.createObjectURL(f),im=new Image();
+function hasPracticeChanges(){return S.photo&&(S.cal||S.cells.size||S.marks.length||$('hp691Manual').value||$('hp691Memo').value)}
+function confirmPhotoChange(){return !hasPracticeChanges()||window.confirm('다른 사진으로 바꾸면 현재 측정 화면이 초기화됩니다. 저장한 보관함 기록과 20두 기록표는 유지됩니다. 사진을 바꿀까요?')}
+function loadPhoto(blob,name,sampleId,request){
+ return new Promise((resolve,reject)=>{
+ const url=URL.createObjectURL(blob),im=new Image();
  im.onload=()=>{
+  if(request!==loadRequest){URL.revokeObjectURL(url);resolve(false);return}
   if(S.url)URL.revokeObjectURL(S.url);
-  S.url=url;S.blob=f;S.fileName=f.name;S.savedId=null;$('hp691Memo').value='';S.w=im.naturalWidth;S.h=im.naturalHeight;S.photo=true;S.cal=false;S.pxmm=Math.min(S.w,S.h)/200;
+  S.url=url;S.blob=blob;S.fileName=name;S.sampleId=sampleId||'';S.savedId=null;$('hp691Memo').value='';S.w=im.naturalWidth;S.h=im.naturalHeight;S.photo=true;S.cal=false;S.pxmm=Math.min(S.w,S.h)/200;
+  sampleSel.value=S.sampleId;
   photo.setAttribute('href',url);photo.setAttribute('visibility','visible');photo.setAttribute('width',S.w);photo.setAttribute('height',S.h);
-  switchTool(S.kind);message('사진 선택 완료 · 축척 보정 후 측정하세요. 기준 길이와 동일 평면의 두 점을 선택해야 합니다.');
+  switchTool(S.kind);
+  const sample=samples.find(i=>i.id===sampleId);
+  message((sample?sample.label+' · ':'사진 선택 완료 · ')+'실제 기준 길이로 축척 보정 후 측정하세요. 공식 판정 정답은 미등록 상태입니다.');
+  resolve(true);
  };
- im.onerror=()=>{URL.revokeObjectURL(url);message('사진을 열 수 없습니다. JPG 또는 PNG로 다시 선택해 주세요.')};
+ im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('사진을 열 수 없습니다.'))};
  im.src=url;
+ });
+}
+async function chooseSample(id,ask=true){
+ const item=samples.find(i=>i.id===id);if(!item){sampleSel.value=S.sampleId;return}
+ if(ask&&!confirmPhotoChange()){sampleSel.value=S.sampleId;return}
+ const request=++loadRequest;photoPending(true);sampleSel.value=id;message(item.label+' 사진 불러오는 중…');
+ try{
+  const res=await fetch(item.file);if(!res.ok)throw Error('사진 불러오기 실패');
+  const blob=await res.blob();if(!blob.type.startsWith('image/'))throw Error('사진 형식 오류');
+  if(request!==loadRequest)return;
+  if(await loadPhoto(blob,'0513_20240904_'+id+'.webp',id,request)){$('hp691File').value='';rowSel.value='';refresh()}
+ }catch(e){if(request===loadRequest){sampleSel.value=S.sampleId;message('기본 사진을 불러오지 못했습니다. 연결 상태를 확인하고 다시 선택하세요. 직접 사진 선택도 가능합니다.')}}
+ finally{if(request===loadRequest)photoPending(false)}
+}
+sampleSel.onchange=()=>chooseSample(sampleSel.value);
+function moveSample(step){const current=samples.findIndex(x=>x.id===S.sampleId),next=current<0?(step>0?0:samples.length-1):(current+step+samples.length)%samples.length;chooseSample(samples[next].id)}
+$('hp691Prev').onclick=()=>moveSample(-1);$('hp691Next').onclick=()=>moveSample(1);
+$('hp691Random').onclick=()=>{const available=samples.filter(x=>x.id!==S.sampleId);chooseSample(available[Math.floor(Math.random()*available.length)].id)};
+$('hp691File').addEventListener('change',async()=>{
+ const f=$('hp691File').files[0];if(!f)return;
+ if(!f.type.startsWith('image/')||f.size>35*1024*1024){message('이미지 파일(35MB 이하)을 선택해 주세요.');$('hp691File').value='';return}
+ if(!confirmPhotoChange()){$('hp691File').value='';return}
+ const request=++loadRequest;photoPending(true);
+ try{await loadPhoto(f,f.name,'',request)}
+ catch(e){if(request===loadRequest)message('사진을 열 수 없습니다. 이미지 파일로 다시 선택해 주세요.')}
+ finally{if(request===loadRequest)photoPending(false)}
 });
 $('hp691Cal').onclick=()=>{if(!S.photo){message('먼저 등심 사진을 선택하세요.');return}const mm=Number($('hp691Mm').value);if(!(mm>0&&mm<=1000)){message('실제 기준 길이(mm)를 올바르게 입력하세요.');return}
  S.cal=false;S.mode='cal';S.calPoints=[];S.cells.clear();S.marks=[];$('hp691Manual').value='';message('사진에서 실제 '+mm+'mm 떨어진 기준점 2개를 차례로 누르세요.');draw()};
@@ -185,7 +224,7 @@ async function dbOp(mode,fn){
 function recordRow(){const raw=rowSel.value;if(raw==='')return {row:null,carcass:''};const i=Number(raw),n=field.querySelector('input[data-row="'+i+'"][data-key="id"]');return {row:i,carcass:n?.value||''}}
 function chosenValue(){const manual=$('hp691Manual').value;if(!S.cal)return null;const v=manual===''?value():Number(manual),max=S.kind==='area'?999:99;return Number.isInteger(v)&&v>=1&&v<=max?v:null}
 function snapshot(applied=false){
- const r=recordRow();return {id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2),time:Date.now(),blob:S.blob,fileName:S.fileName,kind:S.kind,w:S.w,h:S.h,pxmm:S.pxmm,cal:S.cal,x:S.x,y:S.y,angle:S.angle,opacity:S.opacity,zoom:S.zoom,viewX:S.viewX,viewY:S.viewY,cells:[...S.cells],marks:S.marks.map(p=>({x:p.x,y:p.y})),mm:$('hp691Mm').value,manual:$('hp691Manual').value,measure:chosenValue(),memo:$('hp691Memo').value.trim(),row:r.row,carcass:r.carcass,applied};
+ const r=recordRow();return {id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2),time:Date.now(),blob:S.blob,fileName:S.fileName,sampleId:S.sampleId,kind:S.kind,w:S.w,h:S.h,pxmm:S.pxmm,cal:S.cal,x:S.x,y:S.y,angle:S.angle,opacity:S.opacity,zoom:S.zoom,viewX:S.viewX,viewY:S.viewY,cells:[...S.cells],marks:S.marks.map(p=>({x:p.x,y:p.y})),mm:$('hp691Mm').value,manual:$('hp691Manual').value,measure:chosenValue(),memo:$('hp691Memo').value.trim(),row:r.row,carcass:r.carcass,applied};
 }
 async function saveRecord(applied=false){
  if(busy||!S.photo||!S.blob)return false;
@@ -201,9 +240,10 @@ function reloadRows(){
  [...rowSel.options].forEach(op=>{if(op.value==='')return;const i=Number(op.value),n=field.querySelector('input[data-row="'+i+'"][data-key="id"]');op.textContent=(i+1)+'두'+(n&&n.value?' · '+n.value:'')});
  rowSel.value=selected;
 }
-function openMeasure(){if(!dlg.open){reloadRows();$('hp691ApplyMsg').textContent='';dlg.showModal();draw()}}
+function openMeasure(){if(!dlg.open){reloadRows();$('hp691ApplyMsg').textContent='';dlg.showModal();draw();if(!S.photo&&!sampleSel.disabled)chooseSample(samples[0].id,false)}}
 function restore(r,repeat){
  if(!(r.blob instanceof Blob))throw Error('사진이 없는 기록입니다.');
+ cancelPhotoLoad();S.sampleId=samples.some(x=>x.id===r.sampleId)?r.sampleId:'';sampleSel.value=S.sampleId;
  if(S.url)URL.revokeObjectURL(S.url);
  S.blob=r.blob;S.fileName=r.fileName||'저장된 사진';S.url=URL.createObjectURL(r.blob);S.photo=true;S.w=r.w;S.h=r.h;S.cal=r.cal;S.pxmm=r.pxmm;
  S.kind=r.kind;S.mode='move';S.x=r.x;S.y=r.y;S.angle=r.angle;S.opacity=r.opacity;S.zoom=r.zoom;S.viewX=r.viewX;S.viewY=r.viewY;S.cells=new Set(repeat?[]:r.cells);S.marks=repeat?[]:r.marks;S.calPoints=[];S.savedId=r.id;
@@ -249,9 +289,10 @@ $('hp691Apply').onclick=async()=>{
  if(!field.open&&typeof window.hp654Open==='function')window.hp654Open();
  $('hp691ApplyMsg').textContent=(i+1)+'두 입력값 '+val+' 반영 완료';dlg.close();input.focus({preventScroll:true});
 };
-$('hp691Close').onclick=()=>dlg.close();
+$('hp691Close').onclick=()=>{cancelPhotoLoad();dlg.close()};
+dlg.addEventListener('cancel',cancelPhotoLoad);
 launch.onclick=openMeasure;
-const quality=$('hp588qualityView'),direct=D.createElement('button');direct.id='hp691Direct';direct.type='button';direct.textContent='사진 측정 · 보관함';direct.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #dbc677;border-radius:12px;background:#fff4cf;color:#715108;font-weight:800';
+const quality=$('hp588qualityView'),direct=D.createElement('button');direct.id='hp691Direct';direct.type='button';direct.textContent='사진 측정 · 실습 사진 7장 · 보관함';direct.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #dbc677;border-radius:12px;background:#fff4cf;color:#715108;font-weight:800';
 if(quality){const existing=$('hp654OpenAll');if(existing&&existing.parentNode)existing.insertAdjacentElement('afterend',direct);else quality.append(direct);direct.onclick=openMeasure;}
 draw();
 })();
