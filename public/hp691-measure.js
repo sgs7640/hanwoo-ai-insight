@@ -152,7 +152,7 @@ function drawLoupe(){
  el('line',{x1:lx-r*.5,y1:ly,x2:lx+r*.5,y2:ly,stroke:'#f4bb16','stroke-width':1.2*u},loupeG);
  el('line',{x1:lx,y1:ly-r*.5,x2:lx,y2:ly+r*.5,stroke:'#f4bb16','stroke-width':1.2*u},loupeG);
  el('circle',{cx:lx,cy:ly,r:2.4*u,fill:'#f4bb16',stroke:'#202629','stroke-width':.8*u},loupeG);
- const tag=el('text',{x:lx,y:ly+r+12*u,'font-size':10.5*u,fill:'#174c36','text-anchor':'middle','font-family':'system-ui,sans-serif','font-weight':'700'},loupeG);tag.textContent='부위 확대 ×2.7';
+ const tag=el('text',{x:lx,y:ly+r+18*u,'font-size':10*u,fill:'#174c36','text-anchor':'middle','font-family':'system-ui,sans-serif','font-weight':'700'},loupeG);tag.textContent='부위 확대 ×2.7';
 }
 function draw(){
  tool.replaceChildren(); if(S.kind==='area')areaShape();else fatShape();
