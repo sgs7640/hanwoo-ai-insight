@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T05:50:12+09:00",
+  "updatedAt": "2027-01-01T05:43:10+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
   "rule": "탭별 일 5편 노출 · 누적 DB(data/video-archive.json) 순차 로테이션 · 금지어(품질평가·축산물품질평가원·축평원·축평 등 기관명/약칭) 제외 · 한국어 영상만",
   "dailyPerTab": 5,
@@ -18,54 +18,54 @@
       ],
       "items": [
         {
-          "id": "YSp_KEhyf4E",
+          "id": "M2W9Fd7H8AY",
           "cat": "dist",
           "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
-          "title": "마장동 한우만 20년 발골  한마리 1600만원 퀄리티 좋은 갈비 투쁠 1++9 소고기",
+          "title": "추석선물세트  #한우",
           "ch": "마장동 한우 소오는 날",
-          "url": "https://www.youtube.com/watch?v=YSp_KEhyf4E",
-          "thumb": "https://i.ytimg.com/vi/YSp_KEhyf4E/hqdefault.jpg",
-          "published": "2026-08-31"
+          "url": "https://www.youtube.com/watch?v=M2W9Fd7H8AY",
+          "thumb": "https://i.ytimg.com/vi/M2W9Fd7H8AY/hqdefault.jpg",
+          "published": "2026-08-18"
         },
         {
-          "id": "VU-uwZnBMYA",
+          "id": "4sIAeVeTtto",
           "cat": "dist",
           "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
-          "title": "마장동 한우 선물｜추석 선물세트 가격대별 총정리 15만원부터 50만원까지",
+          "title": "추석선물세트 현명하게 구매하기  #한우",
           "ch": "마장동 한우 소오는 날",
-          "url": "https://www.youtube.com/watch?v=VU-uwZnBMYA",
-          "thumb": "https://i.ytimg.com/vi/VU-uwZnBMYA/hqdefault.jpg",
-          "published": "2026-08-31"
+          "url": "https://www.youtube.com/watch?v=4sIAeVeTtto",
+          "thumb": "https://i.ytimg.com/vi/4sIAeVeTtto/hqdefault.jpg",
+          "published": "2026-08-17"
         },
         {
-          "id": "wvlVgfAe1Mw",
+          "id": "P5tm7nf9ji4",
           "cat": "dist",
-          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
-          "title": "추석한우선물세트 주문할때 팁  #한우",
-          "ch": "마장동 한우 소오는 날",
-          "url": "https://www.youtube.com/watch?v=wvlVgfAe1Mw",
-          "thumb": "https://i.ytimg.com/vi/wvlVgfAe1Mw/hqdefault.jpg",
-          "published": "2026-08-21"
+          "chId": "UC_gKQWaaFfqb0t_WsZrenug",
+          "title": "정육점 소매판매용 다짐육 손님이 좋아하는 작업방법, 포장방법 소개 드립니다.",
+          "ch": "육자재",
+          "url": "https://www.youtube.com/watch?v=P5tm7nf9ji4",
+          "thumb": "https://i.ytimg.com/vi/P5tm7nf9ji4/hqdefault.jpg",
+          "published": "2026-05-03"
         },
         {
-          "id": "mF_ub94HARo",
+          "id": "HaPQXRFwpL4",
           "cat": "dist",
-          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
-          "title": "15만원 한우선물세트는 어떨까? #한우",
-          "ch": "마장동 한우 소오는 날",
-          "url": "https://www.youtube.com/watch?v=mF_ub94HARo",
-          "thumb": "https://i.ytimg.com/vi/mF_ub94HARo/hqdefault.jpg",
-          "published": "2026-08-20"
+          "chId": "UC_gKQWaaFfqb0t_WsZrenug",
+          "title": "축산물 유통회사 납품 과정을 소개합니다.",
+          "ch": "육자재",
+          "url": "https://www.youtube.com/watch?v=HaPQXRFwpL4",
+          "thumb": "https://i.ytimg.com/vi/HaPQXRFwpL4/hqdefault.jpg",
+          "published": "2026-05-03"
         },
         {
-          "id": "YDgma9BROsc",
+          "id": "r_FO2t0mLSo",
           "cat": "dist",
-          "chId": "UC_54L1cfP2FJhr_pSu8a-Pw",
-          "title": "명절선물 #한우 #마장동",
-          "ch": "마장동 한우 소오는 날",
-          "url": "https://www.youtube.com/watch?v=YDgma9BROsc",
-          "thumb": "https://i.ytimg.com/vi/YDgma9BROsc/hqdefault.jpg",
-          "published": "2026-08-19"
+          "chId": "UC_gKQWaaFfqb0t_WsZrenug",
+          "title": "축산물 업자들 납품 어떻게 하는지 궁금하시죠?",
+          "ch": "육자재",
+          "url": "https://www.youtube.com/watch?v=r_FO2t0mLSo",
+          "thumb": "https://i.ytimg.com/vi/r_FO2t0mLSo/hqdefault.jpg",
+          "published": "2026-04-24"
         }
       ]
     },
@@ -91,54 +91,54 @@
       ],
       "items": [
         {
-          "id": "cm95dez7P48",
+          "id": "c6docPQikLg",
           "cat": "breed",
           "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
-          "title": "사양관리 공부 시작은 어려울 수 있습니다",
+          "title": "수정을 여러 번 했는데, 처녀소는 왜 계속 재발정이 올까?",
           "ch": "소앤소",
-          "url": "https://www.youtube.com/watch?v=cm95dez7P48",
-          "thumb": "https://i.ytimg.com/vi/cm95dez7P48/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=c6docPQikLg",
+          "thumb": "https://i.ytimg.com/vi/c6docPQikLg/hqdefault.jpg",
+          "published": "2027-01-01"
+        },
+        {
+          "id": "xxs5S254phQ",
+          "cat": "breed",
+          "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
+          "title": "한우수정란 이식은 왜 인공수정보다 성공률이 낮을까?",
+          "ch": "슬기로운 한우생활",
+          "url": "https://www.youtube.com/watch?v=xxs5S254phQ",
+          "thumb": "https://i.ytimg.com/vi/xxs5S254phQ/hqdefault.jpg",
           "published": "2026-12-31"
         },
         {
-          "id": "jg0qkF9QzjY",
-          "cat": "breed",
-          "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
-          "title": "잘 크는 송아지는 따로 있다? 입식체중과 지육성적의 관계",
-          "ch": "소앤소",
-          "url": "https://www.youtube.com/watch?v=jg0qkF9QzjY",
-          "thumb": "https://i.ytimg.com/vi/jg0qkF9QzjY/hqdefault.jpg",
-          "published": "2026-12-30"
-        },
-        {
-          "id": "GpyMxB09XXg",
-          "cat": "market",
-          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
-          "title": "축사 지붕 태양광, 세금 폭탄 조심하세요 #한우 #태양광",
-          "ch": "늘찬목장",
-          "url": "https://www.youtube.com/watch?v=GpyMxB09XXg",
-          "thumb": "https://i.ytimg.com/vi/GpyMxB09XXg/hqdefault.jpg",
-          "published": "2026-12-30"
-        },
-        {
-          "id": "66ea_kn2YAE",
+          "id": "5gaUQlBTsTQ",
           "cat": "breed",
           "chId": "UC7J5_YX7A-cm_kQYPlKRLvA",
-          "title": "송아지 힘들면 주인도 힘들다 : 청년 농부 김수경·정민호 부부",
+          "title": "송아지도 추우면 사람처럼 몸을 떨까요?🐂",
           "ch": "한우자조금",
-          "url": "https://www.youtube.com/watch?v=66ea_kn2YAE",
-          "thumb": "https://i.ytimg.com/vi/66ea_kn2YAE/hqdefault.jpg",
-          "published": "2026-12-30"
+          "url": "https://www.youtube.com/watch?v=5gaUQlBTsTQ",
+          "thumb": "https://i.ytimg.com/vi/5gaUQlBTsTQ/hqdefault.jpg",
+          "published": "2026-12-31"
         },
         {
-          "id": "7Cl3k-pPb_U",
-          "cat": "breed",
+          "id": "BCoqLb9dPxk",
+          "cat": "market",
+          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
+          "title": "2027년 프리랜서 원천징수 세율 2.2%로 인하, 내야 할 세금은 그대로인 이유",
+          "ch": "세무사 전영혁",
+          "url": "https://www.youtube.com/watch?v=BCoqLb9dPxk",
+          "thumb": "https://i.ytimg.com/vi/BCoqLb9dPxk/hqdefault.jpg",
+          "published": "2026-12-31"
+        },
+        {
+          "id": "hN32eY501NQ",
+          "cat": "market",
           "chId": "UCiQsnYW3WaasLXnBpiSCylg",
-          "title": "한우 발정 한 번 놓치면, 얼마나 손해일까? #한우 #발정",
+          "title": "한우 축사 100% 감면인데, 세금 1억이 나온 이유 #한우 #양도세",
           "ch": "늘찬목장",
-          "url": "https://www.youtube.com/watch?v=7Cl3k-pPb_U",
-          "thumb": "https://i.ytimg.com/vi/7Cl3k-pPb_U/hqdefault.jpg",
-          "published": "2026-12-24"
+          "url": "https://www.youtube.com/watch?v=hN32eY501NQ",
+          "thumb": "https://i.ytimg.com/vi/hN32eY501NQ/hqdefault.jpg",
+          "published": "2026-12-23"
         }
       ]
     },
@@ -164,54 +164,54 @@
       ],
       "items": [
         {
-          "id": "N3mnPL7lbfA",
+          "id": "EUBJN5-LZrw",
           "cat": "cook",
           "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
-          "title": "3시간 기다린 궁극의 함박 스테이크",
+          "title": "블루레어VS웰던 스테이크",
           "ch": "정육왕 MeatCreator",
-          "url": "https://www.youtube.com/watch?v=N3mnPL7lbfA",
-          "thumb": "https://i.ytimg.com/vi/N3mnPL7lbfA/hqdefault.jpg",
-          "published": "2026-12-30"
+          "url": "https://www.youtube.com/watch?v=EUBJN5-LZrw",
+          "thumb": "https://i.ytimg.com/vi/EUBJN5-LZrw/hqdefault.jpg",
+          "published": "2026-12-31"
         },
         {
-          "id": "iyU1KNXLsfY",
-          "cat": "cook",
+          "id": "HEll7sBKOO4",
+          "cat": "cut",
           "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
-          "title": "이 스테이크 졸라 맛있다.",
+          "title": "안창살김 스테이크",
           "ch": "정육왕 MeatCreator",
-          "url": "https://www.youtube.com/watch?v=iyU1KNXLsfY",
-          "thumb": "https://i.ytimg.com/vi/iyU1KNXLsfY/hqdefault.jpg",
-          "published": "2026-12-17"
+          "url": "https://www.youtube.com/watch?v=HEll7sBKOO4",
+          "thumb": "https://i.ytimg.com/vi/HEll7sBKOO4/hqdefault.jpg",
+          "published": "2026-12-15"
         },
         {
-          "id": "A8A2LZ1jqCc",
-          "cat": "cook",
-          "chId": "UCMSz_yah88yZMC6js2p149A",
-          "title": "애호박찌개 깊은 맛은 고기 굽는 데서 나요",
-          "ch": "로빈의밥상",
-          "url": "https://www.youtube.com/watch?v=A8A2LZ1jqCc",
-          "thumb": "https://i.ytimg.com/vi/A8A2LZ1jqCc/hqdefault.jpg",
-          "published": "2026-12-17"
-        },
-        {
-          "id": "jk1Ni2xEICM",
-          "cat": "cook",
-          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
-          "title": "특목살 스테이크",
-          "ch": "정육왕 MeatCreator",
-          "url": "https://www.youtube.com/watch?v=jk1Ni2xEICM",
-          "thumb": "https://i.ytimg.com/vi/jk1Ni2xEICM/hqdefault.jpg",
-          "published": "2026-12-16"
-        },
-        {
-          "id": "WH_VfDOu0DA",
+          "id": "93uBRoCEcuQ",
           "cat": "cook",
           "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
-          "title": "크리스마스 & 연말 홈파티 필수메뉴! 한우 스테이크 #홈파티요리 #크리스마스홈파티 #연말모임 #스테이크",
+          "title": "#육회 #홈파티 #크리스마스요리",
           "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
-          "url": "https://www.youtube.com/watch?v=WH_VfDOu0DA",
-          "thumb": "https://i.ytimg.com/vi/WH_VfDOu0DA/hqdefault.jpg",
-          "published": "2026-12-15"
+          "url": "https://www.youtube.com/watch?v=93uBRoCEcuQ",
+          "thumb": "https://i.ytimg.com/vi/93uBRoCEcuQ/hqdefault.jpg",
+          "published": "2026-12-10"
+        },
+        {
+          "id": "ThCO-hnpDv0",
+          "cat": "cook",
+          "chId": "UC4JBHfPymNE6zSsJwX0ceLw",
+          "title": "맛있는거 사주겠다던 친구에게 보내기 #육회 #저녁",
+          "ch": "고기수저 Meat Spoon l 아빠가 키운 소, 아키소",
+          "url": "https://www.youtube.com/watch?v=ThCO-hnpDv0",
+          "thumb": "https://i.ytimg.com/vi/ThCO-hnpDv0/hqdefault.jpg",
+          "published": "2026-12-07"
+        },
+        {
+          "id": "Ar-A114dk7o",
+          "cat": "cook",
+          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
+          "title": "육즙가두기!!! 스테이크",
+          "ch": "정육왕 MeatCreator",
+          "url": "https://www.youtube.com/watch?v=Ar-A114dk7o",
+          "thumb": "https://i.ytimg.com/vi/Ar-A114dk7o/hqdefault.jpg",
+          "published": "2026-12-05"
         }
       ]
     }

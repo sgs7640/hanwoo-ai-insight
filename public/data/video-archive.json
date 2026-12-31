@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T05:50:12+09:00",
+  "updatedAt": "2027-01-01T05:43:10+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
   "rule": "카테고리 키워드 통과 · 금지어(품질평가·축산물품질평가원·축평원·축평 등 기관명/약칭) 제외 · 한국어 영상만 · 탭별 누적 DB · 일 5편 순차 로테이션",
   "dailyPerTab": 5,
-  "lastSelectedDate": "2026-12-31",
+  "lastSelectedDate": "2027-01-01",
   "today": {
     "dist": [
-      "YSp_KEhyf4E",
-      "VU-uwZnBMYA",
-      "wvlVgfAe1Mw",
-      "mF_ub94HARo",
-      "YDgma9BROsc"
+      "M2W9Fd7H8AY",
+      "4sIAeVeTtto",
+      "P5tm7nf9ji4",
+      "HaPQXRFwpL4",
+      "r_FO2t0mLSo"
     ],
     "farm": [
-      "cm95dez7P48",
-      "jg0qkF9QzjY",
-      "GpyMxB09XXg",
-      "66ea_kn2YAE",
-      "7Cl3k-pPb_U"
+      "c6docPQikLg",
+      "xxs5S254phQ",
+      "5gaUQlBTsTQ",
+      "BCoqLb9dPxk",
+      "hN32eY501NQ"
     ],
     "consume": [
-      "N3mnPL7lbfA",
-      "iyU1KNXLsfY",
-      "A8A2LZ1jqCc",
-      "jk1Ni2xEICM",
-      "WH_VfDOu0DA"
+      "EUBJN5-LZrw",
+      "HEll7sBKOO4",
+      "93uBRoCEcuQ",
+      "ThCO-hnpDv0",
+      "Ar-A114dk7o"
     ]
   },
   "tabs": {
@@ -245,8 +245,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/M2W9Fd7H8AY/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=M2W9Fd7H8AY",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "4sIAeVeTtto",
@@ -258,8 +258,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/4sIAeVeTtto/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=4sIAeVeTtto",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "P5tm7nf9ji4",
@@ -271,8 +271,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/P5tm7nf9ji4/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=P5tm7nf9ji4",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "HaPQXRFwpL4",
@@ -284,8 +284,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/HaPQXRFwpL4/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=HaPQXRFwpL4",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "r_FO2t0mLSo",
@@ -297,8 +297,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/r_FO2t0mLSo/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=r_FO2t0mLSo",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "wtpMF9LUNPw",
@@ -909,6 +909,32 @@
       ],
       "items": [
         {
+          "videoId": "c6docPQikLg",
+          "cat": "breed",
+          "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
+          "title": "수정을 여러 번 했는데, 처녀소는 왜 계속 재발정이 올까?",
+          "channel": "소앤소",
+          "publishedAt": "2027-01-01",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/c6docPQikLg/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=c6docPQikLg",
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
+        },
+        {
+          "videoId": "xxs5S254phQ",
+          "cat": "breed",
+          "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
+          "title": "한우수정란 이식은 왜 인공수정보다 성공률이 낮을까?",
+          "channel": "슬기로운 한우생활",
+          "publishedAt": "2026-12-31",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/xxs5S254phQ/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=xxs5S254phQ",
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
+        },
+        {
           "videoId": "cm95dez7P48",
           "cat": "breed",
           "chId": "UCcs7DIFpID9RNDRcKiOcAmg",
@@ -919,6 +945,32 @@
           "thumb": "https://i.ytimg.com/vi/cm95dez7P48/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=cm95dez7P48",
           "lastShownDate": "2026-12-31",
+          "showCount": 1
+        },
+        {
+          "videoId": "BCoqLb9dPxk",
+          "cat": "market",
+          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
+          "title": "2027년 프리랜서 원천징수 세율 2.2%로 인하, 내야 할 세금은 그대로인 이유",
+          "channel": "세무사 전영혁",
+          "publishedAt": "2026-12-31",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/BCoqLb9dPxk/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=BCoqLb9dPxk",
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
+        },
+        {
+          "videoId": "5gaUQlBTsTQ",
+          "cat": "breed",
+          "chId": "UC7J5_YX7A-cm_kQYPlKRLvA",
+          "title": "송아지도 추우면 사람처럼 몸을 떨까요?🐂",
+          "channel": "한우자조금",
+          "publishedAt": "2026-12-31",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/5gaUQlBTsTQ/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=5gaUQlBTsTQ",
+          "lastShownDate": "2027-01-01",
           "showCount": 1
         },
         {
@@ -1087,8 +1139,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/hN32eY501NQ/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=hN32eY501NQ",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "AAGPwMxf_tE",
@@ -2298,6 +2350,58 @@
           "url": "https://www.youtube.com/watch?v=xaZkeH1aDY0",
           "lastShownDate": null,
           "showCount": 0
+        },
+        {
+          "videoId": "hrkOxTDSjjE",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "한우 일관사육농가 종합컨설팅 - 로봇포유 시스템",
+          "channel": "한우티비",
+          "publishedAt": "2020-11-05",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/hrkOxTDSjjE/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=hrkOxTDSjjE",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "WE6vr_5b4qY",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "한우 일관사육농가 종합컨설팅 - 분석자료 토론",
+          "channel": "한우티비",
+          "publishedAt": "2020-11-05",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/WE6vr_5b4qY/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=WE6vr_5b4qY",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "NeHhaoWIHY8",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "한우 일관사육농가 종합컨설팅 - 축사 현장점검 컨설팅, 축사 현장을 둘러보면서 전문가와 축주가 문제를 도출하고 해결방안을 모색합니다.",
+          "channel": "한우티비",
+          "publishedAt": "2020-11-05",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/NeHhaoWIHY8/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=NeHhaoWIHY8",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "sWupb-xZF28",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "한우 번식전문농가 2번째 종합컨설팅  - 분석자료 토론",
+          "channel": "한우티비",
+          "publishedAt": "2020-10-24",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/sWupb-xZF28/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=sWupb-xZF28",
+          "lastShownDate": null,
+          "showCount": 0
         }
       ]
     },
@@ -2322,6 +2426,19 @@
         }
       ],
       "items": [
+        {
+          "videoId": "EUBJN5-LZrw",
+          "cat": "cook",
+          "chId": "UC1oXmhvYHVI2bApphh3IzuQ",
+          "title": "블루레어VS웰던 스테이크",
+          "channel": "정육왕 MeatCreator",
+          "publishedAt": "2026-12-31",
+          "addedAt": "2027-01-01T05:43:10+09:00",
+          "thumb": "https://i.ytimg.com/vi/EUBJN5-LZrw/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=EUBJN5-LZrw",
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
+        },
         {
           "videoId": "N3mnPL7lbfA",
           "cat": "cook",
@@ -2514,8 +2631,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/HEll7sBKOO4/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=HEll7sBKOO4",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "93uBRoCEcuQ",
@@ -2527,8 +2644,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/93uBRoCEcuQ/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=93uBRoCEcuQ",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "ThCO-hnpDv0",
@@ -2540,8 +2657,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/ThCO-hnpDv0/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=ThCO-hnpDv0",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "Ar-A114dk7o",
@@ -2553,8 +2670,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/Ar-A114dk7o/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=Ar-A114dk7o",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-01",
+          "showCount": 1
         },
         {
           "videoId": "WcOTAejdTjg",
