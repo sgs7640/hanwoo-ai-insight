@@ -538,17 +538,38 @@ def select_daily(items: list[dict], n: int, today: str) -> list[dict]:
     return picked
 
 
-def to_curated_item(v: dict) -> dict:
-    return {
+def short_title(title: str) -> str:
+    """V5.8.70: 영상 카드(썸) 1줄 표시용 간결 제목 — #shorts 꼬리표·긴 대괄호 말머리·파이프 부연·긴 괄호 설명을 덜어낸다."""
+    raw = unicodedata.normalize("NFC", str(title or "")).strip()
+    t = re.sub(r"\s*#shorts\s*$", "", raw, flags=re.I).strip()
+    t = re.sub(r"^\s*[\[【［][^\]】］]{4,}[\]】］]\s*", "", t).strip()
+    p = re.sub(r"\s*[|｜]\s*[^|｜]*$", "", t).strip()
+    if len(p) >= 6 and len(p) < len(t):
+        t = p
+    q = re.sub(r"\s*[\(（][^\)）]*[\)）]\s*", " ", t)
+    q = re.sub(r"\s+", " ", q).strip()
+    if len(q) >= 6:
+        t = q
+    return t or raw
+
+
+def to_curated_item(v: dict, short: str = "") -> dict:
+    st = unicodedata.normalize("NFC", str(short or "")).strip() or short_title(v["title"])
+    item = {
         "id": v["videoId"],
         "cat": v.get("cat") or "dist",
         "chId": v.get("chId") or "",
         "title": v["title"],
+    }
+    if st and st != v["title"]:
+        item["shortTitle"] = st
+    item.update({
         "ch": v["channel"],
         "url": v["url"],
         "thumb": v["thumb"],
         "published": v.get("publishedAt") or "",
-    }
+    })
+    return item
 
 
 def json_changed(old: dict | None, new: dict) -> bool:
@@ -712,11 +733,18 @@ def main() -> int:
             key=lambda v: (str(v.get("publishedAt") or ""), str(v.get("videoId") or "")), reverse=True
         )
 
+    prev_short: dict[str, str] = {}
+    if isinstance(existing_curated, dict):
+        for _tab in (existing_curated.get("tabs") or {}).values():
+            for _it in (_tab.get("items") or []):
+                if isinstance(_it, dict) and _it.get("id") and _it.get("shortTitle"):
+                    prev_short[str(_it["id"])] = str(_it["shortTitle"]).strip()
+
     tabs_out: dict[str, dict] = {}
     total = 0
     for tab_key, tab in TABS.items():
         picked = picked_by_tab[tab_key]
-        items = [to_curated_item(v) for v in picked]
+        items = [to_curated_item(v, prev_short.get(str(v.get("videoId") or ""), "")) for v in picked]
         total += len(items)
         tabs_out[tab_key] = {
             "key": tab_key,
