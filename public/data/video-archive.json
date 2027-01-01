@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T05:43:10+09:00",
+  "updatedAt": "2027-01-02T05:51:03+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 · 썸네일 200 확인)",
   "rule": "카테고리 키워드 통과 · 금지어(품질평가·축산물품질평가원·축평원·축평 등 기관명/약칭) 제외 · 한국어 영상만 · 탭별 누적 DB · 일 5편 순차 로테이션",
   "dailyPerTab": 5,
-  "lastSelectedDate": "2027-01-01",
+  "lastSelectedDate": "2027-01-02",
   "today": {
     "dist": [
-      "M2W9Fd7H8AY",
-      "4sIAeVeTtto",
-      "P5tm7nf9ji4",
-      "HaPQXRFwpL4",
-      "r_FO2t0mLSo"
+      "wtpMF9LUNPw",
+      "wrhaPmNrQ4E",
+      "cbg_BL8EjY0",
+      "a6uDRaHV-AI",
+      "XT7bdLehnq4"
     ],
     "farm": [
-      "c6docPQikLg",
-      "xxs5S254phQ",
-      "5gaUQlBTsTQ",
-      "BCoqLb9dPxk",
-      "hN32eY501NQ"
+      "75VNhy7DWxU",
+      "EPfFIKZawjQ",
+      "5ELxn6Eoy8c",
+      "--N3sgL8VKE",
+      "zprBZwwgFRQ"
     ],
     "consume": [
-      "EUBJN5-LZrw",
-      "HEll7sBKOO4",
-      "93uBRoCEcuQ",
-      "ThCO-hnpDv0",
-      "Ar-A114dk7o"
+      "f8uMPVfmFP8",
+      "WcOTAejdTjg",
+      "GqOoKvcZx94",
+      "vq_IIakUv3o",
+      "tBXsBKeDJDU"
     ]
   },
   "tabs": {
@@ -310,8 +310,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/wtpMF9LUNPw/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=wtpMF9LUNPw",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "wrhaPmNrQ4E",
@@ -323,8 +323,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/wrhaPmNrQ4E/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=wrhaPmNrQ4E",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "cbg_BL8EjY0",
@@ -336,8 +336,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/cbg_BL8EjY0/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=cbg_BL8EjY0",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "a6uDRaHV-AI",
@@ -349,8 +349,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/a6uDRaHV-AI/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=a6uDRaHV-AI",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "XT7bdLehnq4",
@@ -362,8 +362,8 @@
           "addedAt": "2026-12-29T15:48:58+09:00",
           "thumb": "https://i.ytimg.com/vi/XT7bdLehnq4/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=XT7bdLehnq4",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "TvCTMF_6obY",
@@ -922,6 +922,45 @@
           "showCount": 1
         },
         {
+          "videoId": "EPfFIKZawjQ",
+          "cat": "market",
+          "chId": "UC7bfaCm1LEFzqFXcBTZebDw",
+          "title": "종합소득세 누진세율, 이렇게 계산됩니다",
+          "channel": "세무사 전영혁",
+          "publishedAt": "2027-01-01",
+          "addedAt": "2027-01-02T05:51:03+09:00",
+          "thumb": "https://i.ytimg.com/vi/EPfFIKZawjQ/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=EPfFIKZawjQ",
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
+        },
+        {
+          "videoId": "75VNhy7DWxU",
+          "cat": "breed",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "한우 마블링 세포는, 몇 개월에 늘어날까? #한우 #마블링",
+          "channel": "늘찬목장",
+          "publishedAt": "2027-01-01",
+          "addedAt": "2027-01-02T05:51:03+09:00",
+          "thumb": "https://i.ytimg.com/vi/75VNhy7DWxU/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=75VNhy7DWxU",
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
+        },
+        {
+          "videoId": "5ELxn6Eoy8c",
+          "cat": "smart",
+          "chId": "UCiQsnYW3WaasLXnBpiSCylg",
+          "title": "소 팔아서 1,200만원 받았는데 실제 남는 돈은 얼마?｜데이터로 한우 농장 제대로 운영하기 0강",
+          "channel": "늘찬목장",
+          "publishedAt": "2027-01-01",
+          "addedAt": "2027-01-02T05:51:03+09:00",
+          "thumb": "https://i.ytimg.com/vi/5ELxn6Eoy8c/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=5ELxn6Eoy8c",
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
+        },
+        {
           "videoId": "xxs5S254phQ",
           "cat": "breed",
           "chId": "UCSur9_F3v3k3mOKDAv8jxVw",
@@ -1165,8 +1204,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/--N3sgL8VKE/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=--N3sgL8VKE",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "zprBZwwgFRQ",
@@ -1178,8 +1217,8 @@
           "addedAt": "2026-12-30T05:46:57+09:00",
           "thumb": "https://i.ytimg.com/vi/zprBZwwgFRQ/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=zprBZwwgFRQ",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "IQTaYL9Z23s",
@@ -2391,6 +2430,19 @@
           "showCount": 0
         },
         {
+          "videoId": "xlRAZoSK0lw",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "한우 번식전문농가 2번째 종합컨설팅 - 축사 현장점검  컨설팅, 축사 현장을 둘러보면서 전문가와  축주가 문제를 도출하고 해결방안을 모색합니다.",
+          "channel": "한우티비",
+          "publishedAt": "2020-10-24",
+          "addedAt": "2027-01-02T05:51:03+09:00",
+          "thumb": "https://i.ytimg.com/vi/xlRAZoSK0lw/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=xlRAZoSK0lw",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
           "videoId": "sWupb-xZF28",
           "cat": "breed",
           "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
@@ -2400,6 +2452,19 @@
           "addedAt": "2027-01-01T05:43:10+09:00",
           "thumb": "https://i.ytimg.com/vi/sWupb-xZF28/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=sWupb-xZF28",
+          "lastShownDate": null,
+          "showCount": 0
+        },
+        {
+          "videoId": "lzK0XBNJwPk",
+          "cat": "breed",
+          "chId": "UC6YR7raKD-6fNvjxKJPR8EA",
+          "title": "한우비육농가 종합 컨설팅 - 축사 현장점검  컨설팅, 축사 현장을 둘러보면서 전문가와  축주가 문제를 도출하고 해결방안을 모색합니다.",
+          "channel": "한우티비",
+          "publishedAt": "2020-10-07",
+          "addedAt": "2027-01-02T05:51:03+09:00",
+          "thumb": "https://i.ytimg.com/vi/lzK0XBNJwPk/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=lzK0XBNJwPk",
           "lastShownDate": null,
           "showCount": 0
         }
@@ -2426,6 +2491,19 @@
         }
       ],
       "items": [
+        {
+          "videoId": "f8uMPVfmFP8",
+          "cat": "cook",
+          "chId": "UCMSz_yah88yZMC6js2p149A",
+          "title": "알배추 스테이크, 고기가 안 부러운 배추 요리",
+          "channel": "로빈의밥상",
+          "publishedAt": "2027-01-01",
+          "addedAt": "2027-01-02T05:51:03+09:00",
+          "thumb": "https://i.ytimg.com/vi/f8uMPVfmFP8/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=f8uMPVfmFP8",
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
+        },
         {
           "videoId": "EUBJN5-LZrw",
           "cat": "cook",
@@ -2683,8 +2761,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/WcOTAejdTjg/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=WcOTAejdTjg",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "3ZrpolXETEk",
@@ -2709,8 +2787,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/GqOoKvcZx94/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=GqOoKvcZx94",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "vq_IIakUv3o",
@@ -2722,8 +2800,8 @@
           "addedAt": "2026-12-31T05:50:12+09:00",
           "thumb": "https://i.ytimg.com/vi/vq_IIakUv3o/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=vq_IIakUv3o",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "tBXsBKeDJDU",
@@ -2735,8 +2813,8 @@
           "addedAt": "2026-12-30T19:40:18+09:00",
           "thumb": "https://i.ytimg.com/vi/tBXsBKeDJDU/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=tBXsBKeDJDU",
-          "lastShownDate": null,
-          "showCount": 0
+          "lastShownDate": "2027-01-02",
+          "showCount": 1
         },
         {
           "videoId": "xQAekNN_IKQ",
