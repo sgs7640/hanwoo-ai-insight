@@ -7,6 +7,7 @@ on:
     paths:
       - 'index.html'
       - 'sw.js'
+      - 'trader-notebook.js'
       - 'manifest.json'
       - 'media.json'
       - 'icon-*.png'
@@ -133,7 +134,7 @@ jobs:
           import shutil
 
           public = Path('public')
-          required = ('sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'sidonhansi.png')
+          required = ('trader-notebook.js', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'sidonhansi.png')
           optional = ('media.json', 'app_icon.png')
           for name in required:
               source = Path(name)
