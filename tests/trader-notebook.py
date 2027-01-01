@@ -14,6 +14,30 @@ with sync_playwright() as p:
     if page.locator("#hpWelcome").is_visible(): page.locator("#hpwStart").click()
     page.evaluate("v5Select('홈')")
     page.locator('#hnEntry').click()
+    # Single-field entry and a compact visual mark, with no detail form on auction taps.
+    assert page.locator('#hnAddForm input').count()==1
+    for number in ['101','102','103']:
+        page.locator('#hnAddForm [name=number]').fill(number)
+        page.locator('#hnAddForm button').click()
+    row=page.locator('[data-item]').filter(has=page.get_by_role('button',name='도체 101 상세',exact=True))
+    row.locator('[data-action=mark]').click()
+    assert '큰 점' in row.locator('[data-action=mark]').get_attribute('aria-label')
+    row.locator('[data-action=mark]').click()
+    assert '별표' in row.locator('[data-action=mark]').get_attribute('aria-label')
+    row.locator('[data-action=palette]').click()
+    row.get_by_role('button',name='● 빨강',exact=True).click()
+    assert '빨강' in row.locator('[data-action=palette]').get_attribute('aria-label')
+    page.locator('[data-tab=auction]').click()
+    row.locator('[data-action=quickStatus][data-status=skip]').click()
+    assert page.locator('#hnDetailForm').count()==0
+    assert page.locator('#hnList > article .hnNumber').all_text_contents()==['102','103']
+    page.locator('[data-action=undo]').click()
+    assert page.locator('#hnList > article .hnNumber').all_text_contents()==['101','102','103']
+    row.locator('[data-action=quickStatus][data-status=bought]').click()
+    assert page.locator('#hnDetailForm').count()==0
+    assert page.locator('#hnList > article .hnNumber').all_text_contents()==['102','103']
+    page.locator('[data-action=undo]').click()
+    page.locator('[data-tab=candidates]').click()
     page.locator('#hnOrders summary').click()
     page.locator('#hnOrderForm [name=name]').fill('거래처 A')
     page.locator('#hnOrderForm [name=count]').fill('2')
@@ -21,12 +45,12 @@ with sync_playwright() as p:
     page.locator('#hnOrderForm button').click()
     order=page.evaluate("JSON.parse(localStorage.getItem('hanwoo.trader-notebook.v1')).days[document.querySelector('#hnDate').value].orders[0].id")
     page.locator('#hnAddForm [name=number]').fill('123')
-    page.locator('#hnAddForm [name=orderId]').select_option(order)
     page.locator('#hnAddForm button').click()
     page.locator('#hnAddForm [name=number]').fill('0123')
     page.locator('#hnAddForm button').click()
     assert '이미 등록' in page.locator('#hnStatus').inner_text()
     page.get_by_role('button',name='도체 123 상세',exact=True).click()
+    page.locator('#hnDetailForm [name=orderId]').select_option(order)
     page.locator('#hnDetailForm [name=quality]').select_option('우수')
     assert page.locator('[name=detail]').is_disabled()
     page.locator('#hnDetailForm [name=grade]').select_option('1++')
@@ -55,6 +79,9 @@ with sync_playwright() as p:
     page.evaluate("v5Select('유통')")
     page.locator('#hnEntry').click()
     assert page.get_by_role('button',name='도체 123 상세',exact=True).count()==1
+    row=page.locator('[data-item]').filter(has=page.get_by_role('button',name='도체 101 상세',exact=True))
+    assert '별표' in row.locator('[data-action=mark]').get_attribute('aria-label')
+    assert '빨강' in row.locator('[data-action=palette]').get_attribute('aria-label')
     page.get_by_role('button',name='도체 123 상세',exact=True).click()
     assert page.locator('[name=quality]').input_value()=='우수'
     assert page.locator('[name=detail]').input_value()=='9'
@@ -67,7 +94,10 @@ with sync_playwright() as p:
     page.get_by_role('button',name='도체 123 상세',exact=True).click()
     page.locator('[name=memo]').fill('육색 확인 완료 <script>alert(1)</script>')
     page.locator('[data-action=back]').click()
-    assert '<script>alert(1)</script>' in page.locator('#hnList').inner_text()
+    page.get_by_role('button',name='도체 123 상세',exact=True).click()
+    assert '<script>alert(1)</script>' in page.locator('[name=memo]').input_value()
+    assert page.locator('#hnContent script').count()==0
+    page.locator('[data-action=back]').click()
     page.context.set_offline(False)
     page.locator('[data-tab=summary]').click()
     page.locator('#hnContent details summary').click()
@@ -77,6 +107,24 @@ with sync_playwright() as p:
     backup.save_as('/tmp/hanwoo-notebook-backup.json')
     saved=json.loads(open('/tmp/hanwoo-notebook-backup.json').read())
     assert saved['version']==1
+    page.once('dialog',lambda d:d.accept())
+    page.locator('#hnImport').set_input_files('/tmp/hanwoo-notebook-backup.json')
+    page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
+    # Prior backups have no mark fields: preserve their records and supply neutral defaults.
+    legacy=json.loads(json.dumps(saved))
+    for day_data in legacy['days'].values():
+        for item in day_data['items']:
+            item.pop('mark',None);item.pop('markColor',None)
+    page.locator('#hnContent details summary').click()
+    page.once('dialog',lambda d:d.accept())
+    page.locator('#hnImport').set_input_files({'name':'legacy.json','mimeType':'application/json','buffer':json.dumps(legacy).encode()})
+    page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
+    page.locator('[data-tab=candidates]').click()
+    row=page.locator('[data-item]').filter(has=page.get_by_role('button',name='도체 101 상세',exact=True))
+    assert '작은 점' in row.locator('[data-action=mark]').get_attribute('aria-label')
+    assert '회색' in row.locator('[data-action=palette]').get_attribute('aria-label')
+    page.locator('[data-tab=summary]').click()
+    page.locator('#hnContent details summary').click()
     page.once('dialog',lambda d:d.accept())
     page.locator('#hnImport').set_input_files('/tmp/hanwoo-notebook-backup.json')
     page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
@@ -94,4 +142,4 @@ with sync_playwright() as p:
     assert '저장 공간이 부족' in page.locator('#hnStatus').inner_text()
     assert '저장 실패 테스트' not in page.evaluate("localStorage.getItem('hanwoo.trader-notebook.v1')")
     browser.close()
-print('PASS: orders, duplicate IDs, field assessments, official details, allocation, totals, undo, date separation, persistence, mobile layout, offline edits, escaping, backup/restore, invalid import, storage failure')
+print('PASS: colored marks, single-field entry, instant skip/buy without forms, undo, mark persistence, orders, duplicate IDs, field assessments, official details, allocation, totals, undo, date separation, persistence, mobile layout, offline edits, escaping, backup/restore, legacy backup compatibility, invalid import, storage failure')
