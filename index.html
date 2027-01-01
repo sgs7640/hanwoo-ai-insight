@@ -4928,11 +4928,13 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
 })();
 </script>
 <script id="hp589swipe">
-/* 상위 4개 뷰(홈·유통·농가·소비자) 좌우 스와이프 이동 */
+/* V5.8.72: 상위 5개 탭(홈·유통·농가·소비·AI 컨설팅) 좌우 스와이프 이동 — 머니플러스와 같은 방식(끝에서 순환)
+   왼쪽 스와이프 = 다음 탭, 오른쪽 스와이프 = 이전 탭.
+   오탐 방지: 가로 60px 이상 & |dx| > |dy| * 1.4, 세로 스크롤·가로 스크롤/영상 카드 슬라이더·입력칸·모달 위에서는 동작하지 않음. */
 (()=>{
- const order=['홈','유통','농가','소비자'];
- const IGNORE='input,textarea,select,label,canvas,svg,dialog,.h560rail,.news-rail,[data-swipe-ignore],.scroll,.x-scroll';
- let sx=0,sy=0,st=0,tracking=false;
+ const order=['홈','유통','농가','소비자','AI 컨설팅'];
+ const IGNORE='input,textarea,select,label,canvas,svg,table,[contenteditable],dialog,.bottom,.h560rail,.news-rail,[data-swipe-ignore],.scroll,.x-scroll,.hp600rail,.hp679rail,.hp679Card,.hp679Videos,.hp657Slide,.hp657Videos,#toprail';
+ let sx=0,sy=0,st=0,tracking=false,blockClickUntil=0;
  const hScroll=el=>{for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.nodeType!==1)continue;const cs=getComputedStyle(n);if(n.scrollWidth>n.clientWidth+1&&/(auto|scroll)/.test(cs.overflowX))return true}return false};
  addEventListener('touchstart',e=>{
   tracking=false;
@@ -4946,18 +4948,29 @@ body[data-hp-page="홈"] #v5dash #v52price #v52mini:focus-visible{outline:2px so
   if(t&&hScroll(t))return;
   const p=e.touches[0];sx=p.clientX;sy=p.clientY;st=Date.now();tracking=true;
  },{passive:true});
+ addEventListener('touchmove',e=>{
+  if(!tracking)return;
+  if(e.touches.length!==1){tracking=false;return}
+  const p=e.touches[0],dx=p.clientX-sx,dy=p.clientY-sy;
+  if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)*1.35){tracking=false;return}
+  if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)*1.4&&e.cancelable)e.preventDefault();
+ },{passive:false});
  addEventListener('touchend',e=>{
   if(!tracking)return;tracking=false;
   const page=document.body.dataset.hpPage;
   if(!order.includes(page))return;
+  if(document.querySelector('dialog[open]'))return;
   const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
   const dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-st;
-  if(dt>=700||Math.abs(dx)<64||Math.abs(dx)<=Math.abs(dy)*1.6)return;
-  const i=order.indexOf(page),next=order[i+(dx<0?1:-1)];
-  if(!next)return;
-  if(typeof window.v5Select==='function'){window.v5Select(next);window.scrollTo({top:0})}
- },{passive:true});
+  if(dt>=1200||Math.abs(dx)<60||Math.abs(dx)<=Math.abs(dy)*1.4)return;
+  const i=order.indexOf(page),next=order[(i+(dx<0?1:order.length-1))%order.length];
+  if(!next||next===page)return;
+  if(e.cancelable)e.preventDefault();
+  blockClickUntil=Date.now()+450;
+  if(typeof window.v5Select==='function'){window.v5Select(next);window.scrollTo({top:0,left:0,behavior:'instant'})}
+ },{passive:false});
  addEventListener('touchcancel',()=>{tracking=false},{passive:true});
+ document.addEventListener('click',e=>{if(Date.now()<blockClickUntil){blockClickUntil=0;e.preventDefault();e.stopImmediatePropagation()}},true);
 })();
 </script>
 <script id="hp590tracejs">
@@ -7687,49 +7700,7 @@ window.addEventListener('hashchange',()=>{try{if(/hp-sheet=[A-Za-z0-9\-_]+/.test
  relabel();
  try{new MutationObserver(relabel).observe(document.getElementById('v5tabs')||document.body,{childList:true,subtree:true})}catch(e){}
 })();</script>
-<script id="hp610swipeScript">(()=>{'use strict';
- /* 유통·농가·소비·교육 4탭 좌우 순환 터치 스와이프: 좌측 스와이프 유통→농가→소비→교육→유통, 우측 스와이프는 반대 방향 */
- const ORDER=['유통','농가','소비자','교육·자료'];
- const STRICT='input,select,textarea,label,summary,nav,table,svg,dialog,[data-swipe-ignore],[contenteditable]';
- let g=null,blockClickUntil=0;
- const cur=()=>{const p=document.body.dataset.hpPage;return ORDER.indexOf(p)>=0?p:''};
- function inHScroll(el){for(let n=el;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if(n.scrollWidth>n.clientWidth+1&&/(auto|scroll)/.test(cs.overflowX))return true}return false}
- function ignoreStart(t){if(!t||!t.closest)return true;if(t.closest(STRICT))return true;return inHScroll(t)}
- addEventListener('touchstart',e=>{
-  g=null;
-  if(e.touches.length!==1)return;
-  if(!cur())return;
-  if(document.querySelector('dialog[open]'))return;
-  const vw=document.getElementById('hp590VideoWrap');if(vw&&!vw.hidden)return;
-  const pt=e.touches[0];
-  g={x:pt.clientX,y:pt.clientY,time:Date.now(),ignored:ignoreStart(e.target)};
- },{capture:true,passive:true});
- addEventListener('touchmove',e=>{
-  if(!g)return;
-  if(e.touches.length!==1){g=null;return}
-  if(g.ignored)return;
-  const pt=e.touches[0],dx=pt.clientX-g.x,dy=pt.clientY-g.y;
-  if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)*1.35){g=null;return}
-  if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)*1.4&&e.cancelable)e.preventDefault();
- },{capture:true,passive:false});
- addEventListener('touchcancel',()=>{g=null},{capture:true,passive:true});
- addEventListener('touchend',e=>{
-  const s=g;g=null;
-  if(!s)return;
-  const p=cur();if(!p)return;
-  const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
-  if(Date.now()-s.time>1200)return;
-  const dx=t.clientX-s.x,dy=t.clientY-s.y;
-  if(Math.abs(dx)<60||Math.abs(dx)<=Math.abs(dy)*1.4)return;
-  e.stopPropagation();
-  if(s.ignored)return;
-  if(e.cancelable)e.preventDefault();
-  blockClickUntil=Date.now()+450;
-  const i=ORDER.indexOf(p),next=ORDER[(i+(dx<0?1:ORDER.length-1))%ORDER.length];
-  if(typeof window.v5Select==='function'){window.v5Select(next);window.scrollTo({top:0,left:0})}
- },{capture:true,passive:false});
- document.addEventListener('click',e=>{if(Date.now()<blockClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
-})();</script>
+<script id="hp610swipeScript">/* V5.8.72: 탭 스와이프는 hp589swipe 하나로 통합(홈·유통·농가·소비·AI) — 중복 동작을 막기 위해 이 스크립트는 비활성화 */</script>
 <style id="hp612aiConsultClean">
 /* ==== HP612: AI 컨설팅 허브 1-A — 순백 무테두리 카드 + 왼쪽 3px 컬러 바 ==== */
 #hp568consultHub{background:#f8faf9!important}
@@ -12868,21 +12839,21 @@ html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568back:active{backgr
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568hubgrid{
   flex:0 0 auto!important;min-height:0!important;width:auto!important;height:auto!important;
   display:flex!important;flex-direction:column!important;gap:0!important;
-  margin:8px 9px 0!important;padding:5px 4px 0!important;box-sizing:border-box!important;
+  margin:8px 9px 0!important;padding:5px 0 0!important;box-sizing:border-box!important;
   border:0!important;border-radius:18px 18px 0 0!important;background:#FFFFFF!important;box-shadow:none!important;overflow:visible!important}
 
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption,
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn{
   position:relative!important;
-  display:grid!important;grid-template-columns:38px minmax(0,1fr) auto!important;grid-template-rows:1fr!important;
-  align-items:center!important;align-content:center!important;column-gap:11px!important;row-gap:0!important;
-  height:58px!important;min-height:58px!important;max-height:none!important;box-sizing:border-box!important;
+  display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;grid-template-rows:1fr!important;
+  align-items:center!important;align-content:center!important;column-gap:8px!important;row-gap:1px!important;
+  height:60px!important;min-height:60px!important;max-height:60px!important;box-sizing:border-box!important;
   border:0!important;box-shadow:none!important;
   background-color:#FFFFFF!important;background-image:none!important;
   text-align:left!important;white-space:normal!important;line-height:1.2!important;color:#191F28!important;
   cursor:pointer;-webkit-tap-highlight-color:transparent!important}
-html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption{width:100%!important;margin:0!important;padding:5px 8px 5px 9px!important;border-radius:14px!important}
-html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn{flex:0 0 auto!important;width:auto!important;margin:0 9px!important;padding:5px 12px 5px 13px!important;border-radius:0 0 18px 18px!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption{width:100%!important;margin:0!important;padding:4px 6px 4px 8px!important;border-radius:14px!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn{flex:0 0 auto!important;width:auto!important;margin:0 9px!important;padding:4px 6px 4px 8px!important;border-radius:0 0 18px 18px!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption:active,
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn:active{background-color:#F7F8FA!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption:focus-visible,
@@ -12891,19 +12862,19 @@ html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn:focus-vis
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption .hp633ico,
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotIco{
   grid-column:1!important;grid-row:1!important;align-self:center!important;
-  width:38px!important;height:38px!important;padding:9px!important;margin:0!important;box-sizing:border-box!important;
+  width:44px!important;height:44px!important;padding:10.5px!important;margin:0!important;box-sizing:border-box!important;
   display:flex!important;align-items:center!important;justify-content:center!important;flex:none!important;
-  border:0!important;border-radius:12px!important;
+  border:0!important;border-radius:14px!important;
   background-color:var(--hp656-ico-bg,#E3EEFB)!important;background-image:none!important;
   color:var(--hp656-ico-fg,#2F63AD)!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption .hp633ico svg,
-html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotIco svg{width:20px!important;height:20px!important;display:block!important}
+html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotIco svg{width:23px!important;height:23px!important;display:block!important}
 
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption .hp633txt{
   grid-column:2!important;grid-row:1!important;align-self:center!important;
   display:flex!important;flex-direction:column!important;gap:1px!important;min-width:0!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568hubtitle{
-  display:block!important;margin:0!important;font-size:16px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.03em!important;
+  display:block!important;margin:0!important;font-size:18.4px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.03em!important;
   color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption small{
   display:block!important;margin:0!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em!important;
@@ -12917,7 +12888,7 @@ html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotTxt{
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotTop{gap:0!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBadge{display:none!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotTitle{
-  display:block!important;margin:0!important;font-size:16px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.03em!important;
+  display:block!important;margin:0!important;font-size:18.4px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.03em!important;
   color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn .hp637pilotSub{
   display:block!important;margin:0!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em!important;
@@ -12927,9 +12898,9 @@ html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption::after,
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn::after{
   content:"보기";grid-column:3!important;grid-row:1!important;align-self:center!important;justify-self:end!important;
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  height:30px!important;min-width:44px!important;padding:0 10px!important;margin:0!important;box-sizing:border-box!important;
-  border:0!important;border-radius:9px!important;background:#F2F4F6!important;color:#191F28!important;
-  font-size:12px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;opacity:1!important}
+  height:34.5px!important;min-width:50px!important;padding:0 11px!important;margin:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:10px!important;background:#F2F4F6!important;color:#191F28!important;
+  font-size:13.5px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;opacity:1!important}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn::after{content:"잠금";color:#4E5968}
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp568huboption:active::after,
 html body[data-hp-page="AI 컨설팅"] #hp568consultHub .hp637pilotBtn:active::after{background:#E5E8EB!important}
@@ -12959,6 +12930,11 @@ html body:not([data-hp-page="AI 컨설팅"]) #hp656AiCard{display:none!important
 .hp656headTxt{flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important}
 .hp656title{display:block!important;font-size:16px!important;font-weight:750!important;line-height:1.25!important;letter-spacing:-.03em!important;color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .hp656sub{display:block!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* V5.8.72: AI 질문 원칙 — 기본 접힘 1줄 + 자세히/접기 버튼 */
+.hp656more{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:30px!important;min-width:44px!important;padding:0 10px!important;margin:0!important;border:0!important;border-radius:9px!important;background:#F2F4F6!important;color:#191F28!important;font-size:12px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hp656more:active{background:#E5E8EB!important}
+.hp656more:focus-visible{outline:2px solid #165B3A!important;outline-offset:2px}
+.hp656rules[hidden]{display:none!important}
 
 /* V5.8.51: 유통 '오늘의 핵심 시세 요약' 카드 제거 — 유통 탭은 '유통 도구' + '한육우 관측 전망' 2개 카드만 */
 .hp656forecast,.hp656tip{
@@ -13076,14 +13052,17 @@ try{
     ai.id='hp656AiCard';ai.className='hp656card';ai.setAttribute('aria-label','AI 질문 원칙');
     ai.innerHTML=
       '<div class="hp656head"><span class="hp656hicon hp656hiconGreen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.6C7.9 19.3 5 15.4 5 11V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.5"/></svg></span>'+
-      '<span class="hp656headTxt"><strong class="hp656title">AI 질문 원칙</strong><span class="hp656sub">한플 AI 요청서에 자동으로 붙는 원칙</span></span></div>'+
-      '<ul class="hp656rules">'+
+      '<span class="hp656headTxt"><strong class="hp656title">AI 질문 원칙</strong><span class="hp656sub">한플 AI 요청서에 자동으로 붙는 원칙</span></span>'+
+      '<button type="button" class="hp656more" id="hp656RulesToggle" aria-expanded="false" aria-controls="hp656Rules">자세히</button></div>'+
+      '<ul class="hp656rules" id="hp656Rules" hidden>'+
       '<li data-n="1"><b>객관적 데이터 우선</b><span>칭찬·과장·단정 없이 중립적으로 답변</span></li>'+
       '<li data-n="2"><b>장점·단점·리스크 균형</b><span>주의사항과 한계도 함께 안내</span></li>'+
       '<li data-n="3"><b>사실과 추정 구분</b><span>불확실한 정보는 ‘확인 필요’로 표시</span></li>'+
       '<li data-n="4"><b>최종 판단은 농가·사용자</b><span>현실적인 대안 2~3가지와 기준 제시</span></li>'+
       '</ul>';
     hub.appendChild(ai);
+    const rb=ai.querySelector('#hp656RulesToggle'),rl=ai.querySelector('#hp656Rules');
+    if(rb&&rl){rb.addEventListener('click',()=>{const open=rl.hidden;rl.hidden=!open;rb.textContent=open?'접기':'자세히';rb.setAttribute('aria-expanded',String(open))})}
   }
 
   /* 탭 전환 시 데이터 재동기화 */
@@ -13498,7 +13477,7 @@ window.hp667TickerHook=function(raw){
     ai.setAttribute('aria-label','AI 컨설팅');ai.setAttribute('title','AI 컨설팅');
     ai.innerHTML='<span class="hp669aiOrb" aria-hidden="true">AI</span>';
     ai.addEventListener('click',()=>{try{window.v5Select('AI 컨설팅')}catch(e){}});
-    nav.insertBefore(ai,farm||null);
+    nav.appendChild(ai); /* V5.8.72: 하단 내비 순서 홈·유통·농가·소비·AI — AI를 맨 오른쪽 5번째 칸으로 */
    }
    if(edu)edu.remove();
   }
@@ -17987,4 +17966,38 @@ html body #hp677ConsumeVideos .hp679Title{display:block!important;-webkit-line-c
  html body #hp677ConsumeVideos .hp679Title{font-size:13.5px!important}
 }
 </style>
+<style id="hp719aiRows5872">
+/* ==== V5.8.72: AI 컨설팅 메뉴 행·AI 질문 원칙 행 — 유통·농가·소비(V5.8.69 확대 규격)와 통일
+   행 60px · [44px 아이콘 + 1fr + auto 버튼] · column-gap 8px/row-gap 1px · padding 4px 6px 4px 8px
+   아이콘 44×44(padding 10.5 · radius 14 · svg 23) · 제목 18.4/1.22/-.03em · 부제 12.5/1.3/-.02em
+   버튼(보기/잠금/자세히) 50×34.5 · padding 0 11px · radius 10 · 13.5px/750 ==== */
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard{
+  margin:8px 9px 0!important;padding:0!important;border-radius:18px!important;background:#FFFFFF!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656head{
+  display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;
+  column-gap:8px!important;row-gap:1px!important;align-items:center!important;
+  height:60px!important;min-height:60px!important;margin:0!important;padding:4px 6px 4px 8px!important;box-sizing:border-box!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656hicon{
+  grid-column:1!important;width:44px!important;height:44px!important;padding:10.5px!important;border-radius:14px!important;box-sizing:border-box!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656hicon svg{width:23px!important;height:23px!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656headTxt{
+  grid-column:2!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656title{
+  font-size:18.4px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.03em!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656sub{
+  font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656more{
+  grid-column:3!important;flex:none!important;height:34.5px!important;min-width:50px!important;padding:0 11px!important;
+  border-radius:10px!important;background:#F2F4F6!important;color:#191F28!important;
+  font-size:13.5px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656more:active{background:#E5E8EB!important}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656more:focus-visible{outline:2px solid #165B3A!important;outline-offset:2px}
+html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656rules{margin:6px 8px 10px!important}
+/* 360px 좁은 화면: 부제 12.5px 유지한 채 잘림 0 — 간격만 미세 조정(소비 탭 ≤370 규칙과 같은 방식) */
+@media(max-width:370px){
+  html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656head{column-gap:6px!important;padding-right:5px!important}
+  html body[data-hp-page="AI 컨설팅"] #hp656AiCard .hp656sub{letter-spacing:-.06em!important}
+}
+</style>
+
 </body></html>
