@@ -28,39 +28,46 @@ with sync_playwright() as p:
     inp=page.locator('#hnAddForm input')
     assert page.locator('#hnAddForm button').inner_text()=='↵'
     assert page.locator('#hnAddForm input').count()==1
-    assert page.locator('#hnSort').input_value()=='added'
+    assert page.locator('#hnSort').input_value()=='number'
     for n in ['19','11','12']:
         inp.fill(n);inp.press('Enter')
         assert inp.input_value()==''
         assert inp.evaluate('(e)=>document.activeElement===e')
         assert page.locator('#hnEditorHost').is_hidden()
-    assert numbers()==['19','11','12']
-    # Actual touch pointer events move one tile without reordering during normal scrolling.
-    page.locator('#hnMove').click()
+    assert numbers()==['11','12','19']
+    # Default sort is 번호순 (numeric ascending). Drag moves a tile across slots, saves 직접순 and persists.
+    page.locator('#hnMove').click();page.wait_for_timeout(150)
     start=tile('19').bounding_box();end=tile('12').bounding_box()
     touch=page.context.new_cdp_session(page)
     touch.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':start['x']+start['width']/2,'y':start['y']+start['height']/2}]})
+    page.wait_for_timeout(60)
     touch.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':end['x']+end['width']/2,'y':end['y']+end['height']/2}]})
+    page.wait_for_timeout(80)
     touch.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
-    assert numbers()==['11','12','19']
+    page.wait_for_function("!document.querySelector('.hnDragGhost')");page.wait_for_timeout(120)
+    assert numbers()==['11','19','12']
+    assert page.locator('#hnSort').input_value()=='manual'
     assert page.locator('#hnEditorHost').is_hidden()
     # Cancellation must not persist an incomplete move.
-    start=tile('11').bounding_box();end=tile('19').bounding_box()
+    start=tile('11').bounding_box();end=tile('12').bounding_box()
     touch.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':start['x']+start['width']/2,'y':start['y']+start['height']/2}]})
+    page.wait_for_timeout(60)
     touch.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':end['x']+end['width']/2,'y':end['y']+end['height']/2}]})
+    page.wait_for_timeout(80)
     touch.send('Input.dispatchTouchEvent',{'type':'touchCancel','touchPoints':[]})
-    assert numbers()==['11','12','19']
+    assert numbers()==['11','19','12']
     page.locator('#hnMove').click();page.wait_for_timeout(450)
     def long_move(source,target):
         a=tile(source).bounding_box();b=tile(target).bounding_box()
         touch.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':a['x']+a['width']/2,'y':a['y']+a['height']/2}]})
         page.wait_for_timeout(300)
         assert page.locator('.hnDragGhost').count()==1
+        assert page.locator('.hnDragSource').count()==1
         touch.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':b['x']+b['width']/2,'y':b['y']+b['height']/2}]})
-        assert page.locator('.hnDropTarget').count()==1
+        page.wait_for_timeout(120)
+        assert page.locator('.hnDragSource').count()==1
         touch.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
-        assert page.locator('.hnDragGhost').count()==0
-        page.wait_for_timeout(400)
+        page.wait_for_function("!document.querySelector('.hnDragGhost')");page.wait_for_timeout(100)
     long_move('19','11');assert numbers()==['19','11','12']
     assert page.locator('#hnEditorHost').is_hidden()
     long_move('19','12');assert numbers()==['11','12','19']
@@ -94,7 +101,7 @@ with sync_playwright() as p:
     page.locator('[data-action=filterMark][data-mark=cross]').click()
     assert not highlighted() and len(numbers())==4
     page.locator('[data-action=close]').click();page.locator('#hnEntry').click()
-    assert highlighted()==numbers() and page.locator('#hnSort').input_value()=='added'
+    assert highlighted()==numbers() and page.locator('#hnSort').input_value()=='manual'
     # 100 candidates fit in a single 390px phone board, without hiding or pagination.
     for n in range(200,296):inp.fill(str(n));inp.press('Enter')
     assert len(numbers())==100
@@ -218,7 +225,7 @@ with sync_playwright() as p:
     red_note.fill('꼭 확인');red_note.press_sequentially(' 대상')
     assert red_note.evaluate('(e)=>document.activeElement===e')
     page.get_by_role('textbox',name='별표 뜻 메모',exact=True).fill('거래처 A')
-    page.get_by_role('button',name='표시 뜻 닫기',exact=True).click()
+    page.get_by_role('button',name='기호 뜻 닫기',exact=True).click()
     assert page.locator('[data-action=filterColor][data-color=red] .hnLegendHint').inner_text()=='꼭 확인 대상'
     assert page.locator('[data-action=filterMark][data-mark=star] .hnLegendHint').inner_text()=='거래처 A'
     # Optional detailed data still works and remains separate from fast marks.
