@@ -1,11 +1,11 @@
-/* HanwooPlus V5.8.84 · 사진 측정 실습 — 손가락으로 면적자 이동·회전 핸들·두 손가락 회전(확대·축소 제거)·등지방자 움직일 때 왼쪽 0~3cm 자동 돋보기 */
+/* HanwooPlus V5.8.85 · 사진 측정 실습 — 면적자 ↻ 손잡이 유지 · 등지방자는 녹색 ↻ 삭제, 오른손 그립(몸통 0~38mm 이동·오른쪽 끝 38mm~ 잡고 왼쪽 0mm 축 회전)·두 손가락 회전 · 왼쪽 0~40mm 돋보기(2.35x·손 떼도 측정 위치에서 유지·× 닫기) */
 (()=>{
 'use strict';
 const D=document, $=s=>D.getElementById(s), field=$('hp654field'), bar=$('hp670ProfBar');
 if(!field||!bar||$('hp691Measure'))return;
 const css=D.createElement('style');css.textContent=
 '#hp691Measure{box-sizing:border-box;width:100%;max-width:1200px;height:100dvh;max-height:100dvh;margin:auto;padding:12px;border:0;border-radius:14px;color:#18352a;background:#f5f8f6;overflow:auto;overscroll-behavior:contain;font:14px/1.4 system-ui,sans-serif}#hp691Measure[open]{display:flex;flex-direction:column;gap:8px}#hp691Measure::backdrop{background:#0009}#hp691Measure *{box-sizing:border-box}#hp691Measure [hidden]{display:none!important}#hp691Measure h2{margin:0;font-size:20px;line-height:1.2}#hp691Measure p{margin:0;font-size:12px;color:#53665a}#hp691Measure button,#hp691Measure select,#hp691Measure input:not([type=range]){font:inherit;min-height:36px;margin:0;border:1px solid #c8d8cc;border-radius:8px;background:#fff;color:#174c36;padding:6px 8px}#hp691Measure button{font-weight:700;cursor:pointer;font-size:13px;padding:6px 6px}#hp691Measure button[aria-pressed=true],#hp691Measure button.hp691primary{background:#176147;color:white;border-color:#176147}#hp691Measure button:disabled{opacity:.45;cursor:default}#hp691Measure .hp691row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:none}#hp691Measure .hp691row>*{min-width:0}#hp691Measure .hp691head{justify-content:space-between}#hp691Measure .hp691stage{position:relative;flex:none;width:100%;min-height:0;height:auto;aspect-ratio:1;border:1px solid #cbd9ce;background:#e9eee9;border-radius:10px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#hp691Measure .hp691stage svg{width:100%;height:100%;display:block;touch-action:none;max-width:none;max-height:none}#hp691Measure strong{font-variant-numeric:tabular-nums}#hp691Measure .hp691status{color:#3f5d4d;background:#eaf3ee;border-radius:8px;padding:6px 8px;font-size:11.5px;line-height:1.35}#hp691Measure .hp691result{background:#fff;border-radius:9px;padding:7px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}#hp691Measure .hp691result strong{font-size:27px;font-weight:800;color:#176147;min-width:64px;min-height:42px;border:2px solid #b8cfc1;border-radius:8px;padding:2px 8px;text-align:center}#hp691Measure #hp691Label,#hp691Measure #hp691Unit{font-size:21px;font-weight:800}#hp691Measure #hp691ResultNote{flex-basis:100%;font-size:11px;color:#53665a}#hp691Measure .hp691fill{flex:1}#hp691Measure .hp691small{font-size:12px}#hp691Measure .hp691file{max-width:100%;width:100%;font-size:12px}#hp691Measure .hp691stage .hp691tool{cursor:grab}#hp691Measure .hp691stage .hp691tool:active{cursor:grabbing}#hp691Measure #hp691Handle{cursor:grab}#hp691Measure #hp691Handle:active{cursor:grabbing}@media(min-width:760px){#hp691Measure{height:94dvh;max-height:94dvh;}#hp691Measure .hp691stage{min-height:0}}';
-css.textContent+='#hp691Measure #hp691Loupe,#hp691Measure #hp691Loupe *{pointer-events:none!important}';D.head.append(css);
+css.textContent+='#hp691Measure #hp691Loupe,#hp691Measure #hp691Loupe *{pointer-events:none!important}#hp691Measure #hp691Loupe [data-loupe-close],#hp691Measure #hp691Loupe [data-loupe-close] *{pointer-events:all!important;cursor:pointer}';D.head.append(css);
 const dlg=D.createElement('dialog');dlg.id='hp691Measure';dlg.dataset.swipeIgnore='true';dlg.setAttribute('aria-label','사진 측정 실습');dlg.innerHTML='<div class="hp691row hp691head"><h2>사진 측정 실습</h2><button type="button" id="hp691Archive">보관함</button><button type="button" id="hp691Close">닫기</button></div>'+
 '<div class="hp691row"><button type="button" id="hp691Area" aria-pressed="true">등심단면적</button><button type="button" id="hp691Fat" aria-pressed="false">등지방두께</button><label class="hp691fill hp691small">등심 사진<input class="hp691file" id="hp691File" type="file" accept="image/*" aria-label="등심 사진 선택"></label></div>'+
 '<div class="hp691row" id="hp691Samples"><label class="hp691fill hp691small">기본 실습 사진 <select id="hp691Sample" aria-label="기본 실습 사진 7장" style="width:100%"><option value="">사진 선택 (7장)</option></select></label><button type="button" id="hp691Prev" aria-label="이전 실습 사진">‹ 이전</button><button type="button" id="hp691Next" aria-label="다음 실습 사진">다음 ›</button><button type="button" id="hp691Random">무작위</button></div>'+
@@ -20,12 +20,12 @@ const launch=D.createElement('button');launch.id='hp691Launch';launch.type='butt
 const svg=$('hp691Svg'), tool=$('hp691Tool'), points=$('hp691Points'), photo=$('hp691Photo'), bg=$('hp691Bg'), status=$('hp691Status'), NS='http://www.w3.org/2000/svg';
 const handleG=$('hp691Handle'), loupeG=$('hp691Loupe'), loupeClipRect=$('hp691LoupeClipRect'),loupeShadow=$('hp691LoupeShadowEl');
 const rowSel=$('hp691Row');const noRow=D.createElement('option');noRow.value='';noRow.textContent='미연결';rowSel.append(noRow);for(let i=0;i<20;i++){const op=D.createElement('option');op.value=i;op.textContent=(i+1)+'두';rowSel.append(op)}
-const S={blob:null,fileName:'',sampleId:'',savedId:null,kind:'area',mode:'move',photo:false,w:220,h:220,pxmm:1,cal:false,x:110,y:110,angle:0,opacity:.55,zoom:1,viewX:0,viewY:0,cells:new Set(),marks:[],calPoints:[],url:null,drag:null,mm:100,loupeActive:false,rotating:false,pinch:null};
+const S={blob:null,fileName:'',sampleId:'',savedId:null,kind:'area',mode:'move',photo:false,w:220,h:220,pxmm:1,cal:false,x:110,y:110,angle:0,opacity:.55,zoom:1,viewX:0,viewY:0,cells:new Set(),marks:[],calPoints:[],url:null,drag:null,mm:100,loupeActive:false,fatTouched:false,loupeDismissed:false,rotating:false,pinch:null};
 // Initial visual practice geometry in the 1536×1536 supplied samples; not a physical calibration or grading answer.
 const sampleGeometry={"0457":[828,683,7.76],"0464":[740,768,8.17],"0460":[781,610,7.54],"0463":[756,842,8.18],"0462":[816,748,7.47],"0461":[851,837,6.68],"0458":[780,724,7.95]};
 const samples=['0457','0464','0460','0463','0462','0461','0458'].map((id,i)=>({id,label:'실습 '+String(i+1).padStart(2,'0')+' · '+id,file:'assets/practice/20240904-'+id+'.webp'}));
 function isPreview(){return S.photo&&!S.cal&&S.kind==='area'&&Object.prototype.hasOwnProperty.call(sampleGeometry,S.sampleId)}
-function hint(){return S.kind==='area'?'면적자를 손가락으로 끌어 옮기고, 위쪽 ↻ 손잡이·두 손가락으로 돌려 맞추세요. 격자 칸을 누르면 선택됩니다.':'자를 손가락으로 끌어 옮기고, 위쪽 ↻ 손잡이·두 손가락으로 돌려 맞추세요. 자를 움직이는 동안 왼쪽 0~3cm가 돋보기로 확대됩니다. 두 지점을 누르면 두께를 잽니다.'}
+function hint(){return S.kind==='area'?'면적자를 손가락으로 끌어 옮기고, 위쪽 ↻ 손잡이·두 손가락으로 돌려 맞추세요. 격자 칸을 누르면 선택됩니다.':'자가 왼쪽 끝을 축으로 오른쪽 끝을 잡아 돌리고, 몸통을 끌어 옮기세요. 자를 움직이면 왼쪽 0~40mm가 돋보기로 확대됩니다. 두 지점을 누르면 두께를 잽니다.'}
 function sampleInstruction(){const item=samples.find(i=>i.id===S.sampleId);return (item?item.label+' · ':'')+hint()}
 const sampleSel=$('hp691Sample');
 for(const item of samples){const op=D.createElement('option');op.value=item.id;op.textContent=item.label;sampleSel.append(op)}
@@ -66,8 +66,10 @@ function areaShape(){
 }
 // Keep tick spacing unchanged: shorten the original 182 mm drawing by 60%.
 const FAT_LENGTH=72.8,FAT_CENTER=FAT_LENGTH/2;
-// Loupe window on the ruler's left 0~3 cm: local ruler units are mm (ticks 0..60), 3 mm margin left/right, 5 mm above/below the 15 mm-tall ruler body.
-const FAT_LOUPE={x0:-3,x1:33,y0:-5,y1:20,fx:15,fy:7.5,mag:2.75};
+// Loupe window on the ruler's left 0~40 mm: local ruler units are mm (ticks 0..60), 3 mm margin left/right, 5 mm above/below the 15 mm-tall ruler body, centred on 20 mm at 2.35x.
+const FAT_LOUPE={x0:-3,x1:43,y0:-5,y1:20,fx:20,fy:7.5,mag:2.35};
+// Right-hand grip: the ruler body up to 38 mm is dragged to move; the rounded right end from 38 mm on is held to turn around the left 0 mm tip.
+const FAT_GRIP_X=38;
 function fatShape(){
  el('path',{d:'M0 0 H65.3 Q72.8 0 72.8 7.5 Q72.8 15 65.3 15 H0 Z',fill:'#d1dce3','fill-opacity':'.7',stroke:'#263846','stroke-width':'.4'});
  for(let i=0;i<=60;i++){
@@ -75,7 +77,11 @@ function fatShape(){
   line(i,15,i,i%10===0?9.6:i%5===0?10.8:12.1,i%10===0?.38:.25,'#000');
   if(i%10===0){const n=txt(i||1.2,7.5,i,3.3,'#000');n.setAttribute('font-weight','800');}
  }
- txt(66,7.5,'mm',2.7,'#000');
+ txt(66,7.5,'mm',2.5,'#000');
+ // Very faint grip grooves on the rounded right end — shows where the right hand holds to turn; no loud green circle.
+ [[68.4,1.7,13.3],[69.8,2.3,12.7],[71.2,3.8,11.2]].forEach(([gx,y1,y2])=>el('line',{x1:gx,y1,x2:gx,y2,stroke:'#1f3b52','stroke-width':'.55','stroke-opacity':'.34','stroke-linecap':'round'}));
+ // Generous invisible hit area for grabbing the right end (38 mm ~ tip, 7 mm above/below the ruler).
+ el('rect',{x:FAT_GRIP_X,y:-7,width:73.6-FAT_GRIP_X,height:29,fill:'transparent',stroke:'none','stroke-width':'0','data-grip':'1'});
 }
 function count(){return S.cells.size}
 function value(){
@@ -116,7 +122,8 @@ function drawMarks(){
 function userUnit(){const m=svg.getScreenCTM();return m?1/Math.hypot(m.a,m.b):S.w/S.zoom/360}
 function drawHandle(){
  handleG.replaceChildren();
- if(!S.photo){return}
+ // Backfat ruler has no green ↻ handle: it is held and turned by its right end. Only the ribeye area ruler keeps the handle.
+ if(!S.photo||S.kind!=='area'){return}
  const u=userUnit(),vw=S.w,vh=S.h;
  const center=S.kind==='area'?[60,85]:[FAT_CENTER,7.5],topY=S.kind==='area'?-2:0;
  const rad=S.angle*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad);
@@ -142,21 +149,33 @@ function loupeUser(lx,ly){
  const r=S.angle*Math.PI/180,dx=(lx-FAT_CENTER)*S.pxmm,dy=(ly-7.5)*S.pxmm;
  return {x:S.x+dx*Math.cos(r)-dy*Math.sin(r),y:S.y+dx*Math.sin(r)+dy*Math.cos(r)};
 }
+function fatPivotUser(){
+ // Left 0 mm measuring tip (ruler local 0, 7.5) in photo coordinates — the fixed axis while the right grip is turned.
+ const r=S.angle*Math.PI/180,dx=-FAT_CENTER*S.pxmm;
+ return {x:S.x+dx*Math.cos(r),y:S.y+dx*Math.sin(r)};
+}
+function fatLoupeVisible(){
+ // Stays after the finger lifts while the ruler has been taken out of its rest position and its 0 mm tip is on/next to the photo measurement area.
+ // Hidden only in the 장비 원위치 state, outside the photo, or when the small × on the lens was pressed (moving the ruler again brings it back).
+ if(S.kind!=='fat'||!S.photo||!S.url||S.loupeDismissed||!S.fatTouched)return false;
+ const p=fatPivotUser(),m=Math.min(S.w,S.h)*0.04;
+ return p.x>=-m&&p.y>=-m&&p.x<=S.w+m&&p.y<=S.h+m;
+}
 function rectGap(px,py,rx,ry,w,h){const dx=Math.max(rx-px,0,px-(rx+w)),dy=Math.max(ry-py,0,py-(ry+h));return Math.hypot(dx,dy)}
 function drawLoupe(){
  loupeG.replaceChildren();
- if(!(S.kind==='fat'&&S.loupeActive&&S.photo&&S.url))return;
+ if(!fatLoupeVisible())return;
  const u=userUnit(),sw=S.w,sh=S.h;
- // Source window (0~3cm + margin) shown at ~2.75x of the 1x view; lens shrinks only if it cannot fit the canvas.
+ // Source window (0~40 mm + margin) shown at ~2.35x of the 1x view; lens shrinks only if it cannot fit the canvas.
  const spanW=(FAT_LOUPE.x1-FAT_LOUPE.x0)*S.pxmm*FAT_LOUPE.mag,spanH=(FAT_LOUPE.y1-FAT_LOUPE.y0)*S.pxmm*FAT_LOUPE.mag;
  const k=Math.min(1,(sw-20*u)/spanW,(sh-20*u)/spanH),lw=spanW*k,lh=spanH*k,m=FAT_LOUPE.mag*k,margin=10*u;
- const focus=loupeUser(FAT_LOUPE.fx,FAT_LOUPE.fy),left=loupeUser(0,7.5),right=loupeUser(30,7.5);
+ const focus=loupeUser(FAT_LOUPE.fx,FAT_LOUPE.fy),left=loupeUser(0,7.5),right=loupeUser(40,7.5),grip=loupeUser(60,7.5);
  const fingers=[...pts.values()];
- // Auto corner: farthest from the finger and from the ruler's 0~3cm span (top/bottom opposite to the focus).
+ // Auto corner: farthest from the finger and from the ruler's 0~40 mm span (and the right grip), so the lens hides neither the reading nor the hand.
  const cand=[[margin,margin],[sw-lw-margin,margin],[margin,sh-lh-margin],[sw-lw-margin,sh-lh-margin]];
  let best=null;
  for(const [cx,cy] of cand){
-  const dRegion=Math.min(rectGap(focus.x,focus.y,cx,cy,lw,lh),rectGap(left.x,left.y,cx,cy,lw,lh),rectGap(right.x,right.y,cx,cy,lw,lh));
+  const dRegion=Math.min(rectGap(focus.x,focus.y,cx,cy,lw,lh),rectGap(left.x,left.y,cx,cy,lw,lh),rectGap(right.x,right.y,cx,cy,lw,lh),rectGap(grip.x,grip.y,cx,cy,lw,lh));
   let dFinger=Infinity;
   for(const f of fingers)dFinger=Math.min(dFinger,rectGap(f.x,f.y,cx,cy,lw,lh));
   if(!isFinite(dFinger))dFinger=Math.hypot(cx+lw/2-S.x,cy+lh/2-S.y);
@@ -169,7 +188,7 @@ function drawLoupe(){
  el('rect',{x:lx,y:ly,width:lw,height:lh,rx,fill:'#e9eee9',filter:'url(#hp691LoupeShadow)'},loupeG);
  const g=el('g',{'clip-path':'url(#hp691LoupeClip)'},loupeG);
  el('rect',{x:lx,y:ly,width:lw,height:lh,fill:'#e9eee9'},g);
- // Same coordinate system as the main canvas: photo + ruler + marks, scaled m around the 0~3cm centre (ruler drawn level inside the lens).
+ // Same coordinate system as the main canvas: photo + ruler + marks, scaled m around the 0~40 mm centre (ruler drawn level inside the lens).
  const detail=el('g',{transform:'translate('+cx+' '+cy+') rotate('+(-S.angle)+') scale('+m+') translate('+(-focus.x)+' '+(-focus.y)+')'},g);
  el('image',{href:S.url,x:0,y:0,width:S.w,height:S.h,preserveAspectRatio:'xMidYMid meet'},detail);
  el('use',{href:'#hp691Tool'},detail);
@@ -179,7 +198,14 @@ function drawLoupe(){
  el('rect',{x:lx,y:ly,width:lw,height:lh,rx,fill:'none',stroke:'#0B6B53','stroke-width':1.4*u},loupeG);
  const tagY=ly+lh+15*u<sh-2*u?ly+lh+15*u:ly-11*u;
  const tag=el('text',{x:cx,y:tagY,'font-size':11*u,fill:'#0B4F3C','text-anchor':'middle','dominant-baseline':'central','font-family':'system-ui,sans-serif','font-weight':'800',stroke:'#fff','stroke-width':3*u,'paint-order':'stroke'},loupeG);
- tag.textContent='0~3cm 돋보기';
+ tag.textContent='0~40mm 돋보기';
+ // Tiny × at the lens top-right: closes the loupe until the ruler is touched again.
+ const bx=lx+lw-11.5*u,by=ly+11.5*u,rb=7.5*u;
+ const cg=el('g',{'data-loupe-close':'1'},loupeG);
+ el('circle',{cx:bx,cy:by,r:rb*1.7,fill:'rgba(255,255,255,0)','pointer-events':'all'},cg);
+ el('circle',{cx:bx,cy:by,r:rb,fill:'#fff','fill-opacity':'.9',stroke:'#0B6B53','stroke-width':1*u,'stroke-opacity':'.45'},cg);
+ el('line',{x1:bx-rb*.36,y1:by-rb*.36,x2:bx+rb*.36,y2:by+rb*.36,stroke:'#0B4F3C','stroke-width':1.2*u,'stroke-linecap':'round','stroke-opacity':'.8'},cg);
+ el('line',{x1:bx+rb*.36,y1:by-rb*.36,x2:bx-rb*.36,y2:by+rb*.36,stroke:'#0B4F3C','stroke-width':1.2*u,'stroke-linecap':'round','stroke-opacity':'.8'},cg);
 }
 function draw(){
  $('hp691Stage').style.aspectRatio=S.w+' / '+S.h;
@@ -198,10 +224,10 @@ function resetTool(){
   if(isPreview()){const [cx,cy,scale]=sampleGeometry[S.sampleId];S.x=cx*S.w/1536;S.y=cy*S.h/1536;S.pxmm=scale*Math.min(S.w,S.h)/1536}
   else S.pxmm=Math.min(S.w,S.h)/200;
  }
- S.zoom=1;S.viewX=0;S.viewY=0;
+ S.zoom=1;S.viewX=0;S.viewY=0;S.fatTouched=false;S.loupeDismissed=false;S.loupeActive=false;S.rotating=false;
 }
 function message(t){status.textContent=t}
-function switchTool(kind){S.kind=kind;S.mode='move';S.cells.clear();S.marks=[];S.calPoints=[];S.drag=null;S.pinch=null;S.loupeActive=false;S.rotating=false;pts.clear();$('hp691Manual').value='';$('hp691ApplyMsg').textContent='';resetTool();
+function switchTool(kind){S.kind=kind;S.mode='move';S.cells.clear();S.marks=[];S.calPoints=[];S.drag=null;S.pinch=null;S.loupeActive=false;S.fatTouched=false;S.loupeDismissed=false;S.rotating=false;pts.clear();$('hp691Manual').value='';$('hp691ApplyMsg').textContent='';resetTool();
  if(S.photo)message(hint());
  draw();}
 function photoPoint(e){const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
@@ -257,20 +283,38 @@ $('hp691Clear').onclick=()=>{S.cells.clear();S.marks=[];$('hp691Manual').value='
 $('hp691DeleteLine').onclick=()=>{S.marks=[];draw()};
 const pts=new Map();
 function normAngle(a){a=((a+180)%360+360)%360-180;return a===-180?180:a}
+function toolLocal(p){
+ // Photo user coords -> ruler local mm (same chain as #hp691Tool transform).
+ const r=S.angle*Math.PI/180,dx=p.x-S.x,dy=p.y-S.y,cx=S.kind==='area'?60:FAT_CENTER,cy=S.kind==='area'?85:7.5;
+ return {x:(dx*Math.cos(r)+dy*Math.sin(r))/S.pxmm+cx,y:(-dx*Math.sin(r)+dy*Math.cos(r))/S.pxmm+cy};
+}
 svg.addEventListener('pointerdown',e=>{
  if(e.button!==0&&e.pointerType==='mouse')return;const p=photoPoint(e);if(!p)return;
+ // Tiny × on the loupe: dismiss it; touching the ruler again brings it back.
+ const closer=e.target&&e.target.closest?e.target.closest('[data-loupe-close]'):null;
+ if(closer&&S.kind==='fat'){S.loupeDismissed=true;S.loupeActive=false;e.preventDefault();draw();return}
  try{svg.setPointerCapture(e.pointerId)}catch(_){}
  pts.set(e.pointerId,{x:p.x,y:p.y,cx:e.clientX,cy:e.clientY});
  if(pts.size===1){
   const t=e.target,onHandle=!!(t&&t.closest&&t.closest('[data-handle]'));
   if(onHandle){S.drag={type:'rotate',id:e.pointerId,a0:Math.atan2(p.y-S.y,p.x-S.x),angle0:S.angle,moved:false};}
-  else{const onTool=!!(t&&tool.contains&&tool.contains(t));S.drag={type:onTool?'move':'pan',id:e.pointerId,x:p.x,y:p.y,sx:S.x,sy:S.y,cx:e.clientX,cy:e.clientY,cx0:e.clientX,cy0:e.clientY,moved:false,target:t};}
-  // Loupe appears while the ruler itself is grabbed (move/rotate); a tap on the photo to place marks keeps it hidden.
-  S.loupeActive=S.kind==='fat'&&(onHandle||S.drag.type==='move');
+  else{
+   const onTool=!!(t&&tool.contains&&tool.contains(t));
+   const local=onTool&&S.kind==='fat'?toolLocal(p):null;
+   if(local&&local.x>=FAT_GRIP_X){
+    // Right hand holds the rounded right end and turns the ruler around its fixed left 0 mm tip.
+    const pv=fatPivotUser();
+    S.drag={type:'rotate',id:e.pointerId,a0:Math.atan2(p.y-pv.y,p.x-pv.x),angle0:S.angle,moved:false,pivot:pv};
+   }else{
+    S.drag={type:onTool?'move':'pan',id:e.pointerId,x:p.x,y:p.y,sx:S.x,sy:S.y,cx:e.clientX,cy:e.clientY,cx0:e.clientX,cy0:e.clientY,moved:false,target:t};
+   }
+  }
+  // Backfat loupe shows as soon as the ruler is taken by its body (move) or right end (turn) and then stays while the 0 mm tip is on the photo.
+  if(S.kind==='fat'&&(S.drag.type==='move'||S.drag.type==='rotate')){S.fatTouched=true;S.loupeDismissed=false;S.loupeActive=true}
   S.rotating=onHandle;e.preventDefault();draw();return;
  }
  if(pts.size===2){
-  S.drag=null;S.rotating=false;S.loupeActive=S.kind==='fat';
+  S.drag=null;S.rotating=false;if(S.kind==='fat'){S.fatTouched=true;S.loupeDismissed=false;S.loupeActive=true}
   const a=[...pts.values()];
   S.pinch={a0:Math.atan2(a[1].cy-a[0].cy,a[1].cx-a[0].cx),angle0:S.angle};
   e.preventDefault();draw();
@@ -287,6 +331,12 @@ svg.addEventListener('pointermove',e=>{
  }
  const d=S.drag;if(!d||d.id!==e.pointerId)return;
  if(d.type==='rotate'){
+  if(d.pivot){
+   // Right-hand grip turn: the left 0 mm tip stays exactly where it is and the ruler swings around it.
+   const ang=Math.atan2(p.y-d.pivot.y,p.x-d.pivot.x),rounded=Math.round(normAngle(d.angle0+(ang-d.a0)*180/Math.PI)*10)/10;
+   if(rounded!==S.angle){S.angle=rounded;const rr=rounded*Math.PI/180;S.x=d.pivot.x+FAT_CENTER*S.pxmm*Math.cos(rr);S.y=d.pivot.y+FAT_CENTER*S.pxmm*Math.sin(rr);if(S.cells.size)S.cells.clear();d.moved=true;}
+   S.rotating=true;draw();return;
+  }
   const ang=Math.atan2(p.y-S.y,p.x-S.x);const rounded=Math.round(normAngle(d.angle0+(ang-d.a0)*180/Math.PI)*10)/10;
   if(rounded!==S.angle){S.angle=rounded;if(S.cells.size)S.cells.clear();d.moved=true;}
   S.rotating=true;draw();return;
@@ -365,7 +415,7 @@ function restore(r,repeat){
  if(S.url)URL.revokeObjectURL(S.url);
  S.blob=r.blob;S.fileName=r.fileName||'저장된 사진';S.url=URL.createObjectURL(r.blob);S.photo=true;S.w=r.w;S.h=r.h;S.cal=r.cal;S.pxmm=r.pxmm;
  S.kind=r.kind;S.mode='move';S.x=r.x;S.y=r.y;S.angle=r.angle;if(r.kind==='fat'&&!r.toolVersion){const offset=(FAT_CENTER-91)*r.pxmm,rad=r.angle*Math.PI/180;S.x+=offset*Math.cos(rad);S.y+=offset*Math.sin(rad);}S.opacity=r.opacity;S.zoom=1;S.viewX=0;S.viewY=0;S.cells=new Set(repeat?[]:r.cells);S.marks=repeat?[]:r.marks;S.calPoints=[];S.savedId=r.id;
- S.mm=Number(r.mm)||100;S.loupeActive=false;S.rotating=false;S.drag=null;S.pinch=null;pts.clear();
+ S.mm=Number(r.mm)||100;S.loupeActive=false;S.fatTouched=false;S.loupeDismissed=false;S.rotating=false;S.drag=null;S.pinch=null;pts.clear();
  photo.setAttribute('href',S.url);photo.setAttribute('visibility','visible');photo.setAttribute('width',S.w);photo.setAttribute('height',S.h);
  $('hp691Manual').value=repeat?'':r.manual;$('hp691Memo').value=r.memo||'';$('hp691File').value='';
  reloadRows();rowSel.value='';
