@@ -10,7 +10,7 @@ const fmt = v => Number(v).toLocaleString('ko-KR');
 const COLORS = {gray:['회색','#596575'],red:['빨강','#bd252b'],orange:['주황','#a65b00'],blue:['파랑','#205bc0'],green:['초록','#087a52'],yellow:['노랑','#facc15']};
 const MARKS = {none:['표시 없음','—'],small:['작은 점','●'],large:['큰 점','●'],star:['별표','★'],ring:['동그라미','○'],triangle:['세모','△'],check:['체크','✓'],cross:['가위표','×']};
 let undoAction = null, editorId = null, colorFilter = '', markFilter = '', moveMode=false, recordsOpen=false, legendOpen=false, deliveryGroup=null, drag=null, suppressClickUntil=0, landingUntil=0, dragRaf=0;
-let resetOpen=false, resetTab='period', resetPeriod='day', resetStart='', resetEnd='', resetSelected=new Set(), resetColor='', resetMark='', resetMode='marks', resetConfirm=null, resetUndo=null, resetToastTimer=0;
+let resetOpen=false, resetTab='period', resetPeriod='day', resetStart='', resetEnd='', resetSelected=new Set(), resetColor='', resetMark='', resetMode='marks', resetConfirm=null, resetDone=null, resetUndo=null;
 const colorKey = i => i.markColor === 'orange' ? 'yellow' : i.markColor === 'blue' ? 'gray' : (i.markColor || 'gray');
 let db = {version:1, days:{}}, disk = null, locked = false, tab = 'candidates', date = today(), selected = null, query = '', sort = 'number';
 try {
@@ -93,7 +93,7 @@ function resumeDate() {
   if(db.lastDate&&db.days[db.lastDate]&&(db.days[db.lastDate].items.length||(db.days[db.lastDate].trash||[]).length))return db.lastDate;
   return Object.keys(db.days).sort().reverse().find(k=>db.days[k].items.length||(db.days[k].trash||[]).length)||today();
 }
-function clearView() { deliveryGroup=null;legendOpen=false;query='';colorFilter='';markFilter='';editorId=null;selected=null;moveMode=false;resetOpen=false;resetConfirm=null; }
+function clearView() { deliveryGroup=null;legendOpen=false;query='';colorFilter='';markFilter='';editorId=null;selected=null;moveMode=false;resetOpen=false;resetConfirm=null;resetDone=null; }
 function commit(fn,protect=false) {
   if (locked) { message('저장을 중단했습니다. 백업 후 다시 열어 주세요.',true); return false; }
   try {
@@ -138,7 +138,8 @@ body[data-hp-page="홈"] #hnEntry{display:block}#hnEntry strong{font-size:22px;d
 #hnDialog #hnNumberBoard>.hnTile.hnDropTile{outline:2px dashed #86c3a8;outline-offset:-2px}
 #hnFilters{flex:none;border-top:1px solid #d7e2db;padding-top:4px;display:flex;flex-direction:column;gap:4px}#hnDialog .hnFilterLine{display:flex;gap:4px;align-items:center;justify-content:center}#hnDialog .hnFilterLine button{flex:1;max-width:48px;height:32px;min-height:32px;padding:0;font-size:21px;border-radius:7px}#hnDialog .hnSwatch span{color:var(--hn-color);font-size:27px;line-height:1;text-shadow:0 0 1px #777}#hnDialog .hnSwatch[aria-pressed="true"]{background:#eef1ef;color:inherit;outline:2px solid #263e30;outline-offset:-2px}#hnDialog .hnSymbol[data-mark="small"]{font-size:9px}#hnDialog .hnSymbol[data-mark="large"]{font-size:22px}#hnDialog .hnSymbol[data-mark="star"]{font-size:23px}
 #hnDialog .hnFoot{display:flex;align-items:center;justify-content:space-between;flex:none;font-size:10px;min-height:20px}#hnDialog .hnFoot small{font-size:10px}#hnDialog #hnMore>summary{cursor:pointer;font-size:11px}#hnDialog .hnExtra{position:absolute;left:8px;right:8px;bottom:32px;max-height:55dvh;overflow:auto;background:#fff;z-index:3;border:1px solid #c7d8ce;border-radius:12px;padding:10px}
-#hnDialog .hnEditor{position:absolute;bottom:max(7px,env(safe-area-inset-bottom));left:7px;right:7px;background:#fff;border:1px solid #a5bfae;border-radius:16px;padding:10px;z-index:5;box-shadow:0 -6px 32px #143b263b;max-height:70dvh;overflow:auto}#hnDialog .hnEditTop{display:flex;align-items:center;gap:10px;margin-bottom:6px}#hnDialog .hnEditTop strong{font-size:25px}#hnDialog .hnEditTop button{margin-left:auto;width:38px;min-height:36px;padding:0;font-size:22px}#hnDialog .hnEditColors,#hnDialog .hnEditMarks{display:flex;gap:5px;margin:6px 0}#hnDialog .hnEditColors button{flex:1;height:42px;min-height:42px;padding:0}#hnDialog .hnEditMarks button{flex:1;min-width:0;height:40px;min-height:40px;padding:0;font-size:23px}#hnDialog .hnEditActions{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:5px;margin-top:8px}#hnDialog .hnEditActions button{min-height:38px;padding:3px;font-size:14px}
+#hnDialog .hnEditor{position:absolute;bottom:max(7px,env(safe-area-inset-bottom));left:7px;right:7px;background:#fff;border:1px solid #a5bfae;border-radius:16px;padding:10px;z-index:5;box-shadow:0 -6px 32px #143b263b;max-height:70dvh;overflow:auto}#hnDialog .hnEditTop{display:flex;align-items:center;gap:10px;margin-bottom:6px}#hnDialog .hnEditTop strong{font-size:25px}#hnDialog .hnEditTop button{margin-left:auto;width:38px;min-height:36px;padding:0;font-size:22px}
+/* V5.8.83: 편집 시트 우상단 저장/닫기 ✓ → '선택완료' 텍스트 버튼(약간 진한 세이지-진녹 톤). 기호 줄 ✓·번호판 저장 ✓ 표시는 그대로 */#hnDialog .hnEditTop button.hnEditDone{margin-left:auto;width:auto;min-width:0;flex:none;height:38px;min-height:38px;padding:0 13px;font-size:14px;font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap;border-radius:11px;background:#D2E9DC;border-color:#8DBFA4;color:#0B5D47}#hnDialog .hnEditTop button.hnEditDone:active{background:#C4E0D0;border-color:#7DB298}#hnDialog .hnEditColors,#hnDialog .hnEditMarks{display:flex;gap:5px;margin:6px 0}#hnDialog .hnEditColors button{flex:1;height:42px;min-height:42px;padding:0}#hnDialog .hnEditMarks button{flex:1;min-width:0;height:40px;min-height:40px;padding:0;font-size:23px}#hnDialog .hnEditActions{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:5px;margin-top:8px}#hnDialog .hnEditActions button{min-height:38px;padding:3px;font-size:14px}
 
 #hnDialog .hnHeadRow .hnRecordsButton{font-size:11px;width:38px;min-height:32px;font-weight:800}#hnDialog .hnHeadRow #hnDate{width:116px}#hnDialog .hnHeadRow h2{font-size:16px}#hnDialog .hnBoardTools{flex-wrap:wrap;gap:4px}#hnDialog .hnBoardTools input{width:53px}#hnDialog .hnBoardTools select{width:80px}#hnDialog .hnBoardTools button{min-height:30px;padding:3px 6px;font-size:11px}#hnDialog #hnAll{background:#e5f3e9;border-color:#72a182;font-weight:850}#hnCount{font-size:10px;margin-left:auto}#hnDialog .hnNote{display:flex;gap:3px;font-size:12px;margin-top:6px}#hnDialog .hnNote textarea{min-height:54px;max-height:110px;padding:6px;font-size:14px}#hnDialog .hnTileMemo{position:absolute;bottom:0;left:2px;font-size:11px;color:#263c30}#hnDialog.hnMoveMode .hnTile{touch-action:none;cursor:grab}#hnDialog.hnDragging{user-select:none;-webkit-user-select:none}#hnDialog .hnTile.hnDragSource{background:#eff8f2!important;border:2px dashed #93c6ab!important;box-shadow:inset 0 0 0 3px #f7fbf8!important}#hnDialog .hnTile.hnDragSource>*{visibility:hidden}#hnDialog .hnSavedBoards{display:grid;gap:6px;margin-bottom:10px}#hnDialog .hnSavedBoards button{text-align:left;font-size:13px}#hnRecordsHost{z-index:7!important}#hnDialog .hnEmpty button{margin-top:10px;background:#e5f3e9;font-size:14px}
 
@@ -185,15 +186,24 @@ body[data-hp-page="홈"] #hnEntry{display:block}#hnEntry strong{font-size:22px;d
 #hnDialog .hnResetConfirm strong{display:block;font-size:15px;color:#8a241b;margin-bottom:4px}
 #hnDialog .hnResetConfirm p{font-size:12.5px;margin:4px 0;line-height:1.4;overflow-wrap:anywhere}
 #hnDialog .hnResetConfirm .hnResetActions{grid-template-columns:1fr 1fr}
-#hnToast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(348px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;background:#17382b;color:#fff;padding:9px 10px 9px 14px;border-radius:13px;box-shadow:0 8px 22px #143b2655;z-index:60;font-size:13px;font-weight:700}
-#hnToast[hidden]{display:none!important}
-#hnToast span{flex:1;min-width:0;line-height:1.3}
-#hnDialog #hnToastUndo{flex:none;min-height:36px;padding:4px 12px;font-size:13px;font-weight:800;background:#fff;color:#14543d;border:0;border-radius:9px;margin:0}
+#hnDialog .hnResetDone{background:#eef7f1;border:1px solid #c9e2d4;border-radius:12px;padding:10px;margin-top:6px}
+#hnDialog .hnResetDone strong{display:block;font-size:15px;color:#0b5d47;margin-bottom:4px}
+#hnDialog .hnResetDone p{font-size:12.5px;margin:4px 0 8px;line-height:1.4;color:#40584c}
+#hnDialog .hnResetDoneBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#hnDialog .hnResetDoneBtns button{min-height:40px;height:40px;padding:0 10px;font-size:13.5px;font-weight:800;white-space:nowrap;border-radius:10px;background:#fff;border-color:#bacdc2;color:#14543d}
+#hnDialog .hnResetDoneBtns button.hnResetUndoBtn{background:#D2E9DC;border-color:#8DBFA4;color:#0B5D47}
+#hnToast{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(374px,calc(100vw - 12px));box-sizing:border-box;display:flex;flex-direction:column;gap:8px;background:#17382b;color:#fff;padding:10px 12px;border-radius:14px;box-shadow:0 8px 22px #143b2655;z-index:60;font-size:13px;font-weight:700}
+#hnToast[hidden]{display:none!important}#hnToast .hnToastTop{display:flex;align-items:center;gap:8px}#hnToast #hnToastText{flex:1;min-width:0;line-height:1.3}
+#hnToast .hnToastClose{flex:none;width:30px;height:30px;min-height:30px;padding:0;font-size:19px;line-height:1;border:0;border-radius:8px;background:#ffffff1a;color:#fff;margin:0}
+#hnToast .hnToastBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#hnDialog #hnToast .hnToastBtns button{min-height:38px;height:38px;padding:0 10px;font-size:13.5px;font-weight:800;white-space:nowrap;border:0;border-radius:10px;margin:0;box-sizing:border-box}
+#hnDialog #hnToastUndo{background:#fff;color:#14543d}
+#hnDialog #hnToastBoard{background:#D2E9DC;color:#0B5D47}
 
 `;
 document.head.append(style);
 const dlg = document.createElement('dialog'); dlg.id = 'hnDialog'; dlg.setAttribute('aria-labelledby','hnTitle');
-dlg.innerHTML = `<header><div class="hnHeadRow"><h2 id="hnTitle">오늘 매입수첩</h2><button type="button" data-action="records" class="hnRecordsButton" aria-label="저장한 수첩 다시 보기">기록</button><input id="hnDate" aria-label="경매일" type="date" value="${date}"><button type="button" data-action="close" aria-label="매입수첩 닫기">×</button></div><nav class="hnTabs" aria-label="매입수첩 메뉴"><button data-tab="candidates">번호판</button><button data-tab="auction">경매 중</button><button data-tab="summary">매입 정리</button><span class="hnResetWrap"><button type="button" data-action="resetOpen" class="hnResetButton" aria-label="번호 기록 초기화">초기화</button><small>기간·개별·기호별 삭제</small></span></nav><div id="hnStatus" role="status" aria-live="polite"></div></header><div id="hnContent"></div><section id="hnLegendHost" class="hnEditor" role="group" aria-label="색과 기호의 뜻 메모" hidden></section><section id="hnRecordsHost" class="hnEditor" role="group" aria-label="저장한 수첩" hidden></section><section id="hnEditorHost" class="hnEditor" role="group" aria-label="번호 표시 설정" hidden></section><section id="hnResetHost" class="hnEditor" role="dialog" aria-label="번호 기록 초기화" hidden></section><div id="hnToast" role="status" aria-live="polite" hidden><span id="hnToastText"></span><button type="button" id="hnToastUndo" data-action="resetUndo">되돌리기</button></div>`;
+dlg.innerHTML = `<header><div class="hnHeadRow"><h2 id="hnTitle">매입수첩</h2><button type="button" data-action="records" class="hnRecordsButton" aria-label="저장한 수첩 다시 보기">기록</button><input id="hnDate" aria-label="경매일" type="date" value="${date}"><button type="button" data-action="close" aria-label="매입수첩 닫기">×</button></div><nav class="hnTabs" aria-label="매입수첩 메뉴"><button data-tab="candidates">번호판</button><button data-tab="auction">경매 중</button><button data-tab="summary">매입 정리</button><span class="hnResetWrap"><button type="button" data-action="resetOpen" class="hnResetButton" aria-label="번호 기록 삭제">삭제</button><small>기간·개별·기호별</small></span></nav><div id="hnStatus" role="status" aria-live="polite"></div></header><div id="hnContent"></div><section id="hnLegendHost" class="hnEditor" role="group" aria-label="색과 기호의 뜻 메모" hidden></section><section id="hnRecordsHost" class="hnEditor" role="group" aria-label="저장한 수첩" hidden></section><section id="hnEditorHost" class="hnEditor" role="group" aria-label="번호 표시 설정" hidden></section><section id="hnResetHost" class="hnEditor" role="dialog" aria-label="번호 기록 삭제" hidden></section><div id="hnToast" role="status" aria-live="polite" hidden><div class="hnToastTop"><span id="hnToastText"></span><button type="button" class="hnToastClose" data-action="resetBarClose" aria-label="삭제 안내 닫기">×</button></div><div class="hnToastBtns"><button type="button" id="hnToastUndo" data-action="resetUndo">되돌리기</button><button type="button" id="hnToastBoard" data-action="resetBoard">돌아가기</button></div></div>`;
 document.body.append(dlg);
 const content = dlg.querySelector('#hnContent');
 function message(text,error=false) { const n=dlg.querySelector('#hnStatus'); n.textContent=text; n.dataset.error=String(error); }
@@ -308,9 +318,9 @@ function renderEditor() {
   if(!i||selected||(tab==='summary'&&i.status!=='bought')){host.hidden=true;host.replaceChildren();return;}
   host.hidden=false;
   if(tab==='summary'){
-    host.innerHTML=`<div class="hnEditTop"><strong>${esc(i.number)}</strong><span class="hnMuted">납품처 · 메모</span><button type="button" data-action="editClose" aria-label="선택 완료" title="완료">✓</button></div>${deliverySection(i,true)}<div class="hnDeliveryFinish"><button type="button" class="hnPrimary" data-action="editClose">완료</button><button type="button" data-action="boardStatus" data-status="candidate">낙찰 취소</button></div>`;return;
+    host.innerHTML=`<div class="hnEditTop"><strong>${esc(i.number)}</strong><span class="hnMuted">납품처 · 메모</span><button type="button" class="hnEditDone" data-action="editClose" aria-label="선택완료" title="선택완료">선택완료</button></div>${deliverySection(i,true)}<div class="hnDeliveryFinish"><button type="button" class="hnPrimary" data-action="editClose">완료</button><button type="button" data-action="boardStatus" data-status="candidate">낙찰 취소</button></div>`;return;
   }
-  host.innerHTML=`<div class="hnEditTop"><strong>${esc(i.number)}</strong><span class="hnMuted">${statuses[i.status]}</span><button type="button" data-action="editClose" aria-label="선택 완료" title="선택 완료">✓</button></div>
+  host.innerHTML=`<div class="hnEditTop"><strong>${esc(i.number)}</strong><span class="hnMuted">${statuses[i.status]}</span><button type="button" class="hnEditDone" data-action="editClose" aria-label="선택완료" title="선택완료">선택완료</button></div>
   <div class="hnEditColors" role="group" aria-label="번호 색상 선택">${['red','yellow','green','gray'].map(key=>`<button type="button" class="hnSwatch" data-action="setColor" data-color="${key}" style="--hn-color:${COLORS[key][1]}" aria-label="${COLORS[key][0]} 선택" aria-pressed="${colorKey(i)===key}"><span aria-hidden="true">${key==='gray'?'⊘':'●'}</span>${legendHint('colors',key)}</button>`).join('')}</div>
   <div class="hnEditMarks" role="group" aria-label="번호 부호 선택">${Object.entries(MARKS).map(([key,[label,glyph]])=>`<button type="button" data-action="setMark" data-mark="${key}" aria-label="${label} 선택" aria-pressed="${(i.mark||'small')===key}"><span class="hnSymbol" data-mark="${key}" aria-hidden="true">${glyph}</span>${legendHint('marks',key)}</button>`).join('')}</div>
   <label class="hnNote">메모<textarea id="hnQuickMemo" rows="2" maxlength="1200" placeholder="짧게 메모 · 자동 저장">${esc(i.memo)}</textarea></label>${i.status==='bought'?deliverySection(i):''}<div class="hnEditActions"><button type="button" data-action="boardStatus" data-status="bought">낙찰</button><button type="button" data-action="boardStatus" data-status="skip">넘김</button><button type="button" data-action="boardStatus" data-status="candidate" aria-label="후보로 되돌리기">↶</button><button type="button" data-action="detail" data-id="${i.id}" aria-label="상세 기록">⋯</button></div>`;
@@ -356,24 +366,28 @@ function resetPeriodLabel(){
   if(resetPeriod==='month')return '이번 달(월) '+date.slice(0,7);
   if(resetPeriod==='year')return '올해(년) '+date.slice(0,4);
   if(resetPeriod==='range'){const a=resetStart||date,b=resetEnd||date,[lo,hi]=a<=b?[a,b]:[b,a];return '기간 지정 '+lo+' ~ '+hi;}
-  return '전체 초기화';
+  return '전체 삭제';
 }
 function resetMatches(i){return (!resetColor||colorKey(i)===resetColor)&&(!resetMark||(i.mark||'small')===resetMark);}
 function resetListItems(){let items=[...day().items];if(sort==='number')items.sort((a,b)=>Number(a.number)-Number(b.number));else if(sort==='manual'){const mo=dayManualOrder();if(mo)items=mo;}return items;}
 function resetColorName(k){return {red:'빨강',yellow:'노랑',green:'초록',gray:'무색/제외'}[k]||k;}
 function renderReset(){
   const host=dlg.querySelector('#hnResetHost');if(!host)return;host.hidden=!resetOpen;if(!resetOpen){host.replaceChildren();return;}
-  const head=`<div class="hnEditTop"><strong>번호 기록 초기화</strong><button type="button" data-action="resetClose" aria-label="초기화 닫기">✓</button></div>`;
+  const head=`<div class="hnEditTop"><strong>번호 기록 삭제</strong><button type="button" data-action="resetClose" aria-label="삭제 닫기">✓</button></div>`;
+  if(resetDone){
+    host.innerHTML=head+`<div class="hnResetDone" role="status"><strong>${resetDone.count}건을 삭제했습니다</strong><p>방금 삭제한 내용은 <b>되돌리기</b>로 바로 복구할 수 있습니다.</p><div class="hnResetDoneBtns"><button type="button" class="hnResetUndoBtn" data-action="resetUndo">되돌리기</button><button type="button" data-action="resetBoard">돌아가기</button></div></div>`;
+    return;
+  }
   if(resetConfirm){
     host.innerHTML=head+`<div class="hnResetConfirm" role="alertdialog" aria-label="삭제 확인"><strong>${esc(resetConfirm.title)}</strong><p>${esc(resetConfirm.detail)}</p>${resetConfirm.warning?`<div class="hnResetWarn">${esc(resetConfirm.warning)}</div>`:''}<div class="hnResetActions"><button type="button" data-action="resetCancel">취소</button><button type="button" class="hnDanger" data-action="resetConfirmGo">${resetConfirm.count}건 삭제</button></div></div>`;
     return;
   }
-  const tabs=`<div class="hnResetTabs" role="group" aria-label="초기화 방법"><button type="button" data-action="resetTab" data-rtab="period" aria-pressed="${resetTab==='period'}">기간별</button><button type="button" data-action="resetTab" data-rtab="individual" aria-pressed="${resetTab==='individual'}">개별</button><button type="button" data-action="resetTab" data-rtab="attr" aria-pressed="${resetTab==='attr'}">기호·색상별</button></div>`;
+  const tabs=`<div class="hnResetTabs" role="group" aria-label="삭제 방법"><button type="button" data-action="resetTab" data-rtab="period" aria-pressed="${resetTab==='period'}">기간별</button><button type="button" data-action="resetTab" data-rtab="individual" aria-pressed="${resetTab==='individual'}">개별</button><button type="button" data-action="resetTab" data-rtab="attr" aria-pressed="${resetTab==='attr'}">기호·색상별</button></div>`;
   let body='';
   if(resetTab==='period'){
     const n=resetScopeCount(),dcount=resetScopeDaysWithItems().length;
-    const warn=['month','year','all'].includes(resetPeriod)?'되돌리기 시간(6초) 내에만 복구 가능하며, 이 기기 저장 데이터에서 삭제됩니다.':'';
-    body=`<p class="hnResetHint">고른 기간의 번호를 한 번에 비워요. 현재 보는 날짜 <strong>${esc(date)}</strong> 기준입니다.</p><div class="hnResetChips" role="group" aria-label="삭제 기간"><button type="button" data-action="resetPeriod" data-period="day" aria-pressed="${resetPeriod==='day'}">오늘(일)</button><button type="button" data-action="resetPeriod" data-period="month" aria-pressed="${resetPeriod==='month'}">이번 달(월)</button><button type="button" data-action="resetPeriod" data-period="year" aria-pressed="${resetPeriod==='year'}">올해(년)</button><button type="button" data-action="resetPeriod" data-period="range" aria-pressed="${resetPeriod==='range'}">기간 지정</button><button type="button" data-action="resetPeriod" data-period="all" aria-pressed="${resetPeriod==='all'}">전체 초기화</button></div>${resetPeriod==='range'?`<div class="hnResetDates"><label>시작일<input type="date" id="hnResetStart" value="${esc(resetStart||date)}"></label><label>종료일<input type="date" id="hnResetEnd" value="${esc(resetEnd||date)}"></label></div>`:''}<div class="hnResetPreview">대상: ${esc(resetPeriodLabel())} · ${dcount}일 · 번호 ${n}개</div>${warn?`<div class="hnResetWarn">${warn}</div>`:''}<p class="hnResetHint">기호 뜻 라벨과 거래처 주문은 보존됩니다.</p><div class="hnResetActions"><button type="button" class="hnDanger" data-action="resetAsk" ${n?'':'disabled'}>${n}건 삭제</button></div>`;
+    const warn=['month','year','all'].includes(resetPeriod)?'삭제 직후 안내 바의 되돌리기로 복구할 수 있으며, 이 기기 저장 데이터에서 삭제됩니다.':'';
+    body=`<p class="hnResetHint">고른 기간의 번호를 한 번에 비워요. 현재 보는 날짜 <strong>${esc(date)}</strong> 기준입니다.</p><div class="hnResetChips" role="group" aria-label="삭제 기간"><button type="button" data-action="resetPeriod" data-period="day" aria-pressed="${resetPeriod==='day'}">오늘(일)</button><button type="button" data-action="resetPeriod" data-period="month" aria-pressed="${resetPeriod==='month'}">이번 달(월)</button><button type="button" data-action="resetPeriod" data-period="year" aria-pressed="${resetPeriod==='year'}">올해(년)</button><button type="button" data-action="resetPeriod" data-period="range" aria-pressed="${resetPeriod==='range'}">기간 지정</button><button type="button" data-action="resetPeriod" data-period="all" aria-pressed="${resetPeriod==='all'}">전체 삭제</button></div>${resetPeriod==='range'?`<div class="hnResetDates"><label>시작일<input type="date" id="hnResetStart" value="${esc(resetStart||date)}"></label><label>종료일<input type="date" id="hnResetEnd" value="${esc(resetEnd||date)}"></label></div>`:''}<div class="hnResetPreview">대상: ${esc(resetPeriodLabel())} · ${dcount}일 · 번호 ${n}개</div>${warn?`<div class="hnResetWarn">${warn}</div>`:''}<p class="hnResetHint">기호 뜻 라벨과 거래처 주문은 보존됩니다.</p><div class="hnResetActions"><button type="button" class="hnDanger" data-action="resetAsk" ${n?'':'disabled'}>${n}건 삭제</button></div>`;
   } else if(resetTab==='individual'){
     const items=resetListItems();const live=[...resetSelected].filter(id=>items.some(i=>i.id===id));resetSelected=new Set(live);
     const chips=items.map(i=>{const mk=(i.mark||'small'),col=colorKey(i);return `<button type="button" data-action="resetPick" data-id="${i.id}" aria-pressed="${resetSelected.has(i.id)}" aria-label="번호 ${esc(i.number)} ${esc(COLORS[col][0])} ${esc(MARKS[mk][0])}"><span class="hnRstMark" data-mark="${mk}" style="color:${COLORS[col][1]}">${mk==='none'?'':MARKS[mk][1]}</span>${esc(i.number)}</button>`;}).join('');
@@ -392,7 +406,7 @@ function askReset(){
   let c=null;
   if(resetTab==='period'){
     const n=resetScopeCount();if(!n)return;
-    c={type:'period',title:'기간별 번호를 삭제할까요?',detail:'대상: '+resetPeriodLabel()+' · 번호 '+n+'개',count:n,warning:['month','year','all'].includes(resetPeriod)?'되돌리기 시간(6초) 내에만 복구 가능하며, 이 기기 저장 데이터에서 삭제됩니다.':''};
+    c={type:'period',title:'기간별 번호를 삭제할까요?',detail:'대상: '+resetPeriodLabel()+' · 번호 '+n+'개',count:n,warning:['month','year','all'].includes(resetPeriod)?'삭제 직후 안내 바의 되돌리기로 복구할 수 있으며, 이 기기 저장 데이터에서 삭제됩니다.':''};
   } else if(resetTab==='individual'){
     const items=day().items.filter(i=>resetSelected.has(i.id));if(!items.length)return;
     const names=items.slice(0,8).map(i=>i.number).join(', ')+(items.length>8?' 외 '+(items.length-8)+'개':'');
@@ -404,12 +418,15 @@ function askReset(){
   }
   resetConfirm=c;renderReset();
 }
-function showResetToast(text,snap){
-  clearTimeout(resetToastTimer);resetUndo={snap,expires:Date.now()+6000};
-  const t=dlg.querySelector('#hnToast');if(!t)return;t.querySelector('#hnToastText').textContent=text;t.hidden=false;
-  resetToastTimer=setTimeout(()=>{resetUndo=null;const el=dlg.querySelector('#hnToast');if(el)el.hidden=true;},6000);
+function renderUndoBar(){
+  const t=dlg.querySelector('#hnToast');if(!t)return;
+  if(!resetUndo||resetOpen){t.hidden=true;return;}
+  const txt=t.querySelector('#hnToastText');if(txt)txt.textContent=resetUndo.text||'';
+  t.hidden=false;
 }
-function hideResetToast(){clearTimeout(resetToastTimer);resetUndo=null;const t=dlg.querySelector('#hnToast');if(t)t.hidden=true;}
+function showResetToast(text,snap){resetUndo={snap,text};resetDone=null;renderUndoBar();}
+function hideResetToast(){resetUndo=null;resetDone=null;const t=dlg.querySelector('#hnToast');if(t)t.hidden=true;}
+function clearUndoOnEdit(){if(!resetUndo)return;resetUndo=null;resetDone=null;renderUndoBar();}
 function runReset(){
   const c=resetConfirm;if(!c)return;resetConfirm=null;
   const snap=JSON.parse(JSON.stringify(db));let ok=false;
@@ -424,12 +441,12 @@ function runReset(){
     const filter=resetMatches,byBlank=resetMode==='marks';
     ok=commit(dd=>{if(byBlank)dd.items.forEach(i=>{if(filter(i)){i.markColor='gray';i.mark='none';}});else{const kill=new Set(dd.items.filter(filter).map(i=>i.id));dd.items=dd.items.filter(i=>!kill.has(i.id));if(Array.isArray(dd.manualOrder))dd.manualOrder=dd.manualOrder.filter(id=>!kill.has(id));if(dd.slots)for(const id of kill)delete dd.slots[id];}},true);
   }
-  if(ok){renderList();renderReset();showResetToast(c.count+'건을 삭제했습니다',snap);}else{renderReset();}
+  if(ok){resetDone={count:c.count};renderList();renderReset();showResetToast(c.count+'건을 삭제했습니다',snap);}else{renderReset();}
 }
 function undoReset(){
-  if(!resetUndo)return;const snap=resetUndo.snap;hideResetToast();
+  if(!resetUndo)return;const snap=resetUndo.snap;
   if(commit((d,n)=>{n.days=JSON.parse(JSON.stringify(snap.days));if(snap.legend!==undefined)n.legend=JSON.parse(JSON.stringify(snap.legend));if(!n.days[date])n.days[date]={orders:[],items:[]};},true)){
-    resetOpen=false;resetConfirm=null;render();message('초기화를 되돌렸습니다');
+    resetUndo=null;resetDone=null;resetOpen=false;resetConfirm=null;renderUndoBar();render();message('삭제를 되돌렸습니다');
   }
 }
 function renderDetail() {
@@ -447,24 +464,25 @@ dlg.addEventListener('submit',e=>{
   if(f.id==='hnAddForm') {
     const number=data.number.trim();
     if(day().items.some(i=>Number(i.number)===Number(number))){const existing=day().items.find(i=>Number(i.number)===Number(number));clearView();dlg.querySelector('#hnSearch').value='';renderList();message('이미 등록한 번호입니다. 전체 번호를 다시 표시했습니다.',true);requestAnimationFrame(()=>dlg.querySelector(`[data-item="${existing.id}"]`)?.scrollIntoView({block:'nearest'}));return;}
-    if(commit(d=>d.items.push({id:uid(),number,orderId:'',mark:'none',markColor:'gray',status:'candidate',quality:'',yieldEval:'',seenSex:'',seenGrade:'',seenYield:'',area:'',cap:'',memo:'',sex:'',grade:'',detail:'',yieldGrade:'',weight:'',defect:'',price:'',winner:''}))) { query='';colorFilter='';markFilter='';editorId=null;f.elements.number.value='';dlg.querySelector('#hnSearch').value='';renderList();f.elements.number.focus({preventScroll:true}); }
+    if(commit(d=>d.items.push({id:uid(),number,orderId:'',mark:'none',markColor:'gray',status:'candidate',quality:'',yieldEval:'',seenSex:'',seenGrade:'',seenYield:'',area:'',cap:'',memo:'',sex:'',grade:'',detail:'',yieldGrade:'',weight:'',defect:'',price:'',winner:''}))) { clearUndoOnEdit();query='';colorFilter='';markFilter='';editorId=null;f.elements.number.value='';dlg.querySelector('#hnSearch').value='';renderList();f.elements.number.focus({preventScroll:true}); }
   } else if(f.id==='hnOrderForm') {
     if(!data.name.trim()){message('거래처를 입력해 주세요.',true);return;}
-    if(commit(d=>{const order={name:data.name.trim(),count:Number(data.count),conditions:data.conditions.trim()};if(f.dataset.edit){Object.assign(d.orders.find(o=>o.id===f.dataset.edit),order);}else d.orders.push({id:uid(),...order});})){render();dlg.querySelector('#hnOrders').open=true;}
+    if(commit(d=>{const order={name:data.name.trim(),count:Number(data.count),conditions:data.conditions.trim()};if(f.dataset.edit){Object.assign(d.orders.find(o=>o.id===f.dataset.edit),order);}else d.orders.push({id:uid(),...order});})){clearUndoOnEdit();render();dlg.querySelector('#hnOrders').open=true;}
   }
 });
 dlg.addEventListener('input',e=>{
-  if(e.target.dataset.legendKind){const kind=e.target.dataset.legendKind,key=e.target.dataset.legendKey,text=e.target.value;if(commit((d,n)=>{n.legend||={};n.legend[kind]||={};n.legend[kind][key]=text;})){if(dlg.querySelector('#hnFilters'))renderFilters();}return;}
+  if(e.target.dataset.legendKind){const kind=e.target.dataset.legendKind,key=e.target.dataset.legendKey,text=e.target.value;if(commit((d,n)=>{n.legend||={};n.legend[kind]||={};n.legend[kind][key]=text;})){clearUndoOnEdit();if(dlg.querySelector('#hnFilters'))renderFilters();}return;}
   if(e.target.id==='hnSearch'){query=e.target.value.trim();renderList();return;}
   if(e.target.id==='hnDeliveryName'||e.target.id==='hnDeliveryMemo'){
     const value=e.target.value;if(!editorId)return;
-    if(commit(d=>{const item=d.items.find(i=>i.id===editorId);if(e.target.id==='hnDeliveryName')updateDeliveryName(item,value,d);else item.deliveryMemo=value;}))refreshDeliveryTile(editorId);return;
+    if(commit(d=>{const item=d.items.find(i=>i.id===editorId);if(e.target.id==='hnDeliveryName')updateDeliveryName(item,value,d);else item.deliveryMemo=value;})){clearUndoOnEdit();refreshDeliveryTile(editorId);}return;
   }
-  if(e.target.id==='hnQuickMemo'){const value=e.target.value;if(editorId&&commit(d=>{d.items.find(i=>i.id===editorId).memo=value;})){const tile=dlg.querySelector(`[data-item="${editorId}"]`);if(tile){let marker=tile.querySelector('.hnTileMemo');if(value&&!marker){marker=document.createElement('span');marker.className='hnTileMemo';marker.textContent='✎';marker.setAttribute('aria-hidden','true');tile.append(marker);}else if(!value&&marker)marker.remove();}}return;}
+  if(e.target.id==='hnQuickMemo'){const value=e.target.value;if(editorId&&commit(d=>{d.items.find(i=>i.id===editorId).memo=value;})){clearUndoOnEdit();const tile=dlg.querySelector(`[data-item="${editorId}"]`);if(tile){let marker=tile.querySelector('.hnTileMemo');if(value&&!marker){marker=document.createElement('span');marker.className='hnTileMemo';marker.textContent='✎';marker.setAttribute('aria-hidden','true');tile.append(marker);}else if(!value&&marker)marker.remove();}}return;}
   const f=e.target.closest('#hnDetailForm');if(!f)return;
   if(!e.target.checkValidity()){message('입력값을 확인해 주세요.',true);return;}
   const key=e.target.name,value=e.target.value;
   const ok=commit(d=>{const i=d.items.find(i=>i.id===selected);i[key]=value;if(key==='orderId')i.deliveryName=d.orders.find(o=>o.id===value)?.name||'';if(key==='grade'&&value!=='1++')i.detail='';});
+  if(ok)clearUndoOnEdit();
   if(ok&&key==='grade') {const el=f.elements.detail;el.disabled=value!=='1++';if(el.disabled)el.value='';}
 });
 dlg.addEventListener('change',async e=>{
@@ -478,7 +496,7 @@ dlg.addEventListener('change',async e=>{
       if(file.size>10*1024*1024)throw Error('파일이 너무 큽니다.');
       const imported=JSON.parse(await file.text());validate(imported);
       if(!confirm('백업의 모든 날짜 기록으로 현재 수첩 전체를 교체할까요? 현재 기록은 먼저 백업해 주세요.'))return;
-      if(commit((d,n)=>{n.days=imported.days;n.legend=imported.legend||{};n.days[date]||={orders:[],items:[]};},true)){selected=null;editorId=null;recordsOpen=false;undoAction=null;colorFilter='';markFilter='';query='';render();message('백업 복원 완료');}
+      if(commit((d,n)=>{n.days=imported.days;n.legend=imported.legend||{};n.days[date]||={orders:[],items:[]};},true)){hideResetToast();selected=null;editorId=null;recordsOpen=false;undoAction=null;colorFilter='';markFilter='';query='';render();message('백업 복원 완료');}
     }catch(err){message('복원 실패: '+err.message,true);}
   }
 });
@@ -486,8 +504,8 @@ dlg.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tab){tab=b.dataset.tab;clearView();render();content.scrollTop=0;return;}
   const id=b.dataset.id,action=b.dataset.action;
-  if(action==='resetOpen'){resetOpen=true;recordsOpen=false;legendOpen=false;editorId=null;resetTab='period';resetPeriod='day';resetStart=date;resetEnd=date;resetSelected.clear();resetColor='';resetMark='';resetMode='marks';resetConfirm=null;renderEditor();renderRecords();renderLegend();renderReset();return;}
-  if(action==='resetClose'){resetOpen=false;resetConfirm=null;renderReset();return;}
+  if(action==='resetOpen'){resetOpen=true;recordsOpen=false;legendOpen=false;editorId=null;resetTab='period';resetPeriod='day';resetStart=date;resetEnd=date;resetSelected.clear();resetColor='';resetMark='';resetMode='marks';resetConfirm=null;resetDone=null;renderEditor();renderRecords();renderLegend();renderReset();renderUndoBar();return;}
+  if(action==='resetClose'){resetOpen=false;resetConfirm=null;resetDone=null;renderReset();renderUndoBar();return;}
   if(action==='resetTab'){resetTab=b.dataset.rtab;resetConfirm=null;renderReset();return;}
   if(action==='resetPeriod'){resetPeriod=b.dataset.period;if(resetPeriod==='range'){if(!resetStart)resetStart=date;if(!resetEnd)resetEnd=date;}resetConfirm=null;renderReset();return;}
   if(action==='resetPick'){const pid=b.dataset.id;if(resetSelected.has(pid))resetSelected.delete(pid);else resetSelected.add(pid);renderReset();return;}
@@ -500,6 +518,20 @@ dlg.addEventListener('click',e=>{
   if(action==='resetCancel'){resetConfirm=null;renderReset();return;}
   if(action==='resetConfirmGo'){runReset();return;}
   if(action==='resetUndo'){undoReset();return;}
+  if(action==='resetBarClose'){hideResetToast();return;}
+  if(action==='resetBoard'){
+    const fromModal=resetOpen;
+    if(fromModal){resetOpen=false;resetConfirm=null;resetDone=null;}
+    if(fromModal||tab!=='candidates'){
+      tab='candidates';clearView();render();renderUndoBar();
+      requestAnimationFrame(()=>{const l=dlg.querySelector('#hnList');if(l)l.scrollTop=0;const c=dlg.querySelector('#hnContent');if(c)c.scrollTop=0;dlg.scrollTop=0;});
+    } else {
+      hideResetToast();
+      const l=dlg.querySelector('#hnList'),c=dlg.querySelector('#hnContent');
+      if(l&&l.scrollTo)l.scrollTo({top:0,behavior:'smooth'});if(c&&c.scrollTo)c.scrollTo({top:0,behavior:'smooth'});if(dlg.scrollTo)dlg.scrollTo({top:0,behavior:'smooth'});
+    }
+    return;
+  }
   if(action==='close')dlg.close();
   if(action==='detail'){editorId=null;selected=id;render();dlg.scrollTop=0;}
   if(action==='back'){selected=null;render();}
@@ -507,17 +539,17 @@ dlg.addEventListener('click',e=>{
   if(action==='choose'){editorId=id;dlg.querySelector('#hnAddForm input')?.blur();renderList();}
   if(action==='editClose'){const previous=editorId;editorId=null;renderList();dlg.querySelector(`[data-item="${previous}"]`)?.focus({preventScroll:true});}
   if(action==='setColor'||action==='setMark'){
-    if(editorId&&commit(d=>{const i=d.items.find(i=>i.id===editorId);if(action==='setColor')i.markColor=b.dataset.color;else i.mark=b.dataset.mark;}))renderList();
+    if(editorId&&commit(d=>{const i=d.items.find(i=>i.id===editorId);if(action==='setColor')i.markColor=b.dataset.color;else i.mark=b.dataset.mark;})){clearUndoOnEdit();renderList();}
   }
   if(action==='deliveryCandidate'&&editorId){
     const name=b.dataset.name;if(!name||name.length>120)return;
-    if(commit(d=>updateDeliveryName(d.items.find(i=>i.id===editorId),name,d))){if(deliveryGroup!==null)deliveryGroup=recipientKey(name);renderList();}
+    if(commit(d=>updateDeliveryName(d.items.find(i=>i.id===editorId),name,d))){clearUndoOnEdit();if(deliveryGroup!==null)deliveryGroup=recipientKey(name);renderList();}
   }
   if(action==='copyDeliveryMemo'&&editorId){
     const item=day().items.find(i=>i.id===editorId),memo=String(item.memo||'');let value=String(item.deliveryMemo||'');
     if(memo&&!value.includes(memo))value=value?value+'\n'+memo:memo;
     if(value.length>1200){message('납품 메모 공간이 부족합니다. 기존 내용은 유지됩니다.',true);return;}
-    if(commit(d=>{d.items.find(i=>i.id===editorId).deliveryMemo=value;}))renderList();
+    if(commit(d=>{d.items.find(i=>i.id===editorId).deliveryMemo=value;})){clearUndoOnEdit();renderList();}
   }
   if(action==='deliveryGroupAll'){deliveryGroup=null;editorId=null;renderList();}
   if(action==='deliveryGroup'){deliveryGroup=b.dataset.group;editorId=null;renderList();}
@@ -527,19 +559,19 @@ dlg.addEventListener('click',e=>{
   if(action==='boardStatus'&&editorId){
     const i=day().items.find(i=>i.id===editorId),previous=i.status,next=b.dataset.status;
     if(commit(d=>{const row=d.items.find(i=>i.id===editorId);row.status=next;if(next==='bought')row.wonAt=new Date().toISOString();else delete row.wonAt;})){
-      undoAction={id:editorId,date,number:i.number,previous,next,previousWonAt:i.wonAt||''};editorId=null;renderList();if(next==='bought')message(i.number+' 낙찰 저장됨');
+      clearUndoOnEdit();undoAction={id:editorId,date,number:i.number,previous,next,previousWonAt:i.wonAt||''};editorId=null;renderList();if(next==='bought')message(i.number+' 낙찰 저장됨');
     }
   }
   if(action==='undo'&&undoAction&&undoAction.date===date){
     const undo=undoAction;
-    if(commit(d=>{const i=d.items.find(i=>i.id===undo.id);if(i){i.status=undo.previous;if(undo.previousWonAt)i.wonAt=undo.previousWonAt;else delete i.wonAt;}})){undoAction=null;renderList();}
+    if(commit(d=>{const i=d.items.find(i=>i.id===undo.id);if(i){i.status=undo.previous;if(undo.previousWonAt)i.wonAt=undo.previousWonAt;else delete i.wonAt;}})){clearUndoOnEdit();undoAction=null;renderList();}
   }
   if(action==='status'||action==='reset'){
     if(commit(d=>{const row=d.items.find(i=>i.id===id);row.status=action==='reset'?'candidate':b.dataset.status;if(row.status==='bought')row.wonAt||=new Date().toISOString();else delete row.wonAt;})){
-      render();
+      clearUndoOnEdit();render();
     }
   }
-  if(action==='delete'&&confirm('이 번호를 보관함으로 옮길까요? 기록에서 다시 복구할 수 있습니다.')){if(commit(d=>{const index=d.items.findIndex(i=>i.id===id);if(index<0)return;const row=d.items.splice(index,1)[0];row.removedIndex=index;row.deletedAt=new Date().toISOString();if(d.slots&&Number.isInteger(d.slots[id])){row.removedSlot=d.slots[id];delete d.slots[id];}(d.trash||=[]).push(row);if(Array.isArray(d.manualOrder))d.manualOrder=d.manualOrder.filter(x=>x!==id);},true)){selected=null;editorId=null;render();message('번호를 보관했습니다. 기록에서 복구할 수 있습니다.');}}
+  if(action==='delete'&&confirm('이 번호를 보관함으로 옮길까요? 기록에서 다시 복구할 수 있습니다.')){if(commit(d=>{const index=d.items.findIndex(i=>i.id===id);if(index<0)return;const row=d.items.splice(index,1)[0];row.removedIndex=index;row.deletedAt=new Date().toISOString();if(d.slots&&Number.isInteger(d.slots[id])){row.removedSlot=d.slots[id];delete d.slots[id];}(d.trash||=[]).push(row);if(Array.isArray(d.manualOrder))d.manualOrder=d.manualOrder.filter(x=>x!==id);},true)){clearUndoOnEdit();selected=null;editorId=null;render();message('번호를 보관했습니다. 기록에서 복구할 수 있습니다.');}}
   if(action==='date'){date=b.dataset.date;dlg.querySelector('#hnDate').value=date;clearView();recordsOpen=false;undoAction=null;commit(()=>{});sort=daySort(date);render();message(date+' 수첩을 열었습니다.');}
   if(action==='legendOpen'){legendOpen=true;recordsOpen=false;editorId=null;renderEditor();renderRecords();renderLegend();}
   if(action==='legendClose'){legendOpen=false;renderLegend();}
@@ -549,10 +581,10 @@ dlg.addEventListener('click',e=>{
   if(action==='restoreItem'){
     const row=(day().trash||[]).find(i=>i.id===id);if(!row)return;
     if(day().items.some(i=>Number(i.number)===Number(row.number))){message('같은 번호가 이미 있습니다. 보관한 기록은 유지됩니다.',true);return;}
-    if(commit(d=>{const at=d.trash.findIndex(i=>i.id===id),item=d.trash.splice(at,1)[0],index=Math.min(item.removedIndex??d.items.length,d.items.length);delete item.deletedAt;delete item.removedIndex;d.items.splice(index,0,item);if(Array.isArray(d.manualOrder)){const nextId=d.items[index+1]?.id,prevId=d.items[index-1]?.id;let at=nextId?d.manualOrder.indexOf(nextId):-1;if(at<0&&prevId)at=d.manualOrder.indexOf(prevId)+1;if(at<0||at>d.manualOrder.length)at=d.manualOrder.length;d.manualOrder.splice(at,0,item.id);}if(d.slots&&typeof d.slots==='object'&&!Array.isArray(d.slots)){const taken=new Set(Object.values(d.slots));let slot=item.removedSlot;if(!Number.isInteger(slot)||taken.has(slot)){slot=Object.values(d.slots).reduce((a,b)=>Math.max(a,b),-1)+1;while(taken.has(slot))slot++;}d.slots[item.id]=slot;}delete item.removedSlot;})){clearView();render();message('보관한 번호를 복구했습니다.');}
+    if(commit(d=>{const at=d.trash.findIndex(i=>i.id===id),item=d.trash.splice(at,1)[0],index=Math.min(item.removedIndex??d.items.length,d.items.length);delete item.deletedAt;delete item.removedIndex;d.items.splice(index,0,item);if(Array.isArray(d.manualOrder)){const nextId=d.items[index+1]?.id,prevId=d.items[index-1]?.id;let at=nextId?d.manualOrder.indexOf(nextId):-1;if(at<0&&prevId)at=d.manualOrder.indexOf(prevId)+1;if(at<0||at>d.manualOrder.length)at=d.manualOrder.length;d.manualOrder.splice(at,0,item.id);}if(d.slots&&typeof d.slots==='object'&&!Array.isArray(d.slots)){const taken=new Set(Object.values(d.slots));let slot=item.removedSlot;if(!Number.isInteger(slot)||taken.has(slot)){slot=Object.values(d.slots).reduce((a,b)=>Math.max(a,b),-1)+1;while(taken.has(slot))slot++;}d.slots[item.id]=slot;}delete item.removedSlot;})){clearUndoOnEdit();clearView();render();message('보관한 번호를 복구했습니다.');}
   }
   if(action==='restoreProtected'){
-    try{const previous=JSON.parse(localStorage.getItem(PROTECTED));validate(previous);if(!confirm('이전 보호본으로 복구할까요? 현재 내용도 보호본으로 보관합니다.'))return;if(commit((d,n)=>{n.days=previous.days;n.legend=previous.legend||{};n.days[date]||={orders:[],items:[]};},true)){clearView();recordsOpen=false;undoAction=null;render();message('이전 보호본을 복구했습니다.');}}catch{message('보호본을 확인할 수 없습니다.',true);}
+    try{const previous=JSON.parse(localStorage.getItem(PROTECTED));validate(previous);if(!confirm('이전 보호본으로 복구할까요? 현재 내용도 보호본으로 보관합니다.'))return;if(commit((d,n)=>{n.days=previous.days;n.legend=previous.legend||{};n.days[date]||={orders:[],items:[]};},true)){hideResetToast();clearView();recordsOpen=false;undoAction=null;render();message('이전 보호본을 복구했습니다.');}}catch{message('보호본을 확인할 수 없습니다.',true);}
   }
   if(action==='editOrder'){
     const o=day().orders.find(o=>o.id===id),f=dlg.querySelector('#hnOrderForm');f.dataset.edit=id;
@@ -725,7 +757,7 @@ function finishDrag(cancel=false){
         dd.slots=next;
       }
     })){
-      sort='manual';const sel=dlg.querySelector('#hnSort');if(sel)sel.value='manual';
+      clearUndoOnEdit();sort='manual';const sel=dlg.querySelector('#hnSort');if(sel)sel.value='manual';
       renderList();message('번호 순서 저장됨');
     } else renderList();
   };
@@ -769,7 +801,7 @@ function mount() {
   if(document.getElementById('hnEntry')){placeEntry();return;}
   const menu=document.getElementById('v5menu');if(!menu)return;
   const button=document.createElement('button');button.type='button';button.id='hnEntry';
-  button.innerHTML='<strong>오늘 매입수첩 <span aria-hidden="true">›</span></strong><small>번호 적기 · 점·별·색 표시 · 빠른 매입·넘김</small>';
+  button.innerHTML='<strong>매입수첩 <span aria-hidden="true">›</span></strong><small>중도매인 · 매참인 전용</small>';
   button.onclick=()=>{date=resumeDate();dlg.querySelector('#hnDate').value=date;clearView();sort=daySort(date);tab='candidates';recordsOpen=false;render();message(locked?'기록 확인이 필요합니다. 전체 백업 후 다시 열어 주세요.':'이 기기에 개인 저장 · 날짜별 기록',locked);dlg.showModal();requestAnimationFrame(fitBoard);};
   menu.before(button);placeEntry();
   document.addEventListener('DOMContentLoaded',placeEntry);

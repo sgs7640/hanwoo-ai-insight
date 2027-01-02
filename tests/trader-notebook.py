@@ -23,7 +23,7 @@ with sync_playwright() as p:
         tile(number).click()
         if color:page.locator(f'#hnEditorHost [data-action=setColor][data-color={color}]').click()
         if mark:page.locator(f'#hnEditorHost [data-action=setMark][data-mark={mark}]').click()
-        page.get_by_role('button',name='선택 완료',exact=True).click()
+        page.get_by_role('button',name='선택완료',exact=True).click()
     page.goto('http://127.0.0.1:8765',wait_until='domcontentloaded');open_book()
     inp=page.locator('#hnAddForm input')
     assert page.locator('#hnAddForm button').inner_text()=='↵'
@@ -75,10 +75,10 @@ with sync_playwright() as p:
     memo=page.locator('#hnQuickMemo');memo.fill('거래처 A · 육색 확인');memo.press_sequentially(' 완료')
     assert memo.evaluate('(e)=>document.activeElement===e')
     assert memo.input_value()=='거래처 A · 육색 확인 완료'
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     assert tile('11').locator('.hnTileMemo').inner_text()=='✎'
     tile('11').click();assert page.locator('#hnQuickMemo').input_value()=='거래처 A · 육색 확인 완료'
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     inp.fill('011');page.locator('#hnAddForm button').click()
     assert '이미 등록' in page.locator('#hnStatus').inner_text()
     inp.fill('')
@@ -88,7 +88,7 @@ with sync_playwright() as p:
     tile('11').click()
     assert page.locator('#hnEditorHost [data-action=setColor]').all_text_contents()==['●','●','●','⊘']
     assert page.locator('#hnEditorHost [data-action=setMark]').count()==8
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     # Bottom recall supports color, symbol, their intersection, toggling and full reset.
     page.locator('[data-action=filterColor][data-color=red]').click();assert highlighted()==['11','19'] and numbers()==['11','12','19']
     page.locator('[data-action=filterMark][data-mark=triangle]').click();assert highlighted()==['19'] and numbers()==['11','12','19']
@@ -148,7 +148,7 @@ with sync_playwright() as p:
     page.locator('[data-action=recordsClose]').click()
     assert numbers()==before_order
     tile('11').click();assert page.locator('#hnQuickMemo').input_value()=='거래처 A · 육색 확인 완료'
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     # Purchase summary is a won-only board, and recipient suggestions never assign themselves.
     page.locator('#hnMore > summary').click()
     page.locator('#hnOrders > summary').click()
@@ -157,7 +157,7 @@ with sync_playwright() as p:
     page.locator('#hnOrderForm [name=conditions]').fill('거세 · 육질 우수')
     page.locator('#hnOrderForm button').click()
     tile('11').click();page.locator('#hnQuickMemo').fill('납품처: A정육점 / 오후 납품')
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     tile('12').click();page.locator('[data-action=boardStatus][data-status=bought]').click()
     page.locator('[data-tab=summary]').click()
     assert numbers()==['11','12']
@@ -166,13 +166,13 @@ with sync_playwright() as p:
     tile('12').click();name=page.locator('#hnDeliveryName');name.fill('B식당')
     page.locator('#hnDeliveryMemo').fill('국거리용 · 내일 오전')
     assert name.evaluate('(e)=>document.activeElement===e') is False
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     assert tile('12').locator('.hnDeliveryLabel').inner_text()=='B식당'
     # A displayed candidate remains the clicked name even after manual typing changes history.
     tile('12').click();page.locator('#hnDeliveryName').fill('임시납품처')
     page.locator('[data-action=deliveryCandidate]').filter(has_text='B식당').first.click()
     assert page.locator('#hnDeliveryName').input_value()=='B식당'
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     tile('11').click();assert page.locator('#hnDeliveryName').input_value()==''
     assert page.locator('#hnEditorHost input, #hnEditorHost textarea').count()==2
     assert page.locator('#hnEditorHost [data-action=detail]').count()==0
@@ -186,7 +186,7 @@ with sync_playwright() as p:
     page.locator('[data-action=copyDeliveryMemo]').click()
     assert '오후 3시 · 육질 우수 확인' in page.locator('#hnDeliveryMemo').input_value()
     assert '납품처: A정육점 / 오후 납품' in page.locator('#hnDeliveryMemo').input_value()
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     assert tile('11').locator('.hnDeliveryLabel').inner_text()=='A정육점'
     assert '미지정 0두' in page.locator('#hnSummaryStats').inner_text()
     # Default overview separates recipient headings; chips scope only this summary.
@@ -199,7 +199,7 @@ with sync_playwright() as p:
     tile('19').click();name=page.locator('#hnDeliveryName');name.fill(' a정육점 ')
     assert name.evaluate('(e)=>document.activeElement===e')
     assert numbers()==['11','19']
-    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.get_by_role('button',name='선택완료',exact=True).click()
     page.locator('#hnDeliveryGroups [data-group="b식당"]').click();assert numbers()==['12']
     page.locator('[data-action=filterMark][data-mark=star]').click()
     assert numbers()==['12'] and not highlighted()
@@ -280,7 +280,7 @@ with sync_playwright() as p:
     page.locator('[data-tab=summary]').click();assert numbers()==['11']
     tile('11').click();assert page.locator('#hnDeliveryName').input_value()=='A정육점'
     assert '육질 우수 확인' in page.locator('#hnDeliveryMemo').input_value()
-    page.get_by_role('button',name='선택 완료',exact=True).click();page.locator('[data-tab=candidates]').click()
+    page.get_by_role('button',name='선택완료',exact=True).click();page.locator('[data-tab=candidates]').click()
     page.context.set_offline(True);edit('12','green','check');page.context.set_offline(False)
     assert '초록' in tile('12').get_attribute('aria-label')
     # Storage errors must leave the old committed value intact.
