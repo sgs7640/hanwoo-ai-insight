@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFDFC">
+<title>한우플러스 AI 전문보고서 · 농가 진단 리포트 V5.8.82</title>
+<link rel="manifest" href="./manifest.json?v=20261230b">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261230b">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=20261230b">
+<style>
+  :root {
+    /* 한플 V5.8.77 미니멀 세이지 그린 */
+    --ground: #F9FAFB;
+    --card: #FFFFFF;
+    --fill: #EEF4F0;
+    --text: #17231E;
+    --quiet: #5B6E64;
+    --faint: #97A69E;
+    --key: #0B6B53;
+    --on-key: #FFFFFF;
+    --key-soft: #EAF4EF;
+    --line: rgba(15, 23, 42, .05);
+    --line-strong: rgba(15, 23, 42, .09);
+    --red: #B3261E;
+    --amber: #8A5300;
+    --green: #0B6B53;
+    --red-tint: #FBEAE8;
+    --amber-tint: #FBF1DD;
+    --green-tint: #EAF4EF;
+    --chart-grid: #E1EAE5;
+    --chart-bar: #A9C6B9;
+    --chart-line: #0B6B53;
+    --g-1pp: #0B6B53;
+    --g-1p: #2E8B6A;
+    --g-1: #8DC7AF;
+    --g-2: #D99A2B;
+    --g-3: #C64B3C;
+    --track-off: #C9D6CF;
+    --knob-off: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0E1310;
+      --card: #17201B;
+      --fill: rgba(255, 255, 255, .06);
+      --text: #F2F6F3;
+      --quiet: #A9B9B0;
+      --faint: #7C8C84;
+      --key: #7EDCB6;
+      --on-key: #07231A;
+      --key-soft: rgba(126, 220, 182, .14);
+      --line: rgba(255, 255, 255, .10);
+      --line-strong: rgba(255, 255, 255, .18);
+      --red: #FFB4AB;
+      --amber: #FFD180;
+      --green: #7EDCB6;
+      --red-tint: rgba(255, 180, 171, .12);
+      --amber-tint: rgba(255, 209, 128, .12);
+      --green-tint: rgba(126, 220, 182, .14);
+      --chart-grid: #2C3A33;
+      --chart-bar: #5F8273;
+      --chart-line: #7EDCB6;
+      --g-1pp: #2E9A72;
+      --g-1p: #4FB08A;
+      --g-1: #7AC2A6;
+      --g-2: #E3A94F;
+      --g-3: #DB6E5D;
+      --track-off: #3E4B45;
+      --knob-off: #F4F5F7;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { margin: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 8px; }
+  .hero :focus-visible { outline-color: #FFFFFF; }
+  [hidden] { display: none !important; }
+
+  .wrap {
+    --pad: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px var(--pad) calc(36px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ---------- 1·2·3단계 탭 ---------- */
+  .tabbar {
+    position: sticky; top: 0; z-index: 40;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 8px var(--pad);
+    background: var(--ground);
+  }
+  .tab {
+    min-height: 48px; padding: 6px 4px; border: 0; border-radius: 14px;
+    background: var(--card); color: var(--quiet);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    text-align: center; min-width: 0; cursor: pointer;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+  .tab-step { font-size: 11px; font-weight: 600; line-height: 1.2; letter-spacing: .01em; opacity: .78; }
+  .tab-name { font-size: clamp(12px, 3.3vw, 13.5px); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; word-break: keep-all; }
+  .tabpanel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  /* ---------- Hero (the one backdrop card: ①) ---------- */
+  .hero {
+    --hero-quiet: rgb(255 255 255 / .82);
+    --hero-fill: rgb(255 255 255 / .12);
+    --hero-green: #8BE0A4;
+    --hero-red: #FFB4AB;
+    border-radius: 20px;
+    padding: 20px 18px 18px;
+    overflow: hidden;
+    background: #14181F url(_platform/backdrops/j6.jpg) center / cover;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+  .sample-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sample-tag {
+    display: inline-flex; align-items: center;
+    background: #FFFFFF; color: #111214;
+    font-size: 12.5px; font-weight: 700; line-height: 1;
+    padding: 6px 10px; border-radius: 999px;
+  }
+  .sample-note { font-size: 12.5px; color: var(--hero-quiet); }
+  .hero h1 {
+    font-size: clamp(23px, 6.4vw, 32px);
+    line-height: 1.18; letter-spacing: -.02em; font-weight: 800;
+    margin: 12px 0 6px; text-wrap: balance;
+  }
+  .sample-line { font-size: 14.5px; font-weight: 600; line-height: 1.45; margin: 0; color: #FFFFFF; }
+  .hero-sub { font-size: 12.5px; line-height: 1.5; margin: 4px 0 0; color: var(--hero-quiet); }
+  .hero-h2 { font-size: 17px; line-height: 1.35; letter-spacing: -.01em; font-weight: 700; margin: 20px 0 10px; color: #FFFFFF; }
+  .hero-h2 .num { color: var(--hero-quiet); font-weight: 600; margin-right: 4px; }
+  .hero-foot { font-size: 12px; line-height: 1.5; margin: 12px 0 0; color: var(--hero-quiet); }
+  .hero-src {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--hero-fill);
+    font-size: 12.5px; line-height: 1.55;
+    color: var(--hero-quiet);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .hero-src .src-head { color: #FFFFFF; font-weight: 600; }
+  .hero-src .src-main { color: #FFFFFF; font-weight: 500; }
+
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kpi {
+    background: var(--hero-fill);
+    border-radius: 12px;
+    padding: 12px 12px 11px;
+    min-width: 0;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .kpi.rev { grid-column: 1 / -1; }
+  .k-label { font-size: 12.5px; line-height: 1.3; font-weight: 500; color: var(--hero-quiet); }
+  .k-val {
+    font-size: 27px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: #FFFFFF;
+    display: flex; align-items: baseline; gap: 3px; flex-wrap: wrap;
+  }
+  .k-unit { font-size: 14.5px; font-weight: 600; letter-spacing: 0; color: var(--hero-quiet); }
+  .k-val.rev-val { font-size: 29px; }
+  .k-delta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 12px; line-height: 1.35; color: var(--hero-quiet); }
+  .k-delta b { color: #FFFFFF; font-weight: 600; white-space: nowrap; }
+  .k-delta .i { width: 15px; height: 15px; }
+  .k-delta.good .i { color: var(--hero-green); }
+  .k-delta.bad .i { color: var(--hero-red); }
+  .k-delta.neutral .i, .k-delta.flat .i { color: var(--hero-quiet); }
+
+  /* ---------- Sticky sex filter ---------- */
+  .filterbar {
+    position: sticky; top: var(--tab-h, 62px); z-index: 30;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 8px var(--pad);
+    background: var(--ground);
+  }
+  .chip {
+    min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    font-size: 14.5px; font-weight: 600; line-height: 1;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    cursor: pointer;
+    transition: transform .12s ease-out, background-color .15s ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .chip .chip-n { font-size: 12.5px; font-weight: 500; color: var(--quiet); }
+  .chip[aria-pressed="true"] .chip-n { color: inherit; opacity: .78; }
+  .chip.on-card { background: var(--fill); }
+  .chip.on-card[aria-pressed="true"] { background: var(--key); }
+  .sex-note {
+    margin: -6px 0 0; padding: 8px 12px; border-radius: 10px;
+    background: var(--fill); color: var(--quiet);
+    font-size: 12.5px; line-height: 1.45;
+  }
+
+  /* ---------- Cards ---------- */
+  .pair { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .card { background: var(--card); border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .sec-head { display: flex; flex-direction: column; gap: 3px; }
+  .card h2 { font-size: 17px; line-height: 1.35; letter-spacing: -.01em; font-weight: 700; margin: 0; text-wrap: balance; }
+  .card h2 .num { color: var(--quiet); font-weight: 600; margin-right: 4px; }
+  .sub { font-size: 13px; line-height: 1.45; color: var(--quiet); margin: 0; }
+  .sub-h { font-size: 13.5px; font-weight: 700; letter-spacing: -.005em; margin: 0; }
+  .note { font-size: 12px; line-height: 1.5; color: var(--quiet); margin: 0; }
+
+  /* ---------- ② matrix ---------- */
+  .matrix { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .matrix th { font-size: 12px; font-weight: 500; color: var(--quiet); text-align: right; padding: 0 0 6px 4px; vertical-align: bottom; white-space: nowrap; }
+  .matrix th:first-child { text-align: left; padding-left: 0; }
+  .matrix td { padding: 9px 0 9px 4px; text-align: right; vertical-align: top; }
+  .matrix td:first-child { text-align: left; padding-left: 0; font-weight: 600; }
+  .matrix .bin-name { display: inline-block; line-height: 1.3; }
+  .matrix .mini-flag { display: block; font-size: 11.5px; font-weight: 600; color: var(--amber); line-height: 1.3; margin-top: 1px; }
+
+  /* ---------- Charts (inline SVG) ---------- */
+  .chart { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; font-family: Pretendard, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .chart text { font-size: 10px; fill: var(--quiet); }
+  .chart .ct { font-size: 10px; font-weight: 600; fill: var(--text); }
+  .chart .chart-title { font-size: 10.5px; font-weight: 600; fill: var(--quiet); }
+  .chart .axis { stroke: var(--chart-grid); stroke-width: 1; }
+  .chart .bar { fill: var(--chart-bar); }
+  .chart .bar.hi { fill: var(--amber); }
+  .chart .line { fill: none; stroke: var(--chart-line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .pt { fill: var(--chart-line); }
+  .chart .pt.hi { fill: var(--amber); }
+
+  /* ---------- Notice (fill block) ---------- */
+  .notice { background: var(--fill); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .notice p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+  .notice .tag { align-self: flex-start; }
+
+  .tag {
+    display: inline-flex; align-items: center;
+    font-size: 12px; font-weight: 600; line-height: 1.2;
+    padding: 5px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .tag.amber { color: var(--amber); background: var(--amber-tint); }
+  .tag.red { color: var(--red); background: var(--red-tint); }
+  .tag.green { color: var(--green); background: var(--green-tint); }
+  .tag.plain { color: var(--text); background: var(--card); }
+
+  /* ---------- ③ weight x grade ---------- */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--quiet); }
+  .lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .lg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .wbars { display: flex; flex-direction: column; gap: 14px; }
+  .wrow { display: flex; flex-direction: column; gap: 6px; }
+  .wrow-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .wlabel { font-size: 14px; font-weight: 700; }
+  .wn { font-size: 12.5px; color: var(--quiet); }
+  .sbar { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; background: var(--fill); }
+  .sbar span { display: block; height: 100%; min-width: 2px; }
+  .wbreak { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+
+  /* ---------- ④ ship / auction ---------- */
+  .duo { display: flex; flex-direction: column; gap: 18px; }
+  .duo-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .insight { font-size: 13.5px; line-height: 1.55; margin: 0; }
+  #auction-list { display: flex; flex-direction: column; gap: 14px; }
+  .auc { display: flex; flex-direction: column; gap: 5px; }
+  .auc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .auc-name { font-size: 14px; font-weight: 700; }
+  .auc-delta { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .auc-delta.pos { color: var(--green); }
+  .auc-delta.neg { color: var(--red); }
+  .auc-sub { font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+  .btrack { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .bfill { display: block; height: 100%; border-radius: 999px; background: var(--key); }
+
+  /* ---------- ⑤ check-up ---------- */
+  .ctiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ctile { background: var(--fill); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .ct-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .ct-label { font-size: 12.5px; color: var(--quiet); font-weight: 500; }
+  .ct-val { font-size: 20px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+  .ct-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .ctile .tag { font-size: 11.5px; padding: 3px 7px; }
+  .check-controls { display: flex; flex-direction: column; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 54px; padding: 8px 14px; border: 0; border-radius: 12px;
+    background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 600; text-align: left;
+    cursor: pointer; transition: transform .12s ease-out;
+  }
+  .toggle:active { transform: scale(.99); }
+  .toggle-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
+  .toggle-text small { font-size: 12px; font-weight: 500; color: var(--quiet); }
+  .switch { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: var(--track-off); transition: background-color .15s ease-out; }
+  .knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--knob-off); transition: transform .15s ease-out, background-color .15s ease-out; }
+  .toggle[aria-checked="true"] .switch { background: var(--key); }
+  .toggle[aria-checked="true"] .knob { background: var(--on-key); transform: translateX(18px); }
+
+  .animals { display: flex; flex-direction: column; gap: 8px; }
+  .animal { background: var(--fill); border-radius: 12px; overflow: hidden; }
+  .animal-head {
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; min-height: 60px; padding: 11px 12px 11px 14px;
+    border: 0; background: transparent; text-align: left; cursor: pointer;
+    transition: transform .12s ease-out;
+  }
+  .animal-head:active { transform: scale(.99); }
+  .a-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .a-main { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .a-id { font-size: 14px; font-weight: 700; letter-spacing: .01em; }
+  .a-sex { font-size: 12.5px; color: var(--quiet); }
+  .a-grade { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; }
+  .gdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+  .a-sub { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+  .chev { color: var(--quiet); width: 20px; height: 20px; transition: transform .15s ease-out; }
+  .animal.open .chev { transform: rotate(180deg); }
+  .animal .tag { font-size: 11.5px; padding: 3px 7px; }
+  .animal-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 0; }
+  .kv > div { min-width: 0; }
+  .kv .wide { grid-column: 1 / -1; }
+  .kv dt { font-size: 12px; color: var(--quiet); line-height: 1.3; margin: 0 0 2px; }
+  .kv dd { margin: 0; font-size: 13.5px; line-height: 1.45; }
+  .moves { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .moves li { display: flex; gap: 8px; font-size: 13px; line-height: 1.4; }
+  .moves .md { color: var(--quiet); flex: none; }
+  .issue-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ok { color: var(--quiet); }
+
+  /* ---------- ⑥ actions ---------- */
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .act { background: var(--fill); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .act-title { font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: -.01em; margin: 0; display: flex; gap: 8px; align-items: flex-start; }
+  .act-n {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 999px; margin-top: 1px;
+    background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 700; line-height: 1;
+  }
+  .act-line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
+  .act-k { font-size: 12px; font-weight: 600; color: var(--quiet); padding-top: 2px; white-space: nowrap; }
+  .act-line p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+  .check-btn {
+    display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0;
+    border: 0; background: transparent; text-align: left; cursor: pointer;
+    font-size: 13.5px; font-weight: 600; color: var(--text);
+    transition: transform .12s ease-out;
+  }
+  .check-btn:active { transform: scale(.98); }
+  .box {
+    width: 22px; height: 22px; border: 1.5px solid var(--quiet); border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    transition: background-color .15s ease-out, border-color .15s ease-out;
+  }
+  .box .tick { display: none; width: 16px; height: 16px; color: var(--on-key); }
+  .check-btn[aria-checked="true"] .box { background: var(--key); border-color: var(--key); }
+  .check-btn[aria-checked="true"] .tick { display: block; }
+  .check-btn[aria-checked="true"] .check-label { color: var(--quiet); }
+
+  /* ---------- footer / CTA ---------- */
+  .foot { display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 0; }
+  .foot p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot b { color: var(--text); font-weight: 600; }
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 54px; padding: 14px 18px; border-radius: 16px;
+    background: var(--key); color: var(--on-key);
+    font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; text-align: center;
+    transition: transform .12s ease-out;
+  }
+  .cta:active { transform: scale(.98); }
+  .cta .glyph { width: 20px; height: 20px; }
+
+  /* ---------- 2단계 효자·도태 암소 ---------- */
+  .intro-lead { margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; letter-spacing: -.01em; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sum-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sum-chip {
+    display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; line-height: 1.2; background: var(--fill); color: var(--text);
+  }
+  .sum-chip.green { background: var(--green-tint); color: var(--green); }
+  .sum-chip.red { background: var(--red-tint); color: var(--red); }
+  .cows { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .cow {
+    background: var(--fill); border-radius: 14px; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  }
+  .cow-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .cow-id { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .cow-tag { font-size: 15px; font-weight: 800; letter-spacing: .01em; }
+  .cow-parity { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .cow-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cs { background: var(--card); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cs-k { font-size: 11.5px; color: var(--quiet); line-height: 1.3; }
+  .cs-v { font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+  .cow-reason { margin: 0; font-size: 13.5px; line-height: 1.5; }
+  .cow .check-btn, .bull .check-btn { min-height: 44px; }
+  .cow .check-label, .bull .check-label { font-size: 13px; }
+
+  /* ---------- 3단계 씨수소 추천 ---------- */
+  .bulls { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .bull {
+    background: var(--fill); border-radius: 14px; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  }
+  .bull-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .bull-rank { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .bull-name { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+  .bull-meta { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .bull-reason { margin: 0; font-size: 13.5px; line-height: 1.55; }
+  .brows { display: flex; flex-direction: column; gap: 9px; }
+  .brow { display: flex; flex-direction: column; gap: 4px; }
+  .brow-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .blabel { font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .bval { font-size: 12px; font-weight: 600; color: var(--quiet); text-align: right; }
+  .bval.hi { color: var(--green); }
+  .bval.low { color: var(--amber); }
+  .btrack .bfill.low { background: var(--faint); }
+  .kin {
+    display: flex; flex-direction: column; gap: 2px;
+    border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; font-weight: 700;
+  }
+  .kin small { display: block; font-size: 12px; font-weight: 500; opacity: .95; }
+  .kin.ok { background: var(--green-tint); color: var(--green); }
+  .kin.warn { background: var(--amber-tint); color: var(--amber); }
+
+  /* ---------- 3단계 모드·비율 믹스 ---------- */
+  .mode-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mode-btn {
+    min-height: 48px; padding: 8px 10px; border: 0; border-radius: 14px;
+    background: var(--fill); color: var(--text);
+    font-size: 15px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em;
+    cursor: pointer;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .mode-btn:active { transform: scale(.97); }
+  .mode-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .mix-panel { background: var(--fill); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .mix-head { display: flex; flex-direction: column; gap: 3px; }
+  .mix-tag { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .mix-applied { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.5; letter-spacing: -.01em; }
+  .mixbars { display: flex; flex-direction: column; gap: 8px; }
+  .mixbar { display: flex; flex-direction: column; gap: 4px; }
+  .mixbar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .mixval { font-size: 13px; font-weight: 800; }
+  .mix-reason { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.55; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .preset-row .chip { font-size: 13px; padding: 0 12px; }
+  .sliders { display: flex; flex-direction: column; gap: 2px; }
+  .slider-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px;
+    padding: 2px 0 0;
+  }
+  .slider-label { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+  .slider-val {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 52px; min-height: 28px; padding: 0 9px; border-radius: 999px;
+    background: var(--card); font-size: 13.5px; font-weight: 800; line-height: 1;
+  }
+  .slider-row input[type="range"] {
+    grid-column: 1 / -1; width: 100%; height: 44px; margin: 0;
+    accent-color: var(--key); cursor: pointer; background: transparent;
+  }
+  .bull-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .bull-score { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+  .bull-score b { font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+  .bull-score small { font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.3; white-space: nowrap; }
+  .rank-badge {
+    display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px;
+    background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 800; line-height: 1;
+  }
+  .rank-badge.top1 { background: var(--key); color: var(--on-key); }
+  .bwt {
+    display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+    background: var(--card); color: var(--quiet); font-size: 11px; font-weight: 700; font-style: normal;
+  }
+  .brow-top { flex-wrap: wrap; row-gap: 2px; }
+
+  @media (min-width: 560px) {
+    .kv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 820px) {
+    .wrap { --pad: 28px; max-width: 980px; padding-top: 24px; gap: 16px; }
+    .hero { padding: 26px 26px 24px; }
+    .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .kpi.rev { grid-column: 1 / -1; }
+    .k-val { font-size: 30px; }
+    .k-val.rev-val { font-size: 34px; }
+    .hero-h2 { margin-top: 24px; }
+    .card { padding: 22px 24px; gap: 14px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .duo { display: grid; grid-template-columns: 1.12fr 1fr; gap: 24px; align-items: start; }
+    .ctiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .kv { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .chart { max-width: 560px; }
+    .tabpanel { gap: 16px; }
+    .cows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .bulls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  }
+
+  /* ============ V5.8.77 미니멀 세이지 그린 폴리시 ============ */
+  .card { border: 1px solid var(--line); }
+  .tab { border: 1px solid var(--line); background: var(--card); }
+  .tab[aria-selected="true"] { border-color: var(--key); background: var(--key); color: var(--on-key); }
+  .filterbar .chip, .chips .chip, .preset-row .chip { border: 1px solid var(--line); }
+  .chip[aria-pressed="true"] { border-color: var(--key); }
+  .chip.on-card { background: var(--fill); }
+  .chip.on-card[aria-pressed="true"] { background: var(--key); border-color: var(--key); }
+  .mode-btn { border: 1px solid var(--line); }
+  .mode-btn[aria-pressed="true"] { border-color: var(--key); }
+  .toggle { border: 1px solid var(--line); }
+  .act { border: 1px solid var(--line); }
+  .notice { border: 1px solid var(--line); }
+  .hero { border: 0; }
+  .hero .sample-tag { background: #FFFFFF; color: #0B6B53; }
+  .kpi, .hero-src { border: 1px solid rgb(255 255 255 / .10); }
+  .slider-val, .rank-badge, .bwt, .cs { border: 1px solid var(--line); }
+  .check-btn[aria-checked="true"] .box { background: var(--key); border-color: var(--key); }
+  .cta { background: var(--key); color: var(--on-key); }
+  .act-n { background: var(--key); color: var(--on-key); }
+
+  /* 글자 크기·읽기 여유 */
+  .card h2 { font-size: 18px; }
+  .card .sub { font-size: 13.5px; }
+  .matrix { font-size: 14px; }
+  .note { font-size: 12.5px; }
+
+  /* ---------- 2026.12 최신 시세 참고 카드 ---------- */
+  .ref-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ref-tile {
+    background: var(--fill); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 12px 11px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  }
+  .ref-tile.wide { grid-column: 1 / -1; }
+  .ref-k { font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+  .ref-v { font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; color: var(--text); }
+  .ref-v .ref-u { font-size: 13.5px; font-weight: 600; color: var(--quiet); margin-left: 3px; letter-spacing: 0; }
+  .ref-tile.wide .ref-v { font-size: 27px; }
+  .ref-d { font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
+  .ref-d.up { color: var(--green); }
+  .ref-date { font-size: 12px; color: var(--quiet); line-height: 1.35; }
+
+  /* ---------- AI 컨설팅 요청서 ---------- */
+  .ask { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .rp-toggle {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px;
+    padding: 7px 12px 7px 10px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--fill); color: var(--text); text-align: left; cursor: pointer;
+    transition: transform .12s ease-out, background-color .15s ease-out, border-color .15s ease-out;
+  }
+  .rp-toggle:active { transform: scale(.99); }
+  .rp-ico {
+    flex: none; width: 34px; height: 34px; border-radius: 11px; background: var(--card);
+    border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center;
+    font-size: 17px; line-height: 1;
+  }
+  .rp-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .rp-title { font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+  .rp-sub { font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--quiet); }
+  .rp-toggle[aria-checked="true"] { background: var(--green-tint); border-color: var(--line-strong); }
+  .rp-toggle[aria-checked="true"] .rp-ico { background: var(--key-soft); }
+  .rp-toggle[aria-checked="true"] .rp-title,
+  .rp-toggle[aria-checked="true"] .rp-sub { color: var(--green); }
+  .rp-toggle .switch { width: 44px; height: 26px; }
+  .rp-toggle .knob { width: 20px; height: 20px; }
+  .rp-toggle[aria-checked="true"] .switch { background: var(--key); }
+  .rp-toggle[aria-checked="true"] .knob { transform: translateX(18px); background: var(--on-key); }
+
+  .ask-copy {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 54px; padding: 14px 18px; border: 0; border-radius: 16px;
+    background: var(--key); color: var(--on-key);
+    font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3;
+    cursor: pointer; transition: transform .12s ease-out;
+  }
+  .ask-copy:active { transform: scale(.98); }
+  .ask-copy .glyph { width: 20px; height: 20px; }
+  .ask-status { margin: 0; min-height: 18px; font-size: 12.5px; line-height: 1.45; color: var(--green); font-weight: 600; }
+  .ask-status.err { color: var(--red); }
+  .ask-label { font-size: 13px; font-weight: 700; color: var(--text); margin: 2px 0 -4px; }
+  .ask-preview {
+    display: block; width: 100%; min-height: 220px; resize: vertical;
+    padding: 12px 13px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--fill); color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 13px; line-height: 1.6; letter-spacing: -.005em;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ask-preview:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .ask-steps { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .ask-steps b { color: var(--text); font-weight: 700; }
+
+  @media (min-width: 560px) {
+    .ref-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ref-tile.wide { grid-column: auto; }
+  }
+  @media (min-width: 820px) {
+    .ref-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
+</style>
+<style id="hp726farmReport5882">
+/* ==== V5.8.82: 한플 AI 전문보고서 · 농가 진단 리포트 (farm-report.html)
+   한플 V5.8.81 톤(#FBFDFC 바탕 · #0B6B53 세이지 강조 · 3% 초미세 헤어라인) · 라이트 전용 · 390/360 가로 넘침 0 ==== */
+:root{
+  --ground:#FBFDFC; --card:#FFFFFF; --fill:#F2F8F5;
+  --text:#17231E; --quiet:#5B6E64; --faint:#97A69E;
+  --key:#0B6B53; --on-key:#FFFFFF; --key-soft:#EAF4EF;
+  --line:rgba(15,68,50,.03); --line-strong:rgba(15,68,50,.07);
+  --red:#B3261E; --amber:#8A5300; --green:#0B6B53;
+  --red-tint:#FBEAE8; --amber-tint:#FBF1DD; --green-tint:#EAF4EF;
+  --chart-grid:#E1EAE5; --chart-bar:#A9C6B9; --chart-line:#0B6B53;
+  --g-1pp:#0B6B53; --g-1p:#2E8B6A; --g-1:#8DC7AF; --g-2:#D99A2B; --g-3:#C64B3C;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#FBFDFC; --card:#FFFFFF; --fill:#F2F8F5;
+    --text:#17231E; --quiet:#5B6E64; --faint:#97A69E;
+    --key:#0B6B53; --on-key:#FFFFFF; --key-soft:#EAF4EF;
+    --line:rgba(15,68,50,.03); --line-strong:rgba(15,68,50,.07);
+    --red:#B3261E; --amber:#8A5300; --green:#0B6B53;
+    --red-tint:#FBEAE8; --amber-tint:#FBF1DD; --green-tint:#EAF4EF;
+    --chart-grid:#E1EAE5; --chart-bar:#A9C6B9; --chart-line:#0B6B53;
+  }
+}
+html,body{background:#FBFDFC!important;color:#17231E}
+svg.glyph{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:middle}
+.wrap{padding-top:10px}
+/* 상단 고정 바: 뒤로가기 + 인쇄/PDF 저장 */
+.frTop{position:sticky;top:0;z-index:60;background:rgba(251,253,252,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(15,68,50,.04)}
+.frTopRow{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;box-sizing:border-box}
+.frBack{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:12px;background:#EAF4EF;color:#0B6B53;font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.frBack:active{background:#DDEFE4}
+.frPrint{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid rgba(15,68,50,.08);border-radius:12px;background:#FFFFFF;color:#0B6B53;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+.frPrint:active{background:#F2F8F5}
+.frBack:focus-visible,.frPrint:focus-visible{outline:2px solid #0B6B53;outline-offset:2px}
+.tabbar{top:var(--fr-top-h,56px)}
+.filterbar{top:calc(var(--fr-top-h,56px) + var(--tab-h,62px))}
+/* Hero(①) — 한플 라이트 카드 */
+.hero{background:#FFFFFF!important;background-image:none!important;color:#17231E!important;border:1px solid var(--line)!important;
+  --hero-quiet:#51665C;--hero-fill:#F2F8F5;--hero-green:#0B6B53;--hero-red:#B3261E}
+.hero :focus-visible{outline-color:#0B6B53}
+.hero h1,.hero-h2{color:#14221C!important}
+.hero .sample-line{color:#17231E}
+.hero .hero-sub,.hero .hero-foot,.hero .sample-note{color:#5B6E64}
+.hero .sample-tag{background:#EAF4EF;color:#0B6B53;border:1px solid rgba(15,68,50,.05)}
+.hero-src .src-head,.hero-src .src-main{color:#14221C!important}
+.hero-src,.kpi{border:1px solid var(--line)!important}
+.k-val,.k-delta b{color:#14221C!important}
+.frPriv{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#F2F8F5;border:1px solid rgba(15,68,50,.04);color:#3D5A4D;font-size:12.5px;font-weight:600;line-height:1.45}
+.frVerInline{font-weight:700;color:#0B6B53}
+/* 실시간 시세 카드 보강 */
+.ref-d.down{color:#2557C7}
+.live-meta{margin:0;font-size:12px;color:#5B6E64;line-height:1.45}
+#live-grid .ref-tile{background:#F7FBF9}
+/* footer 버튼 */
+.foot-btns{display:flex;gap:8px;flex-wrap:wrap}
+.foot-btns .cta{flex:1 1 140px;min-width:0;text-decoration:none}
+.cta.ghost{background:#FFFFFF;color:#0B6B53;border:1px solid rgba(15,68,50,.08)}
+@media (max-width:380px){
+  .frTopRow{padding:8px 12px}
+  .frBack{padding:0 10px;font-size:13px}
+  .frPrint{padding:0 11px;font-size:13px}
+  .wrap{--pad:12px}
+  .card{padding:16px 13px}
+  .hero{padding:18px 14px 16px}
+}
+/* 인쇄 / PDF 저장 */
+@page{size:A4;margin:12mm 10mm}
+@media print{
+  html,body{background:#FFFFFF!important}
+  .frTop,.tabbar,.filterbar,.ask-copy,.rp-toggle,.ask-steps,.check-btn,.toggle,.mode-switch,.mix-panel,.chip,.foot-btns{display:none!important}
+  .wrap{max-width:none;padding:0;gap:10px}
+  .tabpanel[hidden]{display:flex!important}
+  .card,.hero{break-inside:avoid;border:1px solid #DDE7E1!important}
+  .tabpanel>section{break-inside:avoid}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<symbol id="glyph-trending-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="glyph-trending-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></symbol>
+<symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="glyph-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
+<header class="frTop" id="frTop">
+  <div class="frTopRow">
+    <a class="frBack" id="frBack" href="./" aria-label="한플로 돌아가기">← 한플로 돌아가기</a>
+    <button type="button" class="frPrint" id="frPrint" aria-label="인쇄 또는 PDF로 저장">인쇄/PDF 저장</button>
+  </div>
+</header>
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="sample-row">
+      <span class="sample-tag">샘플 데이터</span>
+      <span class="sample-note">프로토타입 · 실제 농가 데이터 아님</span>
+    </div>
+    <h1 id="hero-title">AI 전문보고서 · 농가 진단 리포트</h1>
+    <p class="sample-line">샘플 농가 · 가상 출하 개체 24두 · 2026년 7~12월 기준 · <span class="frVerInline">V5.8.82</span></p>
+    <p class="frPriv" id="privacyNote">🔒 입력·체크 기록은 서버로 보내지 않고 이 기기(localStorage)에만 저장됩니다</p>
+    <p class="hero-sub">한우플러스(한플) 농가 컨설팅 진단 프로토타입 · 농가 수치는 가상 예시, 전국 비교 기준값은 2025년 공식 연보 한우 거세 실제 수치입니다. 최신 시세는 아래 ‘한플 실시간 시세 참고값’ 카드에 한플 자료와 자동으로 연동해 표시합니다.</p>
+    <h2 class="hero-h2"><span class="num">①</span> 한눈에 보는 농가 성적표</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="hero-src" aria-label="2025년 공식 연보 한우 거세 기준">
+      <div class="src-head">2025년 공식 연보 · 한우 거세 · 491,999두 기준</div>
+      <div class="src-main">도체중 478.1kg · 근내지방도 6.3점 · 출하월령 31.7개월 · 경락가 19,645원/kg · 1++ 41.5% / 1+ 29.9% / 1등급 이상 92.0%</div>
+      <div>전년 대비(2024년 연보 거세): 판정두수 −1.2% · 도체중 +1.6% · 근내지방도 +1.6% · 출하월령 +0.3% · 경락가 +9.4% · 1등급 이상 +1.1%p (반올림 값 기준 계산, 증감 방향은 좋고 나쁨을 뜻하지 않습니다).</div>
+      <div>1+ 이상 71.4%는 원문 1++(41.5%) + 1+(29.9%) 합산 계산값입니다. 도체중·근내지방도·등지방두께·등심단면적은 등외 제외, 경락가는 결함·등외 제외 기준입니다.</div>
+    </div>
+    <p class="hero-foot">전국 비교 기준값은 2025년 공식 연보(한우 거세 · 491,999두 기준)를 반영했습니다. 추정 매출 = 개체별 도체중 × 정산단가(샘플), 시장 평균 기준 = 도체중 × 출하월 시장 평균 경락가.</p>
+  </section>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="단계별 보기">
+    <button type="button" class="tab" id="tab-diag" role="tab" aria-selected="true" aria-controls="panel-diag" data-tab="diag" aria-label="1단계 · 진단 리포트">
+      <span class="tab-step" aria-hidden="true">1단계</span><span class="tab-name" aria-hidden="true">진단 리포트</span>
+    </button>
+    <button type="button" class="tab" id="tab-cows" role="tab" aria-selected="false" aria-controls="panel-cows" data-tab="cows" aria-label="2단계 · 효자·도태 암소">
+      <span class="tab-step" aria-hidden="true">2단계</span><span class="tab-name" aria-hidden="true">효자·도태 암소</span>
+    </button>
+    <button type="button" class="tab" id="tab-bulls" role="tab" aria-selected="false" aria-controls="panel-bulls" data-tab="bulls" aria-label="3단계 · 씨수소 추천">
+      <span class="tab-step" aria-hidden="true">3단계</span><span class="tab-name" aria-hidden="true">씨수소 추천</span>
+    </button>
+  </nav>
+
+  <div class="tabpanel" id="panel-diag" role="tabpanel" aria-labelledby="tab-diag">
+
+  <div class="filterbar" id="sexbar" role="group" aria-label="성별 필터">
+    <button type="button" class="chip" data-sex="거세" aria-pressed="true">거세 <span class="chip-n"></span></button>
+    <button type="button" class="chip" data-sex="전체" aria-pressed="false">전체 <span class="chip-n"></span></button>
+    <button type="button" class="chip" data-sex="암소" aria-pressed="false">암소 <span class="chip-n"></span></button>
+  </div>
+  <p class="sex-note" id="sex-note" hidden></p>
+
+  <div class="pair">
+    <section class="card" aria-labelledby="s2-title">
+      <header class="sec-head">
+        <h2 id="s2-title"><span class="num">②</span> 출하월령 × 육질등급 매트릭스</h2>
+        <p class="sub">사료비 절감 핵심 · 출하 시점별 두수와 등급 성적 (1++ 비율 % · 평균 도체중 kg · 평균 근내지방도 0–9)</p>
+      </header>
+      <div id="age-matrix"></div>
+      <div id="age-chart"></div>
+      <div id="age-warn"></div>
+    </section>
+
+    <section class="card" aria-labelledby="s3-title">
+      <header class="sec-head">
+        <h2 id="s3-title"><span class="num">③</span> 도체중 × 등급 교차 분석</h2>
+        <p class="sub">감점·과비 포인트 · 도체중 구간별 1++ / 1+ / 1 / 2 / 3 분포</p>
+      </header>
+      <div id="w-legend" class="legend"></div>
+      <div id="w-bars" class="wbars"></div>
+      <div id="w-callout"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="s4-title">
+    <header class="sec-head">
+      <h2 id="s4-title"><span class="num">④</span> 공판장·출하시기별 시장 대비 성적</h2>
+      <p class="sub">월별 출하 시기와 공판장별 성적을 시장 평균과 비교합니다</p>
+    </header>
+    <div class="duo">
+      <div class="duo-col">
+        <h3 class="sub-h">월별 출하 두수 · 시장 평균 경락가</h3>
+        <div id="ship-chart"></div>
+        <p class="insight" id="ship-insight"></p>
+      </div>
+      <div class="duo-col">
+        <h3 class="sub-h">공판장별 평균 성적 · 시장 대비</h3>
+        <div id="auction-list"></div>
+      </div>
+    </div>
+    <p class="note">시장 대비 = 실제 정산단가 기준 매출(도체중 × 정산단가)과 출하월 시장 평균 경락가 기준 매출의 차이. 공판장 옆 막대는 1++ 비율입니다. 2025년 공식 연보 한우 거세 경락가는 19,645원/kg(결함·등외 제외)입니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="sref-title" id="liveCard">
+    <header class="sec-head">
+      <h2 id="sref-title">한플 실시간 시세 참고값</h2>
+      <p class="sub" id="live-sub">한플(hanwoo-ai-insight) 최신 시세 자료와 자동으로 연동되는 값입니다 · 위 2025년 공식 연보 기준값과 구분해서 표시합니다</p>
+    </header>
+    <div class="ref-grid" id="live-grid" aria-live="polite">
+      <div class="ref-tile wide"><span class="ref-k">시세 자료 불러오는 중…</span><span class="ref-v">—</span><span class="ref-d">한플 최신 자료 연결 중</span></div>
+    </div>
+    <p class="live-meta" id="live-meta">불러오는 중…</p>
+    <div class="notice" id="live-notice">
+      <p><b>2025년 공식 연보와 구분해서 보기</b> · 위 2025년 공식 연보 경락가는 19,645원/kg(연간 등급판정, 결함·등외 제외)입니다. 이 카드의 최신 경락단가·월평균·연평균은 한플이 축산물품질평가원·축산유통정보(다봄) 공개 자료로 집계한 값으로, 집계 기준이 달라 두 값을 서로 나눠 계산하지 말고 각각의 증감만 보시길 권합니다.</p>
+      <p>출처: 한플 data/prices-steer(거세)·data/prices(암소) 일·월별 CSV, data/prices/feed-prices.json(다봄 배합사료) · 2027년 전망은 한육우 관측 2026년 12월호(KREI) 전망치이며 확정된 값이 아닙니다.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s5-title">
+    <header class="sec-head">
+      <h2 id="s5-title"><span class="num">⑤</span> 방역·이력 관리 자동 점검표</h2>
+      <p class="sub">구제역·럼피스킨 백신, 브루셀라·질병 이력, 이상 플래그 개체를 점검합니다</p>
+    </header>
+    <div class="ctiles" id="check-summary"></div>
+    <div class="check-controls">
+      <div class="chips" id="flag-chips" role="group" aria-label="개체 필터"></div>
+      <button type="button" class="toggle" id="mask-toggle" role="switch" aria-checked="true">
+        <span class="toggle-text">이력번호 뒷자리 가리기<small id="mask-note">켜짐 · 뒤 4자리 ****</small></span>
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+    </div>
+    <div id="animal-list" class="animals"></div>
+    <p class="note">개체를 누르면 출생·이동·도축·등급·백신 상세가 펼쳐집니다. 이력번호 마스킹은 공유용 기본값입니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="s6-title">
+    <header class="sec-head">
+      <h2 id="s6-title"><span class="num">⑥</span> 이번 달 컨설팅 실행 제안 Top 3</h2>
+      <p class="sub">전체 24두 기준 · 쉬운 결론 · 근거 숫자 · 다음 조치</p>
+    </header>
+    <div id="actions" class="actions"></div>
+    <p class="note">확인 체크는 항목별로 이 미니앱에 저장됩니다. 다시 열어도 체크한 항목은 유지됩니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="sai-title">
+    <header class="sec-head">
+      <h2 id="sai-title">AI 컨설팅 요청서</h2>
+      <p class="sub">위 진단 결과를 요약해 <b>[답변 원칙]</b> 4줄이 자동으로 들어간 요청서를 만듭니다. 복사해서 쓰는 AI에 붙여넣어 주세요.</p>
+    </header>
+    <div class="ask">
+      <button type="button" class="rp-toggle" id="redpen-toggle" role="switch" aria-checked="false" aria-label="빨간펜 검수">
+        <span class="rp-ico" aria-hidden="true">🖍️</span>
+        <span class="rp-text">
+          <span class="rp-title">빨간펜 검수</span>
+          <span class="rp-sub" id="redpen-sub">꺼짐 · 검수 요청 4줄 추가</span>
+        </span>
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+      <button type="button" class="ask-copy" id="ai-copy">요청서 복사</button>
+      <p class="ask-status" id="ai-status" role="status" aria-live="polite"></p>
+      <label class="ask-label" for="ai-prompt">요청서 미리보기</label>
+      <textarea id="ai-prompt" class="ask-preview" readonly rows="12" aria-label="AI 컨설팅 요청서 미리보기"></textarea>
+      <ul class="ask-steps">
+        <li><b>① 요청서 복사</b> → <b>② 쓰는 AI에 붙여넣기</b> → <b>③ 답변 받기</b></li>
+        <li>· 위 1단계 성별 필터나 빨간펜 검수를 바꾸면 요청서가 바로 다시 만들어집니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="tabpanel" id="panel-cows" role="tabpanel" aria-labelledby="tab-cows" hidden>
+    <section class="card" aria-labelledby="cows-title">
+      <header class="sec-head">
+        <h2 id="cows-title">2단계 · 효자·도태 암소</h2>
+        <p class="intro-lead">어미소 번호만 더 있으면, 새끼 성적으로 효자 암소와 교체 후보를 바로 골라 드려요.</p>
+        <p class="note" id="cow-sample"></p>
+      </header>
+      <div class="sum-chips" id="cow-summary" aria-label="분류별 두수"></div>
+      <div class="chips" id="cow-filter" role="group" aria-label="어미소 분류 필터"></div>
+      <button type="button" class="toggle" id="mask-toggle-2" role="switch" aria-checked="true">
+        <span class="toggle-text">어미소 귀표번호 뒷자리 가리기<small id="mask-note-2">켜짐 · 뒤 4자리 ****</small></span>
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+      <div id="cow-list" class="cows"></div>
+      <div class="notice">
+        <p><b>예시 기준</b> · 새끼가 모두 1+ 이상이면서 평균 근내지방도 7점 이상이면 <b>효자 암소</b>, 평균 근내지방도 5점 미만이거나 1+ 이상이 절반에 못 미치면 <b>도태·교체 검토</b>, 그 사이는 <b>유지 관찰</b>이에요.</p>
+        <p>어미소 6두와 새끼 16두 성적은 가상 예시이고, 도체중 기준 478.1kg은 2025년 공식 연보 한우 거세 평균이에요.</p>
+      </div>
+      <p class="note">상담 체크는 어미소별로 이 미니앱에 저장됩니다. 다시 열어도 체크한 내용은 유지됩니다.</p>
+    </section>
+  </div>
+
+  <div class="tabpanel" id="panel-bulls" role="tabpanel" aria-labelledby="tab-bulls" hidden>
+    <section class="card" aria-labelledby="bulls-title">
+      <header class="sec-head">
+        <h2 id="bulls-title">3단계 · 씨수소 추천</h2>
+        <p class="intro-lead">우리 농가 성적에 맞춰 비율을 자동으로 정해 주거나, 직접 비율을 조절하면 딱 맞는 씨수소 Top 3와 근친 주의 안내를 보여 드려요.</p>
+        <div class="badge-row">
+          <span class="tag green">2026년 상반기 NIAS 공식 평가 참고</span>
+          <span class="tag plain">판매중 씨수소 112두</span>
+        </div>
+      </header>
+      <div class="mode-switch" id="bull-mode" role="group" aria-label="추천 방식 고르기"></div>
+      <div class="mix-panel" id="mix-panel"></div>
+      <button type="button" class="toggle" id="kin-exclude" role="switch" aria-checked="false">
+        <span class="toggle-text">근친 주의 씨수소 빼고 보기<small id="kin-exclude-note">꺼짐 · 근친 주의 12두도 함께 보여요</small></span>
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+      <p class="note" id="bull-list-note"></p>
+      <div id="bull-list" class="bulls"></div>
+      <div class="notice">
+        <p>막대가 길수록 2026년 상반기 한우 유전능력평가 1,943두 중 상위예요. 등지방은 얇을수록 유리해서 '얇은 순'으로 표시했어요. 종합 적합 점수는 100점 만점으로, 고른 비율을 반영해 네 형질의 상위%를 점수로 바꿔 합친 값이에요.</p>
+        <p>출처: 2026년 상반기 NIAS 공식 평가 · 판매중 보증씨수소 기준(국립축산과학원 2026년 상반기 한우 유전능력평가 2026.6 · 농협 한우개량사업소 판매중 목록 2026-12-23 확인)</p>
+      </div>
+      <p class="note">근친 안내는 가상 예시 농가의 기준 암소(아비 KPN1314)와 씨수소 3대(아비·조부·외조부) 혈통을 견준 결과예요. '근교계수'는 씨수소 자체의 근친 정도예요.</p>
+      <p class="note">※ 실제 추천 시에는 어미소 혈통과 보유 정액 목록을 넣어 근친 위험 씨수소를 자동으로 걸러냅니다.</p>
+      <p class="note">상담 목록 체크는 씨수소별로 이 미니앱에 저장됩니다. 다시 열어도 체크한 내용은 유지됩니다.</p>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>이 리포트는 가상 예시 데이터로 만든 <b>한플 농가 컨설팅 진단 프로토타입(AI 전문보고서 · 농가 진단 리포트)</b>입니다. 실제 농가·개체 정보가 아닙니다.</p>
+    <p>🔒 입력·체크 기록은 서버로 보내지 않고 이 기기(localStorage)에만 저장됩니다. 한플 실시간 시세는 축산물품질평가원·축산유통정보(다봄) 공개 자료를 한플이 정리한 값입니다.</p>
+    <div class="foot-btns">
+      <a class="cta" href="./">← 한플로 돌아가기</a>
+      <button type="button" class="cta ghost" id="frPrint2">인쇄/PDF 저장</button>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var DAY = 86400000;
+  var MONTH = 30.4375 * DAY;
+  var VAX_LATE_DAYS = 210;
+
+  // AI 요청서: 빨간펜 검수 토글(기본 꺼짐)과 [답변 원칙] 4줄 (한플 V5.8.77과 동일 문구)
+  var REDPEN_KEY = 'hanwoo_report_redpen_v1';
+  var ANSWER_RULES = [
+    '[답변 원칙]',
+    '- 칭찬·과장·단정 없이 객관적이고 중립적으로 답해 주세요.',
+    '- 장점과 함께 단점·리스크·주의사항·한계도 균형 있게 알려 주세요.',
+    "- 확인된 사실과 추정·가정을 구분하고, 확실하지 않은 정보는 '확인 필요'로 표시해 주세요.",
+    '- 선택지가 있는 경우 현실적인 대안 2~3가지와 판단 기준을 함께 제시해 주세요.'
+  ].join('\n');
+  var REDPEN_RULES = [
+    '[빨간펜 검수 요청]',
+    '- 새로 쓰거나 칭찬하지 말고 결함·문제점만 지적해 주세요.',
+    '- 이탈·지루한 구간 / 논리 비약 / 근거·출처 부족(`확인 필요`) / 과장·단정을 점검해 주세요.',
+    '- 각 지적은 [심각]/[보통]/[사소]로 나누고 심각한 것부터 고칠 방향 한 줄씩만 적어 주세요.',
+    '- 마지막 줄에 `판정: 통과` 또는 `판정: 고침 필요`만 표시해 주세요.'
+  ].join('\n');
+
+  // 한플 실시간 시세(data/farm-report-live.json) — 로드 전에는 값을 지어내지 않는다
+  var LIVE = null;
+  var LIVE_ERR = false;
+  var LIVE_URLS = ['./data/farm-report-live.json', 'https://sgs7640.github.io/hanwoo-ai-insight/data/farm-report-live.json'];
+
+  var MONTHS = ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'];
+  var MONTH_LABEL = { '2026-07': '7월', '2026-08': '8월', '2026-09': '9월', '2026-10': '10월', '2026-11': '11월', '2026-12': '12월' };
+  var MARKET = { '2026-07': 19300, '2026-08': 19800, '2026-09': 21000, '2026-10': 20300, '2026-11': 19700, '2026-12': 19500 };
+  // 2025년 공식 연보 · 한우 거세 (판정두수 491,999두 · 전체의 51.9%)
+  // 출처: 축산물품질평가원 「2025년 축산물등급판정 통계연보」 표 1-3 p.11 · 1-6 p.15 · 1-11 p.20 · 1-17 p.27
+  // 도체중·근내지방도는 등외 제외, 경락가는 결함·등외 제외. 1+ 이상 71.4%는 1++(41.5%) + 1+(29.9%) 합산 계산값
+  var ANN = { head: 491999, share: 51.9, gradeAbove1: 92.0, r1pp: 41.5, r1p: 29.9, r1: 20.7, r2: 7.1, r3: 0.8, out: 0.1, r1plusCalc: 71.4, weight: 478.1, backfat: 12.4, ribeye: 100.3, marb: 6.3, age: 31.7, price: 19645, priceDelta: 9.4 };
+  // 전국 비교 기준값: 전부 2025년 공식 연보 한우 거세 실제 수치 (r1plus 71.4%만 합산 계산값)
+  var NAT = { r1plus: ANN.r1plusCalc, r1pp: ANN.r1pp, age: ANN.age, weight: ANN.weight, marb: ANN.marb, price: ANN.price }; 
+
+  var AUCTION_KEYS = ['음성', '안성', '부경'];
+  var AUCTION_NAME = { '음성': '음성축산물공판장', '안성': '안성축산물공판장', '부경': '부경축산물공판장' };
+  var GRADE_ORDER = ['1++', '1+', '1', '2', '3'];
+  var GRADE_VAR = { '1++': '--g-1pp', '1+': '--g-1p', '1': '--g-1', '2': '--g-2', '3': '--g-3' };
+
+  var AGE_BINS = [
+    { lo: 0, hi: 28, label: '27개월 이하', short: '≤27' },
+    { lo: 28, hi: 30, label: '28~29개월', short: '28–29' },
+    { lo: 30, hi: 32, label: '30~31개월', short: '30–31' },
+    { lo: 32, hi: 34, label: '32~33개월', short: '32–33' },
+    { lo: 34, hi: 999, label: '34개월 이상', short: '34+' }
+  ];
+  var WEIGHT_BINS = [
+    { lo: 0, hi: 400, label: '400kg 미만' },
+    { lo: 400, hi: 450, label: '400~450kg' },
+    { lo: 450, hi: 500, label: '450~500kg' },
+    { lo: 500, hi: 9999, label: '500kg 이상' }
+  ];
+
+  // 가상 샘플 데이터 24두 (실제 농가·개체 정보 아님)
+  var RAW = [
+    { no: 1, id: '002146028411', sex: '거세', birth: '2024-05-14', slaughter: '2026-07-14', weight: 410, grade: '1++', marbling: 6, auction: '음성', price: 20150, fmd: '2026-03-18', lsd: '2026-04-22', brucella: '음성', disease: '없음' },
+    { no: 2, id: '002146028412', sex: '거세', birth: '2024-05-05', slaughter: '2026-07-21', weight: 398, grade: '1+', marbling: 5, auction: '음성', price: 19550, fmd: null, lsd: '2026-04-22', brucella: '음성', disease: '없음' },
+    { no: 3, id: '002146028413', sex: '암소', birth: '2024-05-05', slaughter: '2026-08-05', weight: 385, grade: '1+', marbling: 5, auction: '부경', price: 20150, fmd: '2026-03-24', lsd: '2026-04-28', brucella: '음성', disease: '없음' },
+    { no: 4, id: '002146028414', sex: '암소', birth: '2024-04-21', slaughter: '2026-07-22', weight: 372, grade: '1', marbling: 4, auction: '부경', price: 19050, fmd: '2025-11-10', lsd: '2026-04-28', brucella: '음성', disease: '없음' },
+    { no: 5, id: '002146028415', sex: '거세', birth: '2024-04-05', slaughter: '2026-08-11', weight: 448, grade: '1++', marbling: 7, auction: '음성', price: 20650, fmd: '2026-03-18', lsd: '2026-04-22', brucella: '음성', disease: '없음' },
+    { no: 6, id: '002146028416', sex: '거세', birth: '2024-04-04', slaughter: '2026-08-19', weight: 436, grade: '1++', marbling: 7, auction: '음성', price: 20600, fmd: '2026-04-02', lsd: '2026-04-22', brucella: '음성', disease: '없음' },
+    { no: 7, id: '002146028417', sex: '거세', birth: '2024-04-02', slaughter: '2026-09-02', weight: 452, grade: '1+', marbling: 6, auction: '안성', price: 21350, fmd: '2026-04-08', lsd: '2026-05-06', brucella: '음성', disease: '없음' },
+    { no: 8, id: '002146028418', sex: '암소', birth: '2024-04-01', slaughter: '2026-08-26', weight: 408, grade: '1+', marbling: 6, auction: '부경', price: 20100, fmd: '2026-03-24', lsd: '2026-04-28', brucella: '음성', disease: '없음' },
+    { no: 9, id: '002146028419', sex: '암소', birth: '2024-03-31', slaughter: '2026-09-09', weight: 415, grade: '1', marbling: 5, auction: '부경', price: 20700, fmd: '2026-03-24', lsd: '2026-04-28', brucella: '음성', disease: '없음' },
+    { no: 10, id: '002146028420', sex: '거세', birth: '2024-03-16', slaughter: '2026-09-15', weight: 478, grade: '1++', marbling: 8, auction: '음성', price: 21850, fmd: '2026-04-02', lsd: '2026-04-22', brucella: '음성', disease: '없음' },
+    { no: 11, id: '002146028421', sex: '거세', birth: '2024-03-11', slaughter: '2026-09-22', weight: 466, grade: '1++', marbling: 8, auction: '음성', price: 21800, fmd: '2026-04-02', lsd: '2026-04-22', brucella: '음성', disease: '없음' },
+    { no: 12, id: '002146028422', sex: '거세', birth: '2024-03-13', slaughter: '2026-10-06', weight: 472, grade: '1++', marbling: 7, auction: '안성', price: 21150, fmd: '2026-04-20', lsd: '2026-05-06', brucella: '음성', disease: '없음' },
+    { no: 13, id: '002146028423', sex: '거세', birth: '2024-02-28', slaughter: '2026-09-29', weight: 485, grade: '1+', marbling: 7, auction: '안성', price: 21300, fmd: '2025-12-05', lsd: '2025-09-30', brucella: '음성', disease: '없음' },
+    { no: 14, id: '002146028424', sex: '암소', birth: '2024-03-29', slaughter: '2026-10-13', weight: 425, grade: '1+', marbling: 6, auction: '부경', price: 20600, fmd: '2026-05-06', lsd: '2026-04-28', brucella: '음성', disease: '없음' },
+    { no: 15, id: '002146028425', sex: '암소', birth: '2024-03-05', slaughter: '2026-10-20', weight: 432, grade: '1', marbling: 5, auction: '부경', price: 20000, fmd: '2026-04-28', lsd: '2026-04-28', brucella: '미확인', disease: '없음' },
+    { no: 16, id: '002146028426', sex: '거세', birth: '2024-02-20', slaughter: '2026-10-27', weight: 492, grade: '1++', marbling: 8, auction: '음성', price: 21100, fmd: '2026-04-20', lsd: '2026-05-06', brucella: '음성', disease: '없음' },
+    { no: 17, id: '002146028427', sex: '거세', birth: '2024-02-10', slaughter: '2026-11-04', weight: 486, grade: '1++', marbling: 7, auction: '안성', price: 20550, fmd: '2026-09-14', lsd: '2026-05-06', brucella: '음성', disease: '없음' },
+    { no: 18, id: '002146028428', sex: '거세', birth: '2024-02-10', slaughter: '2026-11-10', weight: 478, grade: '1+', marbling: 6, auction: '안성', price: 20050, fmd: '2026-09-18', lsd: '2026-05-06', brucella: '음성', disease: '없음' },
+    { no: 19, id: '002146028429', sex: '거세', birth: '2024-02-04', slaughter: '2026-11-17', weight: 505, grade: '1', marbling: 5, auction: '음성', price: 19400, fmd: '2026-09-22', lsd: '2026-05-06', brucella: '음성', disease: '없음' },
+    { no: 20, id: '002146028430', sex: '암소', birth: '2024-03-10', slaughter: '2026-11-24', weight: 442, grade: '2', marbling: 4, auction: '부경', price: 18850, fmd: '2026-09-16', lsd: '2026-05-06', brucella: '음성', disease: '없음' },
+    { no: 21, id: '002146028431', sex: '거세', birth: '2024-01-25', slaughter: '2026-12-01', weight: 498, grade: '1++', marbling: 7, auction: '음성', price: 20300, fmd: '2026-09-24', lsd: '2026-10-12', brucella: '음성', disease: '없음' },
+    { no: 22, id: '002146028432', sex: '거세', birth: '2024-01-14', slaughter: '2026-12-08', weight: 510, grade: '1+', marbling: 6, auction: '안성', price: 19800, fmd: '2026-09-24', lsd: '2026-10-12', brucella: '음성', disease: '없음' },
+    { no: 23, id: '002146028433', sex: '거세', birth: '2023-12-30', slaughter: '2026-12-15', weight: 518, grade: '2', marbling: 4, auction: '안성', price: 18600, fmd: '2026-09-24', lsd: '2026-10-15', brucella: '음성', disease: '설사 치료 1회' },
+    { no: 24, id: '002146028434', sex: '암소', birth: '2024-02-06', slaughter: '2026-12-22', weight: 455, grade: '3', marbling: 3, auction: '부경', price: 18000, fmd: '2026-09-24', lsd: '2026-10-15', brucella: '음성', disease: '유사산 병력' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  function parseDate(s) {
+    var p = s.split('-');
+    return Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / DAY); }
+  function plusDays(ms, n) { return ms + n * DAY; }
+  function fmtDate(ms) {
+    var dt = new Date(ms);
+    var y = dt.getUTCFullYear();
+    var m = ('0' + (dt.getUTCMonth() + 1)).slice(-2);
+    var d = ('0' + dt.getUTCDate()).slice(-2);
+    return y + '-' + m + '-' + d;
+  }
+  function esc(v) {
+    return String(v).replace(/[&<>"]/g, function (c) {
+      if (c === '&') return '&amp;';
+      if (c === '<') return '&lt;';
+      if (c === '>') return '&gt;';
+      return '&quot;';
+    });
+  }
+  function f1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  function n1(v) { return String(Math.round(v * 10) / 10); }
+  function sgn(v, d, unit) {
+    var a = Math.abs(v).toFixed(d);
+    if (Number(a) === 0) return '0' + (unit || '');
+    return (v > 0 ? '+' : '−') + a + (unit || '');
+  }
+  function commafy(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function won(v) {
+    var neg = v < 0;
+    var x = Math.abs(v);
+    var eok = Math.floor(x / 1e8);
+    var man = Math.round((x - eok * 1e8) / 1e4);
+    if (man === 10000) { eok += 1; man = 0; }
+    var str;
+    if (eok > 0) str = eok + '억' + (man > 0 ? ' ' + commafy(man) + '만원' : '원');
+    else str = commafy(man) + '만원';
+    return (neg ? '−' : '') + str;
+  }
+
+  function computeIssues(a) {
+    var s = parseDate(a.slaughter);
+    var out = [];
+    if (!a.fmd) {
+      out.push('구제역 접종 기록 없음');
+    } else {
+      var dd = daysBetween(parseDate(a.fmd), s);
+      if (dd >= VAX_LATE_DAYS) out.push('구제역 접종 ' + Math.round(dd / 30.4375) + '개월 경과');
+    }
+    if (a.lsd) {
+      var dl = daysBetween(parseDate(a.lsd), s);
+      if (dl >= VAX_LATE_DAYS) out.push('럼피스킨 접종 ' + Math.round(dl / 30.4375) + '개월 경과');
+    }
+    if (a.brucella === '미확인') out.push('브루셀라 검사 미확인');
+    if (a.disease !== '없음') out.push('질병 이력(' + a.disease + ')');
+    return out;
+  }
+
+  var DATA = RAW.map(function (r) {
+    var b = parseDate(r.birth), s = parseDate(r.slaughter);
+    var months = Math.round((s - b) / MONTH * 10) / 10;
+    var a = {
+      no: r.no, id: r.id, sex: r.sex, birth: r.birth, slaughter: r.slaughter,
+      weight: r.weight, grade: r.grade, marbling: r.marbling, auction: r.auction,
+      price: r.price, fmd: r.fmd, lsd: r.lsd, brucella: r.brucella, disease: r.disease,
+      months: months, mKey: r.slaughter.slice(0, 7)
+    };
+    a.issues = computeIssues(a);
+    return a;
+  });
+
+  var state = { sex: '거세', flag: '전체', masked: true, open: {}, tab: 'diag', cowFilter: '전체', bullMode: 'auto', mix: { marb: 30, cw: 30, ema: 25, bf: 15 }, hideKin: false };
+
+  function filtered() {
+    if (state.sex === '전체') return DATA.slice();
+    return DATA.filter(function (a) { return a.sex === state.sex; });
+  }
+
+  function agg(list) {
+    var n = list.length;
+    var counts = { '1++': 0, '1+': 0, '1': 0, '2': 0, '3': 0 };
+    if (!n) return { n: 0, r1pp: 0, r1plus: 0, age: 0, weight: 0, marb: 0, rev: 0, base: 0, counts: counts };
+    var age = 0, weight = 0, marb = 0, rev = 0, base = 0, wsum = 0;
+    list.forEach(function (a) {
+      counts[a.grade] += 1;
+      age += a.months;
+      weight += a.weight;
+      wsum += a.weight;
+      marb += a.marbling;
+      rev += a.weight * a.price;
+      base += a.weight * (MARKET[a.mKey] || 0);
+    });
+    return {
+      n: n,
+      r1pp: counts['1++'] / n * 100,
+      r1plus: (counts['1++'] + counts['1+']) / n * 100,
+      age: age / n,
+      weight: weight / n,
+      marb: marb / n,
+      rev: rev,
+      base: base,
+      avgPrice: wsum ? rev / wsum : 0,
+      counts: counts
+    };
+  }
+
+  /* ============ ① KPI ============ */
+  function kDelta(prefix, val, d, unit, judge) {
+    var cls = 'neutral';
+    var icon = '';
+    var dir = val > 0 ? 'up' : (val < 0 ? 'down' : 'flat');
+    if (judge) cls = val > 0 ? 'good' : (val < 0 ? 'bad' : 'flat');
+    if (dir === 'up') icon = '<svg class="glyph i" aria-hidden="true"><use href="#glyph-trending-up"></use></svg>';
+    else if (dir === 'down') icon = '<svg class="glyph i" aria-hidden="true"><use href="#glyph-trending-down"></use></svg>';
+    return '<div class="k-delta ' + cls + '">' + icon + '<span>' + prefix + '</span><b>' + sgn(val, d, unit) + '</b></div>';
+  }
+
+  function kTile(label, val, unit, deltaHtml) {
+    return '<div class="kpi"><div class="k-label">' + label + '</div>' +
+      '<div class="k-val">' + val + (unit ? '<span class="k-unit">' + unit + '</span>' : '') + '</div>' +
+      deltaHtml + '</div>';
+  }
+
+  function kNote(text) {
+    return '<div class="k-delta neutral"><span>' + text + '</span></div>';
+  }
+
+  function renderKpis(list) {
+    var s = agg(list);
+    var html = [];
+    html.push(kTile('1+ 이상 출현율', f1(s.r1plus), '%',
+      kDelta('한우 거세 연보 ' + f1(NAT.r1plus) + '% 대비', s.r1plus - NAT.r1plus, 1, '%p', true) +
+      kNote('계산값: 원문 1++ 41.5% + 1+ 29.9% 합산')));
+    html.push(kTile('1++ 비율', f1(s.r1pp), '%',
+      kDelta('한우 거세 연보 ' + f1(NAT.r1pp) + '% 대비', s.r1pp - NAT.r1pp, 1, '%p', true) +
+      kNote('2025 공식 연보 · 한우 거세 491,999두')));
+    var ageNote = state.sex === '거세'
+      ? '연보 기준: 한우 거세 491,999두 · 등외 제외'
+      : '비교 기준은 한우 거세(491,999두) · ' + state.sex + ' 단독 편차로 보지 마세요';
+    html.push(kTile('평균 출하월령', f1(s.age), '개월',
+      kDelta('한우 거세 연보 ' + f1(NAT.age) + '개월 대비', s.age - NAT.age, 1, '개월', false) +
+      kNote(ageNote)));
+    html.push(kTile('평균 도체중', f1(s.weight), 'kg', kDelta('한우 거세 연보 ' + f1(NAT.weight) + 'kg 대비', s.weight - NAT.weight, 1, 'kg', false)));
+    html.push(kTile('평균 근내지방도', f1(s.marb), '/ 9', kDelta('한우 거세 연보 ' + f1(NAT.marb) + '점 대비', s.marb - NAT.marb, 1, '점', true)));
+
+    var male = list.filter(function (a) { return a.sex === '거세'; }).length;
+    var female = list.filter(function (a) { return a.sex === '암소'; }).length;
+    var targetSub = state.sex === '전체' ? ('거세 ' + male + '두 · 암소 ' + female + '두') : (state.sex + '만 보기');
+    html.push('<div class="kpi"><div class="k-label">분석 대상</div>' +
+      '<div class="k-val">' + s.n + '<span class="k-unit">두</span></div>' +
+      '<div class="k-delta neutral"><span>' + targetSub + ' · 2026년 7~12월 출하</span></div></div>');
+
+    var diff = s.rev - s.base;
+    var diffPct = s.base ? diff / s.base * 100 : 0;
+    var tone = diff > 0 ? 'good' : (diff < 0 ? 'bad' : 'flat');
+    var refPct = (s.avgPrice - NAT.price) / NAT.price * 100;
+    html.push('<div class="kpi rev"><div class="k-label">추정 매출 (도체중 × 정산단가)</div>' +
+      '<div class="k-val rev-val">' + won(s.rev) + '</div>' +
+      '<div class="k-delta ' + tone + '"><span>시장 평균 기준 ' + won(s.base) + ' 대비</span><b>' + sgn(diff / 1e4, 0, '만원') + ' (' + sgn(diffPct, 1, '%') + ')</b></div>' +
+      '<div class="k-delta neutral"><span>두당 평균 ' + won(s.rev / (s.n || 1)) + ' · 평균 정산단가 ' + commafy(Math.round(s.avgPrice)) + '원/kg</span></div>' +
+      '<div class="k-delta neutral"><span>2025 공식 연보 한우 거세 경락가 ' + commafy(NAT.price) + '원/kg 대비</span><b>' + sgn(refPct, 1, '%') + '</b></div>' +
+      '<div class="k-delta neutral"><span>연보 경락가: 결함·등외 제외 · 전년 대비 +' + ANN.priceDelta.toFixed(1) + '%</span></div></div>');
+
+    $('kpis').innerHTML = html.join('');
+  }
+
+  /* ============ ② age × grade ============ */
+  function ageBinData(list) {
+    return AGE_BINS.map(function (b) {
+      var items = list.filter(function (a) { return a.months >= b.lo && a.months < b.hi; });
+      return { label: b.label, short: b.short, items: items, s: agg(items) };
+    });
+  }
+
+  function ageChart(bins, warnIdx) {
+    var W = 300, H = 196, L = 26, R = 6;
+    var plotW = W - L - R;
+    var slot = plotW / 5;
+    var cx = function (i) { return L + slot * (i + 0.5); };
+    var aria = '출하월령 구간별 1++ 비율과 평균 근내지방도. ' + bins.map(function (b) {
+      return b.short + ' ' + (b.s.n ? ('1++ ' + n1(b.s.r1pp) + '%, 근내지방도 ' + f1(b.s.marb)) : '개체 없음');
+    }).join(' · ');
+    var p = [];
+    p.push('<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">');
+
+    var aTop = 22, aBase = 84, aH = aBase - aTop;
+    p.push('<text x="' + L + '" y="12" class="chart-title">1++ 비율 (%)</text>');
+    [0, 50, 100].forEach(function (v) {
+      var y = aBase - v / 100 * aH;
+      p.push('<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" class="axis"/>');
+      p.push('<text x="' + (L - 5) + '" y="' + (y + 3.5) + '" text-anchor="end">' + v + '</text>');
+    });
+    bins.forEach(function (b, i) {
+      if (!b.s.n) {
+        p.push('<text x="' + cx(i) + '" y="' + (aBase - 4) + '" text-anchor="middle">—</text>');
+        return;
+      }
+      var h = Math.max(b.s.r1pp / 100 * aH, 1);
+      var y = aBase - h;
+      p.push('<rect x="' + (cx(i) - 14).toFixed(1) + '" y="' + y.toFixed(1) + '" width="28" height="' + h.toFixed(1) + '" rx="3" class="bar' + (i === warnIdx ? ' hi' : '') + '"/>');
+      p.push('<text x="' + cx(i).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle" class="ct">' + n1(b.s.r1pp) + '%</text>');
+    });
+
+    var bTop = 120, bBase = 176, bH = bBase - bTop;
+    p.push('<text x="' + L + '" y="108" class="chart-title">평균 근내지방도 (0–9)</text>');
+    [0, 3, 6, 9].forEach(function (v) {
+      var y = bBase - v / 9 * bH;
+      p.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" class="axis"/>');
+      p.push('<text x="' + (L - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + v + '</text>');
+    });
+    var pts = [];
+    bins.forEach(function (b, i) {
+      if (!b.s.n) return;
+      pts.push([cx(i), bBase - b.s.marb / 9 * bH]);
+    });
+    if (pts.length > 1) {
+      p.push('<polyline points="' + pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '" class="line"/>');
+    }
+    bins.forEach(function (b, i) {
+      if (!b.s.n) return;
+      var y = bBase - b.s.marb / 9 * bH;
+      p.push('<circle cx="' + cx(i).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" class="pt' + (i === warnIdx ? ' hi' : '') + '"/>');
+      p.push('<text x="' + cx(i).toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" class="ct">' + f1(b.s.marb) + '</text>');
+    });
+    bins.forEach(function (b, i) {
+      p.push('<text x="' + cx(i).toFixed(1) + '" y="190" text-anchor="middle">' + b.short + '</text>');
+    });
+    p.push('</svg>');
+    return p.join('');
+  }
+
+  function ageWarnText(b34, mid) {
+    var dm = b34.marb - mid.marb;
+    var dp = b34.r1pp - mid.r1pp;
+    var dw = b34.weight - mid.weight;
+    var da = b34.age - mid.age;
+    var pctPart = Math.abs(dp) < 0.05
+      ? ('1++ 비율은 양쪽 모두 ' + n1(mid.r1pp) + '%')
+      : ('1++ 비율 ' + sgn(dp, 1, '%p'));
+    return '34개월 이상 ' + b34.n + '두는 30~33개월 구간(근내지방도 ' + f1(mid.marb) + ' · 1++ ' + n1(mid.r1pp) + '%)보다 평균 ' + f1(da) + '개월 더 사육했지만 근내지방도 ' + sgn(dm, 1, '') + ' · ' + pctPart + ' · 도체중 ' + sgn(dw, 1, 'kg') + '에 그쳤습니다. 사료비만 늘었을 가능성이 큽니다.';
+  }
+
+  function renderAge(list) {
+    var bins = ageBinData(list);
+    var b34 = bins[4].s;
+    var midList = list.filter(function (a) { return a.months >= 30 && a.months < 34; });
+    var mid = agg(midList);
+    var delayed = b34.n > 0 && mid.n > 0 && mid.marb > b34.marb;
+    var warnIdx = delayed ? 4 : -1;
+
+    var rows = bins.map(function (b, i) {
+      var c = b.s;
+      var cells = c.n
+        ? '<td>' + c.n + '</td><td>' + n1(c.r1pp) + '%</td><td>' + f1(c.weight) + '</td><td>' + f1(c.marb) + '</td>'
+        : '<td>0</td><td>—</td><td>—</td><td>—</td>';
+      return '<tr' + (i === warnIdx ? ' class="warn-row"' : '') + '>' +
+        '<td><span class="bin-name">' + b.label + '</span>' + (i === warnIdx ? '<span class="mini-flag">사육 지연</span>' : '') + '</td>' +
+        cells + '</tr>';
+    }).join('');
+    $('age-matrix').innerHTML = '<table class="matrix"><thead><tr>' +
+      '<th scope="col">출하월령</th><th scope="col">두수</th><th scope="col">1++ 비율</th><th scope="col">도체중</th><th scope="col">근내도</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table>';
+
+    $('age-chart').innerHTML = ageChart(bins, warnIdx);
+
+    var w = $('age-warn');
+    if (delayed) {
+      w.innerHTML = '<div class="notice"><div><span class="tag amber">사육 지연 경고</span></div><p>' + esc(ageWarnText(b34, mid)) + '</p></div>';
+    } else if ($('age-warn')) {
+      w.innerHTML = '';
+    }
+  }
+
+  /* ============ ③ weight × grade ============ */
+  function renderWeight(list) {
+    var total = agg(list);
+    $('w-legend').innerHTML = GRADE_ORDER.map(function (g) {
+      return '<span class="lg"><i style="background:var(' + GRADE_VAR[g] + ')"></i>' + g + ' ' + total.counts[g] + '</span>';
+    }).join('');
+
+    var bins = WEIGHT_BINS.map(function (b) {
+      var items = list.filter(function (a) { return a.weight >= b.lo && a.weight < b.hi; });
+      return { label: b.label, items: items, s: agg(items) };
+    });
+
+    $('w-bars').innerHTML = bins.map(function (b) {
+      var c = b.s;
+      if (!c.n) {
+        return '<div class="wrow"><div class="wrow-top"><span class="wlabel">' + b.label + '</span><span class="wn">0두</span></div>' +
+          '<div class="sbar"></div><div class="wbreak">출하 개체 없음</div></div>';
+      }
+      var segs = GRADE_ORDER.filter(function (g) { return c.counts[g] > 0; }).map(function (g) {
+        return '<span style="flex:' + c.counts[g] + ';background:var(' + GRADE_VAR[g] + ')"></span>';
+      }).join('');
+      var brk = GRADE_ORDER.filter(function (g) { return c.counts[g] > 0; }).map(function (g) {
+        var extra = g === '1++' ? ' (' + n1(c.r1pp) + '%)' : '';
+        return g + ' ' + c.counts[g] + extra;
+      }).join(' · ');
+      var aria = b.label + ' ' + c.n + '두: ' + GRADE_ORDER.map(function (g) { return g + ' ' + c.counts[g]; }).join(', ');
+      return '<div class="wrow"><div class="wrow-top"><span class="wlabel">' + b.label + '</span><span class="wn">' + c.n + '두</span></div>' +
+        '<div class="sbar" role="img" aria-label="' + esc(aria) + '">' + segs + '</div>' +
+        '<div class="wbreak">' + brk + '</div></div>';
+    }).join('');
+
+    var b500 = bins[3], b450 = bins[2];
+    var call = $('w-callout');
+    if (b500.s.n) {
+      var best = bins[0];
+      bins.forEach(function (b) { if (b.s.counts['1++'] > best.s.counts['1++']) best = b; });
+      var low = b500.s.counts['2'] + b500.s.counts['3'];
+      var txt = '500kg 이상 ' + b500.s.n + '두는 1++ ' + n1(b500.s.r1pp) + '% · 평균 근내지방도 ' + f1(b500.s.marb) + '으로, 450~500kg 구간(1++ ' + n1(b450.s.r1pp) + '% · 근내지방도 ' + f1(b450.s.marb) + ')보다 낮습니다.' +
+        (low ? ' 이 중 2·3등급이 ' + low + '두입니다.' : '') +
+        ' 1++ ' + best.s.counts['1++'] + '두가 ' + best.label + ' 구간에 가장 많이 몰려 있습니다.';
+      call.innerHTML = '<div class="notice"><div><span class="tag amber">과비 주의</span></div><p>' + esc(txt) + '</p></div>';
+    } else {
+      var bestN = bins[0];
+      bins.forEach(function (b) { if (b.s.n > bestN.s.n) bestN = b; });
+      call.innerHTML = '<div class="notice"><p>500kg 이상 출하 개체가 없습니다. ' + bestN.label + ' 구간에 ' + bestN.s.n + '두로 가장 많이 몰려 있고, 1++는 ' + total.counts['1++'] + '두입니다.</p></div>';
+    }
+  }
+
+  /* ============ ④ ship timing / auction ============ */
+  function monthlyCounts(list) {
+    return MONTHS.map(function (m) {
+      return list.filter(function (a) { return a.mKey === m; }).length;
+    });
+  }
+
+  function shipChart(counts) {
+    var W = 300, H = 224, L = 26, R = 6;
+    var plotW = W - L - R;
+    var slot = plotW / 6;
+    var cx = function (i) { return L + slot * (i + 0.5); };
+    var aria = '월별 출하 두수와 시장 평균 경락가. 출하 두수 ' +
+      MONTHS.map(function (m, i) { return MONTH_LABEL[m] + ' ' + counts[i] + '두'; }).join(', ') +
+      '. 시장 평균 경락가 ' + MONTHS.map(function (m) { return MONTH_LABEL[m] + ' ' + (MARKET[m] / 10000).toFixed(1) + '만원'; }).join(', ');
+    var p = [];
+    p.push('<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">');
+
+    var aTop = 22, aBase = 96, aH = aBase - aTop;
+    p.push('<text x="' + L + '" y="12" class="chart-title">월별 출하 두수 (두)</text>');
+    [0, 3, 6].forEach(function (v) {
+      var y = aBase - v / 6 * aH;
+      p.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" class="axis"/>');
+      p.push('<text x="' + (L - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + v + '</text>');
+    });
+    counts.forEach(function (c, i) {
+      if (!c) return;
+      var h = c / 6 * aH;
+      var y = aBase - h;
+      p.push('<rect x="' + (cx(i) - 11).toFixed(1) + '" y="' + y.toFixed(1) + '" width="22" height="' + h.toFixed(1) + '" rx="3" class="bar"/>');
+      p.push('<text x="' + cx(i).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle" class="ct">' + c + '</text>');
+    });
+
+    var pTop = 130, pBase = 196, pH = pBase - pTop;
+    var lo = 19000, hi = 21500;
+    var py = function (v) { return pBase - (v - lo) / (hi - lo) * pH; };
+    p.push('<text x="' + L + '" y="120" class="chart-title">시장 평균 경락가 (만원/kg)</text>');
+    [19, 20, 21].forEach(function (v) {
+      var y = py(v * 1000);
+      p.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" class="axis"/>');
+      p.push('<text x="' + (L - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + (v / 10).toFixed(1) + '</text>');
+    });
+    var maxPrice = Math.max.apply(null, MONTHS.map(function (m) { return MARKET[m]; }));
+    var pts = MONTHS.map(function (m, i) { return [cx(i), py(MARKET[m])]; });
+    p.push('<polyline points="' + pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '" class="line"/>');
+    MONTHS.forEach(function (m, i) {
+      var v = MARKET[m];
+      var q = pts[i];
+      var peak = v === maxPrice;
+      p.push('<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (peak ? 4.5 : 3.5) + '" class="pt' + (peak ? ' hi' : '') + '"/>');
+      p.push('<text x="' + q[0].toFixed(1) + '" y="' + (q[1] - 7).toFixed(1) + '" text-anchor="middle" class="ct">' + (v / 10000).toFixed(1) + '</text>');
+    });
+    MONTHS.forEach(function (m, i) {
+      p.push('<text x="' + cx(i).toFixed(1) + '" y="216" text-anchor="middle">' + MONTH_LABEL[m] + '</text>');
+    });
+    p.push('</svg>');
+    return p.join('');
+  }
+
+  function shipInsight(counts) {
+    var maxP = 0, minP = Infinity;
+    MONTHS.forEach(function (m) {
+      var v = MARKET[m];
+      if (v > maxP) maxP = v;
+      if (v < minP) minP = v;
+    });
+    var maxML = MONTHS.filter(function (m) { return MARKET[m] === maxP; }).map(function (m) { return MONTH_LABEL[m]; });
+    var minML = MONTHS.filter(function (m) { return MARKET[m] === minP; }).map(function (m) { return MONTH_LABEL[m]; });
+    var maxC = Math.max.apply(null, counts);
+    var topIdx = [];
+    counts.forEach(function (c, i) { if (c === maxC) topIdx.push(i); });
+    var topLbl = topIdx.map(function (i) { return MONTH_LABEL[MONTHS[i]]; });
+    var same = topIdx.length === 1 && MARKET[MONTHS[topIdx[0]]] === maxP;
+    var s1 = '시장 평균 경락가는 ' + maxML.join('·') + ' ' + (maxP / 10000).toFixed(1) + '만원/kg으로 가장 높고, ' + minML.join('·') + ' ' + (minP / 10000).toFixed(1) + '만원/kg으로 가장 낮았습니다.';
+    var s2 = '';
+    if (maxC > 0) {
+      if (same) s2 = ' 출하가 가장 많은 달은 ' + topLbl[0] + '(' + maxC + '두)로 최고 시세 달과 겹칩니다.';
+      else s2 = ' 출하가 가장 많은 달은 ' + topLbl.join('·') + '(' + (topIdx.length > 1 ? '각 ' : '') + maxC + '두)로, 최고 시세 달(' + maxML.join('·') + ')과 다릅니다.';
+    }
+    return s1 + s2;
+  }
+
+  function auctionBlock(list) {
+    var out = [];
+    AUCTION_KEYS.forEach(function (key) {
+      var sub = list.filter(function (a) { return a.auction === key; });
+      if (!sub.length) return;
+      var s = agg(sub);
+      var d = s.rev - s.base;
+      var dp = s.base ? d / s.base * 100 : 0;
+      var cls = dp > 0.05 ? 'pos' : (dp < -0.05 ? 'neg' : '');
+      out.push('<div class="auc">' +
+        '<div class="auc-top"><span class="auc-name">' + AUCTION_NAME[key] + '</span>' +
+        '<span class="auc-delta ' + cls + '">시장 대비 ' + sgn(dp, 1, '%') + ' · ' + sgn(d / 1e4, 0, '만원') + '</span></div>' +
+        '<div class="auc-sub">' + s.n + '두 · 도체중 ' + f1(s.weight) + 'kg · 1++ ' + n1(s.r1pp) + '% · 근내지방도 ' + f1(s.marb) + '</div>' +
+        '<div class="btrack"><span class="bfill" style="width:' + Math.max(0, Math.min(100, s.r1pp)).toFixed(1) + '%"></span></div>' +
+        '</div>');
+    });
+    if (!out.length) out.push('<p class="note">표시할 공판장 자료가 없습니다.</p>');
+    return out.join('');
+  }
+
+  function renderShip(list) {
+    var counts = monthlyCounts(list);
+    $('ship-chart').innerHTML = shipChart(counts);
+    $('ship-insight').textContent = shipInsight(counts);
+    $('auction-list').innerHTML = auctionBlock(list);
+  }
+
+  /* ============ ⑤ check-up ============ */
+  function ctile(label, val, issues, sub) {
+    var tag = issues > 0 ? '<span class="tag amber">점검 ' + issues + '두</span>' : '';
+    return '<div class="ctile"><div class="ct-top"><span class="ct-label">' + label + '</span>' + tag + '</div>' +
+      '<div class="ct-val">' + val + '</div><div class="ct-sub">' + sub + '</div></div>';
+  }
+
+  function agoTxt(days) {
+    var m = Math.round(days / 30.4375);
+    if (days >= VAX_LATE_DAYS) return m + '개월 경과 · 주의';
+    return m + '개월 전';
+  }
+
+  function kvRow(k, v) {
+    return '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>';
+  }
+
+  function animalDetail(a) {
+    var bMs = parseDate(a.birth), sMs = parseDate(a.slaughter);
+    var fmdTxt = a.fmd ? (a.fmd + ' · ' + agoTxt(daysBetween(parseDate(a.fmd), sMs))) : '기록 없음';
+    var lsdTxt = a.lsd ? (a.lsd + ' · ' + agoTxt(daysBetween(parseDate(a.lsd), sMs))) : '기록 없음';
+    var mkt = MARKET[a.mKey];
+    var dpct = (a.price - mkt) / mkt * 100;
+    var midMs = plusDays(bMs, Math.round(13 * 30.4375));
+    var arriveMs = plusDays(sMs, -1);
+    var moves = '<li><span class="md">' + a.birth + '</span><span>샘플농장 입식</span></li>' +
+      '<li><span class="md">' + fmtDate(midMs) + '</span><span>비육사 전환</span></li>' +
+      '<li><span class="md">' + fmtDate(arriveMs) + '</span><span>도축장 입고 · ' + AUCTION_NAME[a.auction] + '</span></li>';
+    var issueHtml = a.issues.length
+      ? a.issues.map(function (t) { return '<span class="tag amber">' + esc(t) + '</span>'; }).join('')
+      : '<span class="ok">특이사항 없음</span>';
+    return '<dl class="kv">' +
+      kvRow('출생일', a.birth) +
+      kvRow('출하일', a.slaughter) +
+      kvRow('출하월령', f1(a.months) + '개월') +
+      kvRow('출하 공판장', AUCTION_NAME[a.auction]) +
+      kvRow('도체중', a.weight + 'kg') +
+      kvRow('근내지방도', a.marbling + ' / 9') +
+      kvRow('구제역 최종 접종', fmdTxt) +
+      kvRow('럼피스킨 최종 접종', lsdTxt) +
+      kvRow('브루셀라 검사', a.brucella) +
+      kvRow('질병 이력', a.disease) +
+      '<div class="wide"><dt>정산단가</dt><dd>' + commafy(a.price) + '원/kg · 시장 평균 ' + commafy(mkt) + '원/kg 대비 ' + sgn(dpct, 1, '%') + '</dd></div>' +
+      '<div class="wide"><dt>이동 이력</dt><dd><ul class="moves">' + moves + '</ul></dd></div>' +
+      '<div class="wide"><dt>방역·이력 점검</dt><dd class="issue-tags">' + issueHtml + '</dd></div>' +
+      '</dl>';
+  }
+
+  function animalHtml(a) {
+    var idShown = state.masked ? (a.id.slice(0, 8) + '****') : a.id;
+    var open = !!state.open[a.id];
+    var flag = a.issues.length ? '<span class="tag amber">주의</span>' : '';
+    var detailId = 'd-' + a.id;
+    return '<div class="animal' + (open ? ' open' : '') + '">' +
+      '<button type="button" class="animal-head" data-id="' + a.id + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + detailId + '">' +
+        '<span class="a-text">' +
+          '<span class="a-main"><span class="a-id">' + idShown + '</span><span class="a-sex">' + a.sex + '</span>' +
+          '<span class="a-grade"><i class="gdot" style="background:var(' + GRADE_VAR[a.grade] + ')"></i>' + a.grade + '</span>' + flag + '</span>' +
+          '<span class="a-sub">' + a.slaughter + ' · ' + f1(a.months) + '개월 · ' + a.weight + 'kg · 근내지방도 ' + a.marbling + '</span>' +
+        '</span>' +
+        '<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>' +
+      '</button>' +
+      '<div class="animal-body" id="' + detailId + '"' + (open ? '' : ' hidden') + '>' + animalDetail(a) + '</div>' +
+      '</div>';
+  }
+
+  function renderCheck(list) {
+    var n = list.length;
+    var fmdRecent = 0, fmdLate = 0, fmdNone = 0;
+    var lsdRecent = 0, lsdLate = 0;
+    var bruNeg = 0, bruUnk = 0, sick = 0;
+    list.forEach(function (a) {
+      var sMs = parseDate(a.slaughter);
+      if (!a.fmd) fmdNone += 1;
+      else if (daysBetween(parseDate(a.fmd), sMs) >= VAX_LATE_DAYS) fmdLate += 1;
+      else fmdRecent += 1;
+      if (a.lsd) {
+        if (daysBetween(parseDate(a.lsd), sMs) >= VAX_LATE_DAYS) lsdLate += 1;
+        else lsdRecent += 1;
+      }
+      if (a.brucella === '미확인') bruUnk += 1; else bruNeg += 1;
+      if (a.disease !== '없음') sick += 1;
+    });
+    var fmdOk = n - fmdNone;
+    var lsdOk = lsdRecent + lsdLate;
+    var html = ctile('구제역 백신', fmdOk + '/' + n, fmdNone + fmdLate,
+      '최근 7개월 이내 ' + fmdRecent + '두' + (fmdLate ? ' · 7개월 이상 ' + fmdLate + '두' : '') + (fmdNone ? ' · 미기재 ' + fmdNone + '두' : '')) +
+      ctile('럼피스킨 백신', lsdOk + '/' + n, lsdLate,
+        '최근 7개월 이내 ' + lsdRecent + '두' + (lsdLate ? ' · 7개월 이상 ' + lsdLate + '두' : '')) +
+      ctile('브루셀라 검사', bruNeg + '/' + n, bruUnk, bruUnk ? '미확인 ' + bruUnk + '두' : '전두 음성 확인') +
+      ctile('질병 이력 없음', (n - sick) + '/' + n, sick, sick ? '이력 있음 ' + sick + '두' : '이력 있는 개체 없음');
+    $('check-summary').innerHTML = html;
+
+    var flagged = list.filter(function (a) { return a.issues.length > 0; });
+    $('flag-chips').innerHTML =
+      '<button type="button" class="chip on-card" data-flag="전체" aria-pressed="' + (state.flag === '전체' ? 'true' : 'false') + '">전체 <span class="chip-n">' + n + '</span></button>' +
+      '<button type="button" class="chip on-card" data-flag="주의" aria-pressed="' + (state.flag === '주의' ? 'true' : 'false') + '">주의 개체만 <span class="chip-n">' + flagged.length + '</span></button>';
+
+    var shown = state.flag === '주의' ? flagged.slice() : list.slice();
+    shown.sort(function (a, b) {
+      var fa = a.issues.length ? 0 : 1, fb = b.issues.length ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      return a.no - b.no;
+    });
+    $('animal-list').innerHTML = shown.length ? shown.map(animalHtml).join('') : '<p class="note">해당하는 개체가 없습니다.</p>';
+
+    syncMaskUi();
+  }
+
+  /* ============ ⑥ top 3 actions ============ */
+  function buildActions() {
+    var all = DATA;
+    var b34 = agg(all.filter(function (a) { return a.months >= 34; }));
+    var b30 = agg(all.filter(function (a) { return a.months >= 30 && a.months < 32; }));
+    var w500 = agg(all.filter(function (a) { return a.weight >= 500; }));
+    var w450 = agg(all.filter(function (a) { return a.weight >= 450 && a.weight < 500; }));
+    var flagged = all.filter(function (a) { return a.issues.length > 0; });
+    var fmdMiss = all.filter(function (a) { return !a.fmd; }).length;
+    var fmdLate = all.filter(function (a) { return a.fmd && daysBetween(parseDate(a.fmd), parseDate(a.slaughter)) >= VAX_LATE_DAYS; }).length;
+    var lsdLate = all.filter(function (a) { return a.lsd && daysBetween(parseDate(a.lsd), parseDate(a.slaughter)) >= VAX_LATE_DAYS; }).length;
+    var bruUnk = all.filter(function (a) { return a.brucella === '미확인'; }).length;
+    var sick = all.filter(function (a) { return a.disease !== '없음'; }).length;
+    var low500 = w500.counts['2'] + w500.counts['3'];
+
+    var a1 = {
+      key: 'consult-top3-1',
+      title: '34개월 이상 출하 ' + b34.n + '두, 30~31개월보다 근내지방도 ' + sgn(b34.marb - b30.marb, 1, '') + ' · 1++ ' + sgn(b34.r1pp - b30.r1pp, 1, '%p') + ' — ' + f1(b34.age - b30.age) + '개월 더 사육한 이득이 없었습니다',
+      basis: '34개월+ ' + b34.n + '두: 근내지방도 ' + f1(b34.marb) + ' · 1++ ' + n1(b34.r1pp) + '% · 평균 ' + f1(b34.age) + '개월 ↔ 30~31개월 ' + b30.n + '두: 근내지방도 ' + f1(b30.marb) + ' · 1++ ' + n1(b30.r1pp) + '% · 평균 ' + f1(b30.age) + '개월 (도체중 ' + sgn(b34.weight - b30.weight, 1, 'kg') + ')',
+      todo: '다음 출하군은 30~31개월에 맞춰 2~3개월 앞당겨 출하하고, 34개월 도달 전 등급 판정을 미리 점검하세요.'
+    };
+    var a2 = {
+      key: 'consult-top3-2',
+      title: '500kg 이상 ' + w500.n + '두는 1++ ' + n1(w500.r1pp) + '% · 근내지방도 ' + f1(w500.marb) + ' — 450~500kg 구간(1++ ' + n1(w450.r1pp) + '%)보다 도체중만 ' + f1(w500.weight - w450.weight) + 'kg 컸습니다',
+      basis: '450~500kg ' + w450.n + '두: 1++ ' + w450.counts['1++'] + '두(' + n1(w450.r1pp) + '%) · 근내지방도 ' + f1(w450.marb) + ' · 평균 ' + f1(w450.weight) + 'kg ↔ 500kg+ ' + w500.n + '두: 1++ ' + w500.counts['1++'] + '두 · 근내지방도 ' + f1(w500.marb) + ' · 평균 ' + f1(w500.weight) + 'kg' + (low500 ? ' (2·3등급 ' + low500 + '두)' : ''),
+      todo: '비육 후기 사료 급여를 조절해 450~500kg 구간에서 출하하고, 500kg 도달 전 등급을 점검하세요.'
+    };
+    var a3 = {
+      key: 'consult-top3-3',
+      title: '방역·이력 주의 개체 ' + flagged.length + '두 — 구제역 접종 미기재 ' + fmdMiss + '두 · 7개월 이상 경과 ' + fmdLate + '두 등 먼저 점검하세요',
+      basis: '구제역 미기재 ' + fmdMiss + '두 · 7개월 이상 경과 ' + fmdLate + '두, 럼피스킨 7개월 이상 경과 ' + lsdLate + '두, 브루셀라 미확인 ' + bruUnk + '두, 질병 이력 ' + sick + '두 — 중복 포함, 주의 개체 ' + flagged.length + '두(전체의 ' + n1(flagged.length / all.length * 100) + '%)',
+      todo: '다음 백신 접종 라운드 전에 주의 ' + flagged.length + '두를 우선 점검하고, 미기재 ' + fmdMiss + '두의 접종 기록을 농장 대장과 대조하세요.'
+    };
+    return [a1, a2, a3];
+  }
+
+  function renderActions() {
+    var acts = buildActions();
+    $('actions').innerHTML = acts.map(function (a, i) {
+      return '<article class="act">' +
+        '<h3 class="act-title"><span class="act-n">' + (i + 1) + '</span><span>' + esc(a.title) + '</span></h3>' +
+        '<div class="act-line"><span class="act-k">근거 숫자</span><p>' + esc(a.basis) + '</p></div>' +
+        '<div class="act-line"><span class="act-k">다음 조치</span><p>' + esc(a.todo) + '</p></div>' +
+        '<button type="button" class="check-btn" role="checkbox" aria-checked="false" data-key="' + a.key + '">' +
+          '<span class="box" aria-hidden="true"><svg class="glyph tick"><use href="#glyph-check"></use></svg></span>' +
+          '<span class="check-label">컨설턴트 확인 완료</span>' +
+        '</button>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* ============ AI 컨설팅 요청서 ([답변 원칙] + 빨간펜 검수) ============ */
+  function redpenOn() {
+    try { return localStorage.getItem(REDPEN_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function syncRedpenUi() {
+    var on = redpenOn();
+    var btn = $('redpen-toggle');
+    if (btn) btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    var sub = $('redpen-sub');
+    if (sub) sub.textContent = on ? '켜짐 · 검수 요청 4줄 추가됨' : '꺼짐 · 검수 요청 4줄 추가';
+  }
+
+  function buildAiPrompt() {
+    var list = filtered();
+    var s = agg(list);
+    var acts = buildActions();
+    var L = [];
+    L.push('🟨🟩 한우플러스 | AI HANWOO PLUS');
+    L.push('한플 농가 진단 리포트 · AI 컨설팅 요청서');
+    L.push('━━━━━━━━━━━━━━');
+    L.push('[자료 구분]');
+    L.push('- 농가 수치는 가상 샘플(가상 출하 24두 중 ' + state.sex + ' ' + list.length + '두, 2026년 7~12월 출하)입니다. 실제 농가 자료가 아닙니다.');
+    L.push('- 전국 비교 기준값은 2025년 공식 연보(축산물품질평가원, 한우 거세 491,999두)이고, 최신 시세는 한플 실시간 연동값(기준일 별도 표시)입니다.');
+    L.push('');
+    L.push('[농가 성적 요약 · ' + state.sex + ' ' + s.n + '두]');
+    L.push('- 1+ 이상 출현율: ' + f1(s.r1plus) + '% (2025 연보 ' + f1(NAT.r1plus) + '% 대비 ' + sgn(s.r1plus - NAT.r1plus, 1, '%p') + ', 1++ + 1+ 합산 계산값)');
+    L.push('- 1++ 비율: ' + f1(s.r1pp) + '% (2025 연보 ' + f1(NAT.r1pp) + '% 대비 ' + sgn(s.r1pp - NAT.r1pp, 1, '%p') + ')');
+    L.push('- 평균 출하월령: ' + f1(s.age) + '개월 (2025 연보 ' + f1(NAT.age) + '개월 대비 ' + sgn(s.age - NAT.age, 1, '개월') + ')');
+    L.push('- 평균 도체중: ' + f1(s.weight) + 'kg (2025 연보 ' + f1(NAT.weight) + 'kg 대비 ' + sgn(s.weight - NAT.weight, 1, 'kg') + ')');
+    L.push('- 평균 근내지방도: ' + f1(s.marb) + ' / 9 (2025 연보 ' + f1(NAT.marb) + '점 대비 ' + sgn(s.marb - NAT.marb, 1, '점') + ')');
+    var diff = s.rev - s.base;
+    var diffPct = s.base ? diff / s.base * 100 : 0;
+    L.push('- 추정 매출: ' + won(s.rev) + ' (출하월 시장 평균 기준 ' + won(s.base) + ' 대비 ' + sgn(diff / 1e4, 0, '만원') + ' · ' + sgn(diffPct, 1, '%') + ')');
+    L.push('- 평균 정산단가: ' + commafy(Math.round(s.avgPrice)) + '원/kg (2025 공식 연보 한우 거세 경락가 ' + commafy(NAT.price) + '원/kg 대비 ' + sgn((s.avgPrice - NAT.price) / NAT.price * 100, 1, '%') + ')');
+    L.push('');
+    L.push('[이번 달 컨설팅 실행 제안 Top 3]');
+    acts.forEach(function (a, i) {
+      L.push((i + 1) + '. ' + a.title);
+      L.push('   근거: ' + a.basis);
+      L.push('   조치: ' + a.todo);
+    });
+    L.push('');
+    livePromptLines().forEach(function (t) { L.push(t); });
+    L.push('');
+    L.push('[요청]');
+    L.push('위 자료를 놓고 이 농가(가상 샘플)의 강점과 약점, 우선 실행할 일 3가지와 주의사항을 정리해 주세요. 출하월령·도체중·등급·방역 중 먼저 손볼 항목을 근거 숫자와 함께 제시하고, 자료에 없는 값은 지어내지 말고 확인 필요로 표시해 주세요.');
+    L.push('');
+    L.push(ANSWER_RULES);
+    if (redpenOn()) {
+      L.push('');
+      L.push(REDPEN_RULES);
+    }
+    return L.join('\n');
+  }
+
+  /* ============ 한플 실시간 시세 (자동 연동 · data/farm-report-live.json) ============ */
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function fmtNum(v) { return isNum(v) ? commafy(Math.round(v)) : '—'; }
+  function dotDate(s) { return String(s || '').replace(/-/g, '.'); }
+  function ymText(ym) { var p = String(ym || '').split('-'); return p.length === 2 ? p[0] + '년 ' + parseInt(p[1], 10) + '월' : String(ym || ''); }
+  function signedPct(v) { return isNum(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%' : ''; }
+  function pctTone(v) { return isNum(v) ? (v > 0 ? 'up' : v < 0 ? 'down' : '') : ''; }
+  function refTile(k, v, unit, dCls, dTxt, date, wide) {
+    return '<div class="ref-tile' + (wide ? ' wide' : '') + '">' +
+      '<span class="ref-k">' + k + '</span>' +
+      '<span class="ref-v">' + v + (unit ? '<span class="ref-u">' + unit + '</span>' : '') + '</span>' +
+      '<span class="ref-d ' + (dCls || '') + '">' + dTxt + '</span>' +
+      '<span class="ref-date">' + date + '</span></div>';
+  }
+  function liveMissingTile(label) {
+    return '<div class="ref-tile"><span class="ref-k">' + label + '</span><span class="ref-v">확인 필요</span><span class="ref-d">자료 미연결</span><span class="ref-date">한플 시세 자료 없음</span></div>';
+  }
+  function renderLive(d) {
+    var grid = $('live-grid');
+    var meta = $('live-meta');
+    if (!grid) return;
+    if (!d) {
+      grid.innerHTML = '<div class="ref-tile wide"><span class="ref-k">한플 실시간 시세</span><span class="ref-v">확인 필요</span><span class="ref-d">시세 자료를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</span><span class="ref-date">data/farm-report-live.json</span></div>';
+      if (meta) meta.textContent = '시세 자료를 불러오지 못해 값을 표시하지 않습니다(확인 필요).';
+      return;
+    }
+    var h = [];
+    var daily = d.daily || {}, monthly = d.monthly || {}, yearly = d.yearly || {}, combined = d.combined || {}, feed = d.feed || {}, outlook = d.outlook || {};
+    if (daily.ready && isNum(daily.price)) {
+      h.push(refTile('최신 경락단가 · ' + (daily.label || '한우 거세 전국'), fmtNum(daily.price), '원/kg', pctTone(daily.pct),
+        isNum(daily.pct) ? ('전주 같은 요일 대비 ' + signedPct(daily.pct)) : '전주 같은 요일 자료 없음 · 비교 확인 필요',
+        dotDate(daily.date) + ' 기준 · ' + fmtNum(daily.count) + '두', true));
+    } else h.push(liveMissingTile('최신 경락단가 · 한우 거세 전국'));
+    if (monthly.ready && isNum(monthly.price)) {
+      h.push(refTile(ymText(monthly.ym) + ' 월평균 · 거세 전국', fmtNum(monthly.price), '원/kg', pctTone(monthly.pct),
+        isNum(monthly.pct) ? ('전월 대비 ' + signedPct(monthly.pct)) : '전월 자료 없음 · 비교 확인 필요',
+        dotDate(monthly.start) + '~' + dotDate(monthly.end).slice(5) + ' · ' + fmtNum(monthly.count) + '두', false));
+    } else h.push(liveMissingTile('이번 달 월평균 · 거세 전국'));
+    if (yearly.ready && isNum(yearly.price)) {
+      h.push(refTile(yearly.year + '년 연평균 · 거세 전국', fmtNum(yearly.price), '원/kg', pctTone(yearly.pct),
+        isNum(yearly.pct) ? (yearly.prevYear + '년 ' + fmtNum(yearly.prevPrice) + '원/kg 대비 ' + signedPct(yearly.pct)) : '전년 같은 기간 자료 부족 · 확인 필요',
+        yearly.year + '년 ' + yearly.months + '개월 (거래두수 가중)', false));
+    } else h.push(liveMissingTile('연평균 · 거세 전국'));
+    if (combined.ready && isNum(combined.price)) {
+      h.push(refTile('한우 전체 · 거세·암소 가중평균 참고', fmtNum(combined.price), '원/kg', '',
+        fmtNum(combined.count) + '두 기준 (거세 ' + fmtNum(combined.steerPrice) + ' · 암소 ' + fmtNum(combined.cowPrice) + ')',
+        ymText(combined.ym) + ' 기준', false));
+    } else h.push(liveMissingTile('한우 전체 · 거세·암소 가중평균'));
+    if (feed.ready && isNum(feed.price)) {
+      h.push(refTile('배합사료 가격 · 다봄 공식', String(Math.round(feed.price * 10) / 10), feed.unit || '원/kg', pctTone(feed.pct),
+        (feed.item || '소 배합사료 사료가격') + (isNum(feed.pct) ? ' · 전월 대비 ' + signedPct(feed.pct) : ''),
+        ymText(feed.ym) + ' 기준', false));
+    } else h.push(liveMissingTile('배합사료 가격 · 다봄 공식'));
+    if (outlook && isNum(outlook.price)) {
+      h.push(refTile((outlook.year || '2027') + '년 거세 경락 전망', fmtNum(outlook.price), '원/kg', '',
+        (outlook.note || '전망치 · 확정된 값 아님') + (isNum(outlook.quarter3) ? ' · 3분기 ' + fmtNum(outlook.quarter3) + '원/kg' : ''),
+        String(outlook.source || '한육우 관측') + ' · 전망치', true));
+    } else h.push(liveMissingTile('2027년 거세 경락 전망'));
+    grid.innerHTML = h.join('');
+    if (meta) {
+      var gen = String(d.generatedAt || '').replace('T', ' ').replace(/\+\d{2}:\d{2}$/, '');
+      meta.textContent = '한플 최신 자료 자동 연동' + (gen ? ' · ' + gen + ' 갱신' : '') + ' · 기준일은 각 항목에 표시';
+    }
+  }
+  function livePromptLines() {
+    var L = [];
+    L.push('[참고 시세 · 한플 자동 연동값]');
+    var d = LIVE;
+    if (!d) { L.push('- 시세 자료를 아직 불러오지 못했습니다(확인 필요 · data/farm-report-live.json).'); return L; }
+    var daily = d.daily || {}, monthly = d.monthly || {}, yearly = d.yearly || {}, combined = d.combined || {}, feed = d.feed || {}, outlook = d.outlook || {};
+    if (daily.ready && isNum(daily.price)) L.push('- 최신 경락단가(한우 거세 전국, ' + dotDate(daily.date) + ' 기준): ' + fmtNum(daily.price) + '원/kg' + (isNum(daily.pct) ? ' (전주 같은 요일 대비 ' + signedPct(daily.pct) + ')' : ' (전주 비교 확인 필요)'));
+    else L.push('- 최신 경락단가: 확인 필요');
+    if (monthly.ready && isNum(monthly.price)) L.push('- ' + ymText(monthly.ym) + ' 월평균(거세 전국): ' + fmtNum(monthly.price) + '원/kg' + (isNum(monthly.pct) ? ' (전월 대비 ' + signedPct(monthly.pct) + ')' : ''));
+    else L.push('- 월평균: 확인 필요');
+    if (yearly.ready && isNum(yearly.price)) L.push('- ' + yearly.year + '년 연평균(거세 전국): ' + fmtNum(yearly.price) + '원/kg' + (isNum(yearly.pct) ? ' (' + yearly.prevYear + '년 ' + fmtNum(yearly.prevPrice) + '원/kg 대비 ' + signedPct(yearly.pct) + ')' : ''));
+    else L.push('- 연평균: 확인 필요');
+    if (combined.ready && isNum(combined.price)) L.push('- 한우 전체(' + ymText(combined.ym) + ', 거세·암소 가중평균 참고): ' + fmtNum(combined.price) + '원/kg (' + fmtNum(combined.count) + '두)');
+    if (feed.ready && isNum(feed.price)) L.push('- 배합사료 가격(다봄 공식, ' + ymText(feed.ym) + ' 기준): ' + fmtNum(feed.price) + (feed.unit || '원/kg'));
+    if (outlook && isNum(outlook.price)) L.push('- ' + (outlook.year || '2027') + '년 거세 경락 전망: ' + fmtNum(outlook.price) + '원/kg (' + (outlook.note || '전망치') + ' · ' + (outlook.source || '') + ')');
+    L.push('- 위 시세는 한플 최신 자료(data/farm-report-live.json)에서 자동으로 불러온 값이며, 기준일 이후 달라질 수 있습니다.');
+    return L;
+  }
+  function loadLive() {
+    var i = 0;
+    function next() {
+      if (i >= LIVE_URLS.length) { if (!LIVE) { LIVE_ERR = true; renderLive(null); syncPrompt(); } return; }
+      var url = LIVE_URLS[i++];
+      fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (d) { if (!d || d.schema !== 1) throw new Error('schema'); LIVE = d; LIVE_ERR = false; renderLive(d); syncPrompt(); })
+        .catch(function () { next(); });
+    }
+    next();
+    refreshLiveFromCsv();
+  }
+
+  /* ============ 한플 배포 CSV로 실시간 재계산 (스냅샷이 오래돼도 최신 배포 자료 기준으로 갱신) ============ */
+  function parseCsvLite(text) {
+    var lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/);
+    var head = (lines[0] || '').split(',');
+    var idx = {};
+    for (var i = 0; i < head.length; i++) idx[head[i].trim()] = i;
+    return { idx: idx, rows: lines.slice(1).filter(function (l) { return l.length > 0; }).map(function (l) { return l.split(','); }) };
+  }
+  function pctCalc(cur, prev) { return (isNum(cur) && isNum(prev) && prev !== 0) ? Math.round((cur / prev - 1) * 10000) / 100 : null; }
+  function isoMinus7(iso) { var t = Date.parse(iso + 'T00:00:00Z'); return isFinite(t) ? new Date(t - 7 * 86400000).toISOString().slice(0, 10) : ''; }
+  function seriesFromCsv(text, sex) {
+    var c = parseCsvLite(text), x = c.idx, by = {};
+    c.rows.forEach(function (p) {
+      if (p[x.breed_code] !== '024001' || p[x.grade_type] !== 'QW') return;
+      if (p[x.sex_code] !== sex || p[x.market_code] !== 'CTot' || p[x.grade_code] !== 'T') return;
+      var pr = parseFloat(p[x.price]), ct = parseFloat(p[x.count]);
+      if (!(pr > 0) || !(ct > 0)) return;
+      var st = p[x.start], en = p[x.end];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(st) || !/^\d{4}-\d{2}-\d{2}$/.test(en)) return;
+      var ym = st.slice(0, 7);
+      if (!by[ym] || en > by[ym].end) by[ym] = { ym: ym, start: st, end: en, price: pr, count: ct };
+    });
+    return Object.keys(by).sort().map(function (k) { return by[k]; });
+  }
+  function computeFromCsv(dailyText, steerMonthlyText, cowMonthlyText, feedJson) {
+    var res = { schema: 1, generatedAt: new Date().toISOString(), live: true, daily: { ready: false }, monthly: { ready: false }, yearly: { ready: false }, combined: { ready: false }, feed: { ready: false }, outlook: (LIVE && LIVE.outlook) || { year: '2027', price: 24500, quarter3: 26000, source: '한육우 관측 2026년 12월호 (한국농촌경제연구원)', note: '전망치 · 확정된 값 아님' } };
+    /* 일별 최신 경락단가 (거세 · 전국 · 평균 T) */
+    var t = parseCsvLite(dailyText), x = t.idx, acc = {};
+    t.rows.forEach(function (p) {
+      if (p[x.breed_code] !== '024001' || p[x.grade_type] !== 'QW') return;
+      if (p[x.sex_code] !== '025003' || p[x.market_code] !== 'CTot' || p[x.grade_code] !== 'T') return;
+      if (!p[x.start] || p[x.start] !== p[x.end]) return;
+      var pr = parseFloat(p[x.price]), ct = parseFloat(p[x.count]);
+      if (!(pr > 0) || !(ct > 0)) return;
+      var a = acc[p[x.end]] || (acc[p[x.end]] = { sum: 0, count: 0 });
+      a.sum += pr * ct; a.count += ct;
+    });
+    var keys = Object.keys(acc).sort();
+    if (keys.length) {
+      var last = keys[keys.length - 1], cur = acc[last].sum / acc[last].count;
+      var prevKey = isoMinus7(last), prev = acc[prevKey] ? acc[prevKey].sum / acc[prevKey].count : null;
+      res.daily = { ready: true, date: last, price: Math.round(cur), count: Math.round(acc[last].count), prevDate: prevKey, prevPrice: prev != null ? Math.round(prev) : null, pct: pctCalc(cur, prev), label: '한우 거세 전국 평균' };
+    }
+    /* 월평균 · 연평균 */
+    var ss = seriesFromCsv(steerMonthlyText, '025003');
+    var cs = seriesFromCsv(cowMonthlyText, '025001');
+    if (ss.length) {
+      var L = ss[ss.length - 1], P = ss.length > 1 ? ss[ss.length - 2] : null;
+      res.monthly = { ready: true, ym: L.ym, start: L.start, end: L.end, price: Math.round(L.price), count: Math.round(L.count), prevYm: P ? P.ym : null, prevPrice: P ? Math.round(P.price) : null, pct: P ? pctCalc(L.price, P.price) : null };
+      var curY = L.ym.slice(0, 4), prevY = String(parseInt(curY, 10) - 1);
+      var curList = ss.filter(function (r) { return r.ym.slice(0, 4) === curY; });
+      var mm = {}; curList.forEach(function (r) { mm[r.ym.slice(5, 7)] = 1; });
+      var prevList = ss.filter(function (r) { return r.ym.slice(0, 4) === prevY && mm[r.ym.slice(5, 7)]; });
+      var wavg = function (list) { var s = 0, c = 0; list.forEach(function (r) { s += r.price * r.count; c += r.count; }); return c > 0 ? s / c : null; };
+      var ya = wavg(curList), yb = wavg(prevList);
+      res.yearly = { ready: ya != null, year: curY, months: curList.length, price: ya != null ? Math.round(ya) : null, count: Math.round(curList.reduce(function (s2, r) { return s2 + r.count; }, 0)), prevYear: prevY, prevMonths: prevList.length, prevPrice: yb != null ? Math.round(yb) : null, pct: (prevList.length === curList.length && prevList.length > 0) ? pctCalc(ya, yb) : null };
+      var cr = null;
+      for (var j = cs.length - 1; j >= 0; j--) { if (cs[j].ym === L.ym) { cr = cs[j]; break; } }
+      if (cr) {
+        var won = L.price * L.count + cr.price * cr.count, cnt = L.count + cr.count;
+        res.combined = { ready: cnt > 0, ym: L.ym, price: Math.round(won / cnt), count: Math.round(cnt), steerPrice: Math.round(L.price), cowPrice: Math.round(cr.price) };
+      }
+    }
+    /* 배합사료 (다봄 공식 월별 JSON) */
+    if (feedJson && Array.isArray(feedJson.monthly)) {
+      var fm = feedJson.monthly.filter(function (m) { return m && m.ym && isNum(Number(m.price)) && Number(m.price) > 0; }).slice().sort(function (a, b) { return String(a.ym) < String(b.ym) ? -1 : 1; });
+      if (fm.length) {
+        var fl = fm[fm.length - 1], fp = fm.length > 1 ? fm[fm.length - 2] : null;
+        res.feed = { ready: true, ym: String(fl.ym), price: Number(fl.price), unit: feedJson.unit || '원/kg', item: feedJson.item || '소 배합사료 사료가격(금액)', source: '축산유통정보 다봄 공식', prevYm: fp ? String(fp.ym) : null, prevPrice: fp ? Number(fp.price) : null, pct: fp ? pctCalc(Number(fl.price), Number(fp.price)) : null };
+      }
+    }
+    return res;
+  }
+  function refreshLiveFromCsv() {
+    if (typeof fetch !== 'function') return;
+    function txt(url) { return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); }); }
+    Promise.all([
+      txt('./data/prices-steer/daily.csv'),
+      txt('./data/prices-steer/monthly.csv'),
+      txt('./data/prices/monthly.csv'),
+      fetch('./data/prices/feed-prices.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (a) {
+      var fresh = computeFromCsv(a[0], a[1], a[2], a[3]);
+      if (!fresh.daily.ready && !fresh.monthly.ready) throw new Error('empty');
+      LIVE = fresh; LIVE_ERR = false;
+      renderLive(fresh); syncPrompt();
+      var meta = $('live-meta');
+      if (meta) {
+        var now = new Date();
+        meta.textContent = '한플 최신 배포 자료(CSV)로 자동 계산 · 기준일은 각 항목에 표시 · ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2) + ' 확인';
+      }
+    }).catch(function () {
+      if (LIVE) {
+        var m2 = $('live-meta');
+        if (m2 && !LIVE.live) m2.textContent = '자동 갱신 실패 · 저장된 스냅샷 표시 중(확인 필요) · 기준일은 각 항목에 표시';
+      }
+    });
+  }
+
+  function syncPrompt() {
+    var ta = $('ai-prompt');
+    if (ta) ta.value = buildAiPrompt();
+    syncRedpenUi();
+  }
+
+  function setAskStatus(msg, isErr) {
+    var el = $('ai-status');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = isErr ? 'ask-status err' : 'ask-status';
+  }
+
+  function copyPrompt() {
+    var ta = $('ai-prompt');
+    if (!ta) return;
+    var text = ta.value;
+    var copied = false;
+    // 이 화면에서는 navigator.clipboard가 막혀 있어(안드로이드 없음·아이폰 거부) 선택 후 execCommand 복사를 먼저 쓴다.
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      if (document.execCommand) copied = document.execCommand('copy');
+    } catch (e) { copied = false; }
+    if (copied) {
+      setAskStatus('요청서를 복사했어요. 쓰는 AI에 붙여넣으면 됩니다. ([답변 원칙]' + (redpenOn() ? ' · 빨간펜 검수' : '') + ' 포함)', false);
+    } else {
+      setAskStatus('자동 복사가 안 됐어요. 요청서 전체를 선택해 뒀으니 아래 미리보기를 길게 눌러 복사해 주세요.', true);
+    }
+  }
+
+  function initChecks() {
+    var btns = document.querySelectorAll('.check-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var key = btns[i].getAttribute('data-key');
+      var v = null;
+      try { v = localStorage.getItem(key); } catch (e) { v = null; }
+      if (v === '1') btns[i].setAttribute('aria-checked', 'true');
+    }
+  }
+
+  function toggleCheck(btn) {
+    var checked = btn.getAttribute('aria-checked') !== 'true';
+    btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+    var key = btn.getAttribute('data-key');
+    if (key) {
+      try { localStorage.setItem(key, checked ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+    }
+  }
+
+  function toggleAnimal(id) {
+    var open = !state.open[id];
+    if (open) state.open[id] = true; else delete state.open[id];
+    var btn = document.querySelector('.animal-head[data-id="' + id + '"]');
+    if (!btn) return;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var body = document.getElementById('d-' + id);
+    if (body) body.hidden = !open;
+    var wrap = btn.parentNode;
+    if (wrap && wrap.classList) wrap.classList.toggle('open', open);
+  }
+
+  /* ============ 2·3단계: 효자·도태 암소 / 씨수소 추천 ============ */
+  // 2단계 예시 데이터: 어미소 6두 · 자손 16두 (가상 예시, 실제 농가 자료 아님)
+  var COWS = [
+    { no: 1, tag: '002146028451', parity: 4, calves: [
+      { grade: '1++', weight: 455, marbling: 8, months: 29.8 },
+      { grade: '1++', weight: 462, marbling: 8, months: 30.4 },
+      { grade: '1++', weight: 448, marbling: 8, months: 30.1 },
+      { grade: '1++', weight: 470, marbling: 7, months: 30.5 }
+    ] },
+    { no: 2, tag: '002146038452', parity: 3, calves: [
+      { grade: '1++', weight: 442, marbling: 8, months: 30.5 },
+      { grade: '1++', weight: 455, marbling: 7, months: 31.2 },
+      { grade: '1+', weight: 430, marbling: 7, months: 29.6 }
+    ] },
+    { no: 3, tag: '002146048453', parity: 3, calves: [
+      { grade: '1+', weight: 430, marbling: 6, months: 31.8 },
+      { grade: '1+', weight: 418, marbling: 7, months: 32.5 }
+    ] },
+    { no: 4, tag: '002146058454', parity: 2, calves: [
+      { grade: '1+', weight: 426, marbling: 6, months: 32.4 },
+      { grade: '1', weight: 412, marbling: 5, months: 33.0 }
+    ] },
+    { no: 5, tag: '002146068455', parity: 4, calves: [
+      { grade: '2', weight: 405, marbling: 4, months: 34.0 },
+      { grade: '1', weight: 412, marbling: 5, months: 33.6 },
+      { grade: '2', weight: 398, marbling: 4, months: 34.8 }
+    ] },
+    { no: 6, tag: '002146078456', parity: 3, calves: [
+      { grade: '1', weight: 402, marbling: 5, months: 33.5 },
+      { grade: '3', weight: 388, marbling: 3, months: 34.6 }
+    ] }
+  ];
+
+  var COW_CLS = {
+    hyo: { label: '효자 암소', tag: 'green', check: '번식 유지' },
+    keep: { label: '유지 관찰', tag: 'plain', check: '관찰 계속' },
+    dota: { label: '도태·교체 검토', tag: 'red', check: '이번 달 도태 상담' }
+  };
+  var COW_FILTERS = [
+    { key: '전체', label: '전체' },
+    { key: 'hyo', label: '효자' },
+    { key: 'keep', label: '유지' },
+    { key: 'dota', label: '도태 검토' }
+  ];
+
+  function savedOn(key) {
+    try { return localStorage.getItem(key) === '1'; } catch (e) { return false; }
+  }
+
+  function cowStats(c) {
+    var n = c.calves.length;
+    var counts = { '1++': 0, '1+': 0, '1': 0, '2': 0, '3': 0 };
+    var plus = 0, w = 0, m = 0, mo = 0;
+    c.calves.forEach(function (k) {
+      counts[k.grade] += 1;
+      if (k.grade === '1++' || k.grade === '1+') plus += 1;
+      w += k.weight; m += k.marbling; mo += k.months;
+    });
+    var s = { n: n, counts: counts, r1plus: plus / n * 100, weight: w / n, marb: m / n, months: mo / n };
+    if (s.marb < 5.0 || s.r1plus < 50) s.cls = 'dota';
+    else if (s.r1plus === 100 && s.marb >= 7.0) s.cls = 'hyo';
+    else s.cls = 'keep';
+    return s;
+  }
+
+  function cowReason(c, s) {
+    var plus = s.counts['1++'] + s.counts['1+'];
+    var wDiff = Math.round(NAT.weight - s.weight);
+    if (s.cls === 'hyo') {
+      if (s.counts['1++'] === s.n) return '새끼 ' + s.n + '마리 모두 1++ · 출하월령 ' + f1(s.months) + '개월로 빠름';
+      return '새끼 ' + s.n + '마리 모두 1+ 이상(1++ ' + s.counts['1++'] + '마리) · 평균 근내지방도 ' + f1(s.marb) + '점';
+    }
+    if (s.cls === 'keep') {
+      if (s.r1plus === 100) return '새끼 ' + s.n + '마리 모두 1+ 이상 · 도체중 ' + f1(s.weight) + 'kg으로 기준(478kg)보다 ' + wDiff + 'kg 작음';
+      return '새끼 ' + s.n + '마리 중 1+ 이상 ' + plus + '마리 · 평균 근내지방도 ' + f1(s.marb) + '점으로 보통';
+    }
+    if (s.counts['3'] > 0) return '새끼 ' + s.n + '마리 중 3등급 ' + s.counts['3'] + '마리 · 평균 근내지방도 ' + f1(s.marb) + '점으로 낮음';
+    return '새끼 ' + s.n + '마리 연속 1~2등급 · 도체중 ' + f1(s.weight) + 'kg으로 기준보다 ' + wDiff + 'kg 작음';
+  }
+
+  function cowHtml(x) {
+    var c = x.cow, s = x.s, cls = COW_CLS[s.cls];
+    var idShown = state.masked ? (c.tag.slice(0, 8) + '****') : c.tag;
+    var key = 'cow-check-' + c.no;
+    return '<article class="cow">' +
+      '<div class="cow-top"><div class="cow-id"><span class="cow-tag">' + esc(idShown) + '</span>' +
+        '<span class="cow-parity">산차 ' + c.parity + '</span></div>' +
+        '<span class="tag ' + cls.tag + '">' + cls.label + '</span></div>' +
+      '<div class="cow-stats">' +
+        '<div class="cs"><span class="cs-k">출하된 새끼</span><span class="cs-v">' + s.n + '두</span></div>' +
+        '<div class="cs"><span class="cs-k">새끼 1+ 이상</span><span class="cs-v">' + n1(s.r1plus) + '%</span></div>' +
+        '<div class="cs"><span class="cs-k">평균 도체중</span><span class="cs-v">' + f1(s.weight) + 'kg</span></div>' +
+        '<div class="cs"><span class="cs-k">평균 근내지방도</span><span class="cs-v">' + f1(s.marb) + '점</span></div>' +
+      '</div>' +
+      '<p class="cow-reason">' + esc(cowReason(c, s)) + '</p>' +
+      '<button type="button" class="check-btn" role="checkbox" aria-checked="' + (savedOn(key) ? 'true' : 'false') + '" data-key="' + key + '">' +
+        '<span class="box" aria-hidden="true"><svg class="glyph tick"><use href="#glyph-check"></use></svg></span>' +
+        '<span class="check-label">' + esc(cls.check) + '</span>' +
+      '</button>' +
+    '</article>';
+  }
+
+  function renderCows() {
+    var stats = COWS.map(function (c) { return { cow: c, s: cowStats(c) }; });
+    var tallies = { hyo: 0, keep: 0, dota: 0 };
+    var totalCalves = 0;
+    stats.forEach(function (x) { tallies[x.s.cls] += 1; totalCalves += x.s.n; });
+
+    var sampleEl = $('cow-sample');
+    if (sampleEl) sampleEl.textContent = '(예시 데이터: 어미소 ' + COWS.length + '두 · 자손 ' + totalCalves + '두)';
+
+    var sumEl = $('cow-summary');
+    if (sumEl) {
+      sumEl.innerHTML =
+        '<span class="sum-chip green">효자 암소 ' + tallies.hyo + '두</span>' +
+        '<span class="sum-chip">유지 관찰 ' + tallies.keep + '두</span>' +
+        '<span class="sum-chip red">도태·교체 검토 ' + tallies.dota + '두</span>';
+    }
+
+    var filterEl = $('cow-filter');
+    if (filterEl) {
+      filterEl.innerHTML = COW_FILTERS.map(function (f) {
+        var cnt = f.key === '전체' ? COWS.length : tallies[f.key];
+        return '<button type="button" class="chip on-card" data-cow-filter="' + f.key + '" aria-pressed="' + (state.cowFilter === f.key ? 'true' : 'false') + '">' +
+          f.label + ' <span class="chip-n">' + cnt + '</span></button>';
+      }).join('');
+    }
+
+    var shown = state.cowFilter === '전체' ? stats : stats.filter(function (x) { return x.s.cls === state.cowFilter; });
+    var listEl = $('cow-list');
+    if (listEl) listEl.innerHTML = shown.length ? shown.map(cowHtml).join('') : '<p class="note">해당하는 어미소가 없습니다.</p>';
+  }
+
+  // 3단계: 국립축산과학원(NIAS) 2026년 상반기 한우 유전능력평가(2026.6, 1,943두)의
+  // 표준화육종가 순위를 1,943두 전체에서 '상위 %'로 환산(등지방은 얇은 순)하고,
+  // 농협 한우개량사업소 판매중 목록(112두, 2026-12-23 확인)과 매칭한 112두 전체 데이터.
+  // 각 행: [KPN번호, 마블링 상위%, 도체중 상위%, 등심 상위%, 등지방(얇은 순) 상위%, 근교계수%,
+  //         아비, 조부, 외조부(KPN 숫자), 생년, 정확도 최저%, 정확도 최고%]
+  var BULL_ROWS = [
+    [1489,7.3,18.9,13.9,11.0,0.7,1080,768,950,2018,88,91],
+    [1508,1.9,18.0,2.6,20.1,3.9,1100,768,725,2018,86,91],
+    [1526,12.5,17.3,11.5,8.0,0.8,1062,938,872,2018,86,89],
+    [1527,9.6,14.8,5.3,43.7,1.5,1046,730,1009,2018,86,90],
+    [1545,6.2,16.2,4.1,1.9,1.3,1305,950,872,2019,87,91],
+    [1548,13.2,23.5,24.5,25.2,2.0,950,642,872,2019,87,89],
+    [1550,5.5,34.5,25.2,52.4,2.7,1281,1051,950,2019,86,89],
+    [1562,20.7,19.9,23.6,45.8,0.9,1080,768,872,2019,86,88],
+    [1566,22.9,13.4,5.7,31.5,3.9,1060,938,950,2019,84,88],
+    [1567,4.6,23.6,6.7,67.3,1.9,1280,1051,950,2019,84,90],
+    [1574,16.1,27.6,21.6,39.1,1.5,1236,828,919,2019,83,86],
+    [1582,0.5,24.1,17.9,55.2,2.6,1337,950,1017,2019,85,88],
+    [1584,25.0,13.6,5.9,0.7,5.0,1416,1012,1124,2019,86,88],
+    [1587,35.4,0.3,14.6,61.3,1.1,1203,984,1009,2019,86,87],
+    [1588,12.9,2.1,6.4,42.6,3.3,1203,984,1080,2019,87,88],
+    [1592,18.0,23.7,10.6,69.4,0.5,1115,677,1009,2019,85,87],
+    [1606,14.9,15.6,24.4,64.8,1.8,1420,1046,1028,2020,83,87],
+    [1607,8.3,24.6,13.2,3.2,1.8,1263,919,990,2020,85,88],
+    [1609,11.9,13.0,24.8,84.1,2.3,1203,984,1124,2020,85,88],
+    [1610,8.6,16.9,32.3,65.9,2.4,1446,1203,1062,2020,84,87],
+    [1614,3.7,18.6,4.3,43.4,2.0,1416,1012,744,2020,84,89],
+    [1615,16.3,20.6,24.9,11.6,2.0,1374,960,975,2020,85,88],
+    [1620,11.4,21.0,20.1,79.2,2.4,1203,984,950,2020,87,88],
+    [1624,18.6,5.9,6.7,26.8,0.9,1203,984,1009,2020,86,88],
+    [1626,8.0,24.3,33.1,50.3,1.4,1151,744,919,2020,84,87],
+    [1628,2.7,4.1,16.0,85.2,3.7,1203,984,950,2020,87,89],
+    [1630,10.6,26.4,5.1,8.4,1.4,1254,789,1012,2020,85,88],
+    [1634,7.9,9.0,28.3,37.9,1.2,1203,984,872,2020,87,89],
+    [1636,10.1,29.3,33.0,92.2,1.1,1281,1051,586,2020,85,88],
+    [1640,2.2,0.1,1.5,42.1,5.0,1203,984,950,2020,87,89],
+    [1642,1.3,3.8,3.8,27.9,2.5,1203,984,950,2020,87,89],
+    [1645,4.7,6.0,11.7,56.5,3.4,1203,984,1080,2020,86,88],
+    [1646,3.1,8.0,11.7,68.1,1.2,1263,919,1236,2020,84,88],
+    [1647,14.2,13.9,12.9,41.3,1.8,1263,919,1203,2020,87,88],
+    [1648,35.0,12.6,15.2,10.6,2.4,1416,1012,1203,2020,86,88],
+    [1649,2.2,1.6,8.7,22.1,2.0,1420,1046,1009,2020,85,88],
+    [1651,9.7,6.4,11.8,50.7,3.4,1420,1046,872,2020,85,88],
+    [1653,12.5,9.8,18.7,62.1,1.9,1263,919,872,2020,85,88],
+    [1654,8.3,19.5,5.6,45.0,3.6,1263,919,1115,2020,85,88],
+    [1655,4.9,14.3,3.2,6.0,2.4,1416,1012,950,2020,85,88],
+    [1657,0.3,27.4,8.3,2.5,2.4,1203,984,950,2020,86,88],
+    [1658,17.8,11.2,10.6,15.4,1.1,1127,865,1002,2020,84,87],
+    [1659,18.1,22.9,25.0,5.6,0.5,1274,1035,872,2020,85,88],
+    [1661,9.1,21.7,11.6,16.3,2.7,1400,1159,950,2020,84,87],
+    [1662,13.4,10.8,5.4,80.1,1.9,1420,1046,950,2020,84,87],
+    [1663,4.6,27.0,23.4,48.0,1.0,1274,1035,950,2020,85,88],
+    [1665,22.5,6.7,4.6,75.9,2.1,1060,938,1046,2020,85,88],
+    [1670,16.4,14.2,14.2,54.7,1.9,1420,1046,1283,2020,85,88],
+    [1676,6.4,13.3,5.4,10.1,2.3,1416,1012,1160,2021,86,89],
+    [1684,28.0,15.2,6.1,0.8,4.5,1477,1009,950,2021,87,90],
+    [1687,23.3,28.5,17.2,18.5,3.0,1274,1035,1081,2021,83,86],
+    [1690,1.7,15.8,10.3,47.9,0.5,1263,919,950,2021,88,90],
+    [1691,6.0,25.8,37.9,63.7,0.9,1151,744,918,2021,83,86],
+    [1693,20.8,19.8,7.3,22.3,2.5,1254,789,1041,2021,81,82],
+    [1694,30.3,11.3,16.5,0.8,2.5,1461,1203,1316,2021,86,90],
+    [1695,6.3,5.8,1.5,53.0,0.8,1263,919,950,2021,85,88],
+    [1696,5.8,12.1,19.2,14.8,1.1,1263,919,1194,2021,86,89],
+    [1697,12.7,4.9,6.8,26.0,1.1,1314,1062,872,2021,86,89],
+    [1699,4.2,26.7,36.0,95.6,2.4,1314,1062,1127,2021,87,88],
+    [1700,3.2,3.6,3.1,65.3,1.4,1203,984,1098,2021,84,86],
+    [1701,1.8,17.4,12.4,81.5,2.0,1314,1062,1115,2021,86,89],
+    [1702,26.9,20.4,16.1,16.2,1.8,1203,984,950,2021,88,90],
+    [1707,1.7,12.5,8.6,18.2,3.1,1314,1062,1009,2021,82,84],
+    [1714,15.3,5.0,25.9,34.0,3.5,1203,984,1286,2021,87,90],
+    [1715,2.6,16.5,29.5,27.2,0.8,1274,1035,919,2021,87,89],
+    [1716,0.5,12.4,1.1,19.3,2.0,1263,919,950,2021,86,88],
+    [1718,7.3,12.9,11.8,58.3,0.8,1283,1029,872,2021,86,90],
+    [1723,3.1,19.0,1.2,1.8,1.5,1416,1012,1100,2021,86,89],
+    [1725,9.9,8.9,22.8,32.7,1.5,1203,984,950,2021,85,88],
+    [1726,15.0,6.6,4.1,8.7,2.5,1314,1062,1080,2021,85,88],
+    [1730,4.3,0.5,0.9,49.2,3.3,1314,1062,1203,2021,86,90],
+    [1731,17.1,19.6,18.3,24.2,1.5,1490,1112,1203,2021,86,88],
+    [1732,18.7,11.3,16.7,18.7,1.6,1469,1046,919,2021,87,90],
+    [1734,13.1,2.8,7.6,57.7,2.0,1283,1029,1203,2021,86,90],
+    [1735,10.4,8.3,9.9,69.8,1.6,1283,1029,1012,2021,86,90],
+    [1736,0.8,0.7,3.4,11.1,1.5,1263,919,1203,2021,87,90],
+    [1739,3.6,10.5,7.7,29.3,1.8,1263,919,1203,2021,86,89],
+    [1740,31.7,9.2,12.0,2.6,2.3,1476,1064,1112,2021,85,88],
+    [1741,3.2,15.9,15.7,6.8,2.5,1203,984,950,2021,89,91],
+    [1748,15.2,0.6,8.2,4.1,1.5,1489,1080,1203,2022,83,84],
+    [1753,4.0,7.3,7.8,22.4,2.6,1416,1012,1203,2022,82,83],
+    [1754,0.4,17.6,12.5,34.4,0.6,1274,1035,950,2022,81,83],
+    [1755,1.2,7.7,2.6,38.5,2.8,1283,1029,1280,2022,81,82],
+    [1762,1.6,20.1,12.7,13.6,1.9,1314,1062,1151,2022,80,82],
+    [1763,7.0,6.3,0.9,52.9,1.3,1314,1062,872,2022,82,83],
+    [1765,2.3,8.2,18.0,38.6,2.4,1314,1062,1127,2022,82,83],
+    [1766,9.8,5.1,0.5,0.5,1.9,1416,1012,1100,2022,70,79],
+    [1767,6.7,10.0,1.1,0.2,1.4,1416,1012,950,2022,81,82],
+    [1768,2.8,0.6,1.0,16.1,1.8,1283,1029,1225,2022,81,83],
+    [1770,0.7,10.0,0.3,15.2,1.5,1489,1080,1280,2022,81,82],
+    [1771,4.3,5.0,2.0,33.6,0.5,1263,919,950,2022,82,84],
+    [1772,12.4,0.5,5.5,5.0,2.2,1263,919,1203,2022,83,84],
+    [1774,17.6,6.9,1.4,0.6,1.3,1263,919,950,2022,82,84],
+    [1775,16.1,4.7,2.4,1.3,1.7,1416,1012,950,2022,82,82],
+    [1778,12.2,9.2,2.0,13.3,1.9,1283,1029,1150,2022,79,81],
+    [1779,0.4,12.0,1.0,2.3,2.0,1263,919,1002,2022,80,83],
+    [1804,6.9,4.0,1.2,6.4,2.7,1508,1100,1416,2022,68,78],
+    [1823,11.9,5.6,0.7,4.3,2.2,1545,1305,1064,2023,69,77],
+    [1829,5.4,7.8,4.8,15.8,0.9,1416,1012,950,2023,72,79],
+    [1833,1.1,13.5,5.0,77.4,1.9,1314,1062,1283,2023,67,76],
+    [1834,0.6,3.3,10.7,18.4,2.7,1456,1009,1203,2023,70,77],
+    [1837,4.7,10.9,1.9,0.4,1.7,1416,1012,1263,2023,72,77],
+    [1838,0.1,15.3,0.7,27.7,2.4,1314,1062,1263,2023,71,78],
+    [1849,0.9,3.3,0.4,3.1,2.3,1459,1216,1203,2023,71,78],
+    [1855,5.6,6.6,6.5,14.6,2.6,1434,1216,1283,2023,69,75],
+    [1859,3.5,9.8,5.2,34.4,3.2,1567,1280,1456,2023,70,76],
+    [1864,1.9,10.9,5.6,35.7,2.3,1456,1009,1469,2023,70,75],
+    [1873,9.6,6.9,2.9,4.4,2.0,1459,1216,1416,2023,71,76],
+    [1876,3.0,2.5,0.1,12.4,2.2,1459,1216,1314,2023,71,77],
+    [1878,2.3,7.1,4.2,43.1,2.5,1567,1280,1263,2023,72,77],
+    [1882,0.9,13.6,4.7,34.2,2.3,1477,1009,1263,2023,72,77],
+    [1883,5.1,3.6,3.8,45.0,1.9,1459,1216,1263,2023,71,76]
+  ];
+
+  var BULLS = {};
+  BULL_ROWS.forEach(function (r) {
+    var name = 'KPN' + r[0];
+    BULLS[name] = {
+      name: name, num: r[0],
+      top: { marb: r[1], cw: r[2], ema: r[3], bf: r[4] },
+      f: r[5],
+      sire: 'KPN' + r[6], gsire: 'KPN' + r[7], mgsire: 'KPN' + r[8],
+      year: r[9], acc: r[10] + '~' + r[11] + '%'
+    };
+  });
+  var BULL_NAMES = Object.keys(BULLS);
+
+  // 가상 예시 농가의 기준 암소 혈통(아비) — 근친 겹침을 보여 주는 예시
+  var DEMO_HERD = { sire: 'KPN1314' };
+
+  var TRAIT_KEYS = ['marb', 'cw', 'ema', 'bf'];
+  var TRAIT_NAME = { marb: '마블링', cw: '도체중', ema: '등심', bf: '등지방' };
+  var TRAIT_FULL = { marb: '마블링(육질)', cw: '도체중', ema: '등심단면적', bf: '등지방(얇게)' };
+
+  var BULL_MODES = [
+    { key: 'auto', label: '자동 추천' },
+    { key: 'mix', label: '직접 비율 믹스' }
+  ];
+
+  // 빠른 프리셋: 마블링 / 도체중 / 등심 / 등지방 순
+  var MIX_PRESETS = [
+    { key: 'prime', label: '고급육 집중(60/20/15/5)', mix: { marb: 60, cw: 20, ema: 15, bf: 5 } },
+    { key: 'cw', label: '도체중 키우기(20/55/15/10)', mix: { marb: 20, cw: 55, ema: 15, bf: 10 } },
+    { key: 'ema', label: '등심 넓히기(20/25/45/10)', mix: { marb: 20, cw: 25, ema: 45, bf: 10 } },
+    { key: 'bal', label: '골고루 균형(30/30/25/15)', mix: { marb: 30, cw: 30, ema: 25, bf: 15 } }
+  ];
+
+  var BULL_TRAITS = [
+    { key: 'marb', label: '마블링', fat: false },
+    { key: 'cw', label: '도체중', fat: false },
+    { key: 'ema', label: '등심', fat: false },
+    { key: 'bf', label: '등지방', fat: true }
+  ];
+
+  function fmtTop(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  function strengthLabel(top) {
+    if (top <= 1) return '매우 강함';
+    if (top <= 5) return '강함';
+    if (top <= 20) return '다소 강함';
+    if (top <= 40) return '보통 이상';
+    if (top <= 60) return '보통';
+    return '약함';
+  }
+  function fatLabel(top) {
+    if (top <= 5) return '매우 얇음';
+    if (top <= 20) return '얇은 편';
+    if (top <= 40) return '보통';
+    if (top <= 60) return '조금 두꺼운 편';
+    return '두꺼운 편';
+  }
+
+  function kinCheck(b) {
+    var roles = [['아비', b.sire], ['조부', b.gsire], ['외조부', b.mgsire]];
+    for (var i = 0; i < roles.length; i++) {
+      if (roles[i][1] === DEMO_HERD.sire) {
+        return {
+          warn: true,
+          text: '주의: 3대 이내 겹침 가능',
+          detail: '우리 암소 아비 ' + DEMO_HERD.sire + '와 씨수소 ' + roles[i][0] + '가 같아요(' + roles[i][1] + ').'
+        };
+      }
+    }
+    return {
+      warn: false,
+      text: '우리 농장 혈통 중복 없음',
+      detail: '우리 암소 아비 ' + DEMO_HERD.sire + '가 씨수소 3대(아비·조부·외조부)에 없어요.'
+    };
+  }
+
+  // 네 값을 합계 100% 정수 비율로 환산한다(나머지는 소수점이 큰 형질부터 1%씩).
+  function mixShares(vals) {
+    var sum = 0, i;
+    for (i = 0; i < TRAIT_KEYS.length; i++) sum += vals[TRAIT_KEYS[i]];
+    var out = {};
+    if (sum <= 0) {
+      for (i = 0; i < TRAIT_KEYS.length; i++) out[TRAIT_KEYS[i]] = 25;
+      return out;
+    }
+    var frac = {}, used = 0;
+    for (i = 0; i < TRAIT_KEYS.length; i++) {
+      var k = TRAIT_KEYS[i];
+      var exact = vals[k] * 100 / sum;
+      out[k] = Math.floor(exact);
+      frac[k] = exact - out[k];
+      used += out[k];
+    }
+    var left = 100 - used;
+    var order = TRAIT_KEYS.slice().sort(function (a, b) {
+      return (frac[b] - frac[a]) || (TRAIT_KEYS.indexOf(a) - TRAIT_KEYS.indexOf(b));
+    });
+    for (i = 0; i < left; i++) out[order[i % order.length]] += 1;
+    return out;
+  }
+
+  function appliedLine(shares) {
+    return '적용 비율: 마블링 ' + shares.marb + '% · 도체중 ' + shares.cw + '% · 등심 ' + shares.ema + '% · 등지방 ' + shares.bf + '% (합계 100%)';
+  }
+
+  // 1단계 샘플 거세 16두 평균과 2025년 한우 거세 연보 평균을 견줘 자동 비율을 정한다.
+  function autoMixInfo() {
+    var herd = DATA.filter(function (a) { return a.sex === '거세'; });
+    var w = 0, m = 0;
+    herd.forEach(function (a) { w += a.weight; m += a.marbling; });
+    var n = herd.length || 1;
+    var avg = { n: herd.length, weight: w / n, marb: m / n };
+    var dw = Math.round((ANN.weight - avg.weight) * 10) / 10; // 양수 = 기준보다 작음
+    var dm = Math.round((avg.marb - ANN.marb) * 10) / 10;     // 양수 = 기준보다 높음
+    var cw, marb;
+    if (dw >= 5) cw = 50;
+    else if (dw >= 1) cw = 40;
+    else if (dw > -5) cw = 35;
+    else cw = 30;
+    if (dm <= -0.5) marb = 45;
+    else if (dm <= -0.1) marb = 35;
+    else if (dm <= 0.1) marb = 30;
+    else if (dm <= 0.5) marb = 25;
+    else marb = 20;
+    var mix = mixShares({ marb: marb, cw: cw, ema: 15, bf: 10 });
+    var main, sub;
+    if (dw >= 1) main = '도체중이 기준(' + ANN.weight + 'kg)보다 ' + f1(dw) + 'kg 작아서 도체중 비중을 ' + mix.cw + '%로 높였어요.';
+    else if (dw <= -1) main = '도체중이 기준(' + ANN.weight + 'kg)보다 ' + f1(-dw) + 'kg 커서 도체중 비중을 ' + mix.cw + '%로 낮췄어요.';
+    else main = '도체중은 기준(' + ANN.weight + 'kg)과 비슷해서 ' + mix.cw + '%로 두었어요.';
+    if (dm >= 0.1) sub = '마블링은 기준(' + ANN.marb + '점)보다 ' + f1(dm) + '점 높아 비중을 ' + mix.marb + '%로 낮췄어요.';
+    else if (dm <= -0.1) sub = '마블링이 기준(' + ANN.marb + '점)보다 ' + f1(-dm) + '점 낮아 비중을 ' + mix.marb + '%로 높였어요.';
+    else sub = '마블링은 기준(' + ANN.marb + '점)과 비슷해서 ' + mix.marb + '%로 두었어요.';
+    sub += ' 등심·등지방은 1단계 성적표에 측정값이 없어 기본 비중(등심 ' + mix.ema + '% · 등지방 ' + mix.bf + '%)으로 두었어요.';
+    return { mix: mix, dw: dw, dm: dm, avg: avg, main: main, sub: sub };
+  }
+
+  function bullScore(name, mix) {
+    var b = BULLS[name];
+    var total = 0;
+    for (var i = 0; i < TRAIT_KEYS.length; i++) {
+      var k = TRAIT_KEYS[i];
+      total += mix[k] * (100 - b.top[k]);
+    }
+    return total / 100;
+  }
+
+  function rankedBulls(mix, hideKin) {
+    var list = BULL_NAMES.filter(function (n) {
+      return !hideKin || !kinCheck(BULLS[n]).warn;
+    });
+    list.sort(function (a, b) {
+      var sa = bullScore(a, mix), sb = bullScore(b, mix);
+      if (Math.abs(sb - sa) > 0.0000001) return sb - sa;
+      return BULLS[a].num - BULLS[b].num;
+    });
+    return list;
+  }
+
+  function bullReason(b, mix) {
+    var order = TRAIT_KEYS.slice().sort(function (a, c) {
+      var ca = mix[a] * (100 - b.top[a]), cc = mix[c] * (100 - b.top[c]);
+      if (Math.abs(cc - ca) > 0.0000001) return cc - ca;
+      return TRAIT_KEYS.indexOf(a) - TRAIT_KEYS.indexOf(c);
+    });
+    var t1 = order[0], t2 = order[1];
+    var s = TRAIT_NAME[t1] + '(' + mix[t1] + '% 비중)이 상위 ' + fmtTop(b.top[t1]) + '%로 가장 큰 힘이 되고, ' +
+      TRAIT_NAME[t2] + '(' + mix[t2] + '%)도 상위 ' + fmtTop(b.top[t2]) + '%로 받쳐 줘요.';
+    var weak = null;
+    for (var i = 0; i < TRAIT_KEYS.length; i++) {
+      var k = TRAIT_KEYS[i];
+      if (mix[k] >= 10 && b.top[k] > 40 && (!weak || b.top[k] > b.top[weak])) weak = k;
+    }
+    if (weak) s += ' 다만 ' + TRAIT_NAME[weak] + '은 상위 ' + fmtTop(b.top[weak]) + '%로 약한 편이에요.';
+    return s;
+  }
+
+  function presetButtonsHtml() {
+    return MIX_PRESETS.map(function (p) {
+      var on = true;
+      for (var i = 0; i < TRAIT_KEYS.length; i++) {
+        if (state.mix[TRAIT_KEYS[i]] !== p.mix[TRAIT_KEYS[i]]) { on = false; break; }
+      }
+      return '<button type="button" class="chip on-card" data-preset="' + p.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(p.label) + '</button>';
+    }).join('');
+  }
+
+  function autoMixHtml(a) {
+    var rows = TRAIT_KEYS.map(function (k) {
+      return '<div class="mixbar"><div class="mixbar-top"><span class="blabel">' + TRAIT_FULL[k] + '</span><span class="mixval">' + a.mix[k] + '%</span></div>' +
+        '<div class="btrack"><span class="bfill" style="width:' + a.mix[k] + '%"></span></div></div>';
+    }).join('');
+    return '<div class="mix-head"><span class="mix-tag">자동 추천 비율</span>' +
+        '<p class="mix-applied" id="mix-applied">' + appliedLine(a.mix) + '</p></div>' +
+      '<div class="mixbars">' + rows + '</div>' +
+      '<p class="mix-reason" id="mix-reason">' + esc(a.main) + '</p>' +
+      '<p class="note">' + esc(a.sub) + '</p>' +
+      '<p class="note">1단계 샘플 거세 ' + a.avg.n + '두 평균: 도체중 ' + f1(a.avg.weight) + 'kg · 근내지방도 ' + f1(a.avg.marb) + '점 → 2025년 한우 거세 연보 평균 ' + ANN.weight + 'kg · ' + ANN.marb + '점과 비교했어요.</p>';
+  }
+
+  function mixPanelHtml() {
+    var shares = mixShares(state.mix);
+    var sliders = TRAIT_KEYS.map(function (k) {
+      return '<div class="slider-row">' +
+        '<label class="slider-label" for="mix-' + k + '">' + TRAIT_FULL[k] + '</label>' +
+        '<span class="slider-val" id="mix-val-' + k + '">' + shares[k] + '%</span>' +
+        '<input type="range" id="mix-' + k + '" data-mix="' + k + '" min="0" max="100" step="5" value="' + state.mix[k] + '" aria-label="' + TRAIT_FULL[k] + ' 비중">' +
+      '</div>';
+    }).join('');
+    return '<p class="mix-applied" id="mix-applied">' + appliedLine(shares) + '</p>' +
+      '<div class="preset-row" id="mix-presets" role="group" aria-label="빠른 비율 프리셋">' + presetButtonsHtml() + '</div>' +
+      '<div class="sliders">' + sliders + '</div>' +
+      '<p class="note">슬라이더는 0~100% 사이에서 5%씩 움직여요. 네 값을 합계 100% 비율로 자동 환산해서 슬라이더 옆과 위에 실제 반영 비율을 보여 주고, 추천 Top 3도 바로 다시 골라요.</p>';
+  }
+
+  function bullHtml(pick) {
+    var b = BULLS[pick.name];
+    var kin = kinCheck(b);
+    var mix = pick.mix;
+    var key = 'bull-pick-' + b.name;
+    var bars = BULL_TRAITS.map(function (r) {
+      var top = b.top[r.key];
+      var lvl = r.fat ? fatLabel(top) : strengthLabel(top);
+      var low = r.fat ? (top > 60) : (top > 40);
+      var hi = top <= 5;
+      var w = Math.max(6, Math.min(100, 100 - top));
+      var valCls = low ? ' low' : (hi ? ' hi' : '');
+      var valText = lvl + ' · ' + (r.fat ? '얇은 순 ' : '') + '상위 ' + fmtTop(top) + '%';
+      return '<div class="brow"><div class="brow-top"><span class="blabel">' + r.label + '<em class="bwt">' + mix[r.key] + '%</em></span>' +
+        '<span class="bval' + valCls + '">' + valText + '</span></div>' +
+        '<div class="btrack"><span class="bfill' + (low ? ' low' : '') + '" style="width:' + w.toFixed(1) + '%"></span></div></div>';
+    }).join('');
+    return '<article class="bull">' +
+      '<div class="bull-top"><span class="rank-badge' + (pick.rank === 1 ? ' top1' : '') + '">' + pick.rank + '순위</span>' +
+        '<span class="tag green">현재 판매중</span>' +
+        (kin.warn ? '<span class="tag amber">근친 주의</span>' : '') +
+        (b.f >= 5 ? '<span class="tag amber">근교계수 높음 ' + f1(b.f) + '%</span>' : '') +
+      '</div>' +
+      '<div class="bull-head">' +
+        '<h3 class="bull-name">' + esc(b.name) + '</h3>' +
+        '<div class="bull-score"><b>' + (Math.floor(pick.score * 10 + 0.000001) / 10).toFixed(1) + '점</b><small>종합 적합 점수</small></div>' +
+      '</div>' +
+      '<p class="bull-meta">' + b.year + '년생 · 아비 ' + esc(b.sire) + ' · 정확도 ' + esc(b.acc) + ' · 근교계수 ' + f1(b.f) + '%</p>' +
+      '<p class="bull-reason">' + esc(bullReason(b, mix)) + '</p>' +
+      '<div class="brows">' + bars + '</div>' +
+      '<div class="kin ' + (kin.warn ? 'warn' : 'ok') + '"><span>' + esc(kin.text) + '</span><small>' + esc(kin.detail) + '</small></div>' +
+      '<button type="button" class="check-btn" role="checkbox" aria-checked="' + (savedOn(key) ? 'true' : 'false') + '" data-key="' + key + '">' +
+        '<span class="box" aria-hidden="true"><svg class="glyph tick"><use href="#glyph-check"></use></svg></span>' +
+        '<span class="check-label">상담 목록에 담기</span>' +
+      '</button>' +
+    '</article>';
+  }
+
+  function currentMix() {
+    return state.bullMode === 'auto' ? autoMixInfo().mix : mixShares(state.mix);
+  }
+
+  function renderBullControls() {
+    var modeEl = $('bull-mode');
+    if (modeEl) {
+      modeEl.innerHTML = BULL_MODES.map(function (m) {
+        return '<button type="button" class="mode-btn" data-bull-mode="' + m.key + '" aria-pressed="' + (state.bullMode === m.key ? 'true' : 'false') + '">' + m.label + '</button>';
+      }).join('');
+    }
+    var panel = $('mix-panel');
+    if (!panel) return;
+    panel.innerHTML = state.bullMode === 'auto' ? autoMixHtml(autoMixInfo()) : mixPanelHtml();
+  }
+
+  function renderBullList() {
+    var mix = currentMix();
+    var warnCount = 0;
+    BULL_NAMES.forEach(function (n) { if (kinCheck(BULLS[n]).warn) warnCount += 1; });
+    var pool = state.hideKin ? BULL_NAMES.length - warnCount : BULL_NAMES.length;
+    var ranked = rankedBulls(mix, state.hideKin);
+    var top = ranked.slice(0, 3).map(function (name, i) {
+      return { name: name, rank: i + 1, score: bullScore(name, mix), mix: mix };
+    });
+    var listEl = $('bull-list');
+    if (listEl) listEl.innerHTML = top.length ? top.map(bullHtml).join('') : '<p class="note">조건에 맞는 씨수소가 없습니다.</p>';
+
+    var noteEl = $('bull-list-note');
+    if (noteEl) {
+      noteEl.textContent = (state.bullMode === 'auto' ? '자동 추천 비율' : '직접 고른 비율') + ' 기준 · 판매중 ' + BULL_NAMES.length + '두' +
+        (state.hideKin ? ' 중 근친 주의 ' + warnCount + '두를 빼고 ' + pool + '두에서' : ' 중') +
+        ' 고른 Top 3예요.';
+    }
+    var kt = $('kin-exclude');
+    if (kt) kt.setAttribute('aria-checked', state.hideKin ? 'true' : 'false');
+    var kn = $('kin-exclude-note');
+    if (kn) kn.textContent = state.hideKin ? '켜짐 · 근친 주의 ' + warnCount + '두를 빼고 골라요' : '꺼짐 · 근친 주의 ' + warnCount + '두도 함께 보여요';
+  }
+
+  function syncMixUi() {
+    if (state.bullMode !== 'mix') return;
+    var shares = mixShares(state.mix);
+    TRAIT_KEYS.forEach(function (k) {
+      var v = $('mix-val-' + k);
+      if (v) v.textContent = shares[k] + '%';
+    });
+    var ap = $('mix-applied');
+    if (ap) ap.textContent = appliedLine(shares);
+    var pe = $('mix-presets');
+    if (pe) pe.innerHTML = presetButtonsHtml();
+    renderBullList();
+  }
+
+  function renderBulls() {
+    renderBullControls();
+    renderBullList();
+  }
+
+  var TABS = ['diag', 'cows', 'bulls'];
+
+  function setTab(key, opts) {
+    if (TABS.indexOf(key) < 0) key = 'diag';
+    state.tab = key;
+    TABS.forEach(function (k) {
+      var tab = $('tab-' + k), panel = $('panel-' + k);
+      if (tab) tab.setAttribute('aria-selected', k === key ? 'true' : 'false');
+      if (panel) panel.hidden = (k !== key);
+    });
+    try { sessionStorage.setItem('hanwoo-tab', key); } catch (e) { /* storage unavailable */ }
+    if (!opts || !opts.silent) {
+      try {
+        var tb = $('tabbar');
+        var top = (tb && typeof tb.offsetTop === 'number') ? tb.offsetTop : 0;
+        if (typeof window !== 'undefined' && window.scrollTo && window.scrollY > top) window.scrollTo(0, top);
+      } catch (e2) { /* scrolling unavailable */ }
+    }
+  }
+
+  function syncTabH() {
+    var tb = $('tabbar');
+    if (!tb) return;
+    var top = $('frTop');
+    if (top && document.documentElement && document.documentElement.style) {
+      document.documentElement.style.setProperty('--fr-top-h', (top.offsetHeight || 56) + 'px');
+    }
+    var h = tb.offsetHeight || 0;
+    if (h > 0 && document.documentElement && document.documentElement.style) {
+      document.documentElement.style.setProperty('--tab-h', h + 'px');
+    }
+  }
+
+  function syncMaskUi() {
+    var on = state.masked ? 'true' : 'false';
+    var txt = state.masked ? '켜짐 · 뒤 4자리 ****' : '꺼짐 · 전체 번호 표시';
+    ['mask-toggle', 'mask-toggle-2'].forEach(function (id) { var el = $(id); if (el) el.setAttribute('aria-checked', on); });
+    ['mask-note', 'mask-note-2'].forEach(function (id) { var el = $(id); if (el) el.textContent = txt; });
+  }
+
+  /* ============ render + events ============ */
+  function render() {
+    var list = filtered();
+    renderKpis(list);
+    renderAge(list);
+    renderWeight(list);
+    renderShip(list);
+    renderCheck(list);
+    renderCows();
+    renderBulls();
+    var chips = document.querySelectorAll('#sexbar .chip');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-sex') === state.sex;
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var noteEl = $('sex-note');
+    if (noteEl) {
+      if (state.sex === '거세') {
+        noteEl.hidden = true;
+        noteEl.textContent = '';
+      } else {
+        noteEl.hidden = false;
+        noteEl.textContent = '비교 기준: 2025 공식 연보 한우 거세(491,999두) · 지금은 ' + state.sex + ' ' + list.length + '두 보기';
+      }
+    }
+    syncPrompt();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var tabBtn = t.closest('.tab');
+    if (tabBtn) {
+      setTab(tabBtn.getAttribute('data-tab'));
+      return;
+    }
+    var rpBtn = t.closest('#redpen-toggle');
+    if (rpBtn) {
+      var nextRp = !redpenOn();
+      try { localStorage.setItem(REDPEN_KEY, nextRp ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+      setAskStatus('', false);
+      syncPrompt();
+      return;
+    }
+    var copyBtn = t.closest('#ai-copy');
+    if (copyBtn) {
+      copyPrompt();
+      return;
+    }
+    var cowBtn = t.closest('#cow-filter .chip');
+    if (cowBtn) {
+      state.cowFilter = cowBtn.getAttribute('data-cow-filter');
+      renderCows();
+      return;
+    }
+    var modeBtn = t.closest('#bull-mode .mode-btn');
+    if (modeBtn) {
+      state.bullMode = modeBtn.getAttribute('data-bull-mode') === 'mix' ? 'mix' : 'auto';
+      renderBulls();
+      return;
+    }
+    var presetBtn = t.closest('#mix-presets .chip');
+    if (presetBtn) {
+      var pk = presetBtn.getAttribute('data-preset');
+      MIX_PRESETS.forEach(function (p) {
+        if (p.key === pk) {
+          TRAIT_KEYS.forEach(function (k) { state.mix[k] = p.mix[k]; });
+        }
+      });
+      renderBullControls();
+      renderBullList();
+      return;
+    }
+    var kinBtn = t.closest('#kin-exclude');
+    if (kinBtn) {
+      state.hideKin = !state.hideKin;
+      renderBullList();
+      return;
+    }
+    var sexBtn = t.closest('#sexbar .chip');
+    if (sexBtn) {
+      state.sex = sexBtn.getAttribute('data-sex');
+      state.flag = '전체';
+      state.open = {};
+      render();
+      return;
+    }
+    var flagBtn = t.closest('#flag-chips .chip');
+    if (flagBtn) {
+      state.flag = flagBtn.getAttribute('data-flag');
+      render();
+      return;
+    }
+    var maskBtn = t.closest('#mask-toggle') || t.closest('#mask-toggle-2');
+    if (maskBtn) {
+      state.masked = !state.masked;
+      state.open = {};
+      render();
+      return;
+    }
+    var head = t.closest('.animal-head');
+    if (head) {
+      toggleAnimal(head.getAttribute('data-id'));
+      return;
+    }
+    var chk = t.closest('.check-btn');
+    if (chk) {
+      toggleCheck(chk);
+      return;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var el = (t.closest && t.closest('input[data-mix]')) || t;
+    var key = el.getAttribute ? el.getAttribute('data-mix') : null;
+    if (!key || TRAIT_KEYS.indexOf(key) < 0) return;
+    var v = parseInt(el.value, 10);
+    if (isNaN(v)) return;
+    state.mix[key] = Math.max(0, Math.min(100, Math.round(v / 5) * 5));
+    syncMixUi();
+  });
+
+  function init() {
+    var chips = document.querySelectorAll('#sexbar .chip');
+    for (var i = 0; i < chips.length; i++) {
+      var sex = chips[i].getAttribute('data-sex');
+      var c = sex === '전체' ? DATA.length : DATA.filter(function (a) { return a.sex === sex; }).length;
+      var nEl = chips[i].querySelector('.chip-n');
+      if (nEl) nEl.textContent = c;
+    }
+    renderActions();
+    initChecks();
+    render();
+    var pr = $('frPrint'); if (pr) pr.onclick = function () { window.print(); };
+    var pr2 = $('frPrint2'); if (pr2) pr2.onclick = function () { window.print(); };
+    var bk = $('frBack');
+    if (bk) bk.addEventListener('click', function (e) {
+      try {
+        if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); }
+      } catch (err) { /* 기본 ./ 링크 사용 */ }
+    });
+    loadLive();
+    var savedTab = 'diag';
+    try { savedTab = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('hanwoo-tab')) || 'diag'; } catch (e) { savedTab = 'diag'; }
+    setTab(savedTab, { silent: true });
+    syncTabH();
+    if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', syncTabH);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

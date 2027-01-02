@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "version": "V5.8.82",
+ "generatedAt": "2027-01-02T17:56:47+09:00",
+ "sources": {
+  "daily": "data/prices-steer/daily.csv",
+  "monthly": "data/prices-steer/monthly.csv",
+  "cowMonthly": "data/prices/monthly.csv",
+  "feed": "data/prices/feed-prices.json"
+ },
+ "daily": {
+  "ready": true,
+  "date": "2026-12-31",
+  "price": 24322,
+  "count": 1543,
+  "prevDate": "2026-12-24",
+  "prevPrice": 23784,
+  "pct": 2.26,
+  "label": "한우 거세 전국 평균"
+ },
+ "monthly": {
+  "ready": true,
+  "ym": "2026-12",
+  "start": "2026-12-01",
+  "end": "2026-12-31",
+  "price": 24214,
+  "count": 30693,
+  "prevYm": "2026-11",
+  "prevPrice": 23937,
+  "pct": 1.16
+ },
+ "yearly": {
+  "ready": true,
+  "year": "2026",
+  "months": 12,
+  "price": 23162,
+  "count": 297197,
+  "prevYear": "2025",
+  "prevMonths": 12,
+  "prevPrice": 19543,
+  "pct": 18.52
+ },
+ "combined": {
+  "ready": true,
+  "ym": "2026-12",
+  "price": 22864,
+  "count": 54967,
+  "steerPrice": 24214,
+  "cowPrice": 21158,
+  "steerCount": 30693,
+  "cowCount": 24274
+ },
+ "feed": {
+  "ready": true,
+  "ym": "2026-10",
+  "price": 555.0,
+  "unit": "원/kg",
+  "item": "소 배합사료 사료가격(금액)",
+  "source": "축산유통정보 다봄 공식",
+  "prevYm": "2026-09",
+  "prevPrice": 556.0,
+  "pct": -0.18,
+  "fetchedAt": "2026-12-31"
+ },
+ "outlook": {
+  "year": "2027",
+  "price": 24500,
+  "quarter3": 26000,
+  "slaughterHead": 829000,
+  "slaughterChangePct": -4.1,
+  "source": "한육우 관측 2026년 12월호 (한국농촌경제연구원)",
+  "forecast": true,
+  "note": "전망치 · 확정된 값 아님"
+ }
+}
