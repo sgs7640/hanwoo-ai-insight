@@ -33,6 +33,7 @@ function validate(value) {
       if(data.items.includes(row))numbers.add(String(Number(row.number)));
       if (row.mark != null && !Object.hasOwn(MARKS,row.mark)) throw Error('표식');
       if (row.markColor != null && !Object.hasOwn(COLORS,row.markColor)) throw Error('색상');
+      for(const [key,limit] of [['deliveryName',120],['deliveryMemo',1200]])if(row[key]!=null&&(typeof row[key]!=='string'||row[key].length>limit))throw Error('납품 정보');
       if (row.orderId && !data.orders.some(o => o.id === row.orderId)) throw Error('배정');
       for (const k of ['weight','price','cap','area']) if (row[k] !== '' && row[k] != null && (!Number.isFinite(Number(row[k])) || Number(row[k]) <= 0)) throw Error('금액');
     }
@@ -56,8 +57,8 @@ function commit(fn,protect=false) {
 }
 const style = document.createElement('style');
 style.textContent = `
-#hnEntry{display:none;margin:5px 0;border:1px solid #cce1d8;border-radius:16px;background:#fff;width:100%;padding:16px;text-align:left;color:#14543d;cursor:pointer;box-sizing:border-box}
-body:is([data-hp-page="홈"],[data-hp-page="유통"]) #hnEntry{display:block}#hnEntry strong{font-size:20px;display:block}#hnEntry small{display:block;margin-top:5px;font-size:13px;color:#52695d}
+#hnEntry{display:none;margin:5px 0;border:1px solid #cce1d8;border-radius:16px;background:#edf7f0;width:100%;padding:17px 16px;text-align:center;color:#14543d;cursor:pointer;box-sizing:border-box}
+body:is([data-hp-page="홈"],[data-hp-page="유통"]) #hnEntry{display:block}#hnEntry strong{font-size:22px;display:block}#hnEntry small{display:block;margin-top:5px;font-size:13px;color:#52695d}
 #hnDialog{box-sizing:border-box;width:min(700px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;border-radius:0;background:#f3f6f4;color:#1c3026;overflow:auto;overscroll-behavior:contain;font-family:inherit}
 #hnDialog::backdrop{background:#12251dcc}#hnDialog *{box-sizing:border-box}#hnDialog [hidden]{display:none!important}
 #hnDialog button,#hnDialog input,#hnDialog select,#hnDialog textarea{font:inherit;min-height:46px;border-radius:10px;border:1px solid #bacdc2;padding:10px;margin:0;max-width:100%;color:#183d2c;background:white}
@@ -89,6 +90,8 @@ body:is([data-hp-page="홈"],[data-hp-page="유통"]) #hnEntry{display:block}#hn
 #hnDialog .hnHeadRow .hnRecordsButton{font-size:11px;width:38px;min-height:32px;font-weight:800}#hnDialog .hnHeadRow #hnDate{width:116px}#hnDialog .hnHeadRow h2{font-size:16px}#hnDialog .hnBoardTools{flex-wrap:wrap;gap:4px}#hnDialog .hnBoardTools input{width:53px}#hnDialog .hnBoardTools select{width:80px}#hnDialog .hnBoardTools button{min-height:30px;padding:3px 6px;font-size:11px}#hnDialog #hnAll{background:#e5f3e9;border-color:#72a182;font-weight:850}#hnCount{font-size:10px;margin-left:auto}#hnDialog .hnNote{display:flex;gap:3px;font-size:12px;margin-top:6px}#hnDialog .hnNote textarea{min-height:54px;max-height:110px;padding:6px;font-size:14px}#hnDialog .hnTileMemo{position:absolute;bottom:0;left:2px;font-size:11px;color:#263c30}#hnDialog.hnMoveMode .hnTile{touch-action:none;cursor:grab}#hnDialog .hnDragSource{opacity:.45}#hnDialog .hnDropTarget{outline:3px dashed #202f27!important;outline-offset:0}#hnDialog.hnDragging{user-select:none}#hnDialog .hnSavedBoards{display:grid;gap:6px;margin-bottom:10px}#hnDialog .hnSavedBoards button{text-align:left;font-size:13px}#hnRecordsHost{z-index:7!important}#hnDialog .hnEmpty button{margin-top:10px;background:#e5f3e9;font-size:14px}
 
 #hnDialog.hnHasRecall .hnTile[data-match="true"]{outline:2px solid #152e21;outline-offset:0;box-shadow:inset 0 0 0 1px #152e21}#hnDialog.hnHasRecall .hnTile[data-match="false"]{opacity:.65}#hnDialog.hnHasRecall .hnTile[data-match="true"] .hnTileNumber{font-weight:950}
+#hnDialog .hnSummaryStats{min-height:40px;flex:none;background:#e7f1eb;border-radius:9px;padding:5px 8px;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:12px}#hnDialog .hnSummaryStats small{font-size:10px;line-height:1.3}#hnDialog .hnDeliveryForm{border:1px solid #d5e2d9;border-radius:10px;padding:8px;margin-bottom:7px}#hnDialog .hnDeliveryForm label{font-size:12px;gap:3px}#hnDialog .hnDeliveryForm input{min-height:34px;font-size:15px;padding:5px 7px}#hnDialog .hnDeliveryForm textarea{min-height:52px;font-size:14px;padding:5px 7px}#hnDialog .hnDeliveryForm summary,#hnDialog .hnSummaryOptions summary{font-size:12px;cursor:pointer;padding:4px 0}#hnDialog .hnDeliverySuggestions{display:flex;gap:5px;overflow:auto;padding:5px 1px;margin:2px 0}#hnDialog .hnDeliverySuggestions button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;padding:5px 7px;min-height:38px;max-width:180px;overflow-wrap:anywhere}#hnDialog .hnDeliverySuggestions small{font-size:9px}#hnDialog .hnCopyMemo{font-size:11px;min-height:28px;margin-top:5px;padding:3px 7px}#hnDialog .hnDeliveryLabel{position:absolute;bottom:1px;left:1px;right:1px;font-size:10px;line-height:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#344a3d}#hnDialog .hnTile[data-delivery="true"] .hnTileNumber{display:inline-block;transform:translateY(-3px)}#hnDialog .hnTile[data-delivery="true"] .hnTileStatus{bottom:auto;top:0;left:1px;right:auto;font-size:8px}#hnDialog .hnDeliveryFinish{display:grid;grid-template-columns:2fr 1fr;gap:6px}#hnDialog .hnDeliveryFinish button{min-height:36px;font-size:13px}#hnDialog .hnImportLabel{font-size:12px}#hnDialog .hnImportLabel input{font-size:11px}
+
 `;
 document.head.append(style);
 const dlg = document.createElement('dialog'); dlg.id = 'hnDialog'; dlg.setAttribute('aria-labelledby','hnTitle');
@@ -106,38 +109,69 @@ function stateForm(item) {
 function orderPanel() { const d=day(); return `  <details class="hnCard" id="hnOrders"><summary>거래처 주문조건 · ${d.orders.length}건</summary><p class="hnMuted">조건은 참고용으로 저장합니다. 최종 적합성은 직접 판단하세요.</p>
   <form id="hnOrderForm" class="hnGrid">${field('name','거래처','text','','required maxlength="60"')}${field('count','필요 두수','number','1','required min="1" max="9999" step="1"')}<label class="hnWide">주문조건<textarea name="conditions" maxlength="1200" placeholder="성별·등급·체중·육색·상품성·결함 등"></textarea></label><button class="hnPrimary hnWide">주문 저장</button></form>
   ${d.orders.map(o=>`<div class="hnCard" style="margin-top:10px"><strong>${esc(o.name)} · ${o.count}두</strong><p>${esc(o.conditions)}</p><button data-action="editOrder" data-id="${o.id}">주문 수정</button></div>`).join('')}</details>`; }
+function deliveryName(item,data=day()) {return typeof item.deliveryName==='string'?item.deliveryName.trim():(data.orders.find(o=>o.id===item.orderId)?.name||'');}
+function boardItems() {return tab==='summary'?day().items.filter(i=>i.status==='bought'):day().items;}
+function summaryStats() {
+  const items=boardItems();
+  return `<strong>낙찰 ${items.length}두 · 납품처 미지정 ${items.filter(i=>!deliveryName(i)).length}두</strong><small>번호를 눌러 납품처·메모만 입력하세요. 자동 저장됩니다.</small>`;
+}
+function deliveryCandidates(item) {
+  const pool=new Map(),normalize=name=>name.trim().replace(/\s+/g,' ').toLocaleLowerCase('ko-KR');
+  function add(name,source,priority){if(typeof name!=='string')return;name=name.trim().slice(0,120);if(!name||!/[가-힣A-Za-z]/.test(name))return;const key=normalize(name),old=pool.get(key);if(!old||priority>old.priority)pool.set(key,{name,source,priority});}
+  for(const o of day().orders)add(o.name,'기존 거래처',2);
+  for(const data of Object.values(db.days)){
+    for(const o of data.orders)add(o.name,'기존 거래처',1);
+    for(const row of data.items)if(row.status==='bought')add(deliveryName(row,data),'이전 납품 기록',2);
+  }
+  const memo=String(item.memo||'');
+  for(const entry of [...pool.values()])if(memo&&normalize(memo).includes(normalize(entry.name)))add(entry.name,'메모에서 확인',4);
+  for(const match of memo.matchAll(/(?:납품처|거래처|상호)\s*[:：=]\s*([^\n,;|/·]{1,120})/g))add(match[1],'메모에서 추출',3);
+  return [...pool.values()].sort((a,b)=>b.priority-a.priority).slice(0,8);
+}
+function deliverySection(item,open=false) {
+  const candidates=deliveryCandidates(item),body=`<label>납품처<input id="hnDeliveryName" type="text" maxlength="120" autocomplete="off" value="${esc(deliveryName(item))}" placeholder="직접 입력하거나 아래 후보 선택"></label><div class="hnDeliverySuggestions" role="group" aria-label="납품처 추천 후보">${candidates.map(c=>`<button type="button" data-action="deliveryCandidate" data-name="${esc(c.name)}"><strong>${esc(c.name)}</strong><small>${c.source}</small></button>`).join('')}</div><label>납품 메모<textarea id="hnDeliveryMemo" rows="2" maxlength="1200" placeholder="납품 시간·요청 조건·특징 등">${esc(item.deliveryMemo||'')}</textarea></label>${item.memo?'<button type="button" class="hnCopyMemo" data-action="copyDeliveryMemo">현장 메모 가져오기</button>':''}`;
+  return open?`<div class="hnDeliveryForm">${body}</div>`:`<details class="hnDeliveryForm"><summary>납품처 · ${esc(deliveryName(item)||'미지정')}</summary>${body}</details>`;
+}
+function updateDeliveryName(item,name,data) {const matches=data.orders.filter(o=>o.name.trim()===name.trim());item.deliveryName=name;item.orderId=matches.length===1?matches[0].id:'';}
+function refreshDeliveryTile(id) {
+  const node=dlg.querySelector(`[data-item="${id}"]`),item=day().items.find(i=>i.id===id);if(node&&item){const holder=document.createElement('div');holder.innerHTML=tile(item);node.replaceWith(holder.firstElementChild);}refreshBoardCounts();
+}
 function render() {
   const savedScroll=dlg.querySelector('#hnList')?.scrollTop||0;
   dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
-  const boardMode=!selected&&tab!=='summary';
+  const boardMode=!selected;
   dlg.classList.toggle('hnBoardMode',boardMode);content.classList.toggle('hnBoardContent',boardMode);
   if (locked) message('기존 기록을 안전하게 읽지 못했거나 다른 화면에서 변경됐습니다. 백업 후 다시 열어 주세요.',true);
   if (selected) { editorId=null;renderEditor();renderDetail();renderRecords();return; }
-  if (tab==='summary') { editorId=null;renderEditor();renderSummary();renderRecords();return; }
-  content.innerHTML=`<form id="hnAddForm" class="hnQuickAdd"><input name="number" aria-label="살 소 번호" placeholder="번호" required inputmode="numeric" enterkeyhint="enter" pattern="[0-9]{1,8}" maxlength="8" autocomplete="off"><button type="submit" class="hnPrimary" aria-label="번호 추가" title="번호 추가 · Enter">↵</button></form>
-  <div class="hnBoardTools"><input id="hnSearch" aria-label="도체번호 검색" placeholder="찾기" inputmode="numeric" value="${esc(query)}"><select id="hnSort" aria-label="후보 정렬"><option value="added" ${sort==='added'?'selected':''}>등록순</option><option value="number" ${sort==='number'?'selected':''}>번호순</option></select><button type="button" id="hnMove" data-action="moveMode" aria-pressed="${moveMode}" title="손가락으로 번호 순서 이동">이동</button><button type="button" id="hnAll" data-action="clearFilters">전체</button><span id="hnCount"></span><button type="button" data-action="undo" id="hnUndo" aria-label="방금 표시 취소" title="방금 표시 취소" hidden>↶</button></div>
-  <div id="hnList"></div><div id="hnFilters"></div><div class="hnFoot"><small>번호순 ≠ 경매순서</small><details id="hnMore"><summary>기타 기록</summary><div class="hnExtra">${orderPanel()}</div></details></div>`;
+  content.innerHTML=`${tab==='summary'?`<div id="hnSummaryStats" class="hnSummaryStats">${summaryStats()}</div>`:`<form id="hnAddForm" class="hnQuickAdd"><input name="number" aria-label="살 소 번호" placeholder="번호" required inputmode="numeric" enterkeyhint="enter" pattern="[0-9]{1,8}" maxlength="8" autocomplete="off"><button type="submit" class="hnPrimary" aria-label="번호 추가" title="번호 추가 · Enter">↵</button></form>`}
+  <div class="hnBoardTools"><input id="hnSearch" aria-label="도체번호 검색" placeholder="${tab==='summary'?'번호·납품처':'찾기'}" inputmode="${tab==='summary'?'text':'numeric'}" value="${esc(query)}"><select id="hnSort" aria-label="후보 정렬"><option value="added" ${sort==='added'?'selected':''}>등록순</option><option value="number" ${sort==='number'?'selected':''}>번호순</option></select><button type="button" id="hnMove" data-action="moveMode" aria-pressed="${moveMode}" title="손가락으로 번호 순서 이동">이동</button><button type="button" id="hnAll" data-action="clearFilters">전체</button><span id="hnCount"></span><button type="button" data-action="undo" id="hnUndo" aria-label="방금 표시 취소" title="방금 표시 취소" hidden>↶</button></div>
+  <div id="hnList"></div><div id="hnFilters"></div><div class="hnFoot"><small>${tab==='summary'?'납품처·메모 자동 저장':'번호순 ≠ 경매순서'}</small>${tab==='summary'?'':`<details id="hnMore"><summary>기타 기록</summary><div class="hnExtra">${orderPanel()}</div></details>`}</div>`;
   renderList();renderRecords();requestAnimationFrame(()=>{const list=dlg.querySelector('#hnList');if(list)list.scrollTop=savedScroll;});
 }
 function tile(i) {
   const color=colorKey(i),mark=i.mark||'small',tints={red:'#fff0f0',yellow:'#fff9d6',green:'#e7f7ef',gray:'#fff'};
   const statusGlyph={candidate:'',bought:'낙',other:'↗',skip:'↷'}[i.status];
-  const label=`도체 ${i.number} · ${COLORS[color][0]} · ${MARKS[mark][0]} · ${statuses[i.status]}${i.memo?' · 메모 있음':''}`;
-  return `<button type="button" class="hnTile" data-action="choose" data-item="${i.id}" data-id="${i.id}" data-status="${i.status}" data-match="${matchesRecall(i)}" style="--hn-color:${COLORS[color][1]};--hn-bg:${tints[color]};--hn-font:${Math.max(9,17-Math.max(0,i.number.length-3)*1.6)}px" aria-label="${esc(label)}" aria-pressed="${editorId===i.id}"><span class="hnTileNumber">${esc(i.number)}</span>${mark!=='none'?`<span class="hnTileMark" data-mark="${mark}" aria-hidden="true">${MARKS[mark][1]}</span>`:''}${i.memo?'<span class="hnTileMemo" aria-hidden="true">✎</span>':''}<span class="hnTileStatus" aria-hidden="true">${statusGlyph}</span></button>`;
+  const label=`도체 ${i.number} · ${COLORS[color][0]} · ${MARKS[mark][0]} · ${statuses[i.status]}${i.memo?' · 메모 있음':''}${tab==='summary'?' · 납품처 '+(deliveryName(i)||'미지정'):''}`;
+  return `<button type="button" class="hnTile" data-action="choose" data-item="${i.id}" data-id="${i.id}" data-status="${i.status}" data-match="${matchesRecall(i)}" data-delivery="${tab==='summary'}" style="--hn-color:${COLORS[color][1]};--hn-bg:${tints[color]};--hn-font:${Math.max(9,17-Math.max(0,i.number.length-3)*1.6)}px" aria-label="${esc(label)}" aria-pressed="${editorId===i.id}"><span class="hnTileNumber">${esc(i.number)}</span>${mark!=='none'?`<span class="hnTileMark" data-mark="${mark}" aria-hidden="true">${MARKS[mark][1]}</span>`:''}${i.memo&&tab!=='summary'?'<span class="hnTileMemo" aria-hidden="true">✎</span>':''}${tab==='summary'?`<span class="hnDeliveryLabel" title="${esc(deliveryName(i))}">${esc(deliveryName(i)||'미지정')}</span>`:''}<span class="hnTileStatus" aria-hidden="true">${statusGlyph}</span></button>`;
 }
-function matchesRecall(i) {return i.number.includes(query)&&(!colorFilter||colorKey(i)===colorFilter)&&(!markFilter||(i.mark||'small')===markFilter);}
+function matchesRecall(i) {const haystack=tab==='summary'?[i.number,deliveryName(i),i.deliveryMemo||'',i.memo||''].join(' ').toLocaleLowerCase('ko-KR'):i.number;return haystack.includes(query.toLocaleLowerCase('ko-KR'))&&(!colorFilter||colorKey(i)===colorFilter)&&(!markFilter||(i.mark||'small')===markFilter);}
 function filteredItems() {
-  const items=[...day().items];
+  const items=[...boardItems()];
   if(sort==='number')items.sort((a,b)=>Number(a.number)-Number(b.number));return items;
 }
 function renderList() {
   const list=dlg.querySelector('#hnList');if(!list)return;const scroll=list.scrollTop;
   const items=filteredItems(),matchCount=items.filter(matchesRecall).length,hasRecall=!!(colorFilter||markFilter||query);dlg.classList.toggle('hnHasRecall',hasRecall);
-  list.innerHTML=items.length?`<div id="hnNumberBoard" role="group" aria-label="도체번호 보드판">${items.map(tile).join('')}</div>`:`<div class="hnEmpty">${day().items.length?`저장된 ${day().items.length}개 번호가 조건에 가려져 있습니다.<br><button type="button" data-action="clearFilters">전체 번호 보기</button>`:'이 날짜의 번호판이 비어 있습니다.<br>번호를 추가하거나 <button type="button" data-action="records">저장한 수첩 보기</button>'}</div>`;
-  const bought=day().items.filter(i=>i.status==='bought').length;
-  dlg.querySelector('#hnCount').textContent=`${hasRecall?'강조 '+matchCount:items.length}/${day().items.length} · 낙찰 ${bought}`;dlg.querySelector('#hnAll').textContent=`전체 ${day().items.length}`;dlg.classList.toggle('hnMoveMode',moveMode);
+  list.innerHTML=items.length?`<div id="hnNumberBoard" role="group" aria-label="도체번호 보드판">${items.map(tile).join('')}</div>`:`<div class="hnEmpty">${tab==='summary'?'낙찰한 번호가 없습니다. 번호판이나 경매 중에서 낙찰을 표시하세요.':day().items.length?`저장된 ${day().items.length}개 번호가 조건에 가려져 있습니다.<br><button type="button" data-action="clearFilters">전체 번호 보기</button>`:'이 날짜의 번호판이 비어 있습니다.<br>번호를 추가하거나 <button type="button" data-action="records">저장한 수첩 보기</button>'}</div>`;
+  refreshBoardCounts();dlg.classList.toggle('hnMoveMode',moveMode);
   dlg.querySelector('#hnUndo').hidden=!(undoAction&&undoAction.date===date);
   renderFilters();renderEditor();requestAnimationFrame(()=>{fitBoard();list.scrollTop=scroll;});
+}
+function refreshBoardCounts() {
+  const items=boardItems(),hasRecall=!!(colorFilter||markFilter||query),count=items.filter(matchesRecall).length,bought=day().items.filter(i=>i.status==='bought').length;
+  const label=dlg.querySelector('#hnCount');if(label)label.textContent=`${hasRecall?'강조 '+count:items.length}/${items.length} · 낙찰 ${bought}`;
+  const all=dlg.querySelector('#hnAll');if(all)all.textContent=`${tab==='summary'?'낙찰':'전체'} ${items.length}`;
+  const stats=dlg.querySelector('#hnSummaryStats');if(stats)stats.innerHTML=summaryStats();
 }
 function renderFilters() {
   dlg.querySelector('#hnFilters').innerHTML=`<div class="hnFilterLine" role="group" aria-label="색상별 번호 강조"><button type="button" data-action="clearFilters" aria-label="전체 번호 보기" aria-pressed="${!colorFilter&&!markFilter}" title="전체 번호 보기">⊞</button>${['red','yellow','green','gray'].map(key=>`<button type="button" class="hnSwatch" data-action="filterColor" data-color="${key}" style="--hn-color:${COLORS[key][1]}" aria-label="${COLORS[key][0]} 번호 강조" aria-pressed="${colorFilter===key}" title="${COLORS[key][0]} 번호"><span aria-hidden="true">${key==='gray'?'⊘':'●'}</span></button>`).join('')}</div>
@@ -145,24 +179,27 @@ function renderFilters() {
 }
 function renderEditor() {
   const i=day().items.find(i=>i.id===editorId),host=dlg.querySelector('#hnEditorHost');
-  if(!i||selected||tab==='summary'){host.hidden=true;host.replaceChildren();return;}
+  if(!i||selected||(tab==='summary'&&i.status!=='bought')){host.hidden=true;host.replaceChildren();return;}
   host.hidden=false;
+  if(tab==='summary'){
+    host.innerHTML=`<div class="hnEditTop"><strong>${esc(i.number)}</strong><span class="hnMuted">납품처 · 메모</span><button type="button" data-action="editClose" aria-label="선택 완료" title="완료">✓</button></div>${deliverySection(i,true)}<div class="hnDeliveryFinish"><button type="button" class="hnPrimary" data-action="editClose">완료</button><button type="button" data-action="boardStatus" data-status="candidate">낙찰 취소</button></div>`;return;
+  }
   host.innerHTML=`<div class="hnEditTop"><strong>${esc(i.number)}</strong><span class="hnMuted">${statuses[i.status]}</span><button type="button" data-action="editClose" aria-label="선택 완료" title="선택 완료">✓</button></div>
   <div class="hnEditColors" role="group" aria-label="번호 색상 선택">${['red','yellow','green','gray'].map(key=>`<button type="button" class="hnSwatch" data-action="setColor" data-color="${key}" style="--hn-color:${COLORS[key][1]}" aria-label="${COLORS[key][0]} 선택" aria-pressed="${colorKey(i)===key}"><span aria-hidden="true">${key==='gray'?'⊘':'●'}</span></button>`).join('')}</div>
   <div class="hnEditMarks" role="group" aria-label="번호 부호 선택">${Object.entries(MARKS).map(([key,[label,glyph]])=>`<button type="button" data-action="setMark" data-mark="${key}" aria-label="${label} 선택" aria-pressed="${(i.mark||'small')===key}"><span class="hnSymbol" data-mark="${key}" aria-hidden="true">${glyph}</span></button>`).join('')}</div>
-  <label class="hnNote">메모<textarea id="hnQuickMemo" rows="2" maxlength="1200" placeholder="짧게 메모 · 자동 저장">${esc(i.memo)}</textarea></label><div class="hnEditActions"><button type="button" data-action="boardStatus" data-status="bought">낙찰</button><button type="button" data-action="boardStatus" data-status="skip">넘김</button><button type="button" data-action="boardStatus" data-status="candidate" aria-label="후보로 되돌리기">↶</button><button type="button" data-action="detail" data-id="${i.id}" aria-label="상세 기록">⋯</button></div>`;
+  <label class="hnNote">메모<textarea id="hnQuickMemo" rows="2" maxlength="1200" placeholder="짧게 메모 · 자동 저장">${esc(i.memo)}</textarea></label>${i.status==='bought'?deliverySection(i):''}<div class="hnEditActions"><button type="button" data-action="boardStatus" data-status="bought">낙찰</button><button type="button" data-action="boardStatus" data-status="skip">넘김</button><button type="button" data-action="boardStatus" data-status="candidate" aria-label="후보로 되돌리기">↶</button><button type="button" data-action="detail" data-id="${i.id}" aria-label="상세 기록">⋯</button></div>`;
 }
 function renderRecords() {
   const host=dlg.querySelector('#hnRecordsHost');host.hidden=!recordsOpen;if(!recordsOpen){host.replaceChildren();return;}
   const dates=Object.keys(db.days).sort().reverse();let protectedAvailable=false;
   try{protectedAvailable=!!localStorage.getItem(PROTECTED);}catch{}
-  host.innerHTML=`<div class="hnEditTop"><strong>저장한 수첩</strong><button type="button" data-action="recordsClose" aria-label="기록 목록 닫기">×</button></div><div class="hnSavedBoards">${dates.map(k=>{const d=db.days[k];return `<button type="button" data-action="date" data-date="${k}"><strong>${k}</strong> · 번호 ${d.items.length} · 낙찰 ${d.items.filter(i=>i.status==='bought').length}${d.trash?.length?' · 보관 '+d.trash.length:''}</button>`;}).join('')||'<p>저장한 수첩이 없습니다.</p>'}</div><details><summary>지운 번호 보관함 · ${(day().trash||[]).length}개</summary>${(day().trash||[]).map(i=>`<button type="button" data-action="restoreItem" data-id="${i.id}">${esc(i.number)} 복구</button>`).join('')}</details><div class="hnTools"><button data-action="export">전체 백업</button>${protectedAvailable?'<button data-action="restoreProtected">이전 보호본 복구</button>':''}</div><p class="hnMuted">기록은 이 기기·브라우저에 저장됩니다. 기기 변경·브라우저 데이터 삭제 전 전체 백업을 보관하세요.</p>`;
+  host.innerHTML=`<div class="hnEditTop"><strong>저장한 수첩</strong><button type="button" data-action="recordsClose" aria-label="기록 목록 닫기">×</button></div><div class="hnSavedBoards">${dates.map(k=>{const d=db.days[k];return `<button type="button" data-action="date" data-date="${k}"><strong>${k}</strong> · 번호 ${d.items.length} · 낙찰 ${d.items.filter(i=>i.status==='bought').length}${d.trash?.length?' · 보관 '+d.trash.length:''}</button>`;}).join('')||'<p>저장한 수첩이 없습니다.</p>'}</div><details><summary>지운 번호 보관함 · ${(day().trash||[]).length}개</summary>${(day().trash||[]).map(i=>`<button type="button" data-action="restoreItem" data-id="${i.id}">${esc(i.number)} 복구</button>`).join('')}</details><div class="hnTools"><button data-action="export">전체 백업</button><label class="hnImportLabel">백업 복원<input id="hnImport" type="file" accept="application/json,.json"></label>${protectedAvailable?'<button data-action="restoreProtected">이전 보호본 복구</button>':''}</div><p class="hnMuted">기록은 이 기기·브라우저에 저장됩니다. 기기 변경·브라우저 데이터 삭제 전 전체 백업을 보관하세요.</p>`;
 }
 function fitBoard() {
   const board=dlg.querySelector('#hnNumberBoard'),list=dlg.querySelector('#hnList');if(!board||!list)return;
   const n=board.children.length,width=list.clientWidth-4,height=list.clientHeight-4;if(!n||width<1||height<1)return;
-  const longest=Math.max(...filteredItems().map(i=>i.number.length)),minWidth=longest>5?48:36,maxCols=Math.max(1,Math.floor((width+4)/(minWidth+4)));
-  const cols=Math.min(maxCols,Math.max(1,n)),rows=Math.ceil(n/cols),rowHeight=Math.max(32,Math.min(46,Math.floor((height-4*(rows-1))/rows)));
+  const longest=Math.max(...filteredItems().map(i=>i.number.length)),minWidth=tab==='summary'?54:(longest>5?48:36),maxCols=Math.max(1,Math.floor((width+4)/(minWidth+4)));
+  const cols=tab==='summary'?maxCols:Math.min(maxCols,Math.max(1,n)),rows=Math.ceil(n/cols),rowHeight=Math.max(32,Math.min(46,Math.floor((height-4*(rows-1))/rows)));
   board.style.setProperty('--hn-cols',cols);board.style.setProperty('--hn-cell-height',rowHeight+'px');
 }
 function renderDetail() {
@@ -174,12 +211,6 @@ function renderDetail() {
   </form><p class="hnMuted">세부번호 안의 상품성 차이는 현장 메모에 남기세요. 미입력은 결함 없음이나 등급 확정을 뜻하지 않습니다.</p>${stateForm(i)}<button data-action="delete" data-id="${i.id}" style="margin-top:16px">번호 보관함으로 이동</button></div>`;
   const form=dlg.querySelector('#hnDetailForm');
   form.elements.detail.disabled=i.grade!=='1++';
-}
-function renderSummary() {
-  const d=day(), bought=d.items.filter(i=>i.status==='bought'), known=bought.filter(i=>i.weight&&i.price);
-  const total=known.reduce((s,i)=>s+Number(i.weight)*Number(i.price),0);
-  content.innerHTML=`<div class="hnSummary"><strong>내 매입 ${bought.length}두 · 경락대금 합계 ${fmt(Math.round(total))}원</strong><p class="hnMuted">체중·단가 입력 ${known.length}/${bought.length}두 기준 · 수수료·운송비 제외</p></div>${d.orders.map(o=>{const n=bought.filter(i=>i.orderId===o.id).length;return `<div class="hnCard"><strong>${esc(o.name)}</strong><p>필요 ${o.count}두 · 확보 ${n}두 · 부족 ${Math.max(0,o.count-n)}두${n>o.count?' · 초과 '+(n-o.count)+'두':''}</p><small>${esc(o.conditions)}</small></div>`;}).join('')}<h3>미배정 / 선매입 ${bought.filter(i=>!i.orderId).length}두</h3>${bought.map(i=>`<div class="hnCard"><button data-action="detail" data-id="${i.id}"><span class="hnNumber">${esc(i.number)}</span> · 배정·정보 수정</button><p>${esc(d.orders.find(o=>o.id===i.orderId)?.name||'미배정 / 선매입')} · ${i.price?fmt(i.price)+'원/kg':'단가 미입력'} · ${i.weight?esc(i.weight)+'kg':'체중 미입력'}</p></div>`).join('')||'<p class="hnEmpty">아직 내 매입으로 기록한 소가 없습니다.</p>'}
-  <details class="hnCard"><summary>지난 기록 · 백업 및 복원</summary><p class="hnMuted">기록은 이 브라우저에만 저장됩니다. 기기 변경·브라우저 데이터 삭제 전 백업하세요. 백업에는 거래처와 매입정보가 포함됩니다.</p><div class="hnTools">${Object.keys(db.days).sort().reverse().map(d=>`<button data-action="date" data-date="${d}">${d}</button>`).join('')}</div><div class="hnTools"><button data-action="export">전체 기록 백업</button><label>백업 복원<input id="hnImport" type="file" accept="application/json,.json"></label></div></details>`;
 }
 dlg.addEventListener('submit',e=>{
   e.preventDefault(); const f=e.target, data=Object.fromEntries(new FormData(f));
@@ -194,11 +225,15 @@ dlg.addEventListener('submit',e=>{
 });
 dlg.addEventListener('input',e=>{
   if(e.target.id==='hnSearch'){query=e.target.value.trim();renderList();return;}
+  if(e.target.id==='hnDeliveryName'||e.target.id==='hnDeliveryMemo'){
+    const value=e.target.value;if(!editorId)return;
+    if(commit(d=>{const item=d.items.find(i=>i.id===editorId);if(e.target.id==='hnDeliveryName')updateDeliveryName(item,value,d);else item.deliveryMemo=value;}))refreshDeliveryTile(editorId);return;
+  }
   if(e.target.id==='hnQuickMemo'){const value=e.target.value;if(editorId&&commit(d=>{d.items.find(i=>i.id===editorId).memo=value;})){const tile=dlg.querySelector(`[data-item="${editorId}"]`);if(tile){let marker=tile.querySelector('.hnTileMemo');if(value&&!marker){marker=document.createElement('span');marker.className='hnTileMemo';marker.textContent='✎';marker.setAttribute('aria-hidden','true');tile.append(marker);}else if(!value&&marker)marker.remove();}}return;}
   const f=e.target.closest('#hnDetailForm');if(!f)return;
   if(!e.target.checkValidity()){message('입력값을 확인해 주세요.',true);return;}
   const key=e.target.name,value=e.target.value;
-  const ok=commit(d=>{const i=d.items.find(i=>i.id===selected);i[key]=value;if(key==='grade'&&value!=='1++')i.detail='';});
+  const ok=commit(d=>{const i=d.items.find(i=>i.id===selected);i[key]=value;if(key==='orderId')i.deliveryName=d.orders.find(o=>o.id===value)?.name||'';if(key==='grade'&&value!=='1++')i.detail='';});
   if(ok&&key==='grade') {const el=f.elements.detail;el.disabled=value!=='1++';if(el.disabled)el.value='';}
 });
 dlg.addEventListener('change',async e=>{
@@ -210,7 +245,7 @@ dlg.addEventListener('change',async e=>{
       if(file.size>10*1024*1024)throw Error('파일이 너무 큽니다.');
       const imported=JSON.parse(await file.text());validate(imported);
       if(!confirm('백업의 모든 날짜 기록으로 현재 수첩 전체를 교체할까요? 현재 기록은 먼저 백업해 주세요.'))return;
-      if(commit((d,n)=>{n.days=imported.days;n.days[date]||={orders:[],items:[]};},true)){selected=null;editorId=null;undoAction=null;colorFilter='';markFilter='';render();message('백업 복원 완료');}
+      if(commit((d,n)=>{n.days=imported.days;n.days[date]||={orders:[],items:[]};},true)){selected=null;editorId=null;recordsOpen=false;undoAction=null;colorFilter='';markFilter='';query='';render();message('백업 복원 완료');}
     }catch(err){message('복원 실패: '+err.message,true);}
   }
 });
@@ -227,9 +262,19 @@ dlg.addEventListener('click',e=>{
   if(action==='setColor'||action==='setMark'){
     if(editorId&&commit(d=>{const i=d.items.find(i=>i.id===editorId);if(action==='setColor')i.markColor=b.dataset.color;else i.mark=b.dataset.mark;}))renderList();
   }
+  if(action==='deliveryCandidate'&&editorId){
+    const name=b.dataset.name;if(!name||name.length>120)return;
+    if(commit(d=>updateDeliveryName(d.items.find(i=>i.id===editorId),name,d)))renderList();
+  }
+  if(action==='copyDeliveryMemo'&&editorId){
+    const item=day().items.find(i=>i.id===editorId),memo=String(item.memo||'');let value=String(item.deliveryMemo||'');
+    if(memo&&!value.includes(memo))value=value?value+'\n'+memo:memo;
+    if(value.length>1200){message('납품 메모 공간이 부족합니다. 기존 내용은 유지됩니다.',true);return;}
+    if(commit(d=>{d.items.find(i=>i.id===editorId).deliveryMemo=value;}))renderList();
+  }
   if(action==='filterColor'){colorFilter=colorFilter===b.dataset.color?'':b.dataset.color;editorId=null;renderList();}
   if(action==='filterMark'){markFilter=markFilter===b.dataset.mark?'':b.dataset.mark;editorId=null;renderList();}
-  if(action==='clearFilters'){clearView();dlg.querySelector('#hnSearch').value='';renderList();message('전체 번호를 표시합니다.');}
+  if(action==='clearFilters'){clearView();dlg.querySelector('#hnSearch').value='';renderList();message(tab==='summary'?'낙찰한 번호를 모두 표시합니다.':'전체 번호를 표시합니다.');}
   if(action==='boardStatus'&&editorId){
     const i=day().items.find(i=>i.id===editorId),previous=i.status,next=b.dataset.status;
     if(commit(d=>{const row=d.items.find(i=>i.id===editorId);row.status=next;if(next==='bought')row.wonAt=new Date().toISOString();else delete row.wonAt;})){

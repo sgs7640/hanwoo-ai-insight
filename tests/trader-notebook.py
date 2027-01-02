@@ -14,6 +14,8 @@ with sync_playwright() as p:
         if page.locator('#hpWelcome').is_visible():page.locator('#hpwStart').click()
         page.evaluate("v5Select('홈')")
         page.locator('#hnEntry').click()
+    def backups():
+        if not page.locator('#hnRecordsHost').is_visible():page.get_by_role('button',name='저장한 수첩 다시 보기',exact=True).click()
     def numbers():return page.locator('#hnNumberBoard .hnTileNumber').all_text_contents()
     def highlighted():return page.locator('#hnNumberBoard button[data-match=true] .hnTileNumber').all_text_contents()
     def tile(number):return page.locator('#hnNumberBoard button').filter(has=page.get_by_text(number,exact=True))
@@ -117,14 +119,65 @@ with sync_playwright() as p:
     assert numbers()==before_order
     tile('11').click();assert page.locator('#hnQuickMemo').input_value()=='거래처 A · 육색 확인 완료'
     page.get_by_role('button',name='선택 완료',exact=True).click()
+    # Purchase summary is a won-only board, and recipient suggestions never assign themselves.
+    page.locator('#hnMore > summary').click()
+    page.locator('#hnOrders > summary').click()
+    page.locator('#hnOrderForm [name=name]').fill('A정육점')
+    page.locator('#hnOrderForm [name=count]').fill('2')
+    page.locator('#hnOrderForm [name=conditions]').fill('거세 · 육질 우수')
+    page.locator('#hnOrderForm button').click()
+    tile('11').click();page.locator('#hnQuickMemo').fill('납품처: A정육점 / 오후 납품')
+    page.get_by_role('button',name='선택 완료',exact=True).click()
+    tile('12').click();page.locator('[data-action=boardStatus][data-status=bought]').click()
+    page.locator('[data-tab=summary]').click()
+    assert numbers()==['11','12']
+    assert page.locator('#hnAddForm').count()==0
+    assert page.locator('#hnNumberBoard').is_visible()
+    tile('12').click();name=page.locator('#hnDeliveryName');name.fill('B식당')
+    page.locator('#hnDeliveryMemo').fill('국거리용 · 내일 오전')
+    assert name.evaluate('(e)=>document.activeElement===e') is False
+    page.get_by_role('button',name='선택 완료',exact=True).click()
+    assert tile('12').locator('.hnDeliveryLabel').inner_text()=='B식당'
+    # A displayed candidate remains the clicked name even after manual typing changes history.
+    tile('12').click();page.locator('#hnDeliveryName').fill('임시납품처')
+    page.locator('[data-action=deliveryCandidate]').filter(has_text='B식당').first.click()
+    assert page.locator('#hnDeliveryName').input_value()=='B식당'
+    page.get_by_role('button',name='선택 완료',exact=True).click()
+    tile('11').click();assert page.locator('#hnDeliveryName').input_value()==''
+    assert page.locator('#hnEditorHost input, #hnEditorHost textarea').count()==2
+    assert page.locator('#hnEditorHost [data-action=detail]').count()==0
+    assert page.locator('#hnEditorHost [name=weight],#hnEditorHost [name=grade],#hnEditorHost [name=price]').count()==0
+    assert 'B식당' in page.locator('.hnDeliverySuggestions').inner_text()
+    assert '메모에서' in page.locator('.hnDeliverySuggestions').inner_text()
+    page.locator('[data-action=deliveryCandidate]').filter(has_text='A정육점').first.click()
+    assert page.locator('#hnDeliveryName').input_value()=='A정육점'
+    note=page.locator('#hnDeliveryMemo');note.fill('오후 3시 · 육질 우수');note.press_sequentially(' 확인')
+    assert note.evaluate('(e)=>document.activeElement===e')
+    page.locator('[data-action=copyDeliveryMemo]').click()
+    assert '오후 3시 · 육질 우수 확인' in page.locator('#hnDeliveryMemo').input_value()
+    assert '납품처: A정육점 / 오후 납품' in page.locator('#hnDeliveryMemo').input_value()
+    page.get_by_role('button',name='선택 완료',exact=True).click()
+    assert tile('11').locator('.hnDeliveryLabel').inner_text()=='A정육점'
+    assert '미지정 0두' in page.locator('#hnSummaryStats').inner_text()
+    page.locator('#hnSearch').fill('A정육점');assert highlighted()==['11'] and numbers()==['11','12']
+    page.locator('#hnAll').click()
+    tile('12').click();page.locator('[data-action=boardStatus][data-status=candidate]').click()
+    assert numbers()==['11']
+    page.locator('[data-action=undo]').click();assert numbers()==['11','12']
+    tile('12').click();page.locator('[data-action=boardStatus][data-status=candidate]').click()
+    page.locator('#hnDialog').screenshot(path='/tmp/hanwoo-delivery-board.png')
+    page.locator('[data-tab=candidates]').click();assert numbers()==before_order
     # Optional detailed data still works and remains separate from fast marks.
     tile('11').click();page.get_by_role('button',name='상세 기록',exact=True).click()
     page.locator('[name=grade]').select_option('1++');page.locator('[name=detail]').select_option('9')
     page.locator('[name=weight]').fill('500');page.locator('[name=price]').fill('25000')
     page.locator('[name=memo]').fill('<script>test</script>')
     assert page.locator('#hnContent script').count()==0
-    page.locator('[data-tab=summary]').click();assert '12,500,000원' in page.locator('#hnContent').inner_text()
-    page.locator('#hnContent details summary').click()
+    page.locator('[data-tab=summary]').click();assert numbers()==['11']
+    raw=page.evaluate("JSON.parse(localStorage.getItem('hanwoo.trader-notebook.v1'))")
+    old=next(i for i in raw['days'][page.locator('#hnDate').input_value()]['items'] if i['number']=='11')
+    assert old['weight']=='500' and old['price']=='25000'
+    backups()
     with page.expect_download() as result:page.locator('[data-action=export]').click()
     result.value.save_as('/tmp/hanwoo-number-board-backup.json')
     saved=json.loads(Path('/tmp/hanwoo-number-board-backup.json').read_text());assert saved['version']==1
@@ -138,29 +191,33 @@ with sync_playwright() as p:
     assert len(numbers())==101
     # Recovery before destructive import retains the current board, including new entries.
     inp.fill('777');inp.press('Enter')
-    page.locator('[data-tab=summary]').click();page.locator('#hnContent details summary').click()
+    page.locator('[data-tab=summary]').click();backups()
     page.once('dialog',lambda d:d.accept());page.locator('#hnImport').set_input_files('/tmp/hanwoo-number-board-backup.json')
     page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
     page.get_by_role('button',name='저장한 수첩 다시 보기',exact=True).click()
     page.once('dialog',lambda d:d.accept());page.locator('[data-action=restoreProtected]').click()
     page.locator('[data-tab=candidates]').click();assert '777' in numbers() and len(numbers())==102
-    page.locator('[data-tab=summary]').click();page.locator('#hnContent details summary').click()
+    page.locator('[data-tab=summary]').click();backups()
     page.once('dialog',lambda d:d.accept());page.locator('#hnImport').set_input_files('/tmp/hanwoo-number-board-backup.json')
     page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
     # Older backups without marks remain readable without dropping detailed records.
     legacy=json.loads(json.dumps(saved))
     for d in legacy['days'].values():
         for i in d['items']:i.pop('mark',None);i.pop('markColor',None)
-    page.locator('[data-tab=summary]').click();page.locator('#hnContent details summary').click()
+    page.locator('[data-tab=summary]').click();backups()
     page.once('dialog',lambda d:d.accept());page.locator('#hnImport').set_input_files({'name':'legacy.json','mimeType':'application/json','buffer':json.dumps(legacy).encode()})
     page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
     page.locator('[data-tab=candidates]').click();assert len(numbers())==101
-    page.locator('[data-tab=summary]').click();page.locator('#hnContent details summary').click()
+    page.locator('[data-tab=summary]').click();backups()
     page.once('dialog',lambda d:d.accept());page.locator('#hnImport').set_input_files('/tmp/hanwoo-number-board-backup.json')
     page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
     page.locator('[data-action=close]').click();page.reload(wait_until='domcontentloaded');open_book()
     assert numbers()==before_order and '별표' in tile('11').get_attribute('aria-label')
     assert tile('12').get_attribute('aria-label').find('노랑')>=0
+    page.locator('[data-tab=summary]').click();assert numbers()==['11']
+    tile('11').click();assert page.locator('#hnDeliveryName').input_value()=='A정육점'
+    assert '육질 우수 확인' in page.locator('#hnDeliveryMemo').input_value()
+    page.get_by_role('button',name='선택 완료',exact=True).click();page.locator('[data-tab=candidates]').click()
     page.context.set_offline(True);edit('12','green','check');page.context.set_offline(False)
     assert '초록' in tile('12').get_attribute('aria-label')
     # Storage errors must leave the old committed value intact.
@@ -169,4 +226,4 @@ with sync_playwright() as p:
     assert '저장 공간이 부족' in page.locator('#hnStatus').inner_text()
     assert '초록' in tile('12').get_attribute('aria-label')
     browser.close()
-print('PASS: no-hidden in-place symbol/color emphasis, close/reopen reset, registration default, touch drag persistence/cancel, inline memo/caret, soft-delete recovery, protected backup recovery, identical auction board, saved-date picker, winning timestamp, Enter rapid add, stable input focus, duplicate prevention, dense 100-number phone board, complete long numbers, icon-only traffic colors and 8 symbols, bottom color/symbol/intersection recall, reset, immediate tile updates, status/undo, optional details, totals, date separation, backups, legacy compatibility, reload, offline edits, storage failure')
+print('PASS: won-only summary board, delivery free text and memo autosave, explicit local memo/order/history recommendations, memo copy preserving existing text, recipient labels/search, won status removal/undo, delivery persistence/backups, no-hidden in-place symbol/color emphasis, close/reopen reset, registration default, touch drag persistence/cancel, inline memo/caret, soft-delete recovery, protected backup recovery, identical auction board, saved-date picker, winning timestamp, Enter rapid add, stable input focus, duplicate prevention, dense 100-number phone board, complete long numbers, icon-only traffic colors and 8 symbols, bottom color/symbol/intersection recall, reset, immediate tile updates, status/undo, optional details, totals, date separation, backups, legacy compatibility, reload, offline edits, storage failure')
