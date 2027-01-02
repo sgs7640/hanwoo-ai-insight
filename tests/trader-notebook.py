@@ -51,6 +51,19 @@ with sync_playwright() as p:
     touch.send('Input.dispatchTouchEvent',{'type':'touchCancel','touchPoints':[]})
     assert numbers()==['11','12','19']
     page.locator('#hnMove').click();page.wait_for_timeout(450)
+    def long_move(source,target):
+        a=tile(source).bounding_box();b=tile(target).bounding_box()
+        touch.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':a['x']+a['width']/2,'y':a['y']+a['height']/2}]})
+        page.wait_for_timeout(300)
+        assert page.locator('.hnDragGhost').count()==1
+        touch.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':b['x']+b['width']/2,'y':b['y']+b['height']/2}]})
+        assert page.locator('.hnDropTarget').count()==1
+        touch.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+        assert page.locator('.hnDragGhost').count()==0
+        page.wait_for_timeout(400)
+    long_move('19','11');assert numbers()==['19','11','12']
+    assert page.locator('#hnEditorHost').is_hidden()
+    long_move('19','12');assert numbers()==['11','12','19']
     tile('11').click()
     memo=page.locator('#hnQuickMemo');memo.fill('거래처 A · 육색 확인');memo.press_sequentially(' 완료')
     assert memo.evaluate('(e)=>document.activeElement===e')
@@ -91,6 +104,16 @@ with sync_playwright() as p:
     assert metrics['sw']<=metrics['w']+1,metrics
     assert len(page.locator('#hnNumberBoard').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns').split())>=7
     page.locator('#hnDialog').screenshot(path='/tmp/hanwoo-number-board.png')
+    # Quick swipes scroll rather than reorder; holding is required outside move mode.
+    page.set_viewport_size({'width':390,'height':500})
+    page.wait_for_function("document.querySelector('#hnList').scrollHeight>document.querySelector('#hnList').clientHeight")
+    order_before_swipe=numbers();a=tile('11').bounding_box()
+    touch.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':a['x']+a['width']/2,'y':a['y']+a['height']/2}]})
+    touch.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':a['x']+a['width']/2,'y':a['y']+a['height']/2-70}]})
+    touch.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    assert page.locator('#hnList').evaluate('(e)=>e.scrollTop')>0
+    assert numbers()==order_before_swipe and page.locator('.hnDragGhost').count()==0
+    page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(400)
     # Long numbers remain complete; count remains exact even when scrolling is necessary.
     inp.fill('99999999');inp.press('Enter');assert '99999999' in numbers() and len(numbers())==101
     board_box=page.locator('#hnNumberBoard').bounding_box();before_order=numbers()
@@ -159,6 +182,28 @@ with sync_playwright() as p:
     page.get_by_role('button',name='선택 완료',exact=True).click()
     assert tile('11').locator('.hnDeliveryLabel').inner_text()=='A정육점'
     assert '미지정 0두' in page.locator('#hnSummaryStats').inner_text()
+    # Default overview separates recipient headings; chips scope only this summary.
+    page.locator('[data-tab=candidates]').click();tile('19').click()
+    page.locator('[data-action=boardStatus][data-status=bought]').click()
+    page.locator('[data-tab=summary]').click()
+    assert page.locator('.hnDeliveryGroup').count()==3
+    assert page.locator('#hnDeliveryGroups [data-action=deliveryGroupAll]').inner_text()=='전체 3'
+    page.locator('#hnDeliveryGroups [data-group=""]').click();assert numbers()==['19']
+    tile('19').click();name=page.locator('#hnDeliveryName');name.fill(' a정육점 ')
+    assert name.evaluate('(e)=>document.activeElement===e')
+    assert numbers()==['11','19']
+    page.get_by_role('button',name='선택 완료',exact=True).click()
+    page.locator('#hnDeliveryGroups [data-group="b식당"]').click();assert numbers()==['12']
+    page.locator('[data-action=filterMark][data-mark=star]').click()
+    assert numbers()==['12'] and not highlighted()
+    page.locator('[data-action=filterMark][data-mark=star]').click()
+    page.locator('#hnDeliveryGroups [data-action=deliveryGroupAll]').click()
+    assert page.locator('.hnDeliveryGroup').count()==2 and numbers()==['11','19','12']
+    page.locator('#hnDialog').screenshot(path='/tmp/hanwoo-recipient-groups.png')
+    page.locator('#hnDeliveryGroups [data-group=""]').click();assert not numbers()
+    page.locator('#hnAll').click();assert numbers()==['11','19','12']
+    tile('19').click();page.locator('[data-action=boardStatus][data-status=candidate]').click()
+    assert numbers()==['11','12']
     page.locator('#hnSearch').fill('A정육점');assert highlighted()==['11'] and numbers()==['11','12']
     page.locator('#hnAll').click()
     tile('12').click();page.locator('[data-action=boardStatus][data-status=candidate]').click()
@@ -167,6 +212,15 @@ with sync_playwright() as p:
     tile('12').click();page.locator('[data-action=boardStatus][data-status=candidate]').click()
     page.locator('#hnDialog').screenshot(path='/tmp/hanwoo-delivery-board.png')
     page.locator('[data-tab=candidates]').click();assert numbers()==before_order
+    # Personal meanings remain optional, are shown by the icons and persist in backups.
+    page.locator('[data-action=legendOpen]').click()
+    red_note=page.get_by_role('textbox',name='빨강 뜻 메모',exact=True)
+    red_note.fill('꼭 확인');red_note.press_sequentially(' 대상')
+    assert red_note.evaluate('(e)=>document.activeElement===e')
+    page.get_by_role('textbox',name='별표 뜻 메모',exact=True).fill('거래처 A')
+    page.get_by_role('button',name='표시 뜻 닫기',exact=True).click()
+    assert page.locator('[data-action=filterColor][data-color=red] .hnLegendHint').inner_text()=='꼭 확인 대상'
+    assert page.locator('[data-action=filterMark][data-mark=star] .hnLegendHint').inner_text()=='거래처 A'
     # Optional detailed data still works and remains separate from fast marks.
     tile('11').click();page.get_by_role('button',name='상세 기록',exact=True).click()
     page.locator('[name=grade]').select_option('1++');page.locator('[name=detail]').select_option('9')
@@ -181,6 +235,7 @@ with sync_playwright() as p:
     with page.expect_download() as result:page.locator('[data-action=export]').click()
     result.value.save_as('/tmp/hanwoo-number-board-backup.json')
     saved=json.loads(Path('/tmp/hanwoo-number-board-backup.json').read_text());assert saved['version']==1
+    assert saved['legend']['colors']['red']=='꼭 확인 대상' and saved['legend']['marks']['star']=='거래처 A'
     page.once('dialog',lambda d:d.accept());page.locator('#hnImport').set_input_files('/tmp/hanwoo-number-board-backup.json')
     page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
     # The prominent record list reopens the saved date without relying on hidden summary controls.
@@ -201,7 +256,7 @@ with sync_playwright() as p:
     page.once('dialog',lambda d:d.accept());page.locator('#hnImport').set_input_files('/tmp/hanwoo-number-board-backup.json')
     page.wait_for_function("document.querySelector('#hnStatus').textContent==='백업 복원 완료'")
     # Older backups without marks remain readable without dropping detailed records.
-    legacy=json.loads(json.dumps(saved))
+    legacy=json.loads(json.dumps(saved));legacy.pop('legend',None)
     for d in legacy['days'].values():
         for i in d['items']:i.pop('mark',None);i.pop('markColor',None)
     page.locator('[data-tab=summary]').click();backups()
@@ -214,6 +269,7 @@ with sync_playwright() as p:
     page.locator('[data-action=close]').click();page.reload(wait_until='domcontentloaded');open_book()
     assert numbers()==before_order and '별표' in tile('11').get_attribute('aria-label')
     assert tile('12').get_attribute('aria-label').find('노랑')>=0
+    assert page.locator('[data-action=filterColor][data-color=red] .hnLegendHint').inner_text()=='꼭 확인 대상'
     page.locator('[data-tab=summary]').click();assert numbers()==['11']
     tile('11').click();assert page.locator('#hnDeliveryName').input_value()=='A정육점'
     assert '육질 우수 확인' in page.locator('#hnDeliveryMemo').input_value()
@@ -226,4 +282,4 @@ with sync_playwright() as p:
     assert '저장 공간이 부족' in page.locator('#hnStatus').inner_text()
     assert '초록' in tile('12').get_attribute('aria-label')
     browser.close()
-print('PASS: won-only summary board, delivery free text and memo autosave, explicit local memo/order/history recommendations, memo copy preserving existing text, recipient labels/search, won status removal/undo, delivery persistence/backups, no-hidden in-place symbol/color emphasis, close/reopen reset, registration default, touch drag persistence/cancel, inline memo/caret, soft-delete recovery, protected backup recovery, identical auction board, saved-date picker, winning timestamp, Enter rapid add, stable input focus, duplicate prevention, dense 100-number phone board, complete long numbers, icon-only traffic colors and 8 symbols, bottom color/symbol/intersection recall, reset, immediate tile updates, status/undo, optional details, totals, date separation, backups, legacy compatibility, reload, offline edits, storage failure')
+print('PASS: recipient grouping/counts/scoping/rename, same-board symbol emphasis, hold-to-drag with ghost/drop marker, quick swipe scrolling, personal color/symbol legends and backup persistence, won-only summary board, delivery free text and memo autosave, explicit local memo/order/history recommendations, memo copy preserving existing text, recipient labels/search, won status removal/undo, delivery persistence/backups, no-hidden in-place symbol/color emphasis, close/reopen reset, registration default, touch drag persistence/cancel, inline memo/caret, soft-delete recovery, protected backup recovery, identical auction board, saved-date picker, winning timestamp, Enter rapid add, stable input focus, duplicate prevention, dense 100-number phone board, complete long numbers, icon-only traffic colors and 8 symbols, bottom color/symbol/intersection recall, reset, immediate tile updates, status/undo, optional details, totals, date separation, backups, legacy compatibility, reload, offline edits, storage failure')
