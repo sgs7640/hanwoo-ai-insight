@@ -30,6 +30,11 @@ function validate(value) {
   for (const [day, data] of Object.entries(value.days)) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !data || !Array.isArray(data.orders) || !Array.isArray(data.items)||(data.trash!=null&&!Array.isArray(data.trash))) throw Error('일자');
     if (data.manualOrder != null && (!Array.isArray(data.manualOrder) || data.manualOrder.some(v => typeof v !== 'string'))) throw Error('순서');
+    /* V5.8.79: 자유 위치(빈 칸) 슬롯 — 아이디별 0 이상 정수 격자 칸 번호 */
+    if (data.slots != null) {
+      if (typeof data.slots !== 'object' || Array.isArray(data.slots)) throw Error('배치');
+      for (const [slotId, slotIndex] of Object.entries(data.slots)) if (!slotId || !Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex > 5000) throw Error('배치');
+    }
     for (const row of [...data.orders,...data.items,...(data.trash||[])]) {
       if (!row || typeof row.id !== 'string' || ids.has(row.id)) throw Error('번호');
       ids.add(row.id);
@@ -49,8 +54,41 @@ function validate(value) {
   }
 }
 const day = () => db.days[date] || {orders:[],items:[]};
-function dayManualOrder(data=day()){const items=data.items||[];if(!Array.isArray(data.manualOrder)||!data.manualOrder.length)return null;const map=new Map(items.map(i=>[i.id,i])),seen=new Set(),out=[];for(const id of data.manualOrder){const it=map.get(id);if(it&&!seen.has(id)){seen.add(id);out.push(it);}}for(const it of items)if(!seen.has(it.id))out.push(it);return out;}
-function daySort(d=date){const dd=db.days[d];return dd&&Array.isArray(dd.manualOrder)&&dd.manualOrder.length?'manual':'number';}
+function daySlotMap(data=day()){const slots=data&&data.slots;if(!slots||typeof slots!=='object'||Array.isArray(slots))return null;const items=data.items||[];const out={};let any=false;for(const it of items)if(Number.isInteger(slots[it.id])&&slots[it.id]>=0){out[it.id]=slots[it.id];any=true;}return any?out:null;}
+function dayManualOrder(data=day()){
+  const items=data.items||[];if(!items.length)return null;
+  const map=new Map(items.map(i=>[i.id,i])),seen=new Set(),out=[];
+  const slots=daySlotMap(data);
+  if(slots){const assigned=items.filter(i=>Number.isInteger(slots[i.id])).sort((a,b)=>slots[a.id]-slots[b.id]);for(const it of assigned){if(!seen.has(it.id)){seen.add(it.id);out.push(it);}}}
+  if(!out.length){
+    if(!Array.isArray(data.manualOrder)||!data.manualOrder.length)return null;
+    for(const id of data.manualOrder){const it=map.get(id);if(it&&!seen.has(id)){seen.add(id);out.push(it);}}
+  }
+  for(const it of items)if(!seen.has(it.id))out.push(it);
+  return out;
+}
+function daySort(d=date){const dd=db.days[d];return dd&&((Array.isArray(dd.manualOrder)&&dd.manualOrder.length)||daySlotMap(dd))?'manual':'number';}
+/* V5.8.79: 번호판·경매 중 자유 위치 격자 — 저장된 slots가 없으면(기존 데이터) manualOrder 순서를 0,1,2… 빈틈없이 채워 이어받는다 */
+function manualLayout(items,data=day()){
+  const slots=daySlotMap(data),layout=[],used=new Set();
+  if(slots){
+    const assigned=items.filter(it=>Number.isInteger(slots[it.id])).sort((a,b)=>slots[a.id]-slots[b.id]||items.indexOf(a)-items.indexOf(b));
+    for(const it of assigned){let slot=slots[it.id];while(used.has(slot))slot++;used.add(slot);layout.push({item:it,slot});}
+  }
+  if(!layout.length&&Array.isArray(data&&data.manualOrder)&&data.manualOrder.length){
+    const map=new Map(items.map(i=>[i.id,i])),seen=new Set();let slot=0;
+    for(const id of data.manualOrder){const it=map.get(id);if(it&&!seen.has(id)){seen.add(id);layout.push({item:it,slot:slot++});}}
+    for(const it of items)if(!seen.has(it.id))layout.push({item:it,slot:slot++});
+    return layout;
+  }
+  let next=layout.length?Math.max(...layout.map(e=>e.slot))+1:0;
+  for(const it of items){if(layout.some(e=>e.item===it))continue;while(used.has(next))next++;used.add(next);layout.push({item:it,slot:next});}
+  return layout.sort((a,b)=>a.slot-b.slot);
+}
+function boardLayout(items,data=day()){
+  if(sort==='manual')return manualLayout(items,data);
+  return items.map((item,slot)=>({item,slot}));
+}
 function resumeDate() {
   if(db.lastDate&&db.days[db.lastDate]&&(db.days[db.lastDate].items.length||(db.days[db.lastDate].trash||[]).length))return db.lastDate;
   return Object.keys(db.days).sort().reverse().find(k=>db.days[k].items.length||(db.days[k].trash||[]).length)||today();
@@ -94,6 +132,10 @@ body[data-hp-page="홈"] #hnEntry{display:block}#hnEntry strong{font-size:22px;d
 #hnDialog .hnBoardTools{display:flex;gap:5px;align-items:center;flex:none;font-size:11px}#hnDialog .hnBoardTools input{width:76px;min-height:30px;height:30px;padding:3px 6px;font-size:12px}#hnDialog .hnBoardTools select{width:74px;min-height:30px;height:30px;padding:3px;font-size:12px}#hnCount{margin-left:auto;white-space:nowrap;font-size:11px}#hnUndo{min-height:28px!important;padding:1px 6px!important;font-size:20px!important}
 #hnDialog #hnList{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px}#hnNumberBoard{display:grid;grid-template-columns:repeat(var(--hn-cols,8),minmax(0,1fr));grid-auto-rows:var(--hn-cell-height,40px);gap:4px;align-content:start}
 #hnDialog button.hnTile{position:relative;min-width:0;width:100%;height:100%;min-height:0;padding:4px 1px;border:2px solid var(--hn-color);border-radius:6px;background:var(--hn-bg);color:#18261f;line-height:1;overflow:hidden}#hnDialog .hnTileNumber{font-size:var(--hn-font,16px);font-weight:800;font-variant-numeric:tabular-nums}#hnDialog .hnTile[aria-pressed="true"]{outline:2px solid #1c3026;outline-offset:1px;background:var(--hn-bg);color:#18261f}#hnDialog .hnTileMark{position:absolute;right:1px;top:0;font-size:12px;color:var(--hn-color);text-shadow:0 0 1px #584b24;line-height:1}#hnDialog .hnTileMark[data-mark="small"]{font-size:7px}#hnDialog .hnTileMark[data-mark="large"]{font-size:13px}#hnDialog .hnTileStatus{position:absolute;right:1px;bottom:0;font-size:11px;font-weight:900;color:#22382c}#hnDialog .hnTile[data-status="skip"] .hnTileNumber,#hnDialog .hnTile[data-status="other"] .hnTileNumber{text-decoration:line-through;opacity:.6}
+/* V5.8.79: 자유 위치 격자 — 빈 칸은 평소 완전히 투명(테두리 없음), 끌어 놓는 동안 목표 칸에 연세이지 민트 점선 표시 */
+#hnDialog #hnNumberBoard>.hnSlot{min-width:0;min-height:0;border-radius:6px;pointer-events:none}
+#hnDialog #hnNumberBoard>.hnSlot.hnDropSlot{border:2px dashed #86c3a8;background:#eaf6ef;box-sizing:border-box}
+#hnDialog #hnNumberBoard>.hnTile.hnDropTile{outline:2px dashed #86c3a8;outline-offset:-2px}
 #hnFilters{flex:none;border-top:1px solid #d7e2db;padding-top:4px;display:flex;flex-direction:column;gap:4px}#hnDialog .hnFilterLine{display:flex;gap:4px;align-items:center;justify-content:center}#hnDialog .hnFilterLine button{flex:1;max-width:48px;height:32px;min-height:32px;padding:0;font-size:21px;border-radius:7px}#hnDialog .hnSwatch span{color:var(--hn-color);font-size:27px;line-height:1;text-shadow:0 0 1px #777}#hnDialog .hnSwatch[aria-pressed="true"]{background:#eef1ef;color:inherit;outline:2px solid #263e30;outline-offset:-2px}#hnDialog .hnSymbol[data-mark="small"]{font-size:9px}#hnDialog .hnSymbol[data-mark="large"]{font-size:22px}#hnDialog .hnSymbol[data-mark="star"]{font-size:23px}
 #hnDialog .hnFoot{display:flex;align-items:center;justify-content:space-between;flex:none;font-size:10px;min-height:20px}#hnDialog .hnFoot small{font-size:10px}#hnDialog #hnMore>summary{cursor:pointer;font-size:11px}#hnDialog .hnExtra{position:absolute;left:8px;right:8px;bottom:32px;max-height:55dvh;overflow:auto;background:#fff;z-index:3;border:1px solid #c7d8ce;border-radius:12px;padding:10px}
 #hnDialog .hnEditor{position:absolute;bottom:max(7px,env(safe-area-inset-bottom));left:7px;right:7px;background:#fff;border:1px solid #a5bfae;border-radius:16px;padding:10px;z-index:5;box-shadow:0 -6px 32px #143b263b;max-height:70dvh;overflow:auto}#hnDialog .hnEditTop{display:flex;align-items:center;gap:10px;margin-bottom:6px}#hnDialog .hnEditTop strong{font-size:25px}#hnDialog .hnEditTop button{margin-left:auto;width:38px;min-height:36px;padding:0;font-size:22px}#hnDialog .hnEditColors,#hnDialog .hnEditMarks{display:flex;gap:5px;margin:6px 0}#hnDialog .hnEditColors button{flex:1;height:42px;min-height:42px;padding:0}#hnDialog .hnEditMarks button{flex:1;min-width:0;height:40px;min-height:40px;padding:0;font-size:23px}#hnDialog .hnEditActions{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:5px;margin-top:8px}#hnDialog .hnEditActions button{min-height:38px;padding:3px;font-size:14px}
@@ -177,7 +219,7 @@ function renderDeliveryGroups() {
   host.innerHTML=`<button type="button" data-action="deliveryGroupAll" aria-pressed="${deliveryGroup===null}">전체 ${total}</button><button type="button" data-action="deliveryGroup" data-group="" aria-pressed="${deliveryGroup===''}">미지정 ${missing?.items.length||0}</button>${groups.filter(g=>g.key).map(g=>`<button type="button" data-action="deliveryGroup" data-group="${esc(g.key)}" aria-pressed="${deliveryGroup===g.key}">${esc(g.name)} ${g.items.length}두</button>`).join('')}`;
 }
 function groupedBoard(items) {
-  return `<div id="hnNumberBoard" class="hnGroupedBoard" role="group" aria-label="납품처별 낙찰 번호">${deliveryGroups(items).map(g=>`<section class="hnDeliveryGroup" data-group="${esc(g.key)}"><h3>${esc(g.name)} <small>${g.items.length}두</small></h3><div class="hnDeliveryGrid">${g.items.map(tile).join('')}</div></section>`).join('')}</div>`;
+  return `<div id="hnNumberBoard" class="hnGroupedBoard" role="group" aria-label="납품처별 낙찰 번호">${deliveryGroups(items).map(g=>`<section class="hnDeliveryGroup" data-group="${esc(g.key)}"><h3>${esc(g.name)} <small>${g.items.length}두</small></h3><div class="hnDeliveryGrid">${g.items.map(i=>tile(i)).join('')}</div></section>`).join('')}</div>`;
 }
 function summaryStats() {
   const items=day().items.filter(i=>i.status==='bought');
@@ -217,11 +259,11 @@ function render() {
   <div id="hnList"></div><div id="hnFilters"></div><div class="hnFoot"><small>${tab==='summary'?'납품처·메모 자동 저장':'길게 눌러 이동'}</small><button type="button" class="hnLegendOpen" data-action="legendOpen">기호 뜻</button>${tab==='summary'?'':`<details id="hnMore"><summary>기타 기록</summary><div class="hnExtra">${orderPanel()}</div></details>`}</div>`;
   renderList();renderRecords();renderLegend();renderReset();requestAnimationFrame(()=>{const list=dlg.querySelector('#hnList');if(list)list.scrollTop=savedScroll;});
 }
-function tile(i) {
+function tile(i, slot) {
   const color=colorKey(i),mark=i.mark||'small',tints={red:'#fff0f0',yellow:'#fff9d6',green:'#e7f7ef',gray:'#fff'};
   const statusGlyph={candidate:'',bought:'낙',other:'↗',skip:'↷'}[i.status];
   const label=`도체 ${i.number} · ${COLORS[color][0]} · ${MARKS[mark][0]} · ${statuses[i.status]}${i.memo?' · 메모 있음':''}${tab==='summary'?' · 납품처 '+(deliveryName(i)||'미지정'):''}`;
-  return `<button type="button" class="hnTile" data-action="choose" data-item="${i.id}" data-id="${i.id}" data-status="${i.status}" data-match="${matchesRecall(i)}" data-delivery="${tab==='summary'}" style="--hn-color:${COLORS[color][1]};--hn-bg:${tints[color]};--hn-font:${Math.max(9,17-Math.max(0,i.number.length-3)*1.6)}px" aria-label="${esc(label)}" aria-pressed="${editorId===i.id}"><span class="hnTileNumber">${esc(i.number)}</span>${mark!=='none'?`<span class="hnTileMark" data-mark="${mark}" aria-hidden="true">${MARKS[mark][1]}</span>`:''}${i.memo&&tab!=='summary'?'<span class="hnTileMemo" aria-hidden="true">✎</span>':''}${tab==='summary'?`<span class="hnDeliveryLabel" title="${esc(deliveryName(i))}">${esc(deliveryName(i)||'미지정')}</span>`:''}<span class="hnTileStatus" aria-hidden="true">${statusGlyph}</span></button>`;
+  return `<button type="button" class="hnTile" data-action="choose" data-item="${i.id}" data-id="${i.id}" data-status="${i.status}"${slot!=null&&tab!=='summary'?` data-slot="${slot}"`:''} data-match="${matchesRecall(i)}" data-delivery="${tab==='summary'}" style="--hn-color:${COLORS[color][1]};--hn-bg:${tints[color]};--hn-font:${Math.max(9,17-Math.max(0,i.number.length-3)*1.6)}px" aria-label="${esc(label)}" aria-pressed="${editorId===i.id}"><span class="hnTileNumber">${esc(i.number)}</span>${mark!=='none'?`<span class="hnTileMark" data-mark="${mark}" aria-hidden="true">${MARKS[mark][1]}</span>`:''}${i.memo&&tab!=='summary'?'<span class="hnTileMemo" aria-hidden="true">✎</span>':''}${tab==='summary'?`<span class="hnDeliveryLabel" title="${esc(deliveryName(i))}">${esc(deliveryName(i)||'미지정')}</span>`:''}<span class="hnTileStatus" aria-hidden="true">${statusGlyph}</span></button>`;
 }
 function matchesRecall(i) {const haystack=tab==='summary'?[i.number,deliveryName(i),i.deliveryMemo||'',i.memo||''].join(' ').toLocaleLowerCase('ko-KR'):i.number;return haystack.includes(query.toLocaleLowerCase('ko-KR'))&&(!colorFilter||colorKey(i)===colorFilter)&&(!markFilter||(i.mark||'small')===markFilter);}
 function filteredItems() {
@@ -230,11 +272,17 @@ function filteredItems() {
   else if(sort==='manual'){const mo=dayManualOrder();if(mo){const set=new Set(items.map(i=>i.id));items=mo.filter(i=>set.has(i.id));}}
   return items;
 }
+function numberBoardHtml(items){
+  const layout=boardLayout(items),maxSlot=layout.length?Math.max(...layout.map(e=>e.slot)):0,bySlot=new Map(layout.map(e=>[e.slot,e.item]));
+  let html='';
+  for(let slot=0;slot<=maxSlot;slot++){const item=bySlot.get(slot);html+=item?tile(item,slot):'<div class="hnSlot" aria-hidden="true"></div>';}
+  return `<div id="hnNumberBoard" role="group" aria-label="도체번호 보드판">${html}</div>`;
+}
 function renderList(keepEditor=false) {
   const list=dlg.querySelector('#hnList');if(!list)return;const scroll=list.scrollTop;
   if(tab==='summary'&&deliveryGroup&& !deliveryGroups().some(g=>g.key===deliveryGroup))deliveryGroup=null;
   const items=filteredItems(),matchCount=items.filter(matchesRecall).length,hasRecall=!!(colorFilter||markFilter||query);dlg.classList.toggle('hnHasRecall',hasRecall);
-  list.innerHTML=items.length?(tab==='summary'?groupedBoard(items):`<div id="hnNumberBoard" role="group" aria-label="도체번호 보드판">${items.map(tile).join('')}</div>`):`<div class="hnEmpty">${tab==='summary'?(deliveryGroup!==null?'이 납품처에 해당하는 번호가 없습니다. 전체 버튼으로 돌아가세요.':'낙찰한 번호가 없습니다. 번호판이나 경매 중에서 낙찰을 표시하세요.'):day().items.length?`저장된 ${day().items.length}개 번호가 조건에 가려져 있습니다.<br><button type="button" data-action="clearFilters">전체 번호 보기</button>`:'이 날짜의 번호판이 비어 있습니다.<br>번호를 추가하거나 <button type="button" data-action="records">저장한 수첩 보기</button>'}</div>`;
+  list.innerHTML=items.length?(tab==='summary'?groupedBoard(items):numberBoardHtml(items)):`<div class="hnEmpty">${tab==='summary'?(deliveryGroup!==null?'이 납품처에 해당하는 번호가 없습니다. 전체 버튼으로 돌아가세요.':'낙찰한 번호가 없습니다. 번호판이나 경매 중에서 낙찰을 표시하세요.'):day().items.length?`저장된 ${day().items.length}개 번호가 조건에 가려져 있습니다.<br><button type="button" data-action="clearFilters">전체 번호 보기</button>`:'이 날짜의 번호판이 비어 있습니다.<br>번호를 추가하거나 <button type="button" data-action="records">저장한 수첩 보기</button>'}</div>`;
   refreshBoardCounts();dlg.classList.toggle('hnMoveMode',moveMode);
   dlg.querySelector('#hnUndo').hidden=!(undoAction&&undoAction.date===date);
   renderFilters();renderDeliveryGroups();if(!keepEditor)renderEditor();requestAnimationFrame(()=>{fitBoard();list.scrollTop=scroll;});
@@ -275,15 +323,21 @@ function renderRecords() {
 }
 function fitBoard() {
   const board=dlg.querySelector('#hnNumberBoard'),list=dlg.querySelector('#hnList');if(!board||!list)return;
-  const items=filteredItems(),n=items.length,width=list.clientWidth-4,height=list.clientHeight-4;if(!n||width<1||height<1)return;
-  const longest=Math.max(...items.map(i=>i.number.length)),minWidth=longest>5?48:36,maxCols=Math.max(1,Math.floor((width+4)/(minWidth+4)));
+  const items=filteredItems(),n=items.length,width=list.clientWidth-4,height=list.clientHeight-4;if(width<1||height<1)return;
   if(tab==='summary'){
+    if(!n)return;
+    const longest=Math.max(...items.map(i=>i.number.length)),minWidth=longest>5?48:36,maxCols=Math.max(1,Math.floor((width+4)/(minWidth+4)));
     const grid=board.querySelector('.hnDeliveryGrid');if(!grid)return;
     const gridWidth=grid.clientWidth,cellWidth=(width-(maxCols-1)*4)/maxCols;
     const cols=Math.max(1,Math.floor((gridWidth+4)/(cellWidth+4)));
     board.style.setProperty('--hn-cols',cols);board.style.setProperty('--hn-cell-height','40px');return;
   }
-  const cols=Math.min(maxCols,Math.max(1,n)),rows=Math.ceil(n/cols),overhead=Math.max(0,rows-1)*4,rowHeight=Math.max(32,Math.min(46,Math.floor((height-overhead)/rows)));
+  /* V5.8.79: 자유 위치 격자 — 항목 수와 상관없이 화면에 들어가는 최대 열 수(390px에서 9열)로 고정해야 슬롯 위치가 흔들리지 않는다 */
+  const longest=Math.max(1,...items.map(i=>i.number.length)),minWidth=longest>5?48:36,maxCols=Math.max(1,Math.floor((width+4)/(minWidth+4)));
+  const cols=maxCols;
+  let rows=1;
+  if(n){const layout=boardLayout(items);rows=Math.floor(Math.max(...layout.map(e=>e.slot))/cols)+1;}
+  const overhead=Math.max(0,rows-1)*4,rowHeight=Math.max(32,Math.min(46,Math.floor((height-overhead)/rows)));
   board.style.setProperty('--hn-cols',cols);board.style.setProperty('--hn-cell-height',rowHeight+'px');
 }
 function resetScopeDays(){
@@ -361,14 +415,14 @@ function runReset(){
   const snap=JSON.parse(JSON.stringify(db));let ok=false;
   if(c.type==='period'){
     const keys=new Set(resetScopeDays());
-    ok=commit((d,n)=>{for(const k of keys){const dd=n.days[k];if(!dd)continue;dd.items=[];delete dd.manualOrder;if(k!==date&&!dd.orders.length&&!(dd.trash||[]).length)delete n.days[k];}},true);
+    ok=commit((d,n)=>{for(const k of keys){const dd=n.days[k];if(!dd)continue;dd.items=[];delete dd.manualOrder;delete dd.slots;if(k!==date&&!dd.orders.length&&!(dd.trash||[]).length)delete n.days[k];}},true);
   } else if(c.type==='individual'){
     const sel=new Set(resetSelected);
-    ok=commit(dd=>{dd.items=dd.items.filter(i=>!sel.has(i.id));if(Array.isArray(dd.manualOrder))dd.manualOrder=dd.manualOrder.filter(id=>!sel.has(id));},true);
+    ok=commit(dd=>{dd.items=dd.items.filter(i=>!sel.has(i.id));if(Array.isArray(dd.manualOrder))dd.manualOrder=dd.manualOrder.filter(id=>!sel.has(id));if(dd.slots)for(const id of sel)delete dd.slots[id];},true);
     if(ok)resetSelected.clear();
   } else if(c.type==='attr'){
     const filter=resetMatches,byBlank=resetMode==='marks';
-    ok=commit(dd=>{if(byBlank)dd.items.forEach(i=>{if(filter(i)){i.markColor='gray';i.mark='none';}});else{const kill=new Set(dd.items.filter(filter).map(i=>i.id));dd.items=dd.items.filter(i=>!kill.has(i.id));if(Array.isArray(dd.manualOrder))dd.manualOrder=dd.manualOrder.filter(id=>!kill.has(id));}},true);
+    ok=commit(dd=>{if(byBlank)dd.items.forEach(i=>{if(filter(i)){i.markColor='gray';i.mark='none';}});else{const kill=new Set(dd.items.filter(filter).map(i=>i.id));dd.items=dd.items.filter(i=>!kill.has(i.id));if(Array.isArray(dd.manualOrder))dd.manualOrder=dd.manualOrder.filter(id=>!kill.has(id));if(dd.slots)for(const id of kill)delete dd.slots[id];}},true);
   }
   if(ok){renderList();renderReset();showResetToast(c.count+'건을 삭제했습니다',snap);}else{renderReset();}
 }
@@ -485,7 +539,7 @@ dlg.addEventListener('click',e=>{
       render();
     }
   }
-  if(action==='delete'&&confirm('이 번호를 보관함으로 옮길까요? 기록에서 다시 복구할 수 있습니다.')){if(commit(d=>{const index=d.items.findIndex(i=>i.id===id);if(index<0)return;const row=d.items.splice(index,1)[0];row.removedIndex=index;row.deletedAt=new Date().toISOString();(d.trash||=[]).push(row);if(Array.isArray(d.manualOrder))d.manualOrder=d.manualOrder.filter(x=>x!==id);},true)){selected=null;editorId=null;render();message('번호를 보관했습니다. 기록에서 복구할 수 있습니다.');}}
+  if(action==='delete'&&confirm('이 번호를 보관함으로 옮길까요? 기록에서 다시 복구할 수 있습니다.')){if(commit(d=>{const index=d.items.findIndex(i=>i.id===id);if(index<0)return;const row=d.items.splice(index,1)[0];row.removedIndex=index;row.deletedAt=new Date().toISOString();if(d.slots&&Number.isInteger(d.slots[id])){row.removedSlot=d.slots[id];delete d.slots[id];}(d.trash||=[]).push(row);if(Array.isArray(d.manualOrder))d.manualOrder=d.manualOrder.filter(x=>x!==id);},true)){selected=null;editorId=null;render();message('번호를 보관했습니다. 기록에서 복구할 수 있습니다.');}}
   if(action==='date'){date=b.dataset.date;dlg.querySelector('#hnDate').value=date;clearView();recordsOpen=false;undoAction=null;commit(()=>{});sort=daySort(date);render();message(date+' 수첩을 열었습니다.');}
   if(action==='legendOpen'){legendOpen=true;recordsOpen=false;editorId=null;renderEditor();renderRecords();renderLegend();}
   if(action==='legendClose'){legendOpen=false;renderLegend();}
@@ -495,7 +549,7 @@ dlg.addEventListener('click',e=>{
   if(action==='restoreItem'){
     const row=(day().trash||[]).find(i=>i.id===id);if(!row)return;
     if(day().items.some(i=>Number(i.number)===Number(row.number))){message('같은 번호가 이미 있습니다. 보관한 기록은 유지됩니다.',true);return;}
-    if(commit(d=>{const at=d.trash.findIndex(i=>i.id===id),item=d.trash.splice(at,1)[0],index=Math.min(item.removedIndex??d.items.length,d.items.length);delete item.deletedAt;delete item.removedIndex;d.items.splice(index,0,item);if(Array.isArray(d.manualOrder)){const nextId=d.items[index+1]?.id,prevId=d.items[index-1]?.id;let at=nextId?d.manualOrder.indexOf(nextId):-1;if(at<0&&prevId)at=d.manualOrder.indexOf(prevId)+1;if(at<0||at>d.manualOrder.length)at=d.manualOrder.length;d.manualOrder.splice(at,0,item.id);}})){clearView();render();message('보관한 번호를 복구했습니다.');}
+    if(commit(d=>{const at=d.trash.findIndex(i=>i.id===id),item=d.trash.splice(at,1)[0],index=Math.min(item.removedIndex??d.items.length,d.items.length);delete item.deletedAt;delete item.removedIndex;d.items.splice(index,0,item);if(Array.isArray(d.manualOrder)){const nextId=d.items[index+1]?.id,prevId=d.items[index-1]?.id;let at=nextId?d.manualOrder.indexOf(nextId):-1;if(at<0&&prevId)at=d.manualOrder.indexOf(prevId)+1;if(at<0||at>d.manualOrder.length)at=d.manualOrder.length;d.manualOrder.splice(at,0,item.id);}if(d.slots&&typeof d.slots==='object'&&!Array.isArray(d.slots)){const taken=new Set(Object.values(d.slots));let slot=item.removedSlot;if(!Number.isInteger(slot)||taken.has(slot)){slot=Object.values(d.slots).reduce((a,b)=>Math.max(a,b),-1)+1;while(taken.has(slot))slot++;}d.slots[item.id]=slot;}delete item.removedSlot;})){clearView();render();message('보관한 번호를 복구했습니다.');}
   }
   if(action==='restoreProtected'){
     try{const previous=JSON.parse(localStorage.getItem(PROTECTED));validate(previous);if(!confirm('이전 보호본으로 복구할까요? 현재 내용도 보호본으로 보관합니다.'))return;if(commit((d,n)=>{n.days=previous.days;n.legend=previous.legend||{};n.days[date]||={orders:[],items:[]};},true)){clearView();recordsOpen=false;undoAction=null;render();message('이전 보호본을 복구했습니다.');}}catch{message('보호본을 확인할 수 없습니다.',true);}
@@ -530,6 +584,29 @@ function moveSourceToSlot(grid,source,slot){
   for(const el of tiles){if(el===source)continue;const a=before.get(el),b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)>.5||Math.abs(dy)>.5)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0px,0px)'}],{duration:160,easing:'cubic-bezier(0.2,0.8,0.2,1)'});}
   return true;
 }
+/* V5.8.79: 번호판·경매 중 자유 위치 격자 — 칸(slot) 단위 계산. 칸 번호 = 행*열 + 열(0부터). */
+function freeGridMetrics(grid){
+  const cs=getComputedStyle(grid),cols=cs.gridTemplateColumns.split(' ').filter(Boolean);
+  const colW=parseFloat(cols[0])||(grid.clientWidth/Math.max(1,cols.length))||40,rowH=parseFloat(cs.gridAutoRows)||parseFloat(cs.getPropertyValue('--hn-cell-height'))||40;
+  const gx=parseFloat(cs.columnGap)||0,gy=parseFloat(cs.rowGap)||0,r=grid.getBoundingClientRect();
+  return {cols:Math.max(1,cols.length),colW,rowH,gx,gy,left:r.left,top:r.top,cells:grid.children.length};
+}
+function freeSlotAt(grid,x,y){
+  const g=freeGridMetrics(grid);if(!g.cells)return -1;
+  let col=Math.floor((x-g.left)/(g.colW+g.gx)),row=Math.floor((y-g.top)/(g.rowH+g.gy));
+  col=Math.max(0,Math.min(g.cols-1,col));row=Math.max(0,row);
+  return Math.max(0,Math.min(g.cells-1,row*g.cols+col));
+}
+function ensureCells(grid,count){
+  while(grid.children.length<count&&grid.children.length<5000){const c=document.createElement('div');c.className='hnSlot';c.setAttribute('aria-hidden','true');grid.appendChild(c);}
+}
+function ensureDragCells(st){
+  if(!st||!st.free||!st.grid)return;
+  const list=dlg.querySelector('#hnList');if(!list)return;
+  const g=freeGridMetrics(st.grid),bottom=list.getBoundingClientRect().bottom;
+  const rows=Math.max(1,Math.ceil((bottom-g.top)/(g.rowH+g.gy)));
+  ensureCells(st.grid,Math.max(st.baseCells,rows*g.cols));
+}
 function positionGhost(x,y){const g=drag?.ghost;if(!g)return;g.style.transform=`translate3d(${x-drag.offsetX}px,${y-drag.offsetY}px,0) scale(1.06)`;}
 function startDrag(){
   if(!drag||drag.phase!=='pending')return;drag.phase='drag';drag.baseSort=sort;drag.summary=tab==='summary';drag.grid=dragGridOf(drag.source);
@@ -540,10 +617,30 @@ function startDrag(){
   dlg.append(ghost);drag.ghost=ghost;drag.source.classList.add('hnDragSource');drag.source.setAttribute('aria-hidden','true');dlg.classList.add('hnDragging');dragRaf=requestAnimationFrame(dragScrollLoop);
   try{drag.source.setPointerCapture(drag.pointerId);}catch{}
   try{navigator.vibrate?.(12);}catch{}
+  if(!drag.summary){
+    drag.free=true;drag.sourceId=drag.source.dataset.id;drag.sourceSlot=Number(drag.source.dataset.slot);drag.targetSlot=drag.sourceSlot;
+    drag.cells=new Map([...drag.grid.querySelectorAll('.hnTile')].map(el=>[el.dataset.id,Number(el.dataset.slot)]));
+    drag.baseCells=drag.grid.children.length;
+    ensureDragCells(drag);
+  }
   positionGhost(drag.x,drag.y);
+}
+function clearFreeTarget(st){
+  if(!st||!st.free||!st.grid||st.targetSlot==null)return;
+  const el=st.grid.children[st.targetSlot];if(el)el.classList.remove('hnDropSlot','hnDropTile');
+}
+function setFreeTarget(slot){
+  if(!drag||!drag.free||!drag.grid)return;
+  if(drag.targetSlot===slot)return;
+  clearFreeTarget(drag);
+  drag.targetSlot=slot;drag.moved=slot!==drag.sourceSlot;
+  if(slot===drag.sourceSlot||slot<0)return;
+  const el=drag.grid.children[slot];if(!el)return;
+  if(el.classList.contains('hnTile'))el.classList.add('hnDropTile');else el.classList.add('hnDropSlot');
 }
 function updateDragTarget(){
   if(!drag||drag.phase!=='drag'||!drag.grid)return;
+  if(drag.free){setFreeTarget(freeSlotAt(drag.grid,drag.x,drag.y));return;}
   const slot=slotAt(drag.grid,drag.x,drag.y);drag.targetSlot=slot;
   if(moveSourceToSlot(drag.grid,drag.source,slot)){drag.moved=true;try{drag.source.setPointerCapture(drag.pointerId);}catch{}}
 }
@@ -552,8 +649,45 @@ function dragScrollLoop(){
   const list=dlg.querySelector('#hnList');
   if(list){const box=list.getBoundingClientRect(),edge=46;let v=0;
     if(drag.y<box.top+edge)v=-Math.min(18,Math.ceil((box.top+edge-drag.y)/2.5));else if(drag.y>box.bottom-edge)v=Math.min(18,Math.ceil((drag.y-(box.bottom-edge))/2.5));
-    if(v){const before=list.scrollTop;list.scrollTop=Math.max(0,Math.min(list.scrollHeight-list.clientHeight,before+v));if(list.scrollTop!==before)updateDragTarget();}}
+    /* V5.8.79: 자유 위치 격자 — 끌고 있는 동안 아래쪽 끝에 닿으면 빈 칸을 더 늘려 더 먼 아래 행까지 스크롤 이동 */
+    if(drag.free&&v>0&&list.scrollTop+list.clientHeight>=list.scrollHeight-1){const g=freeGridMetrics(drag.grid);ensureCells(drag.grid,drag.grid.children.length+g.cols*2);}
+    if(v){const before=list.scrollTop;list.scrollTop=Math.max(0,Math.min(list.scrollHeight-list.clientHeight,before+v));if(list.scrollTop!==before){if(drag.free)ensureDragCells(drag);updateDragTarget();}}}
   dragRaf=requestAnimationFrame(dragScrollLoop);
+}
+function finishFreeDrag(st,cancel){
+  clearFreeTarget(st);
+  const targetSlot=st.targetSlot,sourceSlot=st.sourceSlot,sourceId=st.sourceId;
+  const cell=targetSlot>=0?st.grid.children[targetSlot]:null,targetRect=cell?cell.getBoundingClientRect():null;
+  const cleanup=()=>{while(st.grid&&st.grid.children.length>st.baseCells)st.grid.lastElementChild.remove();};
+  if(cancel||targetSlot===sourceSlot||!targetRect){if(st.ghost)st.ghost.remove();cleanup();return;}
+  const cells=new Map(st.cells),occupant=[...cells.entries()].find(([id,s])=>s===targetSlot&&id!==sourceId);
+  if(!occupant)cells.set(sourceId,targetSlot);
+  else{
+    /* 다른 번호 위에 놓았을 때: 빈칸 없이 촘촘한 판은 끼워 넣기(주변 카드가 자리를 비켜줌 · V5.8.75와 같은 느낌),
+       빈칸이 있는 자유 배치 판은 둘만 자리를 맞바꿈(swap) */
+    const ordered=[...cells.entries()].sort((a,b)=>a[1]-b[1]),ids=ordered.map(e=>e[0]),slots=ordered.map(e=>e[1]);
+    const hasGaps=slots.some((s,i)=>s!==i);
+    if(hasGaps){cells.set(sourceId,targetSlot);cells.set(occupant[0],sourceSlot);}
+    else{const fromIdx=ids.indexOf(sourceId),toIdx=ids.indexOf(occupant[0]);ids.splice(fromIdx,1);ids.splice(toIdx,0,sourceId);ids.forEach((id,i)=>cells.set(id,slots[i]));}
+  }
+  landingUntil=Date.now()+600;
+  const finish=()=>{
+    landingUntil=0;
+    if(commit(dd=>{
+      if(dd.items.length!==cells.size||[...cells.keys()].some(id=>!dd.items.some(i=>i.id===id)))throw Error('배치');
+      const order=[...cells.entries()].sort((a,b)=>a[1]-b[1]).map(e=>e[0]);
+      dd.slots=Object.fromEntries(order.map(id=>[id,cells.get(id)]));
+      dd.manualOrder=order;
+    })){
+      sort='manual';const sel=dlg.querySelector('#hnSort');if(sel)sel.value='manual';
+      renderList();message('직접 배치 저장됨');
+    } else {cleanup();renderList();}
+  };
+  const g=st.ghost;if(!g){finish();return;}
+  const from=g.style.transform||'translate3d(0px,0px,0)';
+  const anim=g.animate([{transform:from},{transform:`translate3d(${targetRect.left}px,${targetRect.top}px,0) scale(1)`}],{duration:140,easing:'cubic-bezier(0.2,0.8,0.2,1)',fill:'forwards'});
+  let done=false;const land=()=>{if(done)return;done=true;g.remove();finish();};
+  anim.finished.then(land,land);setTimeout(land,260);
 }
 function finishDrag(cancel=false){
   if(!drag)return;const st=drag;drag=null;clearTimeout(st.timer);cancelAnimationFrame(dragRaf);dragRaf=0;
@@ -561,6 +695,7 @@ function finishDrag(cancel=false){
   try{st.source.releasePointerCapture(st.pointerId);}catch{}
   if(st.phase!=='pending')suppressClickUntil=Date.now()+160;
   if(st.phase!=='drag')return;
+  if(st.free){finishFreeDrag(st,cancel);return;}
   const ids=st.grid?[...st.grid.querySelectorAll('.hnTile')].map(el=>el.dataset.id):[];
   const moved=ids.join('|')!==st.originOrder.join('|');
   if(cancel||!moved){
@@ -580,6 +715,15 @@ function finishDrag(cancel=false){
         let k=0;order=base.map(id=>set.has(id)?ids[k++]:id);while(k<ids.length)order.push(ids[k++]);
       } else order=ids.slice();
       dd.manualOrder=order;
+      /* V5.8.79: 매입정리(납품처별 판)에서 끌어 옮긴 순서도 빈칸 배치를 깨지 않도록 — 지금 쓰고 있는 칸 자리에 새 순서를 차례로 앉힌다 */
+      if(st.summary){
+        const cur=daySlotMap(dd)||{};
+        const pool=[...new Set(Object.values(cur))].sort((a,b)=>a-b);
+        const next={};let cursor=pool.length?pool[pool.length-1]+1:0,pi=0;
+        const taken=new Set();
+        for(const id of order){let slot;if(pi<pool.length&&!taken.has(pool[pi])){slot=pool[pi++];}else{while(taken.has(cursor)||pool.includes(cursor))cursor++;slot=cursor++;}taken.add(slot);next[id]=slot;}
+        dd.slots=next;
+      }
     })){
       sort='manual';const sel=dlg.querySelector('#hnSort');if(sel)sel.value='manual';
       renderList();message('번호 순서 저장됨');
