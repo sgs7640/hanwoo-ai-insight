@@ -65,7 +65,7 @@ function commit(fn,protect=false) {
 const style = document.createElement('style');
 style.textContent = `
 #hnEntry{display:none;margin:5px 0;border:1px solid #cce1d8;border-radius:16px;background:#edf7f0;width:100%;padding:17px 16px;text-align:center;color:#14543d;cursor:pointer;box-sizing:border-box}
-body:is([data-hp-page="홈"],[data-hp-page="유통"]) #hnEntry{display:block}#hnEntry strong{font-size:22px;display:block}#hnEntry small{display:block;margin-top:5px;font-size:13px;color:#52695d}
+body[data-hp-page="홈"] #hnEntry{display:block}#hnEntry strong{font-size:22px;display:block}#hnEntry small{display:block;margin-top:5px;font-size:13px;color:#52695d}
 #hnDialog{box-sizing:border-box;width:min(700px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;border-radius:0;background:#f3f6f4;color:#1c3026;overflow:auto;overscroll-behavior:contain;font-family:inherit}
 #hnDialog::backdrop{background:#12251dcc}#hnDialog *{box-sizing:border-box}#hnDialog [hidden]{display:none!important}
 #hnDialog button,#hnDialog input,#hnDialog select,#hnDialog textarea{font:inherit;min-height:46px;border-radius:10px;border:1px solid #bacdc2;padding:10px;margin:0;max-width:100%;color:#183d2c;background:white}
