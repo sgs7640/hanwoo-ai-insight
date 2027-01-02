@@ -667,6 +667,11 @@ svg.glyph{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;st
 .k-val,.k-delta b{color:#14221C!important}
 .frPriv{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#F2F8F5;border:1px solid rgba(15,68,50,.04);color:#3D5A4D;font-size:12.5px;font-weight:600;line-height:1.45}
 .frVerInline{font-weight:700;color:#0B6B53}
+.live-strip{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#F2F8F5;border:1px solid rgba(15,68,50,.05);text-decoration:none;color:#17231E}
+.live-strip:active{background:#E8F2ED}
+.live-strip .ls-k{font-size:12px;font-weight:700;color:#3D5A4D;flex:0 0 auto}
+.live-strip .ls-v{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#0B6B53;white-space:nowrap}
+.live-strip .ls-d{font-size:12px;font-weight:600;color:#5B6E64;min-width:0}
 /* 실시간 시세 카드 보강 */
 .ref-d.down{color:#2557C7}
 .live-meta{margin:0;font-size:12px;color:#5B6E64;line-height:1.45}
@@ -721,6 +726,11 @@ svg.glyph{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;st
     <p class="sample-line">샘플 농가 · 가상 출하 개체 24두 · 2026년 7~12월 기준 · <span class="frVerInline">V5.8.82</span></p>
     <p class="frPriv" id="privacyNote">🔒 입력·체크 기록은 서버로 보내지 않고 이 기기(localStorage)에만 저장됩니다</p>
     <p class="hero-sub">한우플러스(한플) 농가 컨설팅 진단 프로토타입 · 농가 수치는 가상 예시, 전국 비교 기준값은 2025년 공식 연보 한우 거세 실제 수치입니다. 최신 시세는 아래 ‘한플 실시간 시세 참고값’ 카드에 한플 자료와 자동으로 연동해 표시합니다.</p>
+    <a class="live-strip" id="liveStrip" href="#liveCard" aria-label="한플 최신 시세 확인 · 실시간 시세 카드로 이동">
+      <span class="ls-k">한플 최신 거세 경락단가</span>
+      <span class="ls-v" id="lsVal">불러오는 중…</span>
+      <span class="ls-d" id="lsDelta"></span>
+    </a>
     <h2 class="hero-h2"><span class="num">①</span> 한눈에 보는 농가 성적표</h2>
     <div class="kpis" id="kpis"></div>
     <div class="hero-src" aria-label="2025년 공식 연보 한우 거세 기준">
@@ -1681,8 +1691,11 @@ svg.glyph{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;st
   function renderLive(d) {
     var grid = $('live-grid');
     var meta = $('live-meta');
+    var lsV = $('lsVal'), lsD = $('lsDelta');
     if (!grid) return;
     if (!d) {
+      if (lsV) lsV.textContent = '확인 필요';
+      if (lsD) lsD.textContent = '';
       grid.innerHTML = '<div class="ref-tile wide"><span class="ref-k">한플 실시간 시세</span><span class="ref-v">확인 필요</span><span class="ref-d">시세 자료를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</span><span class="ref-date">data/farm-report-live.json</span></div>';
       if (meta) meta.textContent = '시세 자료를 불러오지 못해 값을 표시하지 않습니다(확인 필요).';
       return;
@@ -1720,6 +1733,8 @@ svg.glyph{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;st
         String(outlook.source || '한육우 관측') + ' · 전망치', true));
     } else h.push(liveMissingTile('2027년 거세 경락 전망'));
     grid.innerHTML = h.join('');
+    if (lsV) lsV.textContent = (daily.ready && isNum(daily.price)) ? (fmtNum(daily.price) + '원/kg') : '확인 필요';
+    if (lsD) lsD.textContent = (daily.ready && isNum(daily.price)) ? (dotDate(daily.date) + ' 기준' + (isNum(daily.pct) ? ' · 전주 같은 요일 대비 ' + signedPct(daily.pct) : '')) : '시세 자료 미연결';
     if (meta) {
       var gen = String(d.generatedAt || '').replace('T', ' ').replace(/\+\d{2}:\d{2}$/, '');
       meta.textContent = '한플 최신 자료 자동 연동' + (gen ? ' · ' + gen + ' 갱신' : '') + ' · 기준일은 각 항목에 표시';
