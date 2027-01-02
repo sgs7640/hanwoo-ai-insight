@@ -612,7 +612,13 @@ window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){locked=true;
 function placeEntry(){
   const entry=document.getElementById('hnEntry');if(!entry)return;
   const cards=document.querySelector('#v5dash .v52cards'),launch=document.getElementById('hp648Launch');
-  if(cards&&launch&&launch.parentElement===cards){if(entry.parentElement!==cards||entry.previousElementSibling!==launch)cards.insertBefore(entry,launch.nextSibling);return;}
+  if(cards&&launch&&launch.parentElement===cards){
+    /* V5.8.77: '오전 브리핑'(#hp713BriefLine)이 메뉴 카드와 매입수첩 사이에 있으면 그 바로 아래에 둔다 */
+    const briefLine=document.getElementById('hp713BriefLine');
+    const prev=(briefLine&&briefLine.parentElement===cards&&briefLine.previousElementSibling===launch)?briefLine:launch;
+    if(entry.parentElement!==cards||entry.previousElementSibling!==prev)cards.insertBefore(entry,prev.nextSibling);
+    return;
+  }
   const menu=document.getElementById('v5menu');if(menu&&entry.nextElementSibling!==menu)menu.before(entry);
 }
 function mount() {
