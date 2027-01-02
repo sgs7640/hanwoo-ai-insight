@@ -1,6 +1,7 @@
-"""V5.8.85 사진 측정 실습 — 등지방두께: 녹색 ↻ 손잡이 삭제, 오른손 그립(몸통 0~38mm 이동 · 오른쪽 38mm~ 끝을 잡고 왼쪽 0mm 축 회전, 넉넉한 히트영역),
+"""V5.8.86 사진 측정 실습 — 등지방두께: 녹색 ↻ 손잡이 삭제, 오른손 그립(몸통 0~38mm 이동 · 오른쪽 38mm~ 끝을 잡고 왼쪽 0mm 축 회전, 넉넉한 히트영역),
 왼쪽 0~40mm 돋보기(2.35x·이동/회전 중 + 손 뗀 뒤에도 측정 영역 안에서 유지·× 닫기·장비 원위치/영역 밖에서 숨김),
-등심단면적 ↻ 손잡이·격자·이동·회전 유지, 홈 '매입수첩' 카드 가운데 맞춤(진녹 수첩+연필 아이콘·연민트 배경 유지)."""
+등심단면적 ↻ 손잡이·격자·이동·회전 유지 + V5.8.86 실물 면적자 굵은 기준선(1열 왼쪽·7열 오른쪽·10열 왼쪽(10~1행)·10열 오른쪽 · 15행 상단·11~14행 구분·10행 상단·1행 하단, 일반 격자선의 2.58배 = 1.6px vs 0.62px),
+홈 V5.8.86: 썸 위아래 여백 제거(카드 82px·패딩 0·썸네일 카드 경계에 꽉·위 0px·아래 6px) · 오전 브리핑 72px(메뉴 3행과 같은 높이) · 매입수첩 75.3px(-10%) 가운데 맞춤."""
 import os, threading, json, math, tempfile, re
 os.environ['LD_LIBRARY_PATH'] = '/workspace/tmp/debroot/usr/lib/x86_64-linux-gnu:' + os.environ.get('LD_LIBRARY_PATH', '')
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -11,10 +12,10 @@ class Q(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.webp': 'image/webp'}
     def __init__(self,*a,**k): super().__init__(*a,directory=ROOT,**k)
     def log_message(self, *a): pass
-port=8825
+port=8826
 srv = ThreadingHTTPServer(('127.0.0.1', port), Q)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-OUT='/workspace/tmp/hp691-v5885'; os.makedirs(OUT,exist_ok=True)
+OUT='/workspace/tmp/hp691-v5886'; os.makedirs(OUT,exist_ok=True)
 CHROME=os.environ.get('HANWOO_CHROMIUM')
 
 def parse_transform(tr):
@@ -72,10 +73,10 @@ def run(w,h,tag):
         pg.on('pageerror', lambda e: errs.append('pageerror:'+str(e)))
         pg.on('console', lambda m: errs.append('console:'+m.text) if m.type=='error' and '404' not in m.text and 'Failed to load resource' not in m.text else None)
         pg.add_init_script("try{localStorage.setItem('hpWelcomeSeenV1','1')}catch(e){}")
-        pg.goto(f'http://127.0.0.1:{port}/index.html?v=v5885', wait_until='domcontentloaded', timeout=60000)
+        pg.goto(f'http://127.0.0.1:{port}/index.html?v=v5886', wait_until='domcontentloaded', timeout=60000)
         pg.wait_for_timeout(2500)
         ver = pg.evaluate("document.querySelector('.sh-version')?.textContent")
-        assert ver and ver.strip()=='V5.8.85', ver
+        assert ver and ver.strip()=='V5.8.86', ver
         # ---------- HOME: 매입수첩 카드 가운데 맞춤 (진녹 수첩+연필 아이콘·연민트 배경 유지) ----------
         pg.wait_for_timeout(600)
         home = pg.evaluate(HOME_JS)
@@ -85,13 +86,48 @@ def run(w,h,tag):
         assert home['display']=='grid'
         assert home['radius']=='20px' and home['bg']=='rgb(221, 239, 228)', (home['radius'],home['bg'])
         assert home['strong'].startswith('매입수첩') and home['small']=='중도매인 · 매참인 전용', (home['strong'],home['small'])
-        assert 80<=home['h']<=88, home['h']
+        assert 74<=home['h']<=76, home['h']
         assert abs(home['groupMid']-home['center'])<=1.5, ('group not centered',home['groupMid'],home['center'])
         assert abs(home['leftGap']-home['rightGap'])<=2.0, ('left/right gap uneven',home['leftGap'],home['rightGap'])
         assert abs(home['strongCenter']-home['smallCenter'])<=1.0, ('text centers differ',home['strongCenter'],home['smallCenter'])
         assert home['strongAlign']=='center' and home['smallAlign']=='center'
         assert home['entrySW']<=home['entryCW'] and home['docSW']<=home['innerW'], home
         pg.screenshot(path=f'{OUT}/local-home-{tag}.png')
+
+        # ---------- V5.8.86 HOME: 썸 위아래 여백 제거 · 오전 브리핑 72px(메뉴 3행과 같은 높이) · 매입수첩 75.3px(-10%) ----------
+        h86 = pg.evaluate("""()=>{const R=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right}};
+          const rows=[...document.querySelectorAll('#hp648Launch .hp648row')].map(e=>e.getBoundingClientRect().height);
+          const brief=document.getElementById('hp713BriefLine'), bcs=getComputedStyle(brief), br=R(brief), launch=R(document.getElementById('hp648Launch'));
+          const entry=document.getElementById('hnEntry'), er=R(entry), ecs=getComputedStyle(entry);
+          const card=document.getElementById('hp600HomeCard'), cr=R(card), ccs=getComputedStyle(card);
+          const th=card.querySelector('.hp600thumb'), tr=R(th), tcs=getComputedStyle(th);
+          const tn=document.getElementById('topnews'), tnr=R(tn), rh=R(document.querySelector('#topnews .railhead'));
+          const kids=[...brief.children].map(e=>{const r=R(e),cs=getComputedStyle(e);return {cls:e.className,fs:cs.fontSize,w:r.w,h:r.h,r:r.right}});
+          return {rows,briefH:br.h,bg:bcs.backgroundColor,radius:bcs.borderRadius,kids,briefSW:brief.scrollWidth,briefCW:brief.clientWidth,
+                  briefGapAbove:br.y-launch.bottom,briefGapBelow:er.y-br.bottom,
+                  entryH:er.h,entryPad:ecs.padding,entryRadius:ecs.borderRadius,entryBg:ecs.backgroundColor,entryJustify:ecs.justifyContent,entrySW:entry.scrollWidth,entryCW:entry.clientWidth,
+                  cardY:cr.y,cardH:cr.h,cardPad:ccs.padding,cardBottom:cr.bottom,cardLeft:cr.x,thumbX:tr.x,thumbY:tr.y,thumbW:tr.w,thumbH:tr.h,thumbRight:tr.right,thumbBottom:tr.bottom,thumbRadius:tcs.borderRadius,
+                  gapAbove:cr.y-er.bottom,gapToNews:tnr.y-cr.bottom,gapToNewsHead:rh.y-cr.bottom,docSW:document.documentElement.scrollWidth,innerW:innerWidth,bodySW:document.body.scrollWidth}}""")
+        print(tag,'HOME5886', json.dumps(h86,ensure_ascii=False))
+        assert all(abs(x-72)<=1 for x in h86['rows']), h86['rows']
+        assert abs(h86['briefH']-72)<=1, h86['briefH']
+        assert h86['bg']=='rgb(244, 250, 247)', h86['bg']
+        assert abs(h86['briefGapAbove']-6)<=0.6 and abs(h86['briefGapBelow']-4)<=0.6, (h86['briefGapAbove'],h86['briefGapBelow'])
+        assert h86['briefSW']<=h86['briefCW']+1, (h86['briefSW'],h86['briefCW'])
+        bk={k['cls']:k for k in h86['kids']}
+        assert bk['hp713BriefIco']['w']==39 and bk['hp713BriefIco']['h']==39, bk['hp713BriefIco']
+        assert bk['hp713BriefName']['fs']=='17.25px' and bk['hp713BriefSub']['fs']=='12px' and bk['hp713BriefSub']['h']<=16, bk
+        assert bk['hp713BriefSub']['h']<=16 and bk['hp713BriefName']['h']<=22, (bk['hp713BriefName']['h'],bk['hp713BriefSub']['h'])
+        assert 74<=h86['entryH']<=76, h86['entryH']
+        assert h86['entryRadius']=='20px' and h86['entryBg']=='rgb(221, 239, 228)' and h86['entryJustify']=='center', (h86['entryRadius'],h86['entryBg'],h86['entryJustify'])
+        assert h86['entrySW']<=h86['entryCW'], (h86['entrySW'],h86['entryCW'])
+        assert h86['cardPad']=='0px 12px 0px 0px' and abs(h86['cardH']-h86['thumbH'])<=0.05, (h86['cardPad'],h86['cardH'],h86['thumbH'])
+        assert abs(h86['thumbY']-h86['cardY'])<=0.05 and abs(h86['thumbBottom']-h86['cardBottom'])<=0.05 and abs(h86['thumbX']-h86['cardLeft'])<=0.05, h86
+        assert h86['thumbRadius']=='0px'
+        assert h86['gapAbove']<=0.5, h86['gapAbove']          # 매입수첩 ↔ 썸 0px
+        assert h86['gapToNews']<=0.5 and h86['gapToNewsHead']<=7, (h86['gapToNews'],h86['gapToNewsHead'])   # 썸 ↔ 한플뉴스 0px·머리줄 6px
+        assert h86['docSW']<=w and h86['bodySW']<=w, (h86['docSW'],h86['bodySW'])
+        pg.screenshot(path=f'{OUT}/local-home-v5886-{tag}.png')
 
         pg.evaluate("document.getElementById('hp691Launch').click()")
         pg.wait_for_selector('#hp691Measure[open]', timeout=5000)
@@ -111,6 +147,17 @@ def run(w,h,tag):
         print(tag,'AREA init',json.dumps(a0,ensure_ascii=False))
         assert a0['vb']=='0 0 1536 1536' and a0['loupe']==0 and a0['label']=='등심단면적' and a0['unit']=='cm²'
         assert a0['handle']>0, 'area rotate handle must stay'
+        # ---- V5.8.86: 실물 면적자와 같은 굵은 기준선 (1.6px = 일반 격자선 0.62px의 2.58배, non-scaling-stroke·#000) ----
+        bold = pg.evaluate("""()=>{const tool=document.getElementById('hp691Tool');const ls=[...tool.querySelectorAll('line')].map(l=>({maj:l.getAttribute('data-major')==='1',x1:+l.getAttribute('x1'),y1:+l.getAttribute('y1'),x2:+l.getAttribute('x2'),y2:+l.getAttribute('y2'),sw:l.getAttribute('stroke-width'),cs:parseFloat(getComputedStyle(l).strokeWidth),ve:getComputedStyle(l).vectorEffect,stroke:getComputedStyle(l).stroke}));const mj=ls.filter(l=>l.maj),th=ls.filter(l=>!l.maj);return {major:mj,thin:[...new Set(th.map(l=>l.cs))],thinCount:th.length}}""")
+        V=sorted((l['x1'],l['y1'],l['y2']) for l in bold['major'] if l['x1']==l['x2'])
+        H=sorted((l['y1'],l['x1'],l['x2']) for l in bold['major'] if l['y1']==l['y2'])
+        print(tag,'AREA bold', json.dumps({'V':V,'H':H,'thin':bold['thin']}))
+        assert V==[(10,10,160),(80,10,160),(100,60,160),(110,10,160)], V   # 1열 왼쪽 · 7열 오른쪽 · 10열 왼쪽(10~1행, 실물과 동일) · 10열 오른쪽
+        assert H==[(10,10,110),(20,10,110),(30,10,110),(40,10,110),(50,10,110),(60,10,110),(160,10,110)], H  # 15행 상단 · 11~14행 구분 · 10행 상단 · 1행 하단
+        assert bold['thin']==[0.62], bold['thin']
+        for l in bold['major']:
+            assert 2.2<=l['cs']/0.62<=2.8, l
+            assert l['ve']=='non-scaling-stroke' and l['stroke']=='rgb(0, 0, 0)', l
         svg_box = pg.locator('#hp691Svg').bounding_box()
         pg.mouse.move(svg_box['x']+svg_box['width']*0.5, svg_box['y']+svg_box['height']*0.5)
         pg.mouse.wheel(0,-500); pg.wait_for_timeout(250)
@@ -364,4 +411,4 @@ def run(w,h,tag):
 run(390,844,'390x844')
 run(360,780,'360x780')
 srv.shutdown()
-print('PASS: V5.8.85 사진 측정 — 등지방 녹색 ↻ 삭제·오른손 그립(몸통 0~38mm 평행 이동·오른쪽 38mm~ 끝 잡고 왼쪽 0mm 축 회전·위아래 넉넉한 히트영역·연한 그립 홈 3개), 0~40mm 돋보기 2.35x·이동/회전 중 및 손 뗀 뒤 유지·× 닫기·재터치 재표시·장비 원위치/사진 밖 숨김, 두 손가락 회전, 두 지점 두께 측정, 등심단면적 ↻·격자·이동·회전 유지, 홈 매입수첩 카드 가운데 맞춤, 390·360 pageerror 0·가로 넘침 0')
+print('PASS: V5.8.86 사진 측정 — 등지방 녹색 ↻ 삭제·오른손 그립(몸통 0~38mm 평행 이동·오른쪽 38mm~ 끝 잡고 왼쪽 0mm 축 회전·위아래 넉넉한 히트영역·연한 그립 홈 3개), 0~40mm 돋보기 2.35x·이동/회전 중 및 손 뗀 뒤 유지·× 닫기·재터치 재표시·장비 원위치/사진 밖 숨김, 두 손가락 회전, 두 지점 두께 측정, 등심단면적 ↻·격자·이동·회전 유지 + 실물 면적자 굵은 기준선 11개(세로 1열 왼쪽·7열 오른쪽·10열 왼쪽(10~1행)·10열 오른쪽 / 가로 15행 상단·11~14행 구분·10행 상단·1행 하단 · 1.6px = 0.62px의 2.58배), 홈 V5.8.86(썸 카드 82px·패딩 0·썸네일 카드 경계에 꽉·위 0px·아래 6px · 오전 브리핑 72px · 매입수첩 75.3px -10% 가운데 맞춤), 390·360 pageerror 0·가로 넘침 0')

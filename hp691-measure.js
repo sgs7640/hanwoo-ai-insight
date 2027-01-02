@@ -1,4 +1,4 @@
-/* HanwooPlus V5.8.85 · 사진 측정 실습 — 면적자 ↻ 손잡이 유지 · 등지방자는 녹색 ↻ 삭제, 오른손 그립(몸통 0~38mm 이동·오른쪽 끝 38mm~ 잡고 왼쪽 0mm 축 회전)·두 손가락 회전 · 왼쪽 0~40mm 돋보기(2.35x·손 떼도 측정 위치에서 유지·× 닫기) */
+/* HanwooPlus V5.8.86 · 사진 측정 실습 — 면적자(등심단면적) 격자에 실물 축산물품질평가원 면적자와 같은 굵은 기준선(1열 왼쪽·7열 오른쪽·10열 왼쪽(1~10행)·10열 오른쪽 · 1행 하단·10행 상단·15행 상단·11~15행 가로 구분) · 면적자 ↻ 손잡이 유지 · 등지방자는 녹색 ↻ 삭제, 오른손 그립·왼쪽 0~40mm 돋보기(2.35x) */
 (()=>{
 'use strict';
 const D=document, $=s=>D.getElementById(s), field=$('hp654field'), bar=$('hp670ProfBar');
@@ -37,7 +37,10 @@ const line=(x1,y1,x2,y2,width=.18,stroke='#17252a',parent=tool)=>el('line',{x1,y
 const txt=(x,y,t,size=4,fill='#17252a',parent=tool)=>{const n=el('text',{x,y,'font-size':size,fill,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Georgia, serif',stroke:'none','stroke-width':'0'},parent);n.textContent=t;return n};
 function areaShape(){
   // Clear acrylic: retain the actual ruler shape and orientation, with thin black hairlines.
-  const aLine=(x1,y1,x2,y2,major=false)=>el('line',{x1,y1,x2,y2,stroke:'#000','stroke-width':major?.95:.62,'vector-effect':'non-scaling-stroke','stroke-linecap':'square'});
+  // V5.8.86: 실물 축산물품질평가원 면적자(굵은 기준선)처럼 — 일반 1cm 격자선 .62px 대비 2.58배(1.6px) 굵고 진한 기준선.
+  // 굵은 선: 세로 1열 왼쪽(x10) · 7열 오른쪽(x80) · 10열 왼쪽(x100, 10~1행만) · 10열 오른쪽(x110) / 가로 15행 상단(y10) · 11~14행 구분(y20~50) · 10행 상단(y60) · 1행 하단(y160)
+  const GRID_W=.62,MAJOR_W=1.6;
+  const aLine=(x1,y1,x2,y2,major=false)=>{const n=el('line',{x1,y1,x2,y2,stroke:'#000','stroke-width':major?MAJOR_W:GRID_W,'vector-effect':'non-scaling-stroke','stroke-linecap':'square'});if(major)n.setAttribute('data-major','1');return n};
   const aText=(x,y,t,size=4)=>{const n=txt(x,y,t,size,'#000');n.setAttribute('stroke','none');n.setAttribute('stroke-width','0');return n};
   el('path',{d:'M-3 -2 H123 V161 L110 173 H10 L-3 161 Z',fill:'transparent',stroke:'#000','stroke-width':'.65','vector-effect':'non-scaling-stroke'});
   for(let i=0;i<=12;i++){const x=i*10;aLine(x,10,x,(i===0||i===12)?160:170)}

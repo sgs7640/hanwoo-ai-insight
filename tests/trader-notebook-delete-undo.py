@@ -18,10 +18,10 @@ with sync_playwright() as p:
         page.add_init_script("try{localStorage.setItem('hpWelcomeSeenV1','1')}catch(e){}")
         page.goto(f'http://127.0.0.1:{port}/index.html?v=test',wait_until='domcontentloaded'); page.wait_for_timeout(2200)
         page.evaluate("v5Select('홈')"); page.wait_for_timeout(500)
-        # 홈 카드: 매입수첩 · 중도매인 · 매참인 전용, 높이 82~85px, 모서리 18~20px
+        # 홈 카드: 매입수첩 · 중도매인 · 매참인 전용, 높이 74~76px(V5.8.86 -10%), 모서리 20px
         card=page.evaluate("""()=>{const e=document.getElementById('hnEntry'),s=e.querySelector('strong'),m=e.querySelector('small'),r=e.getBoundingClientRect(),cs=getComputedStyle(e);return {title:s.textContent.trim(),sub:m.textContent.trim(),h:r.height,radius:parseFloat(cs.borderRadius),subLines:Math.round(m.getBoundingClientRect().height/parseFloat(getComputedStyle(m).lineHeight)),overflow:m.scrollWidth>m.clientWidth}}""")
         assert card['title'].startswith('매입수첩') and card['sub']=='중도매인 · 매참인 전용',card
-        assert 82<=card['h']<=85 and 18<=card['radius']<=20 and card['subLines']==1 and not card['overflow'],card
+        assert 74<=card['h']<=76 and 18<=card['radius']<=20 and card['subLines']==1 and not card['overflow'],card
         page.locator('#hnEntry').click(); page.wait_for_timeout(500)
         assert page.locator('#hnTitle').inner_text()=='매입수첩'
         inp=page.locator('#hnAddForm input')
@@ -79,4 +79,4 @@ with sync_playwright() as p:
         page.close()
     browser.close()
 server.shutdown()
-print('PASS: V5.8.83 선택완료 시트, 삭제 버튼/설명, 삭제 모달 제목·완료 상태(되돌리기·돌아가기), 삭제 후 6초 넘게 유지되는 되돌리기·돌아가기 안내 바, 100% 원복(기호·색·메모), 번호판 복귀, 편집 시 안내 바 닫힘, 홈 매입수첩 카드(매입수첩·중도매인 · 매참인 전용, 83.4px, 20px 둥글게), 390·360 넘침 0')
+print('PASS: V5.8.83 선택완료 시트, 삭제 버튼/설명, 삭제 모달 제목·완료 상태(되돌리기·돌아가기), 삭제 후 6초 넘게 유지되는 되돌리기·돌아가기 안내 바, 100% 원복(기호·색·메모), 번호판 복귀, 편집 시 안내 바 닫힘, 홈 매입수첩 카드(매입수첩·중도매인 · 매참인 전용, 75.3px, 20px 둥글게), 390·360 넘침 0')
