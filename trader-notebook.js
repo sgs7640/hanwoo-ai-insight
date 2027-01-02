@@ -6,9 +6,10 @@ const today = () => new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul'}).fo
 const uid = () => crypto.randomUUID();
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = v => Number(v).toLocaleString('ko-KR');
-const COLORS = {gray:['회색','#596575'],red:['빨강','#bd252b'],orange:['주황','#a65b00'],blue:['파랑','#205bc0'],green:['초록','#087a52']};
-const MARKS = {none:['표시 없음','—'],small:['작은 점','●'],large:['큰 점','●'],star:['별표','★']};
-let palette = null, undoAction = null;
+const COLORS = {gray:['회색','#596575'],red:['빨강','#bd252b'],orange:['주황','#a65b00'],blue:['파랑','#205bc0'],green:['초록','#087a52'],yellow:['노랑','#facc15']};
+const MARKS = {none:['표시 없음','—'],small:['작은 점','●'],large:['큰 점','●'],star:['별표','★'],ring:['동그라미','○'],triangle:['세모','△'],check:['체크','✓'],cross:['가위표','×']};
+let undoAction = null, editorId = null, colorFilter = '', markFilter = '';
+const colorKey = i => i.markColor === 'orange' ? 'yellow' : i.markColor === 'blue' ? 'gray' : (i.markColor || 'gray');
 let db = {version:1, days:{}}, disk = null, locked = false, tab = 'candidates', date = today(), selected = null, query = '', sort = 'number';
 try {
   disk = localStorage.getItem(KEY);
@@ -69,10 +70,20 @@ body:is([data-hp-page="홈"],[data-hp-page="유통"]) #hnEntry{display:block}#hn
 #hnDialog .hnMark{width:50px;padding:0;border-color:var(--hn-color);color:var(--hn-color)}#hnDialog .hnSymbol{display:inline-block;line-height:1}#hnDialog .hnSymbol[data-mark="small"]{font-size:16px}#hnDialog .hnSymbol[data-mark="large"]{font-size:32px}#hnDialog .hnSymbol[data-mark="star"]{font-size:32px}
 #hnDialog .hnColorButton{padding:4px 10px;color:var(--hn-color);font-size:13px}#hnDialog .hnPalette{display:flex;gap:5px;flex-wrap:wrap;padding-top:10px}#hnDialog .hnPalette button{font-size:13px;padding:5px 8px;color:var(--hn-color);background:white}#hnDialog .hnPalette button[aria-pressed="true"]{outline:2px solid var(--hn-color);outline-offset:1px;border-color:var(--hn-color)}#hnDialog .hnUndo{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px;font-size:13px}#hnDialog .hnUndo button{font-size:13px;padding:5px 9px}
 
+#hnDialog[open].hnBoardMode{display:flex!important;flex-direction:column;overflow:hidden}
+#hnDialog>header{padding:6px 8px 3px;flex:none}#hnDialog .hnHeadRow{display:flex;align-items:center;gap:6px}#hnDialog .hnHeadRow h2{font-size:17px;flex:1;white-space:nowrap}#hnDialog .hnHeadRow #hnDate{width:126px;min-height:32px;font-size:12px;padding:3px;border-radius:7px}#hnDialog .hnHeadRow button{min-height:32px;width:32px;padding:0;font-size:24px}#hnDialog .hnTabs{margin-top:4px;gap:4px}#hnDialog .hnTabs button{min-height:32px;padding:4px;font-size:13px}#hnStatus{font-size:10px;line-height:1.3;min-height:13px;margin-top:2px}
+#hnDialog .hnBoardContent{display:flex;flex-direction:column;gap:5px;padding:5px 8px;flex:1;min-height:0;overflow:hidden}#hnDialog .hnBoardContent .hnQuickAdd{grid-template-columns:minmax(0,1fr) 44px;gap:5px;flex:none}#hnDialog .hnQuickAdd input{min-height:40px;height:40px;font-size:20px;padding:4px 9px}#hnDialog .hnQuickAdd button{height:40px;min-height:40px;font-size:26px;padding:0}
+#hnDialog .hnBoardTools{display:flex;gap:5px;align-items:center;flex:none;font-size:11px}#hnDialog .hnBoardTools input{width:76px;min-height:30px;height:30px;padding:3px 6px;font-size:12px}#hnDialog .hnBoardTools select{width:74px;min-height:30px;height:30px;padding:3px;font-size:12px}#hnCount{margin-left:auto;white-space:nowrap;font-size:11px}#hnUndo{min-height:28px!important;padding:1px 6px!important;font-size:20px!important}
+#hnDialog #hnList{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px}#hnNumberBoard{display:grid;grid-template-columns:repeat(var(--hn-cols,8),minmax(0,1fr));grid-auto-rows:var(--hn-cell-height,40px);gap:4px;align-content:start}
+#hnDialog button.hnTile{position:relative;min-width:0;width:100%;height:100%;min-height:0;padding:4px 1px;border:2px solid var(--hn-color);border-radius:6px;background:var(--hn-bg);color:#18261f;line-height:1;overflow:hidden}#hnDialog .hnTileNumber{font-size:var(--hn-font,16px);font-weight:800;font-variant-numeric:tabular-nums}#hnDialog .hnTile[aria-pressed="true"]{outline:2px solid #1c3026;outline-offset:1px;background:var(--hn-bg);color:#18261f}#hnDialog .hnTileMark{position:absolute;right:1px;top:0;font-size:12px;color:var(--hn-color);text-shadow:0 0 1px #584b24;line-height:1}#hnDialog .hnTileMark[data-mark="small"]{font-size:7px}#hnDialog .hnTileMark[data-mark="large"]{font-size:13px}#hnDialog .hnTileStatus{position:absolute;right:1px;bottom:0;font-size:11px;font-weight:900;color:#22382c}#hnDialog .hnTile[data-status="skip"] .hnTileNumber,#hnDialog .hnTile[data-status="other"] .hnTileNumber{text-decoration:line-through;opacity:.6}
+#hnFilters{flex:none;border-top:1px solid #d7e2db;padding-top:4px;display:flex;flex-direction:column;gap:4px}#hnDialog .hnFilterLine{display:flex;gap:4px;align-items:center;justify-content:center}#hnDialog .hnFilterLine button{flex:1;max-width:48px;height:32px;min-height:32px;padding:0;font-size:21px;border-radius:7px}#hnDialog .hnSwatch span{color:var(--hn-color);font-size:27px;line-height:1;text-shadow:0 0 1px #777}#hnDialog .hnSwatch[aria-pressed="true"]{background:#eef1ef;color:inherit;outline:2px solid #263e30;outline-offset:-2px}#hnDialog .hnSymbol[data-mark="small"]{font-size:9px}#hnDialog .hnSymbol[data-mark="large"]{font-size:22px}#hnDialog .hnSymbol[data-mark="star"]{font-size:23px}
+#hnDialog .hnFoot{display:flex;align-items:center;justify-content:space-between;flex:none;font-size:10px;min-height:20px}#hnDialog .hnFoot small{font-size:10px}#hnDialog #hnMore>summary{cursor:pointer;font-size:11px}#hnDialog .hnExtra{position:absolute;left:8px;right:8px;bottom:32px;max-height:55dvh;overflow:auto;background:#fff;z-index:3;border:1px solid #c7d8ce;border-radius:12px;padding:10px}
+#hnDialog .hnEditor{position:absolute;bottom:max(7px,env(safe-area-inset-bottom));left:7px;right:7px;background:#fff;border:1px solid #a5bfae;border-radius:16px;padding:10px;z-index:5;box-shadow:0 -6px 32px #143b263b;max-height:70dvh;overflow:auto}#hnDialog .hnEditTop{display:flex;align-items:center;gap:10px;margin-bottom:6px}#hnDialog .hnEditTop strong{font-size:25px}#hnDialog .hnEditTop button{margin-left:auto;width:38px;min-height:36px;padding:0;font-size:22px}#hnDialog .hnEditColors,#hnDialog .hnEditMarks{display:flex;gap:5px;margin:6px 0}#hnDialog .hnEditColors button{flex:1;height:42px;min-height:42px;padding:0}#hnDialog .hnEditMarks button{flex:1;min-width:0;height:40px;min-height:40px;padding:0;font-size:23px}#hnDialog .hnEditActions{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:5px;margin-top:8px}#hnDialog .hnEditActions button{min-height:38px;padding:3px;font-size:14px}
+
 `;
 document.head.append(style);
 const dlg = document.createElement('dialog'); dlg.id = 'hnDialog'; dlg.setAttribute('aria-labelledby','hnTitle');
-dlg.innerHTML = `<header><div class="hnRow hnBetween"><h2 id="hnTitle">오늘 매입수첩</h2><button type="button" data-action="close" aria-label="매입수첩 닫기">닫기</button></div><div class="hnRow" style="margin-top:8px"><label>경매일<input id="hnDate" type="date" value="${date}"></label><span class="hnMuted">번호 → 표시 → 매입·넘김</span></div><nav class="hnTabs" aria-label="매입수첩 메뉴"><button data-tab="candidates">오늘 후보</button><button data-tab="auction">경매 중</button><button data-tab="summary">매입 정리</button></nav><div id="hnStatus" role="status" aria-live="polite"></div></header><div id="hnContent"></div>`;
+dlg.innerHTML = `<header><div class="hnHeadRow"><h2 id="hnTitle">오늘 매입수첩</h2><input id="hnDate" aria-label="경매일" type="date" value="${date}"><button type="button" data-action="close" aria-label="매입수첩 닫기">×</button></div><nav class="hnTabs" aria-label="매입수첩 메뉴"><button data-tab="candidates">번호판</button><button data-tab="auction">경매 중</button><button data-tab="summary">매입 정리</button></nav><div id="hnStatus" role="status" aria-live="polite"></div></header><div id="hnContent"></div><section id="hnEditorHost" class="hnEditor" role="group" aria-label="번호 표시 설정" hidden></section>`;
 document.body.append(dlg);
 const content = dlg.querySelector('#hnContent');
 function message(text,error=false) { const n=dlg.querySelector('#hnStatus'); n.textContent=text; n.dataset.error=String(error); }
@@ -83,34 +94,59 @@ const statuses = {candidate:'후보',bought:'내 매입',other:'타인 낙찰',s
 function stateForm(item) {
   return `<div class="hnActions">${[['bought','내 매입'],['other','타인 낙찰'],['skip','넘김']].map(([s,t])=>`<button type="button" data-action="status" data-id="${item.id}" data-status="${s}" aria-pressed="${item.status===s}">${t}</button>`).join('')}</div>${item.status!=='candidate'?`<button type="button" data-action="reset" data-id="${item.id}" style="margin-top:8px">후보로 되돌리기</button>`:''}`;
 }
-function markControls(item) {
-  const mark=item.mark||'small', color=item.markColor||'gray';
-  return `<button type="button" class="hnMark" data-action="mark" data-id="${item.id}" aria-label="도체 ${esc(item.number)} 표식 ${MARKS[mark][0]} · 눌러 변경" title="작은 점 → 큰 점 → 별표 → 없음"><span class="hnSymbol" data-mark="${mark}" aria-hidden="true">${MARKS[mark][1]}</span></button><button type="button" class="hnColorButton" data-action="palette" data-id="${item.id}" aria-label="도체 ${esc(item.number)} 색상 ${COLORS[color][0]}" aria-expanded="${palette===item.id}">색</button>`;
-}
 function orderPanel() { const d=day(); return `  <details class="hnCard" id="hnOrders"><summary>거래처 주문조건 · ${d.orders.length}건</summary><p class="hnMuted">조건은 참고용으로 저장합니다. 최종 적합성은 직접 판단하세요.</p>
   <form id="hnOrderForm" class="hnGrid">${field('name','거래처','text','','required maxlength="60"')}${field('count','필요 두수','number','1','required min="1" max="9999" step="1"')}<label class="hnWide">주문조건<textarea name="conditions" maxlength="1200" placeholder="성별·등급·체중·육색·상품성·결함 등"></textarea></label><button class="hnPrimary hnWide">주문 저장</button></form>
   ${d.orders.map(o=>`<div class="hnCard" style="margin-top:10px"><strong>${esc(o.name)} · ${o.count}두</strong><p>${esc(o.conditions)}</p><button data-action="editOrder" data-id="${o.id}">주문 수정</button></div>`).join('')}</details>`; }
 function render() {
   dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+  const boardMode=!selected&&tab!=='summary';
+  dlg.classList.toggle('hnBoardMode',boardMode);content.classList.toggle('hnBoardContent',boardMode);
   if (locked) message('기존 기록을 안전하게 읽지 못했거나 다른 화면에서 변경됐습니다. 백업 후 다시 열어 주세요.',true);
-  if (selected) { renderDetail(); return; }
-  if (tab==='summary') { renderSummary(); return; }
-  const d=day();
-  content.innerHTML = tab==='candidates' ? `<form id="hnAddForm" class="hnCard"><div class="hnQuickAdd">${field('number','살 소 번호','text','','required inputmode="numeric" pattern="[0-9]{1,8}" maxlength="8" autocomplete="off"')}<button class="hnPrimary">추가</button></div></form><p class="hnMuted">점을 누르면 작은 점 → 큰 점 → 별표 → 없음. ‘색’에서 색상을 고르세요.</p>` : `<div class="hnSummary"><strong>남은 후보 ${d.items.filter(i=>i.status==='candidate').length} · 매입 ${d.items.filter(i=>i.status==='bought').length}</strong><p class="hnMuted">샀으면 매입, 놓쳤으면 넘김. 가격·상세 기록은 나중에 번호를 눌러 입력하세요.</p></div>`;
-  content.insertAdjacentHTML('beforeend',`<div class="hnRow" style="margin-bottom:8px"><input id="hnSearch" aria-label="도체번호 검색" placeholder="번호 찾기" inputmode="numeric" value="${esc(query)}"><select id="hnSort" aria-label="후보 정렬"><option value="number" ${sort==='number'?'selected':''}>번호순</option><option value="added" ${sort==='added'?'selected':''}>적은 순서</option></select></div><div id="hnList"></div><p class="hnMuted">번호순은 실제 경매순서가 아닙니다.</p>${tab==='candidates'?orderPanel():''}`);
+  if (selected) { editorId=null;renderEditor();renderDetail();return; }
+  if (tab==='summary') { editorId=null;renderEditor();renderSummary();return; }
+  content.innerHTML=`${tab==='candidates'?`<form id="hnAddForm" class="hnQuickAdd"><input name="number" aria-label="살 소 번호" placeholder="번호" required inputmode="numeric" enterkeyhint="enter" pattern="[0-9]{1,8}" maxlength="8" autocomplete="off"><button type="submit" class="hnPrimary" aria-label="번호 추가" title="번호 추가 · Enter">↵</button></form>`:''}
+  <div class="hnBoardTools"><input id="hnSearch" aria-label="도체번호 검색" placeholder="찾기" inputmode="numeric" value="${esc(query)}"><select id="hnSort" aria-label="후보 정렬"><option value="number" ${sort==='number'?'selected':''}>번호순</option><option value="added" ${sort==='added'?'selected':''}>등록순</option></select><span id="hnCount"></span><button type="button" data-action="undo" id="hnUndo" aria-label="방금 표시 취소" title="방금 표시 취소" hidden>↶</button></div>
+  <div id="hnList"></div><div id="hnFilters"></div><div class="hnFoot"><small>번호순 ≠ 경매순서</small><details id="hnMore"><summary>기타 기록</summary><div class="hnExtra">${orderPanel()}</div></details></div>`;
   renderList();
 }
-function compactItem(i,finished=false) {
-  const color=i.markColor||'gray';
-  return `<article class="hnCard hnCompact" data-item="${i.id}" style="--hn-color:${COLORS[color][1]}"><div class="hnLine"><button class="hnNumberButton" data-action="detail" data-id="${i.id}" aria-label="도체 ${esc(i.number)} 상세"><span class="hnNumber">${esc(i.number)}</span></button>${markControls(i)}${i.status!=='candidate'?`<span class="hnBadge">${statuses[i.status]}</span>`:''}</div>${palette===i.id?`<div class="hnPalette" role="group" aria-label="도체 ${esc(i.number)} 색상 선택">${Object.entries(COLORS).map(([key,[label,hex]])=>`<button type="button" data-action="color" data-id="${i.id}" data-color="${key}" style="--hn-color:${hex}" aria-pressed="${color===key}">● ${label}</button>`).join('')}</div>`:''}${tab==='auction'&&!finished?`<div class="hnActions hnQuickActions"><button type="button" data-action="quickStatus" data-id="${i.id}" data-status="bought">매입</button><button type="button" data-action="quickStatus" data-id="${i.id}" data-status="skip">넘김</button></div>`:''}${finished?`<button type="button" data-action="reset" data-id="${i.id}">후보로 되돌리기</button>`:''}</article>`;
+function tile(i) {
+  const color=colorKey(i),mark=i.mark||'small',tints={red:'#fff0f0',yellow:'#fff9d6',green:'#e7f7ef',gray:'#fff'};
+  const statusGlyph={candidate:'',bought:'✓',other:'↗',skip:'↷'}[i.status];
+  const label=`도체 ${i.number} · ${COLORS[color][0]} · ${MARKS[mark][0]} · ${statuses[i.status]}`;
+  return `<button type="button" class="hnTile" data-action="choose" data-item="${i.id}" data-id="${i.id}" data-status="${i.status}" style="--hn-color:${COLORS[color][1]};--hn-bg:${tints[color]};--hn-font:${Math.max(9,17-Math.max(0,i.number.length-3)*1.6)}px" aria-label="${esc(label)}" aria-pressed="${editorId===i.id}"><span class="hnTileNumber">${esc(i.number)}</span>${mark!=='none'?`<span class="hnTileMark" data-mark="${mark}" aria-hidden="true">${MARKS[mark][1]}</span>`:''}<span class="hnTileStatus" aria-hidden="true">${statusGlyph}</span></button>`;
+}
+function filteredItems() {
+  const items=day().items.filter(i=>i.number.includes(query)&&(!colorFilter||colorKey(i)===colorFilter)&&(!markFilter||(i.mark||'small')===markFilter));
+  if(sort==='number')items.sort((a,b)=>Number(a.number)-Number(b.number));return items;
 }
 function renderList() {
-  const items=day().items.filter(i=>i.number.includes(query));
-  if(sort==='number')items.sort((a,b)=>Number(a.number)-Number(b.number));
-  const pending=items.filter(i=>i.status==='candidate'),done=items.filter(i=>i.status!=='candidate');
-  const undo=undoAction&&undoAction.date===date?`<div class="hnUndo"><span>${esc(undoAction.number)} ${statuses[undoAction.next]}</span><button data-action="undo">방금 표시 취소</button></div>`:'';
-  const visible=tab==='auction'?pending:items;
-  dlg.querySelector('#hnList').innerHTML=undo+(visible.length?visible.map(i=>compactItem(i)).join(''):`<div class="hnEmpty">${query?'검색 결과가 없습니다.':(tab==='auction'?'남은 후보가 없습니다.':'번호를 적고 추가를 누르세요.')}</div>`)+(tab==='auction'&&done.length?`<details class="hnCard" id="hnDone"><summary>매입·넘김 기록 ${done.length}두</summary>${done.map(i=>compactItem(i,true)).join('')}</details>`:'');
+  const list=dlg.querySelector('#hnList');if(!list)return;
+  const items=filteredItems();
+  list.innerHTML=items.length?`<div id="hnNumberBoard" role="group" aria-label="도체번호 보드판">${items.map(tile).join('')}</div>`:`<div class="hnEmpty">${day().items.length?'조건에 맞는 번호가 없습니다.':'번호를 입력하고 ↵를 누르세요.'}</div>`;
+  const bought=day().items.filter(i=>i.status==='bought').length;
+  dlg.querySelector('#hnCount').textContent=`${items.length}/${day().items.length} · 매입 ${bought}`;
+  dlg.querySelector('#hnUndo').hidden=!(undoAction&&undoAction.date===date);
+  renderFilters();renderEditor();requestAnimationFrame(fitBoard);
+}
+function renderFilters() {
+  dlg.querySelector('#hnFilters').innerHTML=`<div class="hnFilterLine" role="group" aria-label="색상별 번호 모아보기"><button type="button" data-action="clearFilters" aria-label="전체 번호 보기" aria-pressed="${!colorFilter&&!markFilter}" title="전체 번호 보기">⊞</button>${['red','yellow','green','gray'].map(key=>`<button type="button" class="hnSwatch" data-action="filterColor" data-color="${key}" style="--hn-color:${COLORS[key][1]}" aria-label="${COLORS[key][0]} 번호 모아보기" aria-pressed="${colorFilter===key}" title="${COLORS[key][0]} 번호"><span aria-hidden="true">${key==='gray'?'⊘':'●'}</span></button>`).join('')}</div>
+  <div class="hnFilterLine" role="group" aria-label="부호별 번호 모아보기">${Object.entries(MARKS).map(([key,[label,glyph]])=>`<button type="button" data-action="filterMark" data-mark="${key}" aria-label="${label} 번호 모아보기" aria-pressed="${markFilter===key}" title="${label} 번호"><span class="hnSymbol" data-mark="${key}" aria-hidden="true">${glyph}</span></button>`).join('')}</div>`;
+}
+function renderEditor() {
+  const i=day().items.find(i=>i.id===editorId),host=dlg.querySelector('#hnEditorHost');
+  if(!i||selected||tab==='summary'){host.hidden=true;host.replaceChildren();return;}
+  host.hidden=false;
+  host.innerHTML=`<div class="hnEditTop"><strong>${esc(i.number)}</strong><span class="hnMuted">${statuses[i.status]}</span><button type="button" data-action="editClose" aria-label="선택 완료" title="선택 완료">✓</button></div>
+  <div class="hnEditColors" role="group" aria-label="번호 색상 선택">${['red','yellow','green','gray'].map(key=>`<button type="button" class="hnSwatch" data-action="setColor" data-color="${key}" style="--hn-color:${COLORS[key][1]}" aria-label="${COLORS[key][0]} 선택" aria-pressed="${colorKey(i)===key}"><span aria-hidden="true">${key==='gray'?'⊘':'●'}</span></button>`).join('')}</div>
+  <div class="hnEditMarks" role="group" aria-label="번호 부호 선택">${Object.entries(MARKS).map(([key,[label,glyph]])=>`<button type="button" data-action="setMark" data-mark="${key}" aria-label="${label} 선택" aria-pressed="${(i.mark||'small')===key}"><span class="hnSymbol" data-mark="${key}" aria-hidden="true">${glyph}</span></button>`).join('')}</div>
+  <div class="hnEditActions"><button type="button" data-action="boardStatus" data-status="bought">매입</button><button type="button" data-action="boardStatus" data-status="skip">넘김</button><button type="button" data-action="boardStatus" data-status="candidate" aria-label="후보로 되돌리기">↶</button><button type="button" data-action="detail" data-id="${i.id}" aria-label="상세 기록">⋯</button></div>`;
+}
+function fitBoard() {
+  const board=dlg.querySelector('#hnNumberBoard'),list=dlg.querySelector('#hnList');if(!board||!list)return;
+  const n=board.children.length,width=list.clientWidth-4,height=list.clientHeight-4;if(!n||width<1||height<1)return;
+  const longest=Math.max(...filteredItems().map(i=>i.number.length)),minWidth=longest>5?48:36,maxCols=Math.max(1,Math.floor((width+4)/(minWidth+4)));
+  const cols=Math.min(maxCols,Math.max(1,n)),rows=Math.ceil(n/cols),rowHeight=Math.max(32,Math.min(46,Math.floor((height-4*(rows-1))/rows)));
+  board.style.setProperty('--hn-cols',cols);board.style.setProperty('--hn-cell-height',rowHeight+'px');
 }
 function renderDetail() {
   const i=day().items.find(i=>i.id===selected); if(!i){selected=null;render();return;}
@@ -133,7 +169,7 @@ dlg.addEventListener('submit',e=>{
   if(f.id==='hnAddForm') {
     const number=data.number.trim();
     if(day().items.some(i=>Number(i.number)===Number(number))){message('이미 등록한 도체번호입니다.',true);return;}
-    if(commit(d=>d.items.push({id:uid(),number,orderId:'',mark:'small',markColor:'gray',status:'candidate',quality:'',yieldEval:'',seenSex:'',seenGrade:'',seenYield:'',area:'',cap:'',memo:'',sex:'',grade:'',detail:'',yieldGrade:'',weight:'',defect:'',price:'',winner:''}))) { render(); dlg.querySelector('#hnAddForm [name="number"]').focus(); }
+    if(commit(d=>d.items.push({id:uid(),number,orderId:'',mark:'none',markColor:'gray',status:'candidate',quality:'',yieldEval:'',seenSex:'',seenGrade:'',seenYield:'',area:'',cap:'',memo:'',sex:'',grade:'',detail:'',yieldGrade:'',weight:'',defect:'',price:'',winner:''}))) { query='';colorFilter='';markFilter='';editorId=null;f.elements.number.value='';dlg.querySelector('#hnSearch').value='';renderList();f.elements.number.focus({preventScroll:true}); }
   } else if(f.id==='hnOrderForm') {
     if(!data.name.trim()){message('거래처를 입력해 주세요.',true);return;}
     if(commit(d=>{const order={name:data.name.trim(),count:Number(data.count),conditions:data.conditions.trim()};if(f.dataset.edit){Object.assign(d.orders.find(o=>o.id===f.dataset.edit),order);}else d.orders.push({id:uid(),...order});})){render();dlg.querySelector('#hnOrders').open=true;}
@@ -148,7 +184,7 @@ dlg.addEventListener('input',e=>{
   if(ok&&key==='grade') {const el=f.elements.detail;el.disabled=value!=='1++';if(el.disabled)el.value='';}
 });
 dlg.addEventListener('change',async e=>{
-  if(e.target.id==='hnDate'){if(!e.target.value)return;date=e.target.value;selected=null;palette=null;undoAction=null;query='';render();}
+  if(e.target.id==='hnDate'){if(!e.target.value)return;date=e.target.value;selected=null;editorId=null;undoAction=null;query='';colorFilter='';markFilter='';render();}
   if(e.target.id==='hnSort'){sort=e.target.value;renderList();}
   if(e.target.id==='hnImport'){
     const file=e.target.files[0]; if(!file)return;
@@ -156,28 +192,29 @@ dlg.addEventListener('change',async e=>{
       if(file.size>10*1024*1024)throw Error('파일이 너무 큽니다.');
       const imported=JSON.parse(await file.text());validate(imported);
       if(!confirm('백업의 모든 날짜 기록으로 현재 수첩 전체를 교체할까요? 현재 기록은 먼저 백업해 주세요.'))return;
-      if(commit((d,n)=>{n.days=imported.days;})){selected=null;undoAction=null;render();message('백업 복원 완료');}
+      if(commit((d,n)=>{n.days=imported.days;})){selected=null;editorId=null;undoAction=null;colorFilter='';markFilter='';render();message('백업 복원 완료');}
     }catch(err){message('복원 실패: '+err.message,true);}
   }
 });
 dlg.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.tab){tab=b.dataset.tab;selected=null;palette=null;query='';render();content.scrollTop=0;return;}
+  if(b.dataset.tab){tab=b.dataset.tab;selected=null;editorId=null;query='';render();content.scrollTop=0;return;}
   const id=b.dataset.id,action=b.dataset.action;
   if(action==='close')dlg.close();
-  if(action==='detail'){selected=id;render();dlg.scrollTop=0;}
+  if(action==='detail'){editorId=null;selected=id;render();dlg.scrollTop=0;}
   if(action==='back'){selected=null;render();}
-  if(action==='mark') {
-    if(commit(d=>{const i=d.items.find(i=>i.id===id),keys=Object.keys(MARKS);i.mark=keys[(keys.indexOf(i.mark||'small')+1)%keys.length];}))renderList();
+  if(action==='choose'){editorId=id;dlg.querySelector('#hnAddForm input')?.blur();renderList();}
+  if(action==='editClose'){const previous=editorId;editorId=null;renderList();dlg.querySelector(`[data-item="${previous}"]`)?.focus({preventScroll:true});}
+  if(action==='setColor'||action==='setMark'){
+    if(editorId&&commit(d=>{const i=d.items.find(i=>i.id===editorId);if(action==='setColor')i.markColor=b.dataset.color;else i.mark=b.dataset.mark;}))renderList();
   }
-  if(action==='palette'){palette=palette===id?null:id;renderList();}
-  if(action==='color'){
-    if(commit(d=>{d.items.find(i=>i.id===id).markColor=b.dataset.color;})){palette=null;renderList();}
-  }
-  if(action==='quickStatus'){
-    const i=day().items.find(i=>i.id===id), previous=i.status;
-    if(commit(d=>{d.items.find(i=>i.id===id).status=b.dataset.status;})){
-      undoAction={id,date,number:i.number,previous,next:b.dataset.status};palette=null;renderList();
+  if(action==='filterColor'){colorFilter=colorFilter===b.dataset.color?'':b.dataset.color;editorId=null;renderList();}
+  if(action==='filterMark'){markFilter=markFilter===b.dataset.mark?'':b.dataset.mark;editorId=null;renderList();}
+  if(action==='clearFilters'){colorFilter='';markFilter='';query='';editorId=null;dlg.querySelector('#hnSearch').value='';renderList();}
+  if(action==='boardStatus'&&editorId){
+    const i=day().items.find(i=>i.id===editorId),previous=i.status,next=b.dataset.status;
+    if(commit(d=>{d.items.find(i=>i.id===editorId).status=next;})){
+      undoAction={id:editorId,date,number:i.number,previous,next};editorId=null;renderList();
     }
   }
   if(action==='undo'&&undoAction&&undoAction.date===date){
@@ -190,7 +227,7 @@ dlg.addEventListener('click',e=>{
     }
   }
   if(action==='delete'&&confirm('이 후보와 기록을 삭제할까요?')){if(commit(d=>{d.items=d.items.filter(i=>i.id!==id);})){selected=null;render();}}
-  if(action==='date'){date=b.dataset.date;dlg.querySelector('#hnDate').value=date;selected=null;render();}
+  if(action==='date'){date=b.dataset.date;dlg.querySelector('#hnDate').value=date;selected=null;editorId=null;undoAction=null;query='';colorFilter='';markFilter='';render();}
   if(action==='editOrder'){
     const o=day().orders.find(o=>o.id===id),f=dlg.querySelector('#hnOrderForm');f.dataset.edit=id;
     for(const k of ['name','count','conditions'])f.elements[k].value=o[k];f.querySelector('button').textContent='주문 수정 저장';f.elements.name.focus();
@@ -204,8 +241,10 @@ function mount() {
   const menu=document.getElementById('v5menu');if(!menu||document.getElementById('hnEntry'))return;
   const button=document.createElement('button');button.type='button';button.id='hnEntry';
   button.innerHTML='<strong>오늘 매입수첩 <span aria-hidden="true">›</span></strong><small>번호 적기 · 점·별·색 표시 · 빠른 매입·넘김</small>';
-  button.onclick=()=>{render();message(locked?'기록 확인이 필요합니다. 전체 백업 후 다시 열어 주세요.':'이 기기에 개인 저장 · 날짜별 기록',locked);dlg.showModal();};
+  button.onclick=()=>{editorId=null;render();message(locked?'기록 확인이 필요합니다. 전체 백업 후 다시 열어 주세요.':'이 기기에 개인 저장 · 날짜별 기록',locked);dlg.showModal();requestAnimationFrame(fitBoard);};
   menu.before(button);
 }
+new ResizeObserver(fitBoard).observe(content);
+window.addEventListener('resize',fitBoard);
 mount();
 })();
