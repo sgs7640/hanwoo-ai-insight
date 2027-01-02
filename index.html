@@ -18316,14 +18316,14 @@ html body[data-hp-page="농가"] .hpFarmTile[data-hp-farm="report"] > small{font
 </style>
 
 <style id="hp728home5886">
-/* ==== V5.8.86: 홈 ① 시돈시 썸 위아래 여백 제거 ② 오전 브리핑 메뉴 크기(72px) ③ 매입수첩 -10%(≈75px) ====
+/* ==== V5.8.86: 홈 ① 시돈시 썸 위아래 여백 제거 + 썸 카드 배경 #E9F4ED(오전 브리핑 #F4FAF7·매입수첩 #DDEFE4의 중간톤) ② 오전 브리핑 메뉴 크기(72px) ③ 매입수첩 -10%(≈75px) ====
    사용자 요청(2027-01-02, #26746): "썸 위아래 여백 제거 오전브리핑을 메뉴크기로 키우고 수첩 10% 작게"
    V5.8.85 실측(390×844): 메뉴 3행 72px · 오전 브리핑 42px · 매입수첩 83.36px · 썸 카드 88px(썸네일 145×82·패딩 3px) · 썸 위 6px · 썸 아래 16px
    → ① 썸 카드 82px·패딩 0(썸네일이 카드 세로·왼쪽 경계에 꽉) · 위 0px · 아래 6px
      ② 오전 브리핑 72px(메뉴 행과 같은 39px 아이콘·17.25px 제목·12px 부제 2줄) ③ 매입수첩 75.3px(패딩 11·아이콘 34·제목 22·부제 13·가운데 맞춤 유지) */
 
-/* ① 시돈시 썸 — 상하·왼쪽 패딩 0, 카드 높이 = 썸네일 높이(390: 82px · ≤370: 72px), 왼쪽 모서리는 카드 라운드에 맞춰 잘림 */
-html body[data-hp-page="홈"] #v5dash #hp648Video>#hp600HomeCard{height:82px!important;min-height:82px!important;max-height:82px!important;padding:0 12px 0 0!important;box-shadow:none!important}
+/* ① 시돈시 썸 — 상하·왼쪽 패딩 0, 카드 높이 = 썸네일 높이(390: 82px · ≤370: 72px), 왼쪽 모서리는 카드 라운드에 맞춰 잘림 · 배경 #FFFFFF→#E9F4ED(사용자 확정 #26842: 오전 브리핑 #F4FAF7 ↔ 매입수첩 #DDEFE4 중간톤, 제목 #191F28 대비 14.7:1) */
+html body[data-hp-page="홈"] #v5dash #hp648Video>#hp600HomeCard{height:82px!important;min-height:82px!important;max-height:82px!important;padding:0 12px 0 0!important;box-shadow:none!important;background:#E9F4ED!important}
 html body[data-hp-page="홈"] #v5dash #hp648Video>#hp600HomeCard .hp600thumb{flex:0 0 145px!important;width:145px!important;min-width:145px!important;max-width:145px!important;height:82px!important;min-height:82px!important;max-height:82px!important;border-radius:0!important;box-shadow:none!important}
 html body[data-hp-page="홈"] #v5dash #hp648Video>#hp600HomeCard .hp600thumb img{border-radius:0!important}
 /* 썸 위아래 빈 여백 제거 — 매입수첩 아래 2px 마진+그리드 4px 틈(6px)을 없애 매입수첩 바로 아래에 붙이고, 한플뉴스 카드 위 4px 마진+12px 패딩(16px)은 6px로 */

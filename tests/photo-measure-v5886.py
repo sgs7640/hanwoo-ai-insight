@@ -1,7 +1,7 @@
 """V5.8.86 사진 측정 실습 — 등지방두께: 녹색 ↻ 손잡이 삭제, 오른손 그립(몸통 0~38mm 이동 · 오른쪽 38mm~ 끝을 잡고 왼쪽 0mm 축 회전, 넉넉한 히트영역),
 왼쪽 0~40mm 돋보기(2.35x·이동/회전 중 + 손 뗀 뒤에도 측정 영역 안에서 유지·× 닫기·장비 원위치/영역 밖에서 숨김),
 등심단면적 ↻ 손잡이·격자·이동·회전 유지 + V5.8.86 실물 면적자 굵은 기준선(1열 왼쪽·7열 오른쪽·10열 왼쪽(10~1행)·10열 오른쪽 · 15행 상단·11~14행 구분·10행 상단·1행 하단, 일반 격자선의 2.58배 = 1.6px vs 0.62px),
-홈 V5.8.86: 썸 위아래 여백 제거(카드 82px·패딩 0·썸네일 카드 경계에 꽉·위 0px·아래 6px) · 오전 브리핑 72px(메뉴 3행과 같은 높이) · 매입수첩 75.3px(-10%) 가운데 맞춤."""
+홈 V5.8.86: 썸 위아래 여백 제거(카드 82px·패딩 0·썸네일 카드 경계에 꽉·위 0px·아래 6px·배경 #E9F4ED·제목 대비 14.7:1) · 오전 브리핑 72px(메뉴 3행과 같은 높이) · 매입수첩 75.3px(-10%) 가운데 맞춤."""
 import os, threading, json, math, tempfile, re
 os.environ['LD_LIBRARY_PATH'] = '/workspace/tmp/debroot/usr/lib/x86_64-linux-gnu:' + os.environ.get('LD_LIBRARY_PATH', '')
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -106,7 +106,7 @@ def run(w,h,tag):
           return {rows,briefH:br.h,bg:bcs.backgroundColor,radius:bcs.borderRadius,kids,briefSW:brief.scrollWidth,briefCW:brief.clientWidth,
                   briefGapAbove:br.y-launch.bottom,briefGapBelow:er.y-br.bottom,
                   entryH:er.h,entryPad:ecs.padding,entryRadius:ecs.borderRadius,entryBg:ecs.backgroundColor,entryJustify:ecs.justifyContent,entrySW:entry.scrollWidth,entryCW:entry.clientWidth,
-                  cardY:cr.y,cardH:cr.h,cardPad:ccs.padding,cardBottom:cr.bottom,cardLeft:cr.x,thumbX:tr.x,thumbY:tr.y,thumbW:tr.w,thumbH:tr.h,thumbRight:tr.right,thumbBottom:tr.bottom,thumbRadius:tcs.borderRadius,
+                  cardY:cr.y,cardH:cr.h,cardPad:ccs.padding,cardBottom:cr.bottom,cardLeft:cr.x,cardBg:ccs.backgroundColor,titleColor:getComputedStyle(card.querySelector('.hp600title')).color,titleFS:getComputedStyle(card.querySelector('.hp600title')).fontSize,thumbX:tr.x,thumbY:tr.y,thumbW:tr.w,thumbH:tr.h,thumbRight:tr.right,thumbBottom:tr.bottom,thumbRadius:tcs.borderRadius,
                   gapAbove:cr.y-er.bottom,gapToNews:tnr.y-cr.bottom,gapToNewsHead:rh.y-cr.bottom,docSW:document.documentElement.scrollWidth,innerW:innerWidth,bodySW:document.body.scrollWidth}}""")
         print(tag,'HOME5886', json.dumps(h86,ensure_ascii=False))
         assert all(abs(x-72)<=1 for x in h86['rows']), h86['rows']
@@ -124,6 +124,17 @@ def run(w,h,tag):
         assert h86['cardPad']=='0px 12px 0px 0px' and abs(h86['cardH']-h86['thumbH'])<=0.05, (h86['cardPad'],h86['cardH'],h86['thumbH'])
         assert abs(h86['thumbY']-h86['cardY'])<=0.05 and abs(h86['thumbBottom']-h86['cardBottom'])<=0.05 and abs(h86['thumbX']-h86['cardLeft'])<=0.05, h86
         assert h86['thumbRadius']=='0px'
+        # V5.8.86(2): 썸 카드 배경 #FFFFFF → #E9F4ED (오전 브리핑 #F4FAF7 ↔ 매입수첩 #DDEFE4 중간톤) · 제목 #191F28 대비 14.7:1 (>=4.5)
+        def _lum(rgb): 
+            v=[c/255 for c in rgb]; f=lambda c: c/12.92 if c<=0.03928 else ((c+0.055)/1.055)**2.4
+            return 0.2126*f(v[0])+0.7152*f(v[1])+0.0722*f(v[2])
+        import re as _re
+        rgb=lambda s:[int(x) for x in _re.findall(r'\d+',s)[:3]]
+        assert h86['cardBg']=='rgb(233, 244, 237)', h86['cardBg']
+        la,lb=_lum(rgb(h86['titleColor'])),_lum(rgb(h86['cardBg']))
+        ratio=(max(la,lb)+0.05)/(min(la,lb)+0.05)
+        print(tag,'HOME5886 shum title contrast', round(ratio,2), h86['titleColor'],'on',h86['cardBg'], h86['titleFS'])
+        assert ratio>=4.5, ratio
         assert h86['gapAbove']<=0.5, h86['gapAbove']          # 매입수첩 ↔ 썸 0px
         assert h86['gapToNews']<=0.5 and h86['gapToNewsHead']<=7, (h86['gapToNews'],h86['gapToNewsHead'])   # 썸 ↔ 한플뉴스 0px·머리줄 6px
         assert h86['docSW']<=w and h86['bodySW']<=w, (h86['docSW'],h86['bodySW'])
